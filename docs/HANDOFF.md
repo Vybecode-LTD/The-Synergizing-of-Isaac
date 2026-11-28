@@ -1,75 +1,63 @@
-# Handoff — 2026-11-27 (eighth session, in progress)
+# Handoff — 2026-11-28 (eighth session, closed)
 
-## In progress
+## State at the close (verified 2026-11-28, about 9:10 am EST / 14:10 UTC)
 
-- **PR #12, branch `feat/synergy-submissions`: open, not merged.** Synergy submissions (by hand and from
-  the AI read's "Synergies found"), an admin inbox at `/admin` where **Publish puts a synergy live at once**
-  as Community (SQLite, no deploy), a weekly backup Action to `backup/community`, and the AI read as JSON in
-  sections (light and deep blue cards). Decision 0008; contract `dev plans/contracts/synergy-submissions.md`;
-  evidence and gaps in `docs/TESTING.md`. Local: web 194, API 237, every design gate, rendered contrast 0
-  failing with a control. The browser test passed 15 of 15 before the live-publishing step; after it,
-  Playwright's Chrome on this PC stopped loading any network page (the live site too), so CI's run is the
-  proof for that last step.
-- **Before merging, the owner:** sets `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` on Railway (steps in
-  `docs/DEPLOY.md`, "The synergy inbox"). The first paid analysis after deploy is the first real proof the
-  JSON schema is accepted by the model.
+- **isaac.toys is live** from `main` at `50714ac` (PR #15). No PR is open apart from this handoff's.
+  Live health: AI on, 719 items, **445 synergies**, **4 Community synergies, none checked yet**.
+- Merged and live this session, each on green CI after Codex and CodeRabbit:
+  - **#12** synergy submissions, the `/admin` inbox (publish = live from SQLite, marked Community), the
+    weekly backup to `backup/community`, the AI read as JSON in sections (decision 0008).
+  - **#13** the first three Community synergies folded into `data/synergies.json`, each checked against
+    the wiki by hand: all three had a claim the wiki contradicts (`data/synergy-checks.md`).
+  - **#14** the **wiki check in `/admin`** (`api/app/wiki.py`: the model writes from the members' wiki
+    pages, never the submitted words; quotes looked up in what it saw), the **weekly fold** (Mondays 4:17
+    am EST: checked live ones → branch → full CI → merge to `main`), a **"New synergy found" card** per
+    AI find. Decision 0008 points 7–9; contract amendment of 2026-11-28.
+  - **#15** **Google Analytics** through Tag Manager `GTM-KQ7CJK9M` (GA4 `G-Q3KQT0CFY6`): production pages
+    only, never `/admin`; Consent Mode denies everything in the EEA, UK and Switzerland and ads everywhere;
+    CSP allows only Google's documented tag hosts (decision 0009).
+- The owner set `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` on Railway (2026-11-28); `/admin` works.
+- Merged branches still on GitHub: `data/first-community-synergies`, `feat/wiki-check-and-weekly-fold`,
+  `feat/google-analytics` (the eight older ones were deleted with the owner's yes). Desktop app untouched.
 
-## State at the seventh session's close
+## Verified
 
-- **isaac.toys is live with AI on**, on Railway from `main` at `8c59906`: PR #11 merged with the owner's
-  yes at 1:39 pm EST (18:39 UTC, 2026-11-27). Deployment `be23bd88`, status SUCCESS. No PR is open.
-  Ids, settings and checks: `docs/DEPLOY.md`.
-- Merged and live this session (each on green CI, after a real CodeRabbit review):
-  - **#8** (docs): deploy checks and the sixth session's handoff.
-  - **#9**: the browser end-to-end test in CI's `docker` job (`web/e2e/`, Playwright 1.65, 13 tests),
-    and the footer credit "Built by CarbonDSP for the TBOI community.", linked to carbondsp.com.
-  - **#10**: the game data and the libraries in chunks of their own (entry 57 kB, `vendor` 257 kB, `data`
-    317 kB; it was one 631 kB file). `npm run bundle:check` holds it from the build's chunk report. The
-    CarbonDSP brandmark sits beside the footer's three lines, using the kit's reverse version (decision 0007).
-  - **#11** (docs and a tool): the AI limit change, and `dev plans/tools/limit_check.py` with a
-    `--self-test`.
-- **AI: 10 fresh analyses per visitor per day** (owner, 2026-11-26), `AI_PER_VISITOR_PER_DAY=10` on Railway;
-  the site cap stays 200. Decision 0003 is amended.
-- Deploy checks 1 to 5 have passed (check 5: the owner submitted the sitemap to Google and Bing). Check 3's
-  other-network half is unproven ("Not now", 2026-11-26).
-- Checkout: `main`, in sync with `origin/main`. **Uncommitted on purpose:** this file and
-  `dev plans/NEXT_SESSION_PROMPT.md`, refreshed after #11 merged.
-- Merged branches, on GitHub and local: `ci/docker-smoke`, `data/transformations-repentance`,
-  `docs/deploy-checks-and-handoff`, `fix/home-link-and-theme-switch`, `feat/e2e-and-footer`,
-  `perf/split-data-chunk`, `docs/ai-limit-10`. **The desktop app is untouched.**
-
-## Verified at the close (2026-11-27, after #11's deploy)
-
-- `SITE=https://isaac.toys npm run e2e`: 13 of 13, none skipped (the brandmark checks included).
-- `app.smoke https://isaac.toys --ai on --indexable`: 12 of 12.
-- The running container's settings read `per_visitor_per_day 10`, `site_per_day 200` (Railway SSH, only
-  those two numbers printed).
-- Earlier in the session: web 166 tests, lint, types, design audit, role pairs, rendered contrast 0 failing;
-  every review finding red before its fix. Evidence: `docs/TESTING.md`.
+- Live: the 12-check smoke test; `/api/community`, `/api/admin/session`, `/admin` noindex; one paid
+  analysis in the new JSON shape (a fresh answer with a verdict, sections and one find).
+- Live in Chrome after #15: consent first, Tag Manager fired, the GA4 hit accepted (`g/collect` 204), no
+  CSP refusal, no console error, no ad-host request (Google signals is on in GA4 but sends nothing).
+- Local before each merge: API 290 tests (99.44%), web 211, every design gate, rendered contrast 0 failing
+  on the new card and check panel (light and dark, 1440 and 390, a waiting copy of the gate), a dry run of
+  `community-fold.sh` against a local copy of the site. Evidence: `docs/TESTING.md`.
 
 ## Not verified
 
-- No paid analysis was run to show the limit of 10 at work; the settings check stands in for it.
-- The browser test runs in Chromium only. The AI panel, the own-synergy dialog and the filters are covered
-  in jsdom only.
+- **The wiki check reading the wiki from Railway.** No real check has run: the owner's first click is the
+  proof (about 1–2 cents each).
+- **The weekly fold on GitHub** (`ci` → `land`, and Railway deploying a merge pushed by `GITHUB_TOKEN`). The
+  backup workflow has never run. With nothing checked, Monday's run is backup only.
 
-## Next steps (the owner picks)
+## Next steps
 
-1. The tracker's older item names ("1UP", "Number two"): rename only on the owner's word, at the source.
-2. Candidates, none started: a browser test of the AI panel with AI off (free in CI, which has no key);
-   Firefox or WebKit in the browser test.
+1. The owner checks the 4 live Community synergies in `/admin` (Live tab → Check against the wiki → Use
+   this wording → Save). Polyphemus + Sacred Heart (S, "the multipliers stack") first.
+2. Once one is checked: Actions → Community backup → Run workflow, and watch `fold`, `ci`, `land`.
+3. Older candidates, none started: rename the tracker's older item names on the owner's word; a browser
+   test of the AI panel with AI off; Firefox or WebKit in the browser test.
 
 ## Waiting on the owner
 
-1. Delete the seven merged branches? 2. Switch on Railway's "Wait for CI"? 3. Rename the older item names?
-4. Check 3's other-network half (up to 12 paid analyses)?
+Delete the three merged branches? Switch on Railway's "Wait for CI"? Rename "1UP" and "Number two"? Check
+3's other-network half (up to 12 paid analyses)? Turn Google signals off in GA4 (no ads; only if wanted)?
 
 ## Warnings
 
-- Never list Railway variables: it prints the Anthropic key. Every push to `main` deploys.
-- The owner has a Reddit announcement draft (2026-11-26) saying the AI is free up to 10 uses a day; a limit
-  change would make it wrong.
-- The footer brandmark is the reverse version on purpose (decision 0007).
-- CodeRabbit's free tier rate-limits often: a green check can read "Review rate limited". Read its title
-  on the head commit; `@coderabbitai review` posts as the owner, so ask each time.
+- Never list Railway variables: it prints the Anthropic key. Every push to `main` deploys, and the weekly
+  fold pushes to `main` itself when CI passes.
+- The repository does not let Actions open pull requests (`can_approve_pull_request_reviews: false`); the
+  fold merges directly. Tests read the synergy count from the data, so a fold never edits a test.
+- An AI-found synergy is a lead, not a fact: check it against the wiki before trusting it.
+- CodeRabbit's free tier rate-limits often ("Review rate limited"); `@coderabbitai review` posts as the
+  owner, so ask each time.
+- `httpx` is a runtime requirement now (anthropic 2.x brings `httpx2`); `test_requirements.py` guards it.
 - `tokens.css` writes the dark roles twice; edit both. Restart the 8001 server after every `npm run build`.
