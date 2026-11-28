@@ -1,0 +1,112 @@
+{
+ "entries": [
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-28",
+    "edited": true,
+    "pages": [
+     {
+      "revision": 269204,
+      "title": "Number One"
+     },
+     {
+      "revision": 265391,
+      "title": "Trisagion"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but the members' own tear rate, range and blast effects combine plainly."
+   },
+   "description": "Number One speeds up your firing but cuts your range, so Trisagion's piercing light blasts come out faster and die out sooner. The blasts still hit each enemy they touch many times per second at a fraction of normal damage. It works best up close.",
+   "id": "number-one+trisagion",
+   "items": [
+    "Number One",
+    "Trisagion"
+   ],
+   "rating": "D",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-28",
+    "edited": true,
+    "pages": [
+     {
+      "revision": 269004,
+      "title": "My Reflection"
+     },
+     {
+      "revision": 269204,
+      "title": "Number One"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but My Reflection's range-based rebound interacts with Number One's range reduction."
+   },
+   "description": "My Reflection's boomerang tears turn back after a distance set by your Range. Number One cuts Range, but My Reflection's own 2x + 1.5 Range more than makes up for it, so the tears still travel further than they would with neither item. You keep Number One's extra tears and My Reflection's damage up; beyond that the two just add their stats",
+   "id": "my-reflection+number-one",
+   "items": [
+    "My Reflection",
+    "Number One"
+   ],
+   "rating": "C",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-28",
+    "edited": true,
+    "pages": [
+     {
+      "revision": 268844,
+      "title": "Technology"
+     },
+     {
+      "revision": 266048,
+      "title": "Sacred Heart"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but Sacred Heart's damage boosts plainly power up Technology's laser."
+   },
+   "description": "Technology turns your tears into a piercing laser with unlimited range, and Sacred Heart adds a large damage multiplier plus flat damage, a heart container and homing. Each laser hits much harder, which makes up for the lower tear rate. Sacred Heart's homing does carry over for the laser tears as well",
+   "id": "sacred-heart+technology",
+   "items": [
+    "Technology",
+    "Sacred Heart"
+   ],
+   "rating": "A",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-28",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 262022,
+      "title": "Polyphemus"
+     },
+     {
+      "revision": 266048,
+      "title": "Sacred Heart"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but their stacking damage multipliers and the homing tears support the pairing."
+   },
+   "description": "Both items multiply your damage, so together each tear hits extremely hard, and Sacred Heart's homing helps those slow, rare shots actually land. Polyphemus also lets a tear that kills an enemy keep travelling with its leftover damage. The cost is a much slower fire rate, since both items lower your tears.",
+   "id": "polyphemus+sacred-heart",
+   "items": [
+    "Polyphemus",
+    "Sacred Heart"
+   ],
+   "rating": "A",
+   "trinkets": []
+  }
+ ]
+}
