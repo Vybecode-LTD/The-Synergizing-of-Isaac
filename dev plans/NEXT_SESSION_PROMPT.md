@@ -31,11 +31,13 @@ every push to `main`, including the weekly fold's own merge.
 - Local only: a stale `foldtest` git remote pointing at a deleted scratchpad.
 
 ## 4. First job, then the order
-1. Check the state above (`git log -1 origin/main`, `gh pr list`, `/api/health`), and whether Monday's
-   scheduled `Community backup` ran green (`gh run list --workflow community-backup.yml`).
+1. Check the state above (`git fetch origin`, then `git log -1 origin/main`, `gh pr list`, `/api/health`),
+   and whether Monday's scheduled `Community backup` ran green (`gh run list --workflow community-backup.yml`).
 2. PR #17: read its CI and reviews; merge only on the owner's OK.
 3. If the owner has published and checked new Community synergies, read each against the wiki revisions its
-   check cites (`/api/community` lists them) before the next Monday, and tell the owner what does not hold.
+   check cites (`/api/community` lists them). Nothing in the fold compares the words with the wiki, so one
+   that does not hold must be reworded, or taken off live, in `/admin` before Monday 4:17 am EST: tell the
+   owner which and why.
 4. Then section 5's questions; then the handoff's older candidates.
 
 ## 5. Waiting on the owner (ask, do not decide)
@@ -48,9 +50,8 @@ Check 3's other-network half (up to 12 paid analyses)? Turn Google signals off i
   `ruff format --check`.
 - Patch scripts: the Write tool, never a heredoc (backslashes are lost), and open files with `newline="\n"`
   (`Path.write_text` writes CRLF here).
-- Chrome on wiki.gg: the "Just a moment" page clears by itself in a few seconds; `get_page_text` drops the
-  `{{dlc|...}}` markers, so read `index.php?title=<Page>&oldid=<rev>&action=raw`, or `fetch()` it from the
-  wiki tab with `javascript_tool` and filter lines.
+- Chrome on wiki.gg: the "Just a moment" page clears by itself; `fetch()` raw pages from the wiki tab with
+  `javascript_tool` and filter lines.
 - A `GITHUB_TOKEN` push to `main` starts no CI there; the fold's CI runs on its branch first.
 
 ## 7. Where things are
@@ -62,4 +63,3 @@ Decisions `docs/decisions/0001`–`0009`, next `0010`. Evidence: `docs/TESTING.m
 2. A wiki-checked description can still contradict the wiki; read it against the cited pages before a fold.
 3. `Path.write_text` writes CRLF on Windows; patch scripts open with `newline="\n"`.
 4. Guard runtime requirements with a test: every package `app/` imports must come from `requirements.txt`.
-5. Unlink junctions before `git worktree remove` on Windows.
