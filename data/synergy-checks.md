@@ -540,3 +540,17 @@ descriptions had a version or mechanism wrong, so a find stays worth checking ev
 | `car-battery+mega-blast` | Car Battery, Mega Blast | S → C | Re-rated | In Repentance Car Battery has no effect on Mega Blast (marked nr+ on both pages); Repentance+ makes the beam about 23 seconds instead of 15, not twice as long |
 | `car-battery+the-battery` | The Battery, Car Battery | B | Corrected | Neither page has the pair; each supports two stored uses, each upgraded. Car Battery doubles or upgrades the items it works on rather than always triggering twice |
 | `4-5-volt+9-volt` | 9 Volt, 4.5 Volt | B | Corrected | In Repentance 9 Volt gives a charge back on use and does not lower the charge needed; a one-charge item gets a timed recharge, which 4.5 Volt still adds to (4.5 Volt page) |
+
+## 2026-11-28: 4 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `number-one+trisagion` | Number One, Trisagion | D | From each page's effects; words edited by the owner | No line names the pair, but the members' own tear rate, range and blast effects combine plainly. (Number One 269204, Trisagion 265391) |
+| `my-reflection+number-one` | My Reflection, Number One | C | From each page's effects; words edited by the owner | Neither page names the other, but My Reflection's range-based rebound interacts with Number One's range reduction. (My Reflection 269004, Number One 269204) |
+| `sacred-heart+technology` | Technology, Sacred Heart | A | From each page's effects; words edited by the owner | No line names the pair, but Sacred Heart's damage boosts plainly power up Technology's laser. (Technology 268844, Sacred Heart 266048) |
+| `polyphemus+sacred-heart` | Polyphemus, Sacred Heart | A | From each page's effects | Neither page names the other, but their stacking damage multipliers and the homing tears support the pairing. (Polyphemus 262022, Sacred Heart 266048) |

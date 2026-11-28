@@ -4951,5 +4951,49 @@
   "characters": [],
   "rating": "B",
   "description": "With 4.5 Volt the active item charges from the damage you deal instead of from cleared rooms. 9 Volt gives one charge back each time you use an item of two or more charges, so each use takes less damage to earn back. A one-charge item gets 9 Volt's 15-second timed recharge instead, and 4.5 Volt's damage still charges it too."
+ },
+ {
+  "id": "number-one+trisagion",
+  "items": [
+   "Number One",
+   "Trisagion"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "D",
+  "description": "Number One speeds up your firing but cuts your range, so Trisagion's piercing light blasts come out faster and die out sooner. The blasts still hit each enemy they touch many times per second at a fraction of normal damage. It works best up close."
+ },
+ {
+  "id": "my-reflection+number-one",
+  "items": [
+   "My Reflection",
+   "Number One"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "My Reflection's boomerang tears turn back after a distance set by your Range. Number One cuts Range, but My Reflection's own 2x + 1.5 Range more than makes up for it, so the tears still travel further than they would with neither item. You keep Number One's extra tears and My Reflection's damage up; beyond that the two just add their stats"
+ },
+ {
+  "id": "sacred-heart+technology",
+  "items": [
+   "Technology",
+   "Sacred Heart"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Technology turns your tears into a piercing laser with unlimited range, and Sacred Heart adds a large damage multiplier plus flat damage, a heart container and homing. Each laser hits much harder, which makes up for the lower tear rate. Sacred Heart's homing does carry over for the laser tears as well"
+ },
+ {
+  "id": "polyphemus+sacred-heart",
+  "items": [
+   "Polyphemus",
+   "Sacred Heart"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Both items multiply your damage, so together each tear hits extremely hard, and Sacred Heart's homing helps those slow, rare shots actually land. Polyphemus also lets a tear that kills an enemy keep travelling with its leftover damage. The cost is a much slower fire rate, since both items lower your tears."
  }
 ]
