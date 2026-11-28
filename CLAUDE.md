@@ -22,9 +22,10 @@ it reads its own old data and gets no new work unless the owner asks.
   submission against the wiki with one click (the model writes from the wiki pages, never the submitted
   words); every Monday `community-backup.yml` folds the checked live ones into `data/synergies.json`, runs
   the full CI on a branch and merges it into `main` itself. Unchecked ones stay Community. Tests read the
-  synergy count from the data. **Unproven live:** a real wiki check, and the fold's first run.
+  synergy count from the data. **Proven live** (2026-11-28): four wiki checks from Railway, then the fold
+  run by hand (backup, fold, CI, merge, deploy) took the list to 449; PR #17 added two missing full stops.
 - PR #13 (merged and live 2026-11-28): the first three Community synergies, checked by hand, in the curated
-  list (all three had a claim the wiki contradicts). The list is 445.
+  list (all three had a claim the wiki contradicts).
 - PR #12 (merged and live 2026-11-27): synergy submissions and Community synergies (decision 0008,
   `dev plans/contracts/synergy-submissions.md`): published at `/admin`, live at once from SQLite, marked
   Community, backed up weekly to `backup/community`. The AI read is JSON in sections (a paid live run passed

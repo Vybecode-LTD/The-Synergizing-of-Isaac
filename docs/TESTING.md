@@ -128,7 +128,11 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 - **The weekly fold** (`test_community.py`): `add-submissions --checked-only` takes only checked entries,
   writes no `check` into the list, appends their rows to `synergy-checks.md` (a `|` escaped), and skips, not
   refuses, ones already folded. Tests never state the synergy count; they read it from the data, so a fold
-  can't break them. The workflow itself runs only on GitHub: first proof is its first run.
+  can't break them. The workflow itself runs only on GitHub. First proof, 2026-11-28, run 46155973486 (by
+  hand): backup, fold of 4 checked entries, the three CI jobs (every step ran), merge into `main`, and
+  Railway deployed it (live 449 synergies, 0 Community). A `GITHUB_TOKEN` push to `main` starts no CI there;
+  the CI that counts ran on the fold branch first. Its words are copied exactly, so read each checked
+  description against the wiki pages it cites before a run (one had left out My Reflection's 2x range).
 - **New synergy found** (`app.test.tsx`): one card per find after every section of the read; each card sends
   only its own key; a failure stays on its card.
 - **The AI's answer** (`api/tests/test_reading.py`): the schema closed and complete at every level; stray
