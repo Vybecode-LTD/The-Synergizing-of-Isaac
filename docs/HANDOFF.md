@@ -1,63 +1,55 @@
-# Handoff — 2026-11-28 (eighth session, closed)
+# Handoff — 2026-11-28 (ninth session)
 
-## State at the close (verified 2026-11-28, about 9:10 am EST / 14:10 UTC)
+## State (verified 2026-11-28, about 9:50 am EST / 14:50 UTC)
 
-- **isaac.toys is live** from `main` at `50714ac` (PR #15). No PR is open apart from this handoff's.
-  Live health: AI on, 719 items, **445 synergies**, **4 Community synergies, none checked yet**.
-- Merged and live this session, each on green CI after Codex and CodeRabbit:
-  - **#12** synergy submissions, the `/admin` inbox (publish = live from SQLite, marked Community), the
-    weekly backup to `backup/community`, the AI read as JSON in sections (decision 0008).
-  - **#13** the first three Community synergies folded into `data/synergies.json`, each checked against
-    the wiki by hand: all three had a claim the wiki contradicts (`data/synergy-checks.md`).
-  - **#14** the **wiki check in `/admin`** (`api/app/wiki.py`: the model writes from the members' wiki
-    pages, never the submitted words; quotes looked up in what it saw), the **weekly fold** (Mondays 4:17
-    am EST: checked live ones → branch → full CI → merge to `main`), a **"New synergy found" card** per
-    AI find. Decision 0008 points 7–9; contract amendment of 2026-11-28.
-  - **#15** **Google Analytics** through Tag Manager `GTM-KQ7CJK9M` (GA4 `G-Q3KQT0CFY6`): production pages
-    only, never `/admin`; Consent Mode denies everything in the EEA, UK and Switzerland and ads everywhere;
-    CSP allows only Google's documented tag hosts (decision 0009).
-- The owner set `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` on Railway (2026-11-28); `/admin` works.
+- **isaac.toys is live** from `main` at `75f9650`, the first fold's merge (run 46155973486), deployed by
+  Railway. Live health: AI on, 719 items, **449 synergies**, **0 Community**.
+- Open: **PR #17** (this handoff): two missing full stops in the folded descriptions, and the docs now say
+  the fold is proven. Not merged.
+- This session: the owner checked all 4 Community synergies in `/admin` (the first real wiki checks from
+  Railway; all came back "from each page's effects"). Each was read against the wiki revisions it cites:
+  three held, and My Reflection + Number One had left out My Reflection's own 2x + 1.5 range (Repentance), so
+  the owner rewrote it (rating C). Then Community backup was run by hand: `backup`, `fold`, `ci`, `land` all
+  green, and Railway deployed the bot's merge.
 - Merged branches still on GitHub: `data/first-community-synergies`, `feat/wiki-check-and-weekly-fold`,
-  `feat/google-analytics` (the eight older ones were deleted with the owner's yes). Desktop app untouched.
+  `feat/google-analytics`, `docs/handoff-2026-11-28`. `backup/community` is the weekly backup's home: keep it.
 
 ## Verified
 
-- Live: the 12-check smoke test; `/api/community`, `/api/admin/session`, `/admin` noindex; one paid
-  analysis in the new JSON shape (a fresh answer with a verdict, sections and one find).
-- Live in Chrome after #15: consent first, Tag Manager fired, the GA4 hit accepted (`g/collect` 204), no
-  CSP refusal, no console error, no ad-host request (Google signals is on in GA4 but sends nothing).
-- Local before each merge: API 290 tests (99.44%), web 211, every design gate, rendered contrast 0 failing
-  on the new card and check panel (light and dark, 1440 and 390, a waiting copy of the gate), a dry run of
-  `community-fold.sh` against a local copy of the site. Evidence: `docs/TESTING.md`.
+- The wiki check from Railway: 4 checks saved, each with the page revisions it read.
+- The fold end to end (run 46155973486): every CI step ran (the one skip saves traces on failure only); the
+  merge `75f9650` reached `main`; Railway deployed it; `/api/community` is empty.
+- The folded words against the cited revisions, read in Chrome as raw wikitext (keeps the Repentance
+  markers). The Damage page confirms Polyphemus ×2 and Sacred Heart ×2.3 stack.
+- PR #17 locally: `validate` 0 problems, parity snapshot unchanged, the API and web suites (`docs/TESTING.md`).
 
 ## Not verified
 
-- **The wiki check reading the wiki from Railway.** No real check has run: the owner's first click is the
-  proof (about 1–2 cents each).
-- **The weekly fold on GitHub** (`ci` → `land`, and Railway deploying a merge pushed by `GITHUB_TOKEN`). The
-  backup workflow has never run. With nothing checked, Monday's run is backup only.
+- **The schedule itself:** Monday 2026-11-30, 4:17 am EST. With 0 Community it backs up the now-empty list
+  and stops; `ci` and `land` show as skipped.
+- PR #17's CI and reviews (pending at the close).
 
 ## Next steps
 
-1. The owner checks the 4 live Community synergies in `/admin` (Live tab → Check against the wiki → Use
-   this wording → Save). Polyphemus + Sacred Heart (S, "the multipliers stack") first.
-2. Once one is checked: Actions → Community backup → Run workflow, and watch `fold`, `ci`, `land`.
+1. PR #17: CI, Codex and CodeRabbit, then the owner's OK to merge.
+2. After Monday: `gh run list --workflow community-backup.yml` should show a green scheduled run.
 3. Older candidates, none started: rename the tracker's older item names on the owner's word; a browser
    test of the AI panel with AI off; Firefox or WebKit in the browser test.
 
 ## Waiting on the owner
 
-Delete the three merged branches? Switch on Railway's "Wait for CI"? Rename "1UP" and "Number two"? Check
+Delete the four merged branches? Switch on Railway's "Wait for CI"? Rename "1UP" and "Number two"? Check
 3's other-network half (up to 12 paid analyses)? Turn Google signals off in GA4 (no ads; only if wanted)?
+Remove the stale local `foldtest` git remote (it points at a deleted scratchpad; local only)?
 
 ## Warnings
 
-- Never list Railway variables: it prints the Anthropic key. Every push to `main` deploys, and the weekly
-  fold pushes to `main` itself when CI passes.
-- The repository does not let Actions open pull requests (`can_approve_pull_request_reviews: false`); the
-  fold merges directly. Tests read the synergy count from the data, so a fold never edits a test.
-- An AI-found synergy is a lead, not a fact: check it against the wiki before trusting it.
-- CodeRabbit's free tier rate-limits often ("Review rate limited"); `@coderabbitai review` posts as the
-  owner, so ask each time.
-- `httpx` is a runtime requirement now (anthropic 2.x brings `httpx2`); `test_requirements.py` guards it.
+- **The wiki answers 403 to scripted requests from this PC.** Read it in Chrome (its check clears by
+  itself); `index.php?title=<Page>&oldid=<rev>&action=raw` keeps the `{{dlc|r}}` markers that the rendered
+  text drops. Do not try other user agents.
+- The fold copies descriptions exactly. Read every checked one against its pages before running it.
+- Never list Railway variables: it prints the Anthropic key. Every push to `main` deploys, and the fold
+  pushes to `main` itself when CI passes. Actions cannot open pull requests here, so the fold merges.
+- An AI-found synergy is a lead, not a fact. CodeRabbit's free tier rate-limits often; `@coderabbitai
+  review` posts as the owner, so ask each time.
 - `tokens.css` writes the dark roles twice; edit both. Restart the 8001 server after every `npm run build`.
