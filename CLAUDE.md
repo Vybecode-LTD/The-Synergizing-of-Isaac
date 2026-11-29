@@ -15,8 +15,9 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-11-29)
 
-- PR #19 (open): the game's own facts on item and trinket pages (charge, devil deal price, pickups, familiar,
-  unlock) from `items.xml`, and "dmg" written out (`dev plans/contracts/item-facts.md`).
+- PR #20 (open): the browser test's synergy count adds the site's live Community ones, so it passes on live.
+- PR #19 (merged and live 2026-11-29): the game's own facts on item and trinket pages (charge, devil deal
+  price, pickups, familiar, unlock) from `items.xml`, and "dmg" written out (`dev plans/contracts/item-facts.md`).
 - PR #18 (merged and live 2026-11-29): search by room, quality, type and effect ("angel room", "devil deal",
   "q4", "homing"), pool links on item pages (`dev plans/contracts/search-keywords.md`). Browser only.
 - PR #15 (merged and live 2026-11-28): Google Analytics through Tag Manager on production pages, never
