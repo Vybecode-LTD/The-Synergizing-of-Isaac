@@ -20,7 +20,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 230 passed, 98.96% of lines (2026-11-29, PR #18). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 261 passed, 99.03% of lines (2026-11-29, PR #21). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
 | `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-11-29, PR #18); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
@@ -29,7 +29,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
 | `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 321 passed, 99.45% of `app/` (2026-11-29, PR #19) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 371 passed, 99.48% of `app/` (2026-11-29, PR #21) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
@@ -152,6 +152,15 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   Railway deployed it (live 449 synergies, 0 Community). A `GITHUB_TOKEN` push to `main` starts no CI there;
   the CI that counts ran on the fold branch first. Its words are copied exactly, so read each checked
   description against the wiki pages it cites before a run (one had left out My Reflection's 2x range).
+- **The fold button** (`api/tests/test_fold.py`, `AdminPage.test.tsx`; `dev plans/contracts/manual-fold.md`):
+  signed in only, the same Origin check as every admin write, no token → "not set up", every GitHub status
+  and conclusion named, a run link kept only on `https://github.com/`, a body from the browser ignored (the
+  ref is always `main`), 409 while a run is going or within 60 seconds of a start, two presses at once start
+  one run, 401/403/404 → token refused, anything else → unreachable, the token never in an answer or a repr.
+  The card asks once, starts only on Yes, keeps the keyboard's place, waits while a run goes, looks again
+  every 10 seconds and stops when it ends, and clears a failed look once the next answers (found in the
+  browser). 14 of 14 server and 10 of 10 card mutations killed (2026-11-29, PR #21). GitHub is faked in
+  every test: the real API is first called when the owner sets the token.
 - **New synergy found** (`app.test.tsx`): one card per find after every section of the read; each card sends
   only its own key; a failure stays on its card.
 - **The AI's answer** (`api/tests/test_reading.py`): the schema closed and complete at every level; stray
@@ -299,6 +308,12 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   on every pull request and push to `main`.
 - `ClaudeAnalyzer` is tested against a stubbed client. No real model call has been made, and none with the
   JSON schema: the first paid analysis after PR #12 deploys is the first proof the schema is accepted.
-- The admin inbox signed in was seen in a browser on the local demo only; the rendered-contrast gate cannot
-  sign in, so the inbox's colours are covered by the role pairs, not by a rendered run.
-- The backup workflow has not run on GitHub; its script ran against a local bare remote.
+- The admin inbox signed in is seen only on a local demo: a throwaway script, not kept, that serves the built
+  site with a fake GitHub and treats every request as the signed-in owner (the gate cannot sign in). Through
+  it the rendered-contrast gate measured `/admin` with the fold card on 2026-11-29: a passed run with "Run it
+  now" clicked (8 states), running, token refused and not set up (4 each), 0 failing. The submission cards'
+  colours are covered by the role pairs, not by a rendered run.
+- The fold button has never called the real GitHub API: GitHub is faked in every test and in the demo. The
+  first real call is the card loading once the owner sets `GITHUB_FOLD_TOKEN`.
+- The weekly workflow ran on GitHub by hand on 2026-11-28 (run 46155973486); its first scheduled run is
+  Monday 2026-11-30, 4:17 am EST.

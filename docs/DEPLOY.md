@@ -71,6 +71,8 @@ synergies to the `backup/community` branch.
 | `SUBMISSIONS_PER_VISITOR_PER_DAY` | optional, default `20` | Synergies one visitor can send a day |
 | `SUBMISSIONS_SITE_PER_DAY` | optional, default `500` | Synergies the whole site takes a day |
 | `ADMIN_CHECKS_PER_DAY` | optional, default `40` | Wiki checks the owner can run a day in `/admin` (each is one paid model call) |
+| `GITHUB_FOLD_TOKEN` | a fine-grained GitHub token, made as in step 5 below | Turns on **Run it now** on `/admin`'s Weekly fold card. Unset, the card says it isn't set up. Never paste it anywhere else |
+| `GITHUB_REPO` | leave unset (default `Vybecode-LTD/The-Synergizing-of-Isaac`) | The repository whose weekly workflow the button starts |
 
 Railway injects `PORT`; the container binds to it.
 
@@ -93,8 +95,18 @@ Railway injects `PORT`; the container binds to it.
    snapshot and the share image redrawn) on a branch `community/fold-<date>-<run>-<attempt>`, runs the full CI on it,
    and merges it into `main` if CI passes; Railway deploys it and they show "In the curated list". A live
    one without a check stays Community. If CI fails, the branch stays for a look and nothing is merged.
-   Run it any time from GitHub → Actions → Community backup → Run workflow.
-5. By hand instead, if ever needed: **Download export** in the inbox, then
+   Run it any time with **Run it now** on the **Weekly fold** card in `/admin` (it asks once, then shows the
+   run until it ends, linked to GitHub; it needs step 5), or from GitHub → Actions → Community backup → Run workflow.
+5. **The fold button's token** (once, and again when it expires). GitHub → your picture → **Settings** →
+   **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**:
+   name it (e.g. "isaac.toys fold button"); resource owner **Vybecode-LTD**; an expiry of your choice (the card
+   says plainly when GitHub refuses the token); **Only select repositories** → `The-Synergizing-of-Isaac`;
+   **Repository permissions** → **Actions: Read and write** and nothing else (GitHub adds Metadata: Read-only
+   itself). If the organization asks for approval, approve it under the organization's **Settings** →
+   **Personal access tokens**. Copy the token once, then Railway → Service → **Variables** →
+   `GITHUB_FOLD_TOKEN`, paste, save (it redeploys). Check: the card shows the latest run. The token can start
+   and see this repository's workflow runs; it cannot read or change code, settings or secrets.
+6. By hand instead, if ever needed: **Download export** in the inbox, then
    `python scripts/gamedata.py add-submissions <file>` (add `--checked-only` to take only checked ones and
    record their checks) and a pull request. The backup's `community.json` restores the same way.
 

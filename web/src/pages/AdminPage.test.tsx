@@ -12,8 +12,12 @@ afterEach(() => {
 
 type Reply = [number, unknown] | ((body: unknown) => [number, unknown]);
 
-/** A stand-in for the server: answers by "METHOD /path?query", records every call. */
-function server(routes: Record<string, Reply>) {
+const FOLD_OFF = { configured: false, checked: 0, run: null, problem: null };
+
+/** A stand-in for the server: answers by "METHOD /path?query", records every call. The fold card asks too:
+ * unless a test says otherwise, the site has no GitHub token. */
+function server(given: Record<string, Reply>) {
+  const routes: Record<string, Reply> = { "GET /api/admin/fold": [200, FOLD_OFF], ...given };
   const calls: { key: string; body: unknown }[] = [];
   const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
     const key = `${init?.method ?? "GET"} ${url}`;
@@ -561,8 +565,145 @@ describe("admin inbox", () => {
     });
     await openAdmin();
     expect(await screen.findByText(/stays Community until it is checked/)).toBeInTheDocument();
-    expect(screen.getByText(/Every Monday/)).toBeInTheDocument();
+    expect(screen.getByText(/every Monday or when you run it/)).toBeInTheDocument();
     // The by-hand route names every step to the live site (CodeRabbit, PR #14).
     expect(screen.getByText(/open a pull request/)).toBeInTheDocument();
+  });
+});
+
+describe("weekly fold", () => {
+  const RUN_URL = "https://github.com/Vybecode-LTD/The-Synergizing-of-Isaac/actions/runs/1";
+  const run = (state: string, trigger = "schedule") => ({ state, trigger, startedAt: "2026-11-30T09:17:03Z", url: RUN_URL });
+  const fold = (over: Record<string, unknown> = {}) => [200, { configured: true, checked: 9, run: run("passed"), problem: null, ...over }] as Reply;
+  const card = () => screen.getByRole("region", { name: "Weekly fold" });
+  const findCard = () => screen.findByRole("region", { name: "Weekly fold" });
+  const signedIn = (extra: Record<string, Reply>) =>
+    server({ "GET /api/admin/session": [200, SIGNED_IN], "GET /api/admin/submissions?status=new": inbox(), ...extra });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("shows how many checked synergies wait and the last run, linked to GitHub", async () => {
+    signedIn({ "GET /api/admin/fold": fold() });
+    await openAdmin();
+    expect(await screen.findByText("9 checked synergies are waiting to move into the curated list.")).toBeInTheDocument();
+    expect(within(card()).getByRole("status")).toHaveTextContent(/^Latest run: Passed, Monday’s run, .+\. View it on GitHub$/);
+    expect(within(card()).getByRole("link", { name: "View it on GitHub" })).toHaveAttribute("href", RUN_URL);
+  });
+
+  it("says a run with nothing checked only saves the backup, and names one by hand", async () => {
+    signedIn({ "GET /api/admin/fold": fold({ checked: 0, run: run("failed", "manual") }) });
+    await openAdmin();
+    expect(await screen.findByText("Nothing checked is waiting, so a run now only saves the backup.")).toBeInTheDocument();
+    expect(within(card()).getByRole("status")).toHaveTextContent(/^Latest run: Failed, started by hand, /);
+  });
+
+  it("asks before starting, starts only on Yes, and sends nothing but the click", async () => {
+    const calls = signedIn({ "GET /api/admin/fold": fold(), "POST /api/admin/fold": [202, { started: true }] });
+    const user = await openAdmin();
+    const runNow = await within(await findCard()).findByRole("button", { name: "Run it now" });
+
+    await user.click(runNow);
+    const question = within(card()).getByRole("group", { name: "Run the weekly fold now?" });
+    expect(question).toHaveTextContent("This merges into main and deploys isaac.toys.");
+    expect(within(question).getByRole("button", { name: "Yes, run it" })).toHaveFocus();
+    await user.click(within(question).getByRole("button", { name: "Cancel" }));
+    expect(within(card()).getByRole("button", { name: "Run it now" })).toHaveFocus();
+    expect(calls.filter((c) => c.key === "POST /api/admin/fold")).toEqual([]);
+
+    await user.click(within(card()).getByRole("button", { name: "Run it now" }));
+    await user.click(within(card()).getByRole("button", { name: "Yes, run it" }));
+    await vi.waitFor(() => expect(calls.filter((c) => c.key === "POST /api/admin/fold")).toEqual([{ key: "POST /api/admin/fold", body: undefined }]));
+    expect(await within(card()).findByText(/Started a new one: GitHub lists it within a minute\./)).toBeInTheDocument();
+    // Until GitHub lists the new run, the button waits: a second press can't queue another.
+    const waiting = within(card()).getByRole("button", { name: "Run it now" });
+    expect(waiting).toHaveAttribute("aria-disabled", "true");
+    await user.click(waiting);
+    expect(within(card()).queryByRole("group")).not.toBeInTheDocument();
+  });
+
+  it("waits while a run is going, looks again every 10 seconds, and stops once it ends", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    let asked = 0;
+    signedIn({ "GET /api/admin/fold": () => [200, { configured: true, checked: 9, run: run(++asked < 3 ? "running" : "passed", "manual"), problem: null }] });
+    const user = await openAdmin();
+    const button = await within(await findCard()).findByRole("button", { name: "Running…" });
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    await user.click(button);
+    expect(within(card()).queryByRole("group")).not.toBeInTheDocument();
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.waitFor(() => expect(asked).toBe(2));
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(await within(card()).findByText("Passed")).toBeInTheDocument();
+    expect(within(card()).getByRole("button", { name: "Run it now" })).not.toHaveAttribute("aria-disabled", "true");
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(asked).toBe(3);
+  });
+
+  it("clears a failed look-again once the next one answers", async () => {
+    // Found in the browser: a refresh that failed while the server restarted left its error up for good.
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    let asked = 0;
+    signedIn({
+      "GET /api/admin/fold": () =>
+        ++asked === 2 ? [500, null] : [200, { configured: true, checked: 9, run: run("running", "manual"), problem: null }],
+    });
+    await openAdmin();
+    await within(await findCard()).findByRole("button", { name: "Running…" });
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(await within(card()).findByRole("alert")).toHaveTextContent("That didn't work. Try again in a moment.");
+    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.waitFor(() => expect(asked).toBe(3));
+    await vi.waitFor(() => expect(within(card()).queryByRole("alert")).not.toBeInTheDocument());
+  });
+
+  it("says how to set it up when the site has no token", async () => {
+    signedIn({});
+    await openAdmin();
+    expect(await within(await findCard()).findByText("GITHUB_FOLD_TOKEN")).toBeInTheDocument();
+    expect(within(card()).queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("says when GitHub refuses the token", async () => {
+    signedIn({ "GET /api/admin/fold": fold({ run: null, problem: "token_refused" }) });
+    await openAdmin();
+    expect(await within(await findCard()).findByRole("alert")).toHaveTextContent(
+      "GitHub refused the token. It may have expired",
+    );
+  });
+
+  it("says so when the card can't load, and keeps the inbox", async () => {
+    signedIn({ "GET /api/admin/fold": [500, null] });
+    await openAdmin();
+    expect(await within(await findCard()).findByRole("alert")).toHaveTextContent("That didn't work. Try again in a moment.");
+    expect(within(card()).queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByText("Ten lasers in a ring.")).toBeInTheDocument();
+  });
+
+  const ended: Reply = [401, { detail: { code: "signed_out", message: "Sign in first." } }];
+  it.each<[string, Record<string, Reply>]>([
+    ["loading the card", { "GET /api/admin/fold": ended }],
+    ["starting a run", { "GET /api/admin/fold": fold(), "POST /api/admin/fold": ended }],
+  ])("goes back to sign-in when the session has ended while %s", async (_, routes) => {
+    signedIn(routes);
+    const user = await openAdmin();
+    if (routes["POST /api/admin/fold"]) {
+      await user.click(await within(await findCard()).findByRole("button", { name: "Run it now" }));
+      await user.click(within(card()).getByRole("button", { name: "Yes, run it" }));
+    }
+    expect(await screen.findByRole("form", { name: "Sign in" })).toBeInTheDocument();
+  });
+
+  it("shows the server's reason when a start is refused", async () => {
+    signedIn({
+      "GET /api/admin/fold": fold(),
+      "POST /api/admin/fold": [409, { detail: { code: "running", message: "A run is already going. Wait for it to finish." } }],
+    });
+    const user = await openAdmin();
+    await user.click(await within(await findCard()).findByRole("button", { name: "Run it now" }));
+    await user.click(within(card()).getByRole("button", { name: "Yes, run it" }));
+    expect(await within(card()).findByRole("alert")).toHaveTextContent("A run is already going. Wait for it to finish.");
   });
 });

@@ -27,6 +27,11 @@ MESSAGES = {
     "already_live": "Another submission for this combination is live. Edit that one, or unpublish it first.",
     "checks_limited": "That's today's wiki checks used up. They reset at midnight UTC.",
     "wiki_unreachable": "The wiki couldn't be read just now. Try again in a moment.",
+    "running": "A run is already going. Wait for it to finish.",
+    "just_started": "A run was started a moment ago. GitHub lists it within a minute.",
+    "token_refused": "GitHub refused the token. It may have expired: make a new one and set GITHUB_FOLD_TOKEN on "
+    "Railway (docs/DEPLOY.md).",
+    "github_unreachable": "GitHub couldn't be reached just now. Try again in a moment.",
 }
 
 

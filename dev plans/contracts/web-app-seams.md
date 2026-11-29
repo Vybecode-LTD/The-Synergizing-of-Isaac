@@ -41,7 +41,8 @@ The server builds the prompt from its own data; no free text is accepted from th
 (`x-forwarded-for`; set `cf-connecting-ip` only when Cloudflare proxies the domain; an IPv6 visitor is
 counted by /64, an IPv4 one by address), `SITE_URL` (`https://isaac.toys`),
 `ENVIRONMENT` (`production` allows indexing), `DATA_DIR` (SQLite for cache and counters; a Railway volume),
-`PORT`.
+`PORT`, `GITHUB_FOLD_TOKEN` and `GITHUB_REPO` (the `/admin` fold button, `contracts/manual-fold.md`). The
+admin and submission variables, with every default, are in `docs/DEPLOY.md`.
 
 ## 3. Data
 No database server. `DATA_DIR/isaac-toys.sqlite3`, created on start (`api/app/store.py`):

@@ -64,6 +64,26 @@ export interface Export {
 
 export type Review = Partial<Pick<Submission, "status" | "rating" | "description" | "note">>;
 
+/** The newest run of the weekly backup and fold (api/app/fold.py). */
+export interface FoldRun {
+  state: "queued" | "running" | "passed" | "failed" | "cancelled" | "other";
+  trigger: "schedule" | "manual" | "other";
+  startedAt: string;
+  /** Always a github.com address, or null. */
+  url: string | null;
+}
+
+export type FoldProblem = "token_refused" | "github_unreachable";
+
+export interface Fold {
+  /** False until GITHUB_FOLD_TOKEN is set on the server. */
+  configured: boolean;
+  /** Live Community synergies with a wiki check: what a run would fold. */
+  checked: number;
+  run: FoldRun | null;
+  problem: FoldProblem | null;
+}
+
 export const getSession = () => getJson("/api/admin/session") as Promise<AdminSession>;
 export const signIn = (username: string, password: string) =>
   postJson("/api/admin/login", { username, password }) as Promise<AdminSession>;
@@ -76,3 +96,6 @@ export const removeSubmission = (id: number) => deleteJson(`/api/admin/submissio
 export const getExport = () => getJson("/api/admin/export") as Promise<Export>;
 export const checkSubmission = (id: number) =>
   postJson(`/api/admin/submissions/${id}/check`, {}) as Promise<Submission>;
+export const getFold = () => getJson("/api/admin/fold") as Promise<Fold>;
+/** Starts the weekly workflow on main. Sends no body: the server fixes the workflow, the branch and the token. */
+export const startFold = () => postJson("/api/admin/fold", undefined) as Promise<{ started: true }>;

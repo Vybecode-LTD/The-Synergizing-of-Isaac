@@ -38,6 +38,10 @@ class Settings:
     # Both set, or there is no admin: /api/admin answers admin_off. The hash comes from app.admin_password.
     admin_username: str | None = None
     admin_password_hash: str | None = field(default=None, repr=False)
+    # A fine-grained token for this repository with "Actions: read and write": the /admin fold button
+    # (dev plans/contracts/manual-fold.md). Unset, the button says it isn't set up.
+    github_fold_token: str | None = field(default=None, repr=False)
+    github_repo: str = "Vybecode-LTD/The-Synergizing-of-Isaac"
     # Railway's edge writes X-Forwarded-For. Set "cf-connecting-ip" only when Cloudflare proxies the domain.
     client_ip_header: str = "x-forwarded-for"
     site_url: str = "https://isaac.toys"
@@ -74,6 +78,8 @@ class Settings:
             admin_checks_per_day=_int("ADMIN_CHECKS_PER_DAY", cls.admin_checks_per_day),
             admin_username=env.get("ADMIN_USERNAME", "").strip() or None,
             admin_password_hash=env.get("ADMIN_PASSWORD_HASH", "").strip() or None,
+            github_fold_token=env.get("GITHUB_FOLD_TOKEN", "").strip() or None,
+            github_repo=env.get("GITHUB_REPO", "").strip() or cls.github_repo,
             client_ip_header=header if header in ("x-forwarded-for", "cf-connecting-ip") else cls.client_ip_header,
             site_url=(env.get("SITE_URL", "").strip() or cls.site_url).rstrip("/"),
             environment=env.get("ENVIRONMENT", "").strip() or cls.environment,
