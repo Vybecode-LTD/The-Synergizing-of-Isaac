@@ -3,14 +3,19 @@ import {
   STATUSES,
   checkSubmission,
   getExport,
+  getFold,
   getInbox,
   getSession,
   removeSubmission,
   review,
   signIn,
   signOut,
+  startFold,
   pageAt,
   type AdminSession,
+  type Fold,
+  type FoldProblem,
+  type FoldRun,
   type Inbox,
   type Review,
   type Status,
@@ -41,6 +46,32 @@ const VERDICT_LABEL: Record<Verdict, string> = {
   repentance_plus_only: "Repentance+ only",
   none: "No interaction found",
 };
+
+const RUN_LABEL: Record<FoldRun["state"], string> = {
+  queued: "Waiting to start",
+  running: "Running",
+  passed: "Passed",
+  failed: "Failed",
+  cancelled: "Cancelled",
+  other: "Finished",
+};
+
+const TRIGGER_LABEL: Record<FoldRun["trigger"], string> = {
+  schedule: "Monday’s run",
+  manual: "started by hand",
+  other: "started another way",
+};
+
+const FOLD_PROBLEM: Record<FoldProblem, string> = {
+  token_refused:
+    "GitHub refused the token. It may have expired: make a new one and set GITHUB_FOLD_TOKEN on Railway (docs/DEPLOY.md).",
+  github_unreachable: "GitHub couldn't be reached just now. Try again in a moment.",
+};
+
+/** How often the fold card looks again while a run is going (dev plans/contracts/manual-fold.md). */
+const FOLD_REFRESH_MS = 10_000;
+/** After a start, how long to look for GitHub to list the new run before giving up. */
+const FOLD_LISTING_MS = 3 * 60_000;
 
 const signedOut = (cause: unknown) => cause instanceof ApiError && cause.status === 401;
 
@@ -210,11 +241,14 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
   // One change at a time: while one is on its way, every card's controls wait, so two changes to the same
   // submission can never race and leave the slower one standing (CodeRabbit, PR #12).
   const [busy, setBusy] = useState(false);
+  // Counts the inbox's changes, so the fold card looks again after each one (Codex, PR #21).
+  const [changes, setChanges] = useState(0);
   const act = async (work: () => Promise<unknown>) => {
     if (busy) return;
     setBusy(true);
     try {
       await work();
+      setChanges((n) => n + 1);
       await load(shown.current);
     } catch (cause) {
       if (signedOut(cause)) expired();
@@ -245,6 +279,8 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
           Sign out
         </button>
       </div>
+
+      <FoldPanel onSignedOut={expired} changes={changes} />
 
       <nav className="admin-tabs" aria-label="Submissions by status">
         {[...STATUSES, "all" as const].map((which) => (
@@ -296,6 +332,205 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
   );
 }
 
+const going = (run: FoldRun) => run.state === "queued" || run.state === "running";
+
+const runKey = (run: FoldRun | null | undefined) => (run ? `${run.url ?? ""} ${run.startedAt}` : "");
+
+const waiting = (n: number) =>
+  n === 0
+    ? "Nothing checked is waiting, so a run now only saves the backup."
+    : `${n} checked ${n === 1 ? "synergy is" : "synergies are"} waiting to move into the curated list.`;
+
+/**
+ * The weekly backup and fold (decision 0008, points 6, 9 and 10): its last run, and a button that starts it now
+ * through GitHub. The server holds the token and fixes the workflow and the branch; this only asks.
+ */
+function FoldPanel({ onSignedOut, changes }: { onSignedOut: () => void; changes: number }) {
+  const [fold, setFold] = useState<Fold | null>(null);
+  const shown = useRef<Fold | null>(null);
+  // Two kinds of trouble: a look that failed clears when the next one answers; a refused start stays until
+  // the next start (a refresh that failed while the server restarted otherwise stayed up for good).
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [startError, setStartError] = useState<string | null>(null);
+  const [asking, setAsking] = useState(false);
+  const [starting, setStarting] = useState(false);
+  // Set by a start until GitHub lists the new run: the run on screen before the press, and when it was.
+  const [pressed, setPressed] = useState<{ before: string; at: number } | null>(null);
+
+  // The question replaces the button and the button comes back: keep the keyboard's place across both.
+  const confirmButton = useRef<HTMLButtonElement>(null);
+  const runButton = useRef<HTMLButtonElement>(null);
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asking) confirmButton.current?.focus();
+    else if (asked.current) runButton.current?.focus();
+    asked.current = asking;
+  }, [asking]);
+
+  // Each look takes a number, and an answer applies only when it is newer than the last one applied: a slow
+  // look that answers after a newer one would put back what is no longer true (CodeRabbit, PR #21).
+  const looks = useRef(0);
+  const applied = useRef(0);
+  const refresh = useCallback(async () => {
+    const look = ++looks.current;
+    try {
+      const fresh = await getFold();
+      if (look < applied.current) return;
+      applied.current = look;
+      // GitHub out of reach (or the token refused) for a look: the run it last showed going is still the best
+      // guess, so the card keeps it and keeps looking until GitHub answers again (Codex, PR #21).
+      const last = shown.current?.run;
+      const next = fresh.problem && !fresh.run && last && going(last) ? { ...fresh, run: last } : fresh;
+      shown.current = next;
+      setFold(next);
+      setLoadError(null);
+      setPressed((was) =>
+        was && ((!fresh.problem && runKey(next.run) !== was.before) || Date.now() - was.at > FOLD_LISTING_MS)
+          ? null
+          : was,
+      );
+    } catch (cause) {
+      if (look < applied.current) return;
+      applied.current = look; // a newer failure outranks an older answer still on its way (CodeRabbit, PR #21)
+      if (signedOut(cause)) onSignedOut();
+      else setLoadError(errorMessage(cause));
+    }
+  }, [onSignedOut]);
+
+  // On opening, and after every change in the inbox: a check or a publish changes what a run would fold
+  // (Codex, PR #21).
+  useEffect(() => {
+    void refresh();
+  }, [refresh, changes]);
+
+  const runGoing = fold?.run ? going(fold.run) : false;
+  // While a run is going, or GitHub hasn't listed the one just started, look again; leaving the page stops it.
+  useEffect(() => {
+    if (!runGoing && !pressed) return;
+    const timer = window.setInterval(() => void refresh(), FOLD_REFRESH_MS);
+    return () => window.clearInterval(timer);
+  }, [runGoing, pressed, refresh]);
+
+  const start = async () => {
+    setAsking(false);
+    setStarting(true);
+    setStartError(null);
+    try {
+      await startFold();
+      setPressed({ before: runKey(fold?.run), at: Date.now() });
+      await refresh();
+    } catch (cause) {
+      if (signedOut(cause)) onSignedOut();
+      else setStartError(errorMessage(cause));
+    } finally {
+      setStarting(false);
+    }
+  };
+
+  const waits = runGoing || starting || pressed !== null;
+  const run = fold?.run;
+  const when = run ? new Date(run.startedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
+
+  return (
+    <section className="admin-card admin-fold" aria-labelledby="fold-title">
+      <h2 id="fold-title" className="admin-card__title">
+        Weekly fold
+      </h2>
+      <p className="admin-card__text">
+        Every Monday at 4:17 am Eastern, GitHub saves the live Community list, moves the ones you checked against the
+        wiki into the curated list, runs every test, merges and deploys.
+      </p>
+      {fold === null ? (
+        !loadError && (
+          <p className="admin__loading" role="status">
+            Loading…
+          </p>
+        )
+      ) : (
+        <>
+          <p className="admin-card__text">{waiting(fold.checked)}</p>
+          {fold.configured ? (
+            <p className="admin-card__text" role="status">
+              {run ? (
+                <>
+                  Latest run: <strong>{RUN_LABEL[run.state]}</strong>, {TRIGGER_LABEL[run.trigger]}, {when}.
+                  {run.url && (
+                    <>
+                      {" "}
+                      <a className="text-link" href={run.url} target="_blank" rel="noopener noreferrer">
+                        View it on GitHub
+                      </a>
+                    </>
+                  )}
+                </>
+              ) : pressed ? (
+                "Started. GitHub lists it within a minute."
+              ) : (
+                "No run yet."
+              )}
+              {run && pressed && " Started a new one: GitHub lists it within a minute."}
+            </p>
+          ) : (
+            <p className="admin-card__text">
+              The button isn&rsquo;t set up yet: make a GitHub token for this repository with &ldquo;Actions: read and
+              write&rdquo; and set it as <code className="admin__code">GITHUB_FOLD_TOKEN</code> on Railway (steps in{" "}
+              <code className="admin__code">docs/DEPLOY.md</code>).
+            </p>
+          )}
+          {fold.problem && (
+            <p className="field__error" role="alert">
+              {FOLD_PROBLEM[fold.problem]}
+            </p>
+          )}
+          {fold.configured &&
+            (asking ? (
+              <div className="admin-fold__confirm" role="group" aria-label="Run the weekly fold now?">
+                <p className="admin-card__text">This merges into main and deploys isaac.toys.</p>
+                <div className="admin-fold__actions">
+                  <button
+                    ref={confirmButton}
+                    type="button"
+                    className="button"
+                    data-variant="primary"
+                    data-size="sm"
+                    onClick={start}
+                  >
+                    Yes, run it
+                  </button>
+                  <button type="button" className="button" data-size="sm" onClick={() => setAsking(false)}>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="admin-fold__actions">
+                <button
+                  ref={runButton}
+                  type="button"
+                  className="button"
+                  data-variant="primary"
+                  data-size="sm"
+                  aria-disabled={waits}
+                  onClick={waits ? undefined : () => setAsking(true)}
+                >
+                  {starting ? "Starting…" : runGoing ? "Running…" : "Run it now"}
+                </button>
+              </div>
+            ))}
+        </>
+      )}
+      {[loadError, startError].map(
+        (message, n) =>
+          message && (
+            <p key={n} className="field__error" role="alert">
+              {message}
+            </p>
+          ),
+      )}
+    </section>
+  );
+}
+
 /**
  * Live synergies are already on the site. Every Monday the Community backup Action moves the checked ones into
  * data/synergies.json, tests, merges and deploys (decision 0008, point 9). The export is for doing it by hand.
@@ -340,8 +575,8 @@ function ExportPanel({ count }: { count: number }) {
         <code className="admin__code">backup/community</code> branch every week.
       </p>
       <p className="admin-card__text">
-        Every Monday a GitHub Action also moves the ones you checked against the wiki into the curated list, runs
-        every test, merges and deploys. Nothing to do by hand; one without a check stays Community.
+        The weekly fold above moves the ones you checked against the wiki into the curated list, every Monday or
+        when you run it. Nothing else to do by hand; one without a check stays Community.
       </p>
       <p className="admin-card__text">
         To do it yourself instead: download the export, run{" "}

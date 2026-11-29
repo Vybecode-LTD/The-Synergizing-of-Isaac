@@ -14,6 +14,7 @@ Plans, contracts, design sources and starting prompts for this project.
 | `tools/favicon_draw.py` | The favicon's 32px grid and palette; rewrites `web/public/favicon.svg` byte for byte |
 | `contracts/synergy-submissions.md` | Contract for synergy submissions, live Community synergies, the admin inbox and the AI read in sections (decision 0008). Draft; PR #12 |
 | `contracts/item-facts.md` | Contract for the game's own facts on item and trinket pages (charge, devil deal price, pickups, familiar, unlock) and "dmg" written out. Approved 2026-11-29; PR #19 |
+| `contracts/manual-fold.md` | Contract for running the weekly backup and fold from a button in `/admin`, with a GitHub token on Railway (decision 0008). Approved 2026-11-29; PR #21 |
 | `contracts/search-keywords.md` | Contract for search by room, quality, type and effect ("angel room", "devil deal", "q4"), and the pool links on item pages. Approved 2026-11-29; PR #18 |
 | `contracts/web-app-seams.md` | Contract for the web app's seams: build-link format, `/api/analyze`, the SQLite tables, public URLs, environment variables. Status: draft, with open questions for the owner |
 

@@ -30,10 +30,15 @@ Contract: `dev plans/contracts/synergy-submissions.md`.
    has the model write the synergy from them, never from the submitted words; the owner accepts or edits
    the result before publishing. All three of the first published AI finds had a claim the wiki
    contradicts (PR #13), which is why the check comes before anything goes live.
-9. **The weekly Action folds checked Community synergies into the curated list** (owner, 2026-11-28: no
-   button, no token on Railway). It adds them, runs the full CI on a branch, merges it into `main` itself
-   and Railway deploys. An unchecked one stays Community. This replaces point 4's export and pull request,
-   which still work by hand.
+9. **The weekly Action folds checked Community synergies into the curated list** (owner, 2026-11-28: then
+   no button and no token on Railway; point 10 adds both). It adds them, runs the full CI on a branch, merges
+   it into `main` itself and Railway deploys. An unchecked one stays Community. This replaces point 4's
+   export and pull request, which still work by hand.
+10. **The owner can run the fold now, from `/admin`** (owner, 2026-11-29: "a real button triggering the
+   workflow, using a GitHub token"). A Weekly fold card shows the latest run and starts the same workflow on
+   `main`. The server holds a fine-grained token for this repository with Actions read and write only
+   (`GITHUB_FOLD_TOKEN` on Railway); the browser sends nothing but the click
+   (`dev plans/contracts/manual-fold.md`).
 
 ## Why the database, and not the curated file, holds them
 

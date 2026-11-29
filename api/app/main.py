@@ -11,7 +11,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 
-from . import admin, server_copy, submissions
+from . import admin, fold, server_copy, submissions
 from .analysis import (
     SCHEMA,
     SYSTEM,
@@ -81,6 +81,7 @@ def create_app(
     analyzer: Analyzer | None = None,
     store: Store | None = None,
     wiki: Wiki | None = None,
+    runs: fold.Runs | None = None,
 ) -> FastAPI:
     settings = settings or Settings.from_env()
     data = GameData.load(settings.data_path)
@@ -88,6 +89,8 @@ def create_app(
     community = Community(data, store)
     if analyzer is None and settings.anthropic_api_key:
         analyzer = ClaudeAnalyzer(settings)
+    if runs is None and settings.github_fold_token:
+        runs = fold.GitHubRuns(settings.github_fold_token, settings.github_repo)
     upstream = asyncio.Semaphore(4)
     in_flight = KeyedLocks()
     domain = settings.site_domain
@@ -143,7 +146,12 @@ def create_app(
         return store.visitor(client_ip(request, settings.client_ip_header))
 
     app.include_router(submissions.routes(settings, data, store, visitor_of))
-    app.include_router(admin.routes(settings, data, store, visitor_of, analyzer, wiki))
+
+    def checked() -> int:
+        """What the weekly fold would take: the live Community synergies with a wiki check."""
+        return sum(1 for entry in community.entries() if entry["check"])
+
+    app.include_router(admin.routes(settings, data, store, visitor_of, analyzer, wiki, runs, checked))
 
     @app.post("/api/analyze")
     async def analyze(body: AnalyzeRequest, request: Request) -> dict[str, object]:

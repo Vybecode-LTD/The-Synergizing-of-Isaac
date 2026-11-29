@@ -9,6 +9,8 @@ ended when the password changes, and an Origin check on every write.
 
 from __future__ import annotations
 
+import asyncio
+import datetime
 import hashlib
 import hmac
 import logging
@@ -18,7 +20,7 @@ from typing import Any, Literal
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
-from . import admin_password, wiki
+from . import admin_password, fold, wiki
 from .analysis import MAX_DESCRIPTION, AnalysisFailed, Analyzer
 from .community import slug_id
 from .gamedata import GameData, combo_key
@@ -35,6 +37,10 @@ SECURE_COOKIE = "__Host-isaac_admin"
 MAX_FAILURES = 10
 MAX_NOTE = 500
 CHECKS = "check"  # the usage key the owner's wiki checks count under
+# GitHub can take a few seconds to list a run it was just asked for; a second press inside this would start
+# another behind it (dev plans/contracts/manual-fold.md).
+FOLD_GAP = datetime.timedelta(seconds=60)
+FOLD_OFF = "The fold button isn't set up: add GITHUB_FOLD_TOKEN on Railway (docs/DEPLOY.md)."
 
 Status = Literal["new", "approved", "rejected", "added"]
 Rating = Literal["S", "A", "B", "C", "D"]
@@ -59,6 +65,8 @@ def routes(
     visitor_of: Callable[[Request], str],
     analyzer: Analyzer | None = None,
     pages: wiki.Wiki | None = None,
+    runs: fold.Runs | None = None,
+    checked: Callable[[], int] = lambda: 0,
 ) -> APIRouter:
     router = APIRouter(prefix="/api/admin")
     reader: wiki.Wiki = pages or wiki.WikiClient()
@@ -238,5 +246,48 @@ def routes(
             )
             sources.append({"id": row["id"], "entry": entry_id, "origin": row["origin"], "sourceUrl": row["sourceUrl"]})
         return {"entries": entries, "submissions": sources}
+
+    # ------------------------------------------------------------ the weekly fold, now (decision 0008, point 10)
+
+    starting = asyncio.Lock()  # two presses at once: the second waits, then finds the first just started
+    last_start: list[datetime.datetime] = []
+
+    @router.get("/fold", dependencies=[Depends(signed_in)])
+    async def fold_state() -> dict[str, object]:
+        """The newest run of the weekly workflow and how many checked synergies it would fold."""
+        run, trouble = None, None
+        if runs is not None:
+            try:
+                newest = await runs.latest()
+                run = newest.json() if newest else None
+            except fold.FoldError as error:
+                trouble = error.code
+        return {"configured": runs is not None, "checked": checked(), "run": run, "problem": trouble}
+
+    @router.post("/fold", status_code=202, dependencies=[Depends(signed_in)])
+    async def fold_start(request: Request) -> dict[str, object]:
+        """Start the weekly workflow on main now. The browser sends nothing: workflow, ref and token are fixed."""
+        same_site(request)
+        if runs is None:
+            raise problem(503, "not_configured", FOLD_OFF)
+        async with starting:
+            if last_start and store.now() - last_start[-1] < FOLD_GAP:
+                raise problem(409, "just_started")
+            try:
+                newest = await runs.latest()
+            except fold.FoldError as error:
+                raise problem(502, error.code) from error  # nothing sent: the minute isn't held
+            if newest is not None and newest.going:
+                raise problem(409, "running")
+            try:
+                await runs.start()
+            except fold.FoldError as error:
+                # A start lost in transit may still have reached GitHub, which lists it a few seconds later: hold
+                # the minute as if it had (CodeRabbit, PR #21). A refusal is certain, so it doesn't count.
+                if error.code != "token_refused":
+                    last_start[:] = [store.now()]
+                raise problem(502, error.code) from error
+            last_start[:] = [store.now()]
+        return {"started": True}
 
     return router
