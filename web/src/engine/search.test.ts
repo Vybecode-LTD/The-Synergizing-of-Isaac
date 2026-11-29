@@ -112,6 +112,19 @@ describe("parseQuery", () => {
     expect(parseQuery("angel room pool").text).toBe("");
   });
 
+  it("does not drop a filler word that starts the next phrase", () => {
+    // PR #18 review: "item" after "q4" began "item room" and was dropped, leaving "room" as text.
+    expect(parseQuery("q4 item room")).toEqual({
+      filters: [
+        { kind: "quality", value: 4, label: "Quality 4" },
+        { kind: "pool", value: "treasure", label: "Treasure Room" },
+      ],
+      text: "",
+    });
+    expect(parseQuery("angel room item room").filters.map((f) => f.value)).toEqual(["angel", "treasure"]);
+    expect(parseQuery("shop items").text).toBe("");
+  });
+
   it("matches the longest phrase first", () => {
     // Pinned directly: today "ultra secret room" comes before "ultra secret" in the list by chance alone.
     const lengths = PHRASES.map((p) => p.words.length);

@@ -112,7 +112,8 @@ export function parseQuery(query: string): ParsedQuery {
     const { kind, value } = found.filter;
     if (!filters.some((f) => f.kind === kind && f.value === value)) filters.push(found.filter);
     i += found.words.length;
-    if (FILLER.has(words[i] ?? "")) i += 1;
+    // "item" can begin a phrase of its own ("q4 item room"): only a word no phrase starts with is filler.
+    if (FILLER.has(words[i] ?? "") && !phraseAt(words, i)) i += 1;
   }
   return { filters, text: rest.join(" ") };
 }
