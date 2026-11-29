@@ -97,6 +97,21 @@
     "countsToward": "Counts toward",
     "repentancePlusOnly": "{name} (Repentance+ only)"
   },
+  "facts": {
+    "charge": "Charge",
+    "charges": ["{n} charge", "{n} charges"],
+    "chargeTimed": "Recharges over time",
+    "chargeSpecial": "Charges its own way",
+    "devilPrice": "Devil deal price",
+    "hearts": ["{n} heart container", "{n} heart containers"],
+    "gives": "Gives",
+    "bombs": ["{n} bomb", "{n} bombs"],
+    "keys": ["{n} key", "{n} keys"],
+    "coins": ["{n} coin", "{n} coins"],
+    "unlock": "Unlock",
+    "unlockNeeded": "Locked until you earn its achievement",
+    "familiar": "Familiar"
+  },
   "fallbacks": {
     "itemEffect": "A stat item that only changes your numbers",
     "trinketEffect": "A stat trinket that only changes your numbers"

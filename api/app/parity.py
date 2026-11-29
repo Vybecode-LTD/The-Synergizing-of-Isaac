@@ -65,6 +65,20 @@ PICKUPS: list[tuple[str, int]] = [
     ("trinket", 71),  # Bob's Bladder: Bob in Repentance+ only
 ]
 
+# Pickups whose facts from the game's files both sides must write the same way (contracts/item-facts.md).
+FACTS: list[tuple[str, int]] = [
+    ("item", 105),  # The D6: 6 charges, unlock
+    ("item", 164),  # The Candle: recharges over time
+    ("item", 323),  # Isaac's Tears: charges its own way
+    ("item", 118),  # Brimstone: 2 heart containers
+    ("item", 8),  # Brother Bobby: a familiar, 1 heart container
+    ("item", 106),  # Mr. Mega: 5 bombs, unlock
+    ("item", 17),  # Skeleton Key: 99 keys
+    ("item", 1),  # The Sad Onion: nothing to say
+    ("trinket", 1),  # Swallowed Penny: unlock
+    ("trinket", 106),  # Lost Cork: nothing to say
+]
+
 
 def snapshot(data: GameData) -> dict[str, Any]:
     pages = []
@@ -100,7 +114,11 @@ def snapshot(data: GameData) -> dict[str, Any]:
         {"kind": kind, "id": pickup, "names": data.transformation_names(lookup[kind][pickup])}
         for kind, pickup in PICKUPS
     ]
-    return {"domain": DOMAIN, "pages": pages, "builds": builds, "countsToward": counts_toward}
+    facts = [
+        {"kind": kind, "id": pickup, "lines": [list(line) for line in data.fact_lines(lookup[kind][pickup])]}
+        for kind, pickup in FACTS
+    ]
+    return {"domain": DOMAIN, "pages": pages, "builds": builds, "countsToward": counts_toward, "facts": facts}
 
 
 def main() -> int:

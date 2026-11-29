@@ -29,7 +29,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
 | `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 237 passed; 99% of `app/`, the new modules (`admin`, `admin_password`, `community`, `submissions`, `web`) at 100% |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 312 passed, 99.45% of `app/` (2026-11-29, PR #19) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
@@ -49,6 +49,13 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   part of any item or trinket name, even half typed, and every pool in `data/items.json` has one; the Items
   page, an address (`?q=`), the hints, the pool links on item pages, the Trinkets page's note and the
   picker's "See all" row. 16 of 16 mutations killed (2026-11-29): each rule broken in turn, restored byte for byte.
+- **The game's own facts** (`api/tests/test_item_facts.py`, `test_pages.py`, `web/src/engine/summary.test.ts`,
+  parity; `dev plans/contracts/item-facts.md`): `items.xml` read for each kind of charge (0 left out), devil
+  prices, pickups (0 left out), familiars and unlocks, from UTF-8 or UTF-16; `import-sources` keeps them;
+  only Devil Room items get a devil price, 1 when the file gives none; "dmg" becomes "damage" as a whole word
+  only; `validate` names twelve bad shapes; both sides write the same lines (ten parity cases, every kind of
+  line and two with none), singular and plural; the item page, a familiar's tag, a trinket's unlock and the
+  server's copy show them. 18 of 18 mutations killed (2026-11-29), across the script, both sides and the pages.
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,

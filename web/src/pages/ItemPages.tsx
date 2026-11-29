@@ -1,14 +1,23 @@
 import { Fragment, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { QualityPips, StatChips, Tag } from "../components/Badges";
-import { Breadcrumb, PageHead, SearchField, SearchHints, ToggleGroup, toggled, useUrlSearch } from "../components/Browse";
+import {
+  Breadcrumb,
+  FactRow,
+  PageHead,
+  SearchField,
+  SearchHints,
+  ToggleGroup,
+  toggled,
+  useUrlSearch,
+} from "../components/Browse";
 import { Icon } from "../components/Icon";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_ITEMS, addItem } from "../engine/buildCodec";
 import { gameData } from "../engine/data";
 import { filterSummary, matchesQuery, parseQuery, poolSearch } from "../engine/search";
-import { POOL_NAMES, statLines, transformationNames } from "../engine/summary";
+import { POOL_NAMES, factLines, statLines, transformationNames } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
 import { usePage } from "../hooks/usePage";
@@ -122,6 +131,7 @@ export function ItemPage() {
               <span>Quality {item.quality}</span>
             </span>
             <Tag>{item.type === "active" ? "Active item" : "Passive item"}</Tag>
+            {item.familiar && <Tag>{pageContent.facts.familiar}</Tag>}
             <Tag>{item.dlc}</Tag>
           </div>
           <p className="entity__effect">
@@ -129,26 +139,23 @@ export function ItemPage() {
           </p>
           <StatChips lines={statLines(item.stats)} />
           <dl className="facts">
-            {transformations && (
-              <div className="facts__row">
-                <dt className="facts__label">{pageContent.copy.countsToward}</dt>
-                <dd className="facts__value">{transformations}</dd>
-              </div>
-            )}
+            {factLines(item, pageContent.facts).map(({ label, value }) => (
+              <FactRow key={label} label={label}>
+                {value}
+              </FactRow>
+            ))}
+            {transformations && <FactRow label={pageContent.copy.countsToward}>{transformations}</FactRow>}
             {pools.length > 0 && (
-              <div className="facts__row">
-                <dt className="facts__label">Found in</dt>
-                <dd className="facts__value">
-                  {pools.map(({ pool, label }, index) => (
-                    <Fragment key={pool}>
-                      {index > 0 && ", "}
-                      <Link className="text-link" to={`/items?${new URLSearchParams({ q: poolSearch(pool) })}`}>
-                        {label}
-                      </Link>
-                    </Fragment>
-                  ))}
-                </dd>
-              </div>
+              <FactRow label="Found in" wide>
+                {pools.map(({ pool, label }, index) => (
+                  <Fragment key={pool}>
+                    {index > 0 && ", "}
+                    <Link className="text-link" to={`/items?${new URLSearchParams({ q: poolSearch(pool) })}`}>
+                      {label}
+                    </Link>
+                  </Fragment>
+                ))}
+              </FactRow>
             )}
           </dl>
           <div className="entity__actions">

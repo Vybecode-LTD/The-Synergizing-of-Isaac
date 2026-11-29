@@ -577,6 +577,29 @@ describe("browse and detail pages", () => {
     expect(within(shelf()).getByRole("link", { name: "Brimstone" })).toBeInTheDocument();
   });
 
+  it("shows what the game's files say: charge, devil price, pickups, familiar, unlock", () => {
+    const fact = (label: string) => screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    open("/items/the-d6");
+    expect(fact("Charge")).toBe("6 charges");
+    expect(fact("Unlock")).toBe("Locked until you earn its achievement");
+  });
+
+  it("shows a devil price, a familiar's tag and a trinket's unlock", () => {
+    const fact = (label: string) => screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/items/brother-bobby"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    expect(fact("Devil deal price")).toBe("1 heart container");
+    expect(screen.getByText("Familiar", { selector: ".tag" })).toBeInTheDocument();
+    unmount();
+
+    open("/trinkets/swallowed-penny");
+    expect(fact("Unlock")).toBe("Locked until you earn its achievement");
+    expect(screen.queryByText("Charge", { selector: "dt" })).not.toBeInTheDocument();
+  });
+
   it("is honest about an item with nothing written for it", () => {
     open("/items/the-sad-onion");
     expect(screen.getByRole("heading", { level: 2, name: "No synergies written down yet" })).toBeInTheDocument();

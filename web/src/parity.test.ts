@@ -1,7 +1,7 @@
 import parityJson from "@data/tests/parity.json";
 import { describe, expect, it } from "vitest";
 import { gameData } from "./engine/data";
-import { transformationNames } from "./engine/summary";
+import { factLines, transformationNames } from "./engine/summary";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
 import type { Build } from "./engine/types";
 import { clamp, describePage, fitTitle, joinNames, longDate, pageContent } from "./seo";
@@ -26,6 +26,23 @@ describe("the browser agrees with the server", () => {
       expect(transformationNames(record!, gameData.transformations, pageContent.copy.repentancePlusOnly)).toBe(
         expected.names,
       );
+    },
+  );
+
+  it("has fact cases, with every kind of line among them", () => {
+    const labels = new Set(parityJson.facts.flatMap((f) => f.lines.map(([label]) => label)));
+    expect([...labels].sort()).toEqual(
+      [pageContent.facts.charge, pageContent.facts.devilPrice, pageContent.facts.gives, pageContent.facts.unlock].sort(),
+    );
+    expect(parityJson.facts.some((f) => f.lines.length === 0)).toBe(true);
+  });
+
+  it.each(parityJson.facts.map((f) => [`${f.kind} ${f.id}`, f] as const))(
+    "writes the game's facts about %s the same way",
+    (_, expected) => {
+      const record =
+        expected.kind === "item" ? gameData.itemById.get(expected.id) : gameData.trinketById.get(expected.id);
+      expect(factLines(record!, pageContent.facts).map(({ label, value }) => [label, value])).toEqual(expected.lines);
     },
   );
 

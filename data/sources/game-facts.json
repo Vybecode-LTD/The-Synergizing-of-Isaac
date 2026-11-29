@@ -9573,5 +9573,1881 @@
    ]
   },
   "source": "Derugon/TBoIR-resources 1.7.9b.J835 resources-dlc3/itempools.xml"
+ },
+ "itemFacts": {
+  "items": {
+   "8": {
+    "familiar": true
+   },
+   "10": {
+    "familiar": true
+   },
+   "11": {
+    "familiar": true
+   },
+   "17": {
+    "pickups": {
+     "keys": 99
+    }
+   },
+   "18": {
+    "pickups": {
+     "coins": 100
+    }
+   },
+   "19": {
+    "pickups": {
+     "bombs": 10
+    }
+   },
+   "20": {
+    "unlock": true
+   },
+   "32": {
+    "unlock": true
+   },
+   "33": {
+    "charge": 4
+   },
+   "34": {
+    "charge": 3
+   },
+   "35": {
+    "charge": 4,
+    "unlock": true
+   },
+   "36": {
+    "charge": 1
+   },
+   "37": {
+    "charge": 2
+   },
+   "38": {
+    "charge": 1
+   },
+   "39": {
+    "charge": 3
+   },
+   "41": {
+    "charge": 2
+   },
+   "42": {
+    "charge": 2
+   },
+   "44": {
+    "charge": 2
+   },
+   "45": {
+    "charge": 4
+   },
+   "47": {
+    "charge": 2
+   },
+   "49": {
+    "charge": 2
+   },
+   "52": {
+    "unlock": true
+   },
+   "56": {
+    "charge": 2
+   },
+   "57": {
+    "familiar": true
+   },
+   "58": {
+    "charge": 3
+   },
+   "65": {
+    "charge": 3
+   },
+   "66": {
+    "charge": 2
+   },
+   "67": {
+    "familiar": true
+   },
+   "73": {
+    "familiar": true,
+    "unlock": true
+   },
+   "74": {
+    "pickups": {
+     "coins": 25
+    },
+    "unlock": true
+   },
+   "77": {
+    "charge": 4
+   },
+   "78": {
+    "charge": 6,
+    "unlock": true
+   },
+   "79": {
+    "devilPrice": 1
+   },
+   "80": {
+    "devilPrice": 2
+   },
+   "81": {
+    "devilPrice": 2,
+    "familiar": true
+   },
+   "82": {
+    "devilPrice": 2
+   },
+   "83": {
+    "charge": 6,
+    "unlock": true
+   },
+   "84": {
+    "charge": 6
+   },
+   "85": {
+    "charge": 6
+   },
+   "86": {
+    "charge": 3,
+    "unlock": true
+   },
+   "87": {
+    "unlock": true
+   },
+   "88": {
+    "familiar": true,
+    "unlock": true
+   },
+   "90": {
+    "unlock": true
+   },
+   "92": {
+    "unlock": true
+   },
+   "93": {
+    "charge": 4,
+    "unlock": true
+   },
+   "94": {
+    "familiar": true,
+    "unlock": true
+   },
+   "95": {
+    "familiar": true
+   },
+   "96": {
+    "familiar": true,
+    "unlock": true
+   },
+   "97": {
+    "charge": 4,
+    "unlock": true
+   },
+   "98": {
+    "devilPrice": 2,
+    "familiar": true,
+    "unlock": true
+   },
+   "99": {
+    "familiar": true,
+    "unlock": true
+   },
+   "100": {
+    "familiar": true,
+    "unlock": true
+   },
+   "101": {
+    "unlock": true
+   },
+   "102": {
+    "charge": 6
+   },
+   "104": {
+    "unlock": true
+   },
+   "105": {
+    "charge": 6,
+    "unlock": true
+   },
+   "106": {
+    "pickups": {
+     "bombs": 5
+    },
+    "unlock": true
+   },
+   "107": {
+    "charge": 4
+   },
+   "108": {
+    "devilPrice": 2
+   },
+   "110": {
+    "unlock": true
+   },
+   "111": {
+    "charge": 1
+   },
+   "112": {
+    "familiar": true,
+    "unlock": true
+   },
+   "113": {
+    "familiar": true,
+    "unlock": true
+   },
+   "114": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "118": {
+    "devilPrice": 2
+   },
+   "119": {
+    "unlock": true
+   },
+   "123": {
+    "charge": 6
+   },
+   "124": {
+    "charge": 2
+   },
+   "125": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "126": {
+    "unlock": true
+   },
+   "127": {
+    "unlock": true
+   },
+   "128": {
+    "familiar": true
+   },
+   "130": {
+    "charge": 2
+   },
+   "131": {
+    "familiar": true,
+    "unlock": true
+   },
+   "136": {
+    "charge": 3
+   },
+   "137": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "140": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "144": {
+    "familiar": true
+   },
+   "145": {
+    "charge": 1
+   },
+   "146": {
+    "charge": 6,
+    "devilPrice": 2
+   },
+   "147": {
+    "charge": "special"
+   },
+   "149": {
+    "unlock": true
+   },
+   "155": {
+    "familiar": true
+   },
+   "157": {
+    "unlock": true
+   },
+   "158": {
+    "charge": 6
+   },
+   "159": {
+    "devilPrice": 2
+   },
+   "160": {
+    "charge": 4
+   },
+   "162": {
+    "unlock": true
+   },
+   "163": {
+    "familiar": true
+   },
+   "164": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "166": {
+    "charge": 6,
+    "unlock": true
+   },
+   "167": {
+    "familiar": true
+   },
+   "168": {
+    "unlock": true
+   },
+   "170": {
+    "familiar": true
+   },
+   "171": {
+    "charge": 2
+   },
+   "172": {
+    "familiar": true,
+    "unlock": true
+   },
+   "174": {
+    "familiar": true
+   },
+   "175": {
+    "charge": 2,
+    "unlock": true
+   },
+   "178": {
+    "familiar": true
+   },
+   "179": {
+    "unlock": true
+   },
+   "181": {
+    "charge": 2
+   },
+   "182": {
+    "devilPrice": 2
+   },
+   "184": {
+    "devilPrice": 2
+   },
+   "185": {
+    "devilPrice": 2
+   },
+   "186": {
+    "unlock": true
+   },
+   "187": {
+    "familiar": true,
+    "unlock": true
+   },
+   "188": {
+    "familiar": true,
+    "unlock": true
+   },
+   "189": {
+    "unlock": true
+   },
+   "190": {
+    "pickups": {
+     "bombs": 99
+    }
+   },
+   "192": {
+    "charge": 2
+   },
+   "199": {
+    "pickups": {
+     "keys": 2
+    }
+   },
+   "206": {
+    "familiar": true,
+    "unlock": true
+   },
+   "207": {
+    "familiar": true,
+    "unlock": true
+   },
+   "209": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "216": {
+    "devilPrice": 2
+   },
+   "220": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "221": {
+    "unlock": true
+   },
+   "223": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "227": {
+    "pickups": {
+     "coins": 3
+    }
+   },
+   "230": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "232": {
+    "unlock": true
+   },
+   "237": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "238": {
+    "familiar": true
+   },
+   "239": {
+    "familiar": true
+   },
+   "240": {
+    "unlock": true
+   },
+   "243": {
+    "devilPrice": 2
+   },
+   "244": {
+    "unlock": true
+   },
+   "246": {
+    "unlock": true
+   },
+   "249": {
+    "unlock": true
+   },
+   "252": {
+    "unlock": true
+   },
+   "256": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "258": {
+    "unlock": true
+   },
+   "259": {
+    "devilPrice": 1
+   },
+   "260": {
+    "unlock": true
+   },
+   "263": {
+    "charge": 4,
+    "unlock": true
+   },
+   "264": {
+    "familiar": true
+   },
+   "265": {
+    "familiar": true
+   },
+   "266": {
+    "familiar": true
+   },
+   "267": {
+    "familiar": true,
+    "unlock": true
+   },
+   "268": {
+    "familiar": true
+   },
+   "269": {
+    "familiar": true
+   },
+   "270": {
+    "familiar": true
+   },
+   "271": {
+    "familiar": true,
+    "unlock": true
+   },
+   "272": {
+    "familiar": true
+   },
+   "273": {
+    "familiar": true
+   },
+   "274": {
+    "familiar": true
+   },
+   "275": {
+    "devilPrice": 1,
+    "familiar": true
+   },
+   "276": {
+    "familiar": true,
+    "unlock": true
+   },
+   "277": {
+    "familiar": true
+   },
+   "278": {
+    "familiar": true
+   },
+   "279": {
+    "familiar": true
+   },
+   "280": {
+    "familiar": true
+   },
+   "281": {
+    "familiar": true
+   },
+   "283": {
+    "charge": 6,
+    "unlock": true
+   },
+   "284": {
+    "charge": 6,
+    "unlock": true
+   },
+   "285": {
+    "charge": 2
+   },
+   "286": {
+    "charge": 4,
+    "unlock": true
+   },
+   "287": {
+    "charge": 6,
+    "unlock": true
+   },
+   "288": {
+    "charge": 2
+   },
+   "289": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "291": {
+    "charge": 4
+   },
+   "292": {
+    "charge": 6,
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "293": {
+    "charge": 3,
+    "unlock": true
+   },
+   "294": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "296": {
+    "charge": 3
+   },
+   "297": {
+    "unlock": true
+   },
+   "298": {
+    "charge": 1
+   },
+   "304": {
+    "pickups": {
+     "bombs": 6,
+     "keys": 6,
+     "coins": 6
+    }
+   },
+   "307": {
+    "pickups": {
+     "bombs": 1,
+     "keys": 1,
+     "coins": 1
+    }
+   },
+   "310": {
+    "unlock": true
+   },
+   "311": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "312": {
+    "unlock": true
+   },
+   "313": {
+    "devilPrice": 2
+   },
+   "318": {
+    "familiar": true
+   },
+   "319": {
+    "familiar": true,
+    "unlock": true
+   },
+   "320": {
+    "familiar": true,
+    "unlock": true
+   },
+   "321": {
+    "familiar": true,
+    "unlock": true
+   },
+   "322": {
+    "familiar": true
+   },
+   "323": {
+    "charge": "special",
+    "unlock": true
+   },
+   "324": {
+    "charge": 6,
+    "unlock": true
+   },
+   "325": {
+    "charge": 4,
+    "unlock": true
+   },
+   "326": {
+    "charge": "timed"
+   },
+   "327": {
+    "unlock": true
+   },
+   "328": {
+    "unlock": true
+   },
+   "331": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "332": {
+    "unlock": true
+   },
+   "333": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "334": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "335": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "338": {
+    "charge": "timed"
+   },
+   "348": {
+    "charge": 4
+   },
+   "349": {
+    "charge": 1,
+    "unlock": true
+   },
+   "351": {
+    "charge": 3
+   },
+   "352": {
+    "charge": "timed"
+   },
+   "353": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "357": {
+    "charge": 3,
+    "unlock": true
+   },
+   "360": {
+    "devilPrice": 2,
+    "familiar": true,
+    "unlock": true
+   },
+   "361": {
+    "familiar": true,
+    "unlock": true
+   },
+   "362": {
+    "familiar": true,
+    "unlock": true
+   },
+   "363": {
+    "familiar": true,
+    "unlock": true
+   },
+   "364": {
+    "familiar": true
+   },
+   "365": {
+    "familiar": true
+   },
+   "366": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "367": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "372": {
+    "familiar": true
+   },
+   "380": {
+    "pickups": {
+     "coins": 5
+    }
+   },
+   "381": {
+    "unlock": true
+   },
+   "382": {
+    "charge": 2
+   },
+   "383": {
+    "charge": "timed"
+   },
+   "384": {
+    "familiar": true
+   },
+   "385": {
+    "familiar": true
+   },
+   "386": {
+    "charge": 3,
+    "unlock": true
+   },
+   "387": {
+    "familiar": true,
+    "unlock": true
+   },
+   "388": {
+    "familiar": true,
+    "unlock": true
+   },
+   "389": {
+    "familiar": true,
+    "unlock": true
+   },
+   "390": {
+    "familiar": true
+   },
+   "391": {
+    "unlock": true
+   },
+   "392": {
+    "unlock": true
+   },
+   "393": {
+    "unlock": true
+   },
+   "399": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "403": {
+    "familiar": true
+   },
+   "404": {
+    "familiar": true,
+    "unlock": true
+   },
+   "405": {
+    "familiar": true,
+    "unlock": true
+   },
+   "406": {
+    "charge": 4,
+    "unlock": true
+   },
+   "407": {
+    "unlock": true
+   },
+   "408": {
+    "unlock": true
+   },
+   "409": {
+    "unlock": true
+   },
+   "410": {
+    "unlock": true
+   },
+   "411": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "412": {
+    "unlock": true
+   },
+   "413": {
+    "unlock": true
+   },
+   "414": {
+    "unlock": true
+   },
+   "415": {
+    "devilPrice": 2
+   },
+   "416": {
+    "unlock": true
+   },
+   "417": {
+    "devilPrice": 2,
+    "familiar": true,
+    "unlock": true
+   },
+   "419": {
+    "charge": 4
+   },
+   "421": {
+    "charge": 1
+   },
+   "422": {
+    "charge": 2
+   },
+   "426": {
+    "familiar": true
+   },
+   "427": {
+    "charge": 1
+   },
+   "430": {
+    "familiar": true
+   },
+   "431": {
+    "familiar": true
+   },
+   "432": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "433": {
+    "familiar": true,
+    "unlock": true
+   },
+   "435": {
+    "familiar": true
+   },
+   "436": {
+    "familiar": true
+   },
+   "437": {
+    "charge": 3
+   },
+   "439": {
+    "charge": 4
+   },
+   "440": {
+    "unlock": true
+   },
+   "441": {
+    "charge": 12,
+    "unlock": true
+   },
+   "442": {
+    "devilPrice": 1,
+    "unlock": true
+   },
+   "450": {
+    "unlock": true
+   },
+   "453": {
+    "unlock": true
+   },
+   "455": {
+    "unlock": true
+   },
+   "462": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "464": {
+    "unlock": true
+   },
+   "467": {
+    "familiar": true
+   },
+   "468": {
+    "familiar": true,
+    "unlock": true
+   },
+   "469": {
+    "familiar": true
+   },
+   "470": {
+    "familiar": true,
+    "unlock": true
+   },
+   "471": {
+    "familiar": true
+   },
+   "472": {
+    "familiar": true,
+    "unlock": true
+   },
+   "473": {
+    "familiar": true
+   },
+   "474": {
+    "charge": 4
+   },
+   "475": {
+    "unlock": true
+   },
+   "476": {
+    "charge": 4,
+    "unlock": true
+   },
+   "477": {
+    "charge": 6,
+    "unlock": true
+   },
+   "478": {
+    "charge": 2
+   },
+   "479": {
+    "charge": 6,
+    "unlock": true
+   },
+   "480": {
+    "charge": 2
+   },
+   "481": {
+    "charge": 4
+   },
+   "482": {
+    "charge": 6
+   },
+   "484": {
+    "charge": "timed"
+   },
+   "485": {
+    "charge": 4,
+    "unlock": true
+   },
+   "486": {
+    "charge": 2,
+    "unlock": true
+   },
+   "488": {
+    "charge": 2,
+    "unlock": true
+   },
+   "489": {
+    "charge": 2,
+    "unlock": true
+   },
+   "490": {
+    "charge": 12,
+    "unlock": true
+   },
+   "491": {
+    "familiar": true
+   },
+   "492": {
+    "familiar": true
+   },
+   "496": {
+    "unlock": true
+   },
+   "498": {
+    "unlock": true
+   },
+   "499": {
+    "unlock": true
+   },
+   "500": {
+    "familiar": true,
+    "unlock": true
+   },
+   "501": {
+    "unlock": true
+   },
+   "504": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "507": {
+    "charge": "timed"
+   },
+   "508": {
+    "familiar": true
+   },
+   "509": {
+    "familiar": true
+   },
+   "510": {
+    "charge": 12,
+    "unlock": true
+   },
+   "511": {
+    "familiar": true,
+    "unlock": true
+   },
+   "512": {
+    "charge": 4,
+    "unlock": true
+   },
+   "513": {
+    "unlock": true
+   },
+   "514": {
+    "unlock": true
+   },
+   "515": {
+    "unlock": true
+   },
+   "516": {
+    "charge": 4,
+    "unlock": true
+   },
+   "517": {
+    "pickups": {
+     "bombs": 7
+    },
+    "unlock": true
+   },
+   "518": {
+    "familiar": true,
+    "unlock": true
+   },
+   "519": {
+    "familiar": true,
+    "unlock": true
+   },
+   "520": {
+    "unlock": true
+   },
+   "521": {
+    "charge": 6,
+    "unlock": true
+   },
+   "522": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "523": {
+    "charge": 4,
+    "unlock": true
+   },
+   "524": {
+    "unlock": true
+   },
+   "525": {
+    "familiar": true,
+    "unlock": true
+   },
+   "526": {
+    "devilPrice": 1,
+    "familiar": true,
+    "unlock": true
+   },
+   "527": {
+    "charge": 4,
+    "unlock": true
+   },
+   "528": {
+    "familiar": true,
+    "unlock": true
+   },
+   "529": {
+    "unlock": true
+   },
+   "530": {
+    "unlock": true
+   },
+   "531": {
+    "unlock": true
+   },
+   "532": {
+    "unlock": true
+   },
+   "533": {
+    "unlock": true
+   },
+   "534": {
+    "unlock": true
+   },
+   "535": {
+    "unlock": true
+   },
+   "536": {
+    "unlock": true
+   },
+   "537": {
+    "familiar": true,
+    "unlock": true
+   },
+   "538": {
+    "unlock": true
+   },
+   "539": {
+    "familiar": true,
+    "unlock": true
+   },
+   "540": {
+    "unlock": true
+   },
+   "541": {
+    "unlock": true
+   },
+   "542": {
+    "familiar": true,
+    "unlock": true
+   },
+   "543": {
+    "familiar": true,
+    "unlock": true
+   },
+   "544": {
+    "familiar": true,
+    "unlock": true
+   },
+   "545": {
+    "charge": 6,
+    "unlock": true
+   },
+   "546": {
+    "unlock": true
+   },
+   "547": {
+    "unlock": true
+   },
+   "548": {
+    "familiar": true,
+    "unlock": true
+   },
+   "549": {
+    "unlock": true
+   },
+   "550": {
+    "charge": 4
+   },
+   "552": {
+    "charge": 4
+   },
+   "555": {
+    "pickups": {
+     "coins": 5
+    },
+    "unlock": true
+   },
+   "556": {
+    "charge": 3
+   },
+   "557": {
+    "charge": 2
+   },
+   "562": {
+    "unlock": true
+   },
+   "563": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "565": {
+    "familiar": true,
+    "unlock": true
+   },
+   "567": {
+    "devilPrice": 2,
+    "familiar": true
+   },
+   "568": {
+    "unlock": true
+   },
+   "569": {
+    "familiar": true
+   },
+   "572": {
+    "devilPrice": 2
+   },
+   "573": {
+    "devilPrice": 2
+   },
+   "575": {
+    "familiar": true
+   },
+   "576": {
+    "unlock": true
+   },
+   "577": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "578": {
+    "charge": 4
+   },
+   "579": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "580": {
+    "charge": 4,
+    "unlock": true
+   },
+   "581": {
+    "familiar": true
+   },
+   "582": {
+    "charge": "timed"
+   },
+   "583": {
+    "pickups": {
+     "bombs": 5
+    }
+   },
+   "584": {
+    "unlock": true
+   },
+   "585": {
+    "charge": "special",
+    "unlock": true
+   },
+   "586": {
+    "unlock": true
+   },
+   "602": {
+    "unlock": true
+   },
+   "604": {
+    "charge": "timed"
+   },
+   "605": {
+    "charge": 3
+   },
+   "606": {
+    "devilPrice": 2
+   },
+   "607": {
+    "familiar": true
+   },
+   "608": {
+    "familiar": true
+   },
+   "609": {
+    "charge": 2,
+    "unlock": true
+   },
+   "610": {
+    "familiar": true,
+    "unlock": true
+   },
+   "611": {
+    "charge": 12,
+    "unlock": true
+   },
+   "612": {
+    "familiar": true,
+    "unlock": true
+   },
+   "615": {
+    "familiar": true
+   },
+   "619": {
+    "unlock": true
+   },
+   "621": {
+    "unlock": true
+   },
+   "622": {
+    "unlock": true
+   },
+   "623": {
+    "pickups": {
+     "keys": 5
+    }
+   },
+   "625": {
+    "charge": 12,
+    "unlock": true
+   },
+   "626": {
+    "familiar": true
+   },
+   "627": {
+    "familiar": true
+   },
+   "628": {
+    "unlock": true
+   },
+   "629": {
+    "familiar": true
+   },
+   "631": {
+    "charge": 2,
+    "unlock": true
+   },
+   "634": {
+    "unlock": true
+   },
+   "635": {
+    "charge": "timed"
+   },
+   "636": {
+    "devilPrice": 2
+   },
+   "638": {
+    "charge": "special"
+   },
+   "639": {
+    "charge": 4,
+    "unlock": true
+   },
+   "640": {
+    "unlock": true
+   },
+   "641": {
+    "unlock": true
+   },
+   "642": {
+    "charge": 6,
+    "unlock": true
+   },
+   "643": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "645": {
+    "familiar": true,
+    "unlock": true
+   },
+   "646": {
+    "pickups": {
+     "bombs": 5
+    },
+    "unlock": true
+   },
+   "649": {
+    "familiar": true,
+    "unlock": true
+   },
+   "650": {
+    "charge": 4,
+    "unlock": true
+   },
+   "651": {
+    "familiar": true,
+    "unlock": true
+   },
+   "652": {
+    "familiar": true
+   },
+   "653": {
+    "unlock": true
+   },
+   "655": {
+    "charge": "timed"
+   },
+   "656": {
+    "devilPrice": 2,
+    "familiar": true,
+    "unlock": true
+   },
+   "665": {
+    "unlock": true
+   },
+   "667": {
+    "pickups": {
+     "bombs": 1
+    },
+    "familiar": true,
+    "unlock": true
+   },
+   "670": {
+    "unlock": true
+   },
+   "671": {
+    "unlock": true
+   },
+   "672": {
+    "unlock": true
+   },
+   "673": {
+    "unlock": true
+   },
+   "674": {
+    "unlock": true
+   },
+   "675": {
+    "unlock": true
+   },
+   "676": {
+    "unlock": true
+   },
+   "677": {
+    "unlock": true
+   },
+   "678": {
+    "unlock": true
+   },
+   "679": {
+    "devilPrice": 1,
+    "familiar": true,
+    "unlock": true
+   },
+   "680": {
+    "unlock": true
+   },
+   "681": {
+    "familiar": true,
+    "unlock": true
+   },
+   "682": {
+    "familiar": true,
+    "unlock": true
+   },
+   "683": {
+    "unlock": true
+   },
+   "684": {
+    "unlock": true
+   },
+   "685": {
+    "charge": 12,
+    "unlock": true
+   },
+   "686": {
+    "unlock": true
+   },
+   "687": {
+    "charge": 4,
+    "unlock": true
+   },
+   "688": {
+    "unlock": true
+   },
+   "689": {
+    "unlock": true
+   },
+   "690": {
+    "unlock": true
+   },
+   "691": {
+    "devilPrice": 2,
+    "unlock": true
+   },
+   "692": {
+    "unlock": true
+   },
+   "693": {
+    "unlock": true
+   },
+   "694": {
+    "unlock": true
+   },
+   "695": {
+    "unlock": true
+   },
+   "696": {
+    "unlock": true
+   },
+   "697": {
+    "familiar": true,
+    "unlock": true
+   },
+   "698": {
+    "devilPrice": 2,
+    "familiar": true,
+    "unlock": true
+   },
+   "699": {
+    "unlock": true
+   },
+   "700": {
+    "unlock": true
+   },
+   "701": {
+    "unlock": true
+   },
+   "702": {
+    "unlock": true
+   },
+   "703": {
+    "charge": 1,
+    "unlock": true
+   },
+   "704": {
+    "charge": "special",
+    "unlock": true
+   },
+   "705": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "706": {
+    "charge": 4,
+    "unlock": true
+   },
+   "709": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "710": {
+    "unlock": true
+   },
+   "711": {
+    "charge": 6,
+    "unlock": true
+   },
+   "712": {
+    "charge": 6,
+    "unlock": true
+   },
+   "713": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "714": {
+    "charge": "timed"
+   },
+   "716": {
+    "unlock": true
+   },
+   "717": {
+    "unlock": true
+   },
+   "719": {
+    "charge": 4,
+    "unlock": true
+   },
+   "720": {
+    "charge": 12,
+    "unlock": true
+   },
+   "721": {
+    "unlock": true
+   },
+   "722": {
+    "charge": "timed",
+    "unlock": true
+   },
+   "723": {
+    "charge": 6,
+    "unlock": true
+   },
+   "724": {
+    "unlock": true
+   },
+   "725": {
+    "unlock": true
+   },
+   "726": {
+    "unlock": true
+   },
+   "727": {
+    "pickups": {
+     "bombs": 5
+    },
+    "unlock": true
+   },
+   "728": {
+    "charge": 2,
+    "unlock": true
+   },
+   "729": {
+    "charge": "timed",
+    "unlock": true
+   }
+  },
+  "trinkets": {
+   "1": {
+    "unlock": true
+   },
+   "13": {
+    "unlock": true
+   },
+   "15": {
+    "unlock": true
+   },
+   "17": {
+    "unlock": true
+   },
+   "21": {
+    "unlock": true
+   },
+   "22": {
+    "unlock": true
+   },
+   "23": {
+    "unlock": true
+   },
+   "28": {
+    "unlock": true
+   },
+   "35": {
+    "unlock": true
+   },
+   "42": {
+    "unlock": true
+   },
+   "49": {
+    "unlock": true
+   },
+   "50": {
+    "unlock": true
+   },
+   "52": {
+    "unlock": true
+   },
+   "54": {
+    "unlock": true
+   },
+   "55": {
+    "unlock": true
+   },
+   "56": {
+    "unlock": true
+   },
+   "57": {
+    "unlock": true
+   },
+   "58": {
+    "unlock": true
+   },
+   "59": {
+    "unlock": true
+   },
+   "60": {
+    "unlock": true
+   },
+   "61": {
+    "unlock": true
+   },
+   "67": {
+    "unlock": true
+   },
+   "74": {
+    "unlock": true
+   },
+   "76": {
+    "unlock": true
+   },
+   "80": {
+    "unlock": true
+   },
+   "81": {
+    "unlock": true
+   },
+   "83": {
+    "unlock": true
+   },
+   "84": {
+    "unlock": true
+   },
+   "85": {
+    "unlock": true
+   },
+   "91": {
+    "unlock": true
+   },
+   "92": {
+    "unlock": true
+   },
+   "107": {
+    "unlock": true
+   },
+   "110": {
+    "unlock": true
+   },
+   "111": {
+    "unlock": true
+   },
+   "113": {
+    "unlock": true
+   },
+   "114": {
+    "unlock": true
+   },
+   "115": {
+    "unlock": true
+   },
+   "116": {
+    "unlock": true
+   },
+   "117": {
+    "unlock": true
+   },
+   "118": {
+    "unlock": true
+   },
+   "119": {
+    "unlock": true
+   },
+   "120": {
+    "unlock": true
+   },
+   "121": {
+    "unlock": true
+   },
+   "122": {
+    "unlock": true
+   },
+   "123": {
+    "unlock": true
+   },
+   "124": {
+    "unlock": true
+   },
+   "125": {
+    "unlock": true
+   },
+   "126": {
+    "unlock": true
+   },
+   "127": {
+    "unlock": true
+   },
+   "128": {
+    "unlock": true
+   },
+   "131": {
+    "unlock": true
+   },
+   "138": {
+    "unlock": true
+   },
+   "141": {
+    "unlock": true
+   },
+   "142": {
+    "unlock": true
+   },
+   "143": {
+    "unlock": true
+   },
+   "146": {
+    "unlock": true
+   },
+   "147": {
+    "unlock": true
+   },
+   "150": {
+    "unlock": true
+   },
+   "152": {
+    "unlock": true
+   },
+   "153": {
+    "unlock": true
+   },
+   "154": {
+    "unlock": true
+   },
+   "155": {
+    "unlock": true
+   },
+   "156": {
+    "unlock": true
+   },
+   "157": {
+    "unlock": true
+   },
+   "158": {
+    "unlock": true
+   },
+   "159": {
+    "unlock": true
+   },
+   "160": {
+    "unlock": true
+   },
+   "161": {
+    "unlock": true
+   },
+   "162": {
+    "unlock": true
+   },
+   "163": {
+    "unlock": true
+   },
+   "164": {
+    "unlock": true
+   },
+   "165": {
+    "unlock": true
+   },
+   "166": {
+    "unlock": true
+   },
+   "167": {
+    "unlock": true
+   },
+   "168": {
+    "unlock": true
+   },
+   "169": {
+    "unlock": true
+   },
+   "170": {
+    "unlock": true
+   },
+   "171": {
+    "unlock": true
+   },
+   "172": {
+    "unlock": true
+   },
+   "173": {
+    "unlock": true
+   },
+   "174": {
+    "unlock": true
+   },
+   "175": {
+    "unlock": true
+   },
+   "176": {
+    "unlock": true
+   },
+   "177": {
+    "unlock": true
+   },
+   "178": {
+    "unlock": true
+   },
+   "179": {
+    "unlock": true
+   },
+   "180": {
+    "unlock": true
+   },
+   "181": {
+    "unlock": true
+   },
+   "182": {
+    "unlock": true
+   },
+   "183": {
+    "unlock": true
+   },
+   "184": {
+    "unlock": true
+   },
+   "185": {
+    "unlock": true
+   },
+   "186": {
+    "unlock": true
+   },
+   "187": {
+    "unlock": true
+   },
+   "188": {
+    "unlock": true
+   },
+   "189": {
+    "unlock": true
+   }
+  }
  }
 }

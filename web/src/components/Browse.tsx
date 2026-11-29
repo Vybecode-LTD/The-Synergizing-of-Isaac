@@ -51,6 +51,16 @@ export function SearchField({ label, placeholder, value, onChange }: SearchField
   );
 }
 
+/** One card of a detail page's facts grid. `wide` spans the grid: a value that can run long. */
+export function FactRow({ label, wide = false, children }: { label: string; wide?: boolean; children: ReactNode }) {
+  return (
+    <div className={wide ? "facts__row facts__row--wide" : "facts__row"}>
+      <dt className="facts__label">{label}</dt>
+      <dd className="facts__value">{children}</dd>
+    </div>
+  );
+}
+
 /**
  * A search box's text, filled from `?q=` in the address (an item page's pool links, a shared link). Typing does
  * not write the address back: Tag Manager counts history changes as page views (decision 0009), so each

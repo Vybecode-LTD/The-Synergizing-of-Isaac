@@ -1,6 +1,7 @@
 """Game data pipeline for the web app. Standard library only.
 
     python scripts/gamedata.py import-sources --tracker <clone> --facts <dir>   # refresh data/sources + sprites
+    python scripts/gamedata.py import-item-facts <items.xml>                    # charges, devil prices, unlocks
     python scripts/gamedata.py build                                            # sources -> items/trinkets/characters
     python scripts/gamedata.py migrate-synergies                                # one-off: legacy desktop synergies -> data/
     python scripts/gamedata.py validate                                         # exit 1 on any problem
@@ -19,6 +20,7 @@ import shutil
 import struct
 import sys
 from pathlib import Path
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -167,8 +169,14 @@ def demojibake(text: str) -> str:
     return text
 
 
+# The tracker's shorthand the pages write out in full (dev plans/contracts/item-facts.md). Whole words only.
+ABBREVIATIONS = ((re.compile(r"\bdmg\b"), "damage"), (re.compile(r"\bDmg\b"), "Damage"))
+
+
 def sentence(text: str) -> str:
     text = (text or "").strip()
+    for pattern, word in ABBREVIATIONS:
+        text = pattern.sub(word, text)
     return text[:1].upper() + text[1:] if text else ""
 
 
@@ -185,6 +193,10 @@ def import_sources(tracker: Path, facts: Path) -> None:
     for name in ("quality", "players", "pools"):
         part = read_json(facts / f"{name}.json")
         merged[name] = part
+    # import-item-facts writes this part from items.xml on its own: keep it.
+    current = SOURCES / "game-facts.json"
+    if current.exists() and "itemFacts" in (previous := read_json(current)):
+        merged["itemFacts"] = previous["itemFacts"]
     write_json(SOURCES / "game-facts.json", merged)
 
     roster = read_json(SOURCES / "tracker-items.json")
@@ -217,6 +229,63 @@ def import_sources(tracker: Path, facts: Path) -> None:
     print(f"imported: tracker-items.json, game-facts.json, {copied} sprites, {len(CHARACTERS)} character sprites")
 
 
+# ---------------------------------------------------------------- import-item-facts
+
+PICKUP_KINDS = ("bombs", "keys", "coins")
+
+
+def extract_item_facts(items_xml: Path) -> dict:
+    """What the pages show from the game's own items.xml (dev plans/contracts/item-facts.md).
+
+    Items: an active's charge (maxcharges when 1 or more, or its chargetype when timed or special; charge 0
+    is left out, since the file uses it for single-use items and items usable at will alike), devilprice as
+    written, the bombs, keys and coins it gives, whether it is a familiar, whether an achievement unlocks it.
+    Trinkets: the achievement. The file is the game's data: it is parsed, never executed.
+    """
+    raw = items_xml.read_bytes()
+    text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
+    items: dict[str, dict] = {}
+    trinkets: dict[str, dict] = {}
+    for el in ElementTree.fromstring(text):
+        game_id = el.get("id")
+        if el.tag == "trinket":
+            if el.get("achievement"):
+                trinkets[game_id] = {"unlock": True}
+            continue
+        if el.tag not in ("active", "passive", "familiar"):
+            continue
+        facts: dict = {}
+        if el.tag == "active":
+            kind = el.get("chargetype", "normal")
+            charges = int(el.get("maxcharges", "0"))
+            if kind in ("timed", "special"):
+                facts["charge"] = kind
+            elif charges >= 1:
+                facts["charge"] = charges
+        if el.get("devilprice"):
+            facts["devilPrice"] = int(el.get("devilprice"))
+        pickups = {kind: int(el.get(kind)) for kind in PICKUP_KINDS if int(el.get(kind) or 0) > 0}
+        if pickups:
+            facts["pickups"] = pickups
+        if el.tag == "familiar":
+            facts["familiar"] = True
+        if el.get("achievement"):
+            facts["unlock"] = True
+        if facts:
+            items[game_id] = facts
+    by_id = lambda found: dict(sorted(found.items(), key=lambda kv: int(kv[0])))  # noqa: E731
+    return {"items": by_id(items), "trinkets": by_id(trinkets)}
+
+
+def import_item_facts(items_xml: Path) -> None:
+    """Write the extracted facts into game-facts.json as its `itemFacts`, leaving the other parts alone."""
+    path = SOURCES / "game-facts.json"
+    facts = read_json(path)
+    facts["itemFacts"] = extract_item_facts(items_xml)
+    write_json(path, facts)
+    print(f"imported: {len(facts['itemFacts']['items'])} items and {len(facts['itemFacts']['trinkets'])} trinkets with facts")
+
+
 # ---------------------------------------------------------------- build
 
 
@@ -236,7 +305,10 @@ def transformation_tags(sets: list[dict]) -> dict[tuple[str, str], dict[int, lis
     return {k: {n: sorted(ids) for n, ids in v.items()} for k, v in tags.items()}
 
 
-def build_record(n: int, raw: dict, facts: dict | None, pools: list[str], kind: str, tags: dict) -> dict:
+def build_record(
+    n: int, raw: dict, facts: dict | None, pools: list[str], kind: str, tags: dict, game: dict | None = None
+) -> dict:
+    """`facts` is the quality part of game-facts.json, `game` the record's own entry in its itemFacts."""
     rec: dict = {"id": n, "slug": "", "name": raw["name"].strip()}
     stats = {ours: number(raw[theirs]) for theirs, ours in STATS.items() if raw.get(theirs) not in (None, "")}
     rec["dlc"] = raw.get("introduced_in") or "Unknown"
@@ -250,6 +322,14 @@ def build_record(n: int, raw: dict, facts: dict | None, pools: list[str], kind: 
             rec[key] = tags[(kind, key)][n]
     if pools:
         rec["pools"] = pools
+    game = game or {}
+    for field in ("charge", "pickups", "familiar", "unlock"):
+        if field in game:
+            rec[field] = game[field]
+    if "devil" in pools:
+        # The file writes a price only where it is not the usual 1 heart container (the wiki's Devil Room
+        # (Item Pool), rev 271300, agrees for all 94: 20 cost 2, the rest 1).
+        rec["devilPrice"] = game.get("devilPrice", 1)
     return rec
 
 
@@ -270,6 +350,7 @@ def build() -> None:
     facts = read_json(SOURCES / "game-facts.json")
     quality = facts["quality"]
     pools_by_id = facts["pools"]["pools"]
+    game = facts.get("itemFacts", {"items": {}, "trinkets": {}})
     tags = transformation_tags(read_json(DATA / "transformations.json")["transformations"])
 
     items: list[dict] = []
@@ -281,14 +362,18 @@ def build() -> None:
             if n in ITEM_HIDDEN or not raw.get("shown", True):
                 continue
             pools = [p for p in pools_by_id.get(key, []) if not p.startswith(SKIP_POOL_PREFIX)]
-            rec = build_record(n, raw, quality["items"].get(key), sorted(set(pools)), "item", tags)
+            rec = build_record(
+                n, raw, quality["items"].get(key), sorted(set(pools)), "item", tags, game["items"].get(key)
+            )
             rec["name"] = ITEM_NAME_OVERRIDES.get(n, rec["name"])
             rec["type"] = "active" if raw.get("space") else "passive"
             items.append(rec)
         elif 2000 < n < 3000:
             if not raw.get("shown", True):
                 continue
-            trinkets.append(build_record(n - 2000, raw, None, [], "trinket", tags))
+            trinkets.append(
+                build_record(n - 2000, raw, None, [], "trinket", tags, game["trinkets"].get(str(n - 2000)))
+            )
 
     assign_slugs(items, ITEM_SLUG_OVERRIDES)
     assign_slugs(trinkets, {})
@@ -407,6 +492,9 @@ def validate(data_dir: Path = DATA) -> list[str]:
             problems.append(f"item {r['name']!r}: quality missing or out of range")
         if r.get("type") not in ("active", "passive"):
             problems.append(f"item {r['name']!r}: bad type")
+        problems += validate_game_facts("item", r)
+    for r in trinkets:
+        problems += validate_game_facts("trinket", r)
 
     sprite_dir = data_dir / "sprites"
     for folder, records, stem in (
@@ -455,6 +543,44 @@ def validate(data_dir: Path = DATA) -> list[str]:
         seen_keys[key] = s.get("id", "?")
 
     problems += validate_transformations(read_json(data_dir / "transformations.json"), items, trinkets)
+    return problems
+
+
+def validate_game_facts(kind: str, r: dict) -> list[str]:
+    """The fields import-item-facts and build add (dev plans/contracts/item-facts.md) have the right shape."""
+    problems: list[str] = []
+    where = f"{kind} {r.get('name')!r}"
+    if re.search(r"\b[Dd]mg\b", r.get("effect", "")):
+        problems.append(f"{where}: effect still says 'dmg'")
+    if r.get("unlock", True) is not True:
+        problems.append(f"{where}: unlock must be true or left out")
+    if kind == "trinket":
+        extra = sorted(f for f in ("charge", "devilPrice", "pickups", "familiar") if f in r)
+        if extra:
+            problems.append(f"{where}: {', '.join(extra)} only apply to items")
+        return problems
+
+    charge = r.get("charge")
+    if charge is not None:
+        if not (charge in ("timed", "special") or (type(charge) is int and charge >= 1)):
+            problems.append(f"{where}: charge {charge!r} is not a count of 1 or more, 'timed' or 'special'")
+        if r.get("type") != "active":
+            problems.append(f"{where}: a charge on an item that is not active")
+    in_devil_pool = "devil" in r.get("pools", [])
+    price = r.get("devilPrice")
+    if in_devil_pool and price not in (1, 2):
+        problems.append(f"{where}: in the Devil Room pool, so its devil price must be 1 or 2, not {price!r}")
+    if not in_devil_pool and price is not None:
+        problems.append(f"{where}: a devil price outside the Devil Room pool")
+    pickups = r.get("pickups")
+    if pickups is not None and (
+        not isinstance(pickups, dict)
+        or not pickups
+        or any(k not in PICKUP_KINDS or type(v) is not int or v < 1 for k, v in pickups.items())
+    ):
+        problems.append(f"{where}: pickups must name bombs, keys or coins, each 1 or more")
+    if r.get("familiar", True) is not True:
+        problems.append(f"{where}: familiar must be true or left out")
     return problems
 
 
@@ -631,6 +757,8 @@ def main(argv: list[str] | None = None) -> int:
     imp = sub.add_parser("import-sources")
     imp.add_argument("--tracker", type=Path, required=True)
     imp.add_argument("--facts", type=Path, required=True)
+    facts = sub.add_parser("import-item-facts", help="read charges, devil prices, pickups and unlocks from items.xml")
+    facts.add_argument("items_xml", type=Path)
     sub.add_parser("build")
     sub.add_parser("migrate-synergies")
     sub.add_parser("validate")
@@ -645,6 +773,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "import-sources":
         import_sources(args.tracker, args.facts)
+    elif args.command == "import-item-facts":
+        import_item_facts(args.items_xml)
     elif args.command == "build":
         build()
     elif args.command == "migrate-synergies":
