@@ -150,6 +150,65 @@ export function transformationNames(
   ].join(", ");
 }
 
+/** The words `factLines` writes with: the `facts` block of data/content/pages.json. */
+export interface FactWords {
+  charge: string;
+  charges: string[];
+  chargeTimed: string;
+  chargeSpecial: string;
+  chargeVaries: string;
+  devilPrice: string;
+  hearts: string[];
+  gives: string;
+  bombs: string[];
+  keys: string[];
+  coins: string[];
+  unlock: string;
+  unlockNeeded: string;
+}
+
+export interface FactLine {
+  label: string;
+  value: string;
+}
+
+/** "{n} charge" or "{n} charges", from a [one, many] pair. */
+function counted([one, many]: string[], n: number): string {
+  return ((n === 1 ? one : many) ?? "").replace("{n}", String(n));
+}
+
+/**
+ * What the game's files say about a pickup beyond its effect (dev plans/contracts/item-facts.md), in order:
+ * Charge, Devil deal price, Gives, Unlock; each only when it applies. Mirrors `GameData.fact_lines` in
+ * api/app/gamedata.py; checked through data/tests/parity.json.
+ */
+export function factLines(record: Item | Trinket, words: FactWords): FactLine[] {
+  const lines: FactLine[] = [];
+  // A trinket has none of the item-only fields, so reading it as a partial item finds nothing there.
+  const item: Partial<Item> = record;
+  if (item.charge !== undefined) {
+    const value =
+      item.charge === "timed"
+        ? words.chargeTimed
+        : item.charge === "special"
+          ? words.chargeSpecial
+          : item.charge === "varies"
+            ? words.chargeVaries
+            : counted(words.charges, item.charge);
+    lines.push({ label: words.charge, value });
+  }
+  if (item.devilPrice !== undefined) {
+    lines.push({ label: words.devilPrice, value: counted(words.hearts, item.devilPrice) });
+  }
+  const pickups = (["bombs", "keys", "coins"] as const).flatMap((kind) => {
+    const n = item.pickups?.[kind];
+    return n ? [counted(words[kind], n)] : [];
+  });
+  if (pickups.length > 0) lines.push({ label: words.gives, value: pickups.join(", ") });
+  if (record.unlock) lines.push({ label: words.unlock, value: words.unlockNeeded });
+  return lines;
+}
+
 export const POOL_NAMES: Record<string, string> = {
   treasure: "Treasure Room",
   shop: "Shop",

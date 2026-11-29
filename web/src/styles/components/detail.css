@@ -123,6 +123,9 @@
 
   .facts:empty { display: none; }
 
+  /* A value that can run long (the pools an item is found in) takes the whole row. */
+  .facts__row--wide { grid-column: 1 / -1; }
+
   .facts__row {
     display: flex;
     flex-direction: column;

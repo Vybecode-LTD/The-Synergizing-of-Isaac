@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { ITEMS, TRINKETS } from "../test/fixtures";
 import { gameData } from "./data";
+import { pageContent } from "../seo";
 import {
   type TransformationProgress,
+  factLines,
   formatStat,
   progressText,
   statLines,
@@ -125,6 +127,39 @@ describe("transformationProgress", () => {
 
   it("counts nothing for pickups that count toward nothing", () => {
     expect(progress(item("The Sad Onion"))).toEqual([]);
+  });
+});
+
+describe("factLines", () => {
+  const base = ITEMS[0]!;
+  const lines = (fields: Partial<Item>) =>
+    factLines({ ...base, ...fields }, pageContent.facts).map(({ label, value }) => `${label}: ${value}`);
+
+  it("writes one charge and one heart in the singular", () => {
+    expect(lines({ charge: 1, devilPrice: 1 })).toEqual(["Charge: 1 charge", "Devil deal price: 1 heart container"]);
+  });
+
+  it("says a varying charge changes, rather than giving one count", () => {
+    expect(lines({ charge: "varies" })).toEqual(["Charge: Changes with each use"]);
+  });
+
+  it("lists pickups as bombs, keys, coins, whatever order they come in", () => {
+    expect(lines({ pickups: { coins: 3, keys: 1, bombs: 5 } })).toEqual(["Gives: 5 bombs, 1 key, 3 coins"]);
+  });
+
+  it("keeps Charge, Devil deal price, Gives, Unlock in that order", () => {
+    expect(lines({ unlock: true, pickups: { keys: 2 }, devilPrice: 2, charge: "timed" })).toEqual([
+      "Charge: Recharges over time",
+      "Devil deal price: 2 heart containers",
+      "Gives: 2 keys",
+      "Unlock: Locked until you earn its achievement",
+    ]);
+  });
+
+  it("says nothing for a pickup the files say nothing about, and reads a trinket's unlock", () => {
+    expect(lines({})).toEqual([]);
+    const trinket: Trinket = { ...TRINKETS[0]!, unlock: true };
+    expect(factLines(trinket, pageContent.facts).map((l) => l.label)).toEqual(["Unlock"]);
   });
 });
 

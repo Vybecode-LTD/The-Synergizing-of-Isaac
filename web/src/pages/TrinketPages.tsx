@@ -1,14 +1,14 @@
 import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { StatChips, Tag } from "../components/Badges";
-import { Breadcrumb, PageHead, SearchField, useUrlSearch } from "../components/Browse";
+import { Breadcrumb, FactRow, PageHead, SearchField, useUrlSearch } from "../components/Browse";
 import { Icon } from "../components/Icon";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_TRINKETS, addTrinket } from "../engine/buildCodec";
 import { gameData } from "../engine/data";
 import { filterSummary, matchesQuery, parseQuery } from "../engine/search";
-import { statLines, transformationNames } from "../engine/summary";
+import { factLines, statLines, transformationNames } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
 import { usePage } from "../hooks/usePage";
@@ -92,14 +92,14 @@ export function TrinketPage() {
             {trinket.effect || `${pageContent.fallbacks.trinketEffect}.`}
           </p>
           <StatChips lines={statLines(trinket.stats)} />
-          {transformations && (
-            <dl className="facts">
-              <div className="facts__row">
-                <dt className="facts__label">{pageContent.copy.countsToward}</dt>
-                <dd className="facts__value">{transformations}</dd>
-              </div>
-            </dl>
-          )}
+          <dl className="facts">
+            {factLines(trinket, pageContent.facts).map(({ label, value }) => (
+              <FactRow key={label} label={label}>
+                {value}
+              </FactRow>
+            ))}
+            {transformations && <FactRow label={pageContent.copy.countsToward}>{transformations}</FactRow>}
+          </dl>
           <div className="entity__actions">
             {inBuild ? (
               <Link className="button" data-variant="primary" to="/">

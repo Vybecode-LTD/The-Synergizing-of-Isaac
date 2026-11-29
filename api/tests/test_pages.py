@@ -210,6 +210,19 @@ def test_stats_are_written_the_way_the_app_writes_them(client: TestClient) -> No
     assert "<li>Tears +1</li>" in client.get("/trinkets/cancer").text
 
 
+def test_the_game_files_facts_are_in_the_copy_crawlers_read(client: TestClient) -> None:
+    """contracts/item-facts.md: the same lines the app shows, as sentences."""
+    assert "<p>Devil deal price: 2 heart containers.</p>" in client.get("/items/brimstone").text
+    d6 = client.get("/items/the-d6").text
+    assert "<p>Charge: 6 charges.</p>" in d6
+    assert "<p>Unlock: Locked until you earn its achievement.</p>" in d6
+    assert "Passive item. Familiar. " in client.get("/items/brother-bobby").text
+    assert "<p>Unlock: Locked until you earn its achievement.</p>" in client.get("/trinkets/swallowed-penny").text
+    # Control: an item with nothing in the files says nothing.
+    onion = client.get("/items/the-sad-onion").text
+    assert "Charge:" not in onion and "Unlock:" not in onion and "Familiar" not in onion
+
+
 # ---------------------------------------------------------------- transformations as Repentance counts them
 
 

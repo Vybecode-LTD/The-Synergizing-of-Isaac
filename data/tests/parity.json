@@ -2536,5 +2536,127 @@
    "id": 71,
    "names": "Bob (Repentance+ only)"
   }
+ ],
+ "facts": [
+  {
+   "kind": "item",
+   "id": 105,
+   "lines": [
+    [
+     "Charge",
+     "6 charges"
+    ],
+    [
+     "Unlock",
+     "Locked until you earn its achievement"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 164,
+   "lines": [
+    [
+     "Charge",
+     "Recharges over time"
+    ],
+    [
+     "Unlock",
+     "Locked until you earn its achievement"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 323,
+   "lines": [
+    [
+     "Charge",
+     "Charges its own way"
+    ],
+    [
+     "Unlock",
+     "Locked until you earn its achievement"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 489,
+   "lines": [
+    [
+     "Charge",
+     "Changes with each use"
+    ],
+    [
+     "Unlock",
+     "Locked until you earn its achievement"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 118,
+   "lines": [
+    [
+     "Devil deal price",
+     "2 heart containers"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 8,
+   "lines": [
+    [
+     "Devil deal price",
+     "1 heart container"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 106,
+   "lines": [
+    [
+     "Gives",
+     "5 bombs"
+    ],
+    [
+     "Unlock",
+     "Locked until you earn its achievement"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 17,
+   "lines": [
+    [
+     "Gives",
+     "99 keys"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 1,
+   "lines": []
+  },
+  {
+   "kind": "trinket",
+   "id": 1,
+   "lines": [
+    [
+     "Unlock",
+     "Locked until you earn its achievement"
+    ]
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 106,
+   "lines": []
+  }
  ]
 }

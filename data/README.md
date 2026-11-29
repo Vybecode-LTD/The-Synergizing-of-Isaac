@@ -19,7 +19,8 @@ The one copy of the data the site runs on. The web app bundles it, the API reads
 | Fact | Source | Licence / status |
 |---|---|---|
 | Transformation sets | `transformations.json`, from each transformation's Requirements section on the [wiki](https://bindingofisaacrebirth.wiki.gg/), read for Repentance on 2026-11-25; version marks read as in `synergy-checks.md` | Facts only; no wiki text copied |
-| Item and trinket IDs, names, effect line, stat changes, DLC | `sources/tracker-items.json`, copied unchanged from [Rebirth Item Tracker](https://github.com/Rchardon/RebirthItemTracker) at commit `7ef885a` | BSD-2-Clause; notice kept in `sources/TRACKER-LICENSE.txt` |
+| Item and trinket IDs, names, effect line, stat changes, DLC | `sources/tracker-items.json`, copied unchanged from [Rebirth Item Tracker](https://github.com/Rchardon/RebirthItemTracker) at commit `7ef885a`. `build` writes its "dmg" out as "damage" | BSD-2-Clause; notice kept in `sources/TRACKER-LICENSE.txt` |
+| An active's charge, devil deal price, pickups given, familiar, unlock (items and trinkets) | `sources/game-facts.json` `itemFacts`, read out of the game's `items.xml` (same mirror as below) by `import-item-facts` ([contract](../dev%20plans/contracts/item-facts.md)). A Devil Room item the file gives no price costs 1 heart container: checked against the wiki's [Devil Room (Item Pool)](https://bindingofisaacrebirth.wiki.gg/wiki/Devil_Room_(Item_Pool)), rev 271300, on 2026-11-29 (the same 20 items cost 2, the other 74 cost 1). Timed charges are frames, so they are shown as "recharges over time"; charge 0 is left out. D infinity, Blank Card, Placebo and Clear Rune show "Changes with each use", not the file's count: the wiki's infobox marks their recharge variable in Repentance (revisions in `scripts/gamedata.py`, `VARIABLE_CHARGE`) | Facts |
 | Item and trinket sprites | Same repository, `collectibles/` | The artwork is the game's (Nicalis / Edmund McMillen); used as an unofficial fan reference |
 | Quality (0-4), item pools, starting items | `sources/game-facts.json`: numbers read out of the game's `items_metadata.xml`, `itempools.xml` and `players.xml` for Repentance 1.7.9b (mirror: `Derugon/TBoIR-resources`, folder `1.7.9b.J835/resources-dlc3`). Only the extracted facts are stored, not the files | Facts |
 | Synergy descriptions and ratings | Carried over from the desktop app's hand-curated list | **S and D entries checked** against the [wiki](https://bindingofisaacrebirth.wiki.gg/) for Repentance on 2026-11-24 ([`synergy-checks.md`](synergy-checks.md)): 27 confirmed, 28 corrected, 17 re-rated, 5 removed. **A, B and C entries checked** on 2026-11-25: 148 confirmed, 194 corrected, 28 re-rated, 11 removed. Every entry has been checked once. The first three Community synergies, checked on 2026-11-28 as they were added: 2 corrected, 1 re-rated |
@@ -48,6 +49,7 @@ list lacked; they resolve now.
 ```
 git clone --depth 1 https://github.com/Rchardon/RebirthItemTracker <tmp>/tracker
 python scripts/gamedata.py import-sources --tracker <tmp>/tracker --facts <dir with quality.json, players.json, pools.json>
+python scripts/gamedata.py import-item-facts <the mirror's 1.7.9b.J835/resources-dlc3/items.xml>
 python scripts/gamedata.py build
 python scripts/gamedata.py validate
 ```

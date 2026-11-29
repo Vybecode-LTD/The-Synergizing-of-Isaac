@@ -15,8 +15,10 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-11-29)
 
-- PR #18 (open, awaiting the owner's OK): search by room, quality, type and effect ("angel room", "devil
-  deal", "q4", "homing"), pool links on item pages (`dev plans/contracts/search-keywords.md`). Browser only.
+- PR #19 (open): the game's own facts on item and trinket pages (charge, devil deal price, pickups, familiar,
+  unlock) from `items.xml`, and "dmg" written out (`dev plans/contracts/item-facts.md`).
+- PR #18 (merged and live 2026-11-29): search by room, quality, type and effect ("angel room", "devil deal",
+  "q4", "homing"), pool links on item pages (`dev plans/contracts/search-keywords.md`). Browser only.
 - PR #15 (merged and live 2026-11-28): Google Analytics through Tag Manager on production pages, never
   `/admin`; EU/UK/CH consent off by default, ads off everywhere (decision 0009). Verified in Chrome on live.
 - PR #14 (merged and live 2026-11-28): the wiki check in `/admin`, the weekly fold, a "New synergy found"
@@ -93,7 +95,7 @@ the machine's global Python 3.14 lacks wheels for some packages).
 | Web production build | `npm run build` |
 | API tests, lint, types | `.venv\Scripts\python -m pytest --cov`, `-m ruff check .`, `-m mypy` |
 | Run the built site locally | `.venv\Scripts\python -m uvicorn app.server:app --port 8001` (after `npm run build`) |
-| Rebuild data from sources | `python scripts/gamedata.py build` then `validate` (repo root) |
+| Rebuild data from sources | `python scripts/gamedata.py build` then `validate` (repo root); `import-item-facts <items.xml>` refreshes charges, devil prices and unlocks |
 | Refresh the browser/server snapshot | `.venv\Scripts\python -m app.parity` (in `api/`) |
 | Bundle layout (data in its own chunk, nothing over 500 kB) | `npm run bundle:check` (after `npm run build`) |
 | Browser end-to-end test (installed Chrome here; site running) | `npm run e2e` (in `web/`; `SITE=<url>` for another site, e.g. live, at no cost) |

@@ -149,6 +149,8 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         record = page.subject
         if page.kind == "item":
             kind = "Active item" if record["type"] == "active" else "Passive item"
+            if record.get("familiar"):
+                kind += f". {pages['facts']['familiar']}"
             out.append(f"<p>Quality {record['quality']} of 4. {kind}. {escape(record['dlc'])}.</p>")
         else:
             out.append(f"<p>Trinket. {escape(record['dlc'])}.</p>")
@@ -158,6 +160,8 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             out.append(
                 "<ul>" + "".join(f"<li>{escape(_stat(k, v))}</li>" for k, v in record["stats"].items()) + "</ul>"
             )
+        for label, value in data.fact_lines(record):
+            out.append(f"<p>{escape(label)}: {escape(value)}.</p>")
         names = data.transformation_names(record)
         if names:
             out.append(f"<p>{escape(pages['copy']['countsToward'])}: {escape(names)}.</p>")

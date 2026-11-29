@@ -32,7 +32,20 @@ export interface Item {
   /** Transformations it counts toward only in Repentance+. */
   transformationsPlus?: string[];
   pools?: string[];
+  /**
+   * From the game's items.xml (dev plans/contracts/item-facts.md): an active's charges, or how it charges.
+   * "varies": D infinity, Blank Card, Placebo and Clear Rune, whose recharge changes with what they last used.
+   */
+  charge?: number | "timed" | "special" | "varies";
+  /** Heart containers it costs as a devil deal; set for every item in the Devil Room pool, and only those. */
+  devilPrice?: 1 | 2;
+  pickups?: Partial<Record<PickupKindName, number>>;
+  familiar?: true;
+  /** An achievement unlocks it. */
+  unlock?: true;
 }
+
+export type PickupKindName = "bombs" | "keys" | "coins";
 
 export interface Trinket {
   id: number;
@@ -43,6 +56,7 @@ export interface Trinket {
   stats?: Stats;
   transformations?: string[];
   transformationsPlus?: string[];
+  unlock?: true;
 }
 
 /** One entry of data/transformations.json: the wiki's Repentance list, with what counts only in Repentance+. */

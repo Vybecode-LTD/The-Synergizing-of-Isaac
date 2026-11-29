@@ -136,6 +136,38 @@ class GameData:
         parts += [plus_only.replace("{name}", names.get(t, t)) for t in record.get("transformationsPlus", [])]
         return ", ".join(parts)
 
+    def fact_lines(self, record: dict[str, Any]) -> list[tuple[str, str]]:
+        """What the game's files say about a pickup beyond its effect (dev plans/contracts/item-facts.md):
+        Charge, Devil deal price, Gives, Unlock, each only when it applies.
+
+        Mirrors `factLines` in web/src/engine/summary.ts."""
+        words = self.content["pages"]["facts"]
+
+        def counted(pair: list[str], n: int) -> str:
+            return (pair[0] if n == 1 else pair[1]).replace("{n}", str(n))
+
+        lines: list[tuple[str, str]] = []
+        charge = record.get("charge")
+        if charge is not None:
+            if charge == "timed":
+                value = words["chargeTimed"]
+            elif charge == "special":
+                value = words["chargeSpecial"]
+            elif charge == "varies":
+                value = words["chargeVaries"]
+            else:
+                value = counted(words["charges"], charge)
+            lines.append((words["charge"], value))
+        if record.get("devilPrice") is not None:
+            lines.append((words["devilPrice"], counted(words["hearts"], record["devilPrice"])))
+        pickups = record.get("pickups", {})
+        given = [counted(words[kind], pickups[kind]) for kind in ("bombs", "keys", "coins") if pickups.get(kind)]
+        if given:
+            lines.append((words["gives"], ", ".join(given)))
+        if record.get("unlock"):
+            lines.append((words["unlock"], words["unlockNeeded"]))
+        return lines
+
     def effective_items(self, build: Build) -> set[int]:
         """What the build really has: the picks plus what the character starts with."""
         owned = set(build.items)
