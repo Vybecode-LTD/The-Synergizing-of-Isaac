@@ -2582,6 +2582,20 @@
   },
   {
    "kind": "item",
+   "id": 489,
+   "lines": [
+    [
+     "Charge",
+     "Changes with each use"
+    ],
+    [
+     "Unlock",
+     "Locked until you earn its achievement"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
    "id": 118,
    "lines": [
     [

@@ -139,6 +139,10 @@ describe("factLines", () => {
     expect(lines({ charge: 1, devilPrice: 1 })).toEqual(["Charge: 1 charge", "Devil deal price: 1 heart container"]);
   });
 
+  it("says a varying charge changes, rather than giving one count", () => {
+    expect(lines({ charge: "varies" })).toEqual(["Charge: Changes with each use"]);
+  });
+
   it("lists pickups as bombs, keys, coins, whatever order they come in", () => {
     expect(lines({ pickups: { coins: 3, keys: 1, bombs: 5 } })).toEqual(["Gives: 5 bombs, 1 key, 3 coins"]);
   });

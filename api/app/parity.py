@@ -70,6 +70,7 @@ FACTS: list[tuple[str, int]] = [
     ("item", 105),  # The D6: 6 charges, unlock
     ("item", 164),  # The Candle: recharges over time
     ("item", 323),  # Isaac's Tears: charges its own way
+    ("item", 489),  # D infinity: changes with each use (the file says 2; the wiki says variable)
     ("item", 118),  # Brimstone: 2 heart containers
     ("item", 8),  # Brother Bobby: a familiar, 1 heart container
     ("item", 106),  # Mr. Mega: 5 bombs, unlock

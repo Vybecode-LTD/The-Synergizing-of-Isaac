@@ -232,6 +232,13 @@ def import_sources(tracker: Path, facts: Path) -> None:
 # ---------------------------------------------------------------- import-item-facts
 
 PICKUP_KINDS = ("bombs", "keys", "coins")
+CHARGE_WORDS = ("timed", "special", "varies")
+
+# Actives whose recharge changes in Repentance with what they last used, so the file's count is wrong half the
+# time: the wiki's infobox says `recharge = … variable` for exactly these four (a search of item infoboxes,
+# 2026-11-29). D infinity rev 269957 (the last die used), Blank Card rev 268387 (the card), Placebo rev 267064
+# (the pill), Clear Rune rev 266966 (the rune). PR #19 review.
+VARIABLE_CHARGE = {489: "D infinity", 286: "Blank Card", 348: "Placebo", 263: "Clear Rune"}
 
 
 def extract_item_facts(items_xml: Path) -> dict:
@@ -326,6 +333,8 @@ def build_record(
     for field in ("charge", "pickups", "familiar", "unlock"):
         if field in game:
             rec[field] = game[field]
+    if kind == "item" and n in VARIABLE_CHARGE and "charge" in rec:
+        rec["charge"] = "varies"
     if "devil" in pools:
         # The file writes a price only where it is not the usual 1 heart container (the wiki's Devil Room
         # (Item Pool), rev 271300, agrees for all 94: 20 cost 2, the rest 1).
@@ -560,20 +569,25 @@ def validate_game_facts(kind: str, r: dict) -> list[str]:
             problems.append(f"{where}: {', '.join(extra)} only apply to items")
         return problems
 
-    charge = r.get("charge")
-    if charge is not None:
-        if not (charge in ("timed", "special") or (type(charge) is int and charge >= 1)):
-            problems.append(f"{where}: charge {charge!r} is not a count of 1 or more, 'timed' or 'special'")
+    # Present-but-null is a wrong shape, not a missing fact: test with `in`, never `is not None`.
+    if "charge" in r:
+        charge = r["charge"]
+        if not (charge in CHARGE_WORDS or (type(charge) is int and charge >= 1)):
+            problems.append(f"{where}: charge {charge!r} is not a count of 1 or more, 'timed', 'special' or 'varies'")
         if r.get("type") != "active":
             problems.append(f"{where}: a charge on an item that is not active")
+        if charge == "varies" and r.get("id") not in VARIABLE_CHARGE:
+            problems.append(f"{where}: a varying charge, which only D infinity, Blank Card, Placebo and Clear Rune have")
+    if r.get("id") in VARIABLE_CHARGE and r.get("charge") != "varies":
+        problems.append(f"{where}: its charge varies in Repentance, so it must say 'varies', not {r.get('charge')!r}")
     in_devil_pool = "devil" in r.get("pools", [])
     price = r.get("devilPrice")
-    if in_devil_pool and price not in (1, 2):
+    if in_devil_pool and (type(price) is not int or price not in (1, 2)):
         problems.append(f"{where}: in the Devil Room pool, so its devil price must be 1 or 2, not {price!r}")
-    if not in_devil_pool and price is not None:
+    if not in_devil_pool and "devilPrice" in r:
         problems.append(f"{where}: a devil price outside the Devil Room pool")
     pickups = r.get("pickups")
-    if pickups is not None and (
+    if "pickups" in r and (
         not isinstance(pickups, dict)
         or not pickups
         or any(k not in PICKUP_KINDS or type(v) is not int or v < 1 for k, v in pickups.items())

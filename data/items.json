@@ -4169,7 +4169,7 @@
    "craneGame",
    "secret"
   ],
-  "charge": 4,
+  "charge": "varies",
   "unlock": true,
   "type": "active"
  },
@@ -4554,7 +4554,7 @@
    "secret",
    "shop"
   ],
-  "charge": 4,
+  "charge": "varies",
   "unlock": true,
   "type": "active"
  },
@@ -5499,7 +5499,7 @@
    "secret",
    "shop"
   ],
-  "charge": 4,
+  "charge": "varies",
   "type": "active"
  },
  {
@@ -7595,7 +7595,7 @@
   "pools": [
    "secret"
   ],
-  "charge": 2,
+  "charge": "varies",
   "unlock": true,
   "type": "active"
  },

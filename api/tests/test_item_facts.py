@@ -111,6 +111,17 @@ def test_build_gives_a_devil_price_to_devil_room_items_only(script: Any) -> None
     assert "devilPrice" not in elsewhere
 
 
+def test_build_says_the_charge_varies_where_the_wiki_does(script: Any) -> None:
+    """PR #19 review: D infinity's file says 2, Blank Card, Placebo and Clear Rune 4, but in Repentance each
+    one's recharge changes with what it last used (the wiki's infoboxes: `recharge = … variable`)."""
+    tags = {("item", "transformations"): {}, ("item", "transformationsPlus"): {}}
+    raw = {"name": "Thing", "text": "does a thing"}
+    for game_id in (489, 286, 348, 263):
+        assert script.build_record(game_id, raw, None, [], "item", tags, {"charge": 4})["charge"] == "varies"
+    # Control: any other active keeps the file's count.
+    assert script.build_record(105, raw, None, [], "item", tags, {"charge": 6})["charge"] == 6
+
+
 def test_effects_write_dmg_out_and_nothing_else(script: Any) -> None:
     assert script.sentence("+1 dmg, Dmg up") == "+1 damage, Damage up"
     assert script.sentence("dmg") == "Damage"
@@ -136,6 +147,16 @@ def item(**fields: Any) -> dict[str, Any]:
         (item(pickups={"bombs": 0}), "pickups must"),
         (item(familiar=False), "familiar must"),
         (item(unlock="yes"), "unlock must"),
+        # PR #19 review: an explicit null slipped past, and True or 1.0 passed for a price of 1.
+        (item(charge=None), "charge None"),
+        (item(pickups=None), "pickups must"),
+        (item(devilPrice=None), "outside the Devil Room pool"),
+        (item(pools=["devil"], devilPrice=True), "not True"),
+        (item(pools=["devil"], devilPrice=1.0), "not 1.0"),
+        (item(charge=True), "charge True"),
+        # A varying charge belongs to the four items the wiki marks variable, and they must say so.
+        (item(charge="varies"), "only D infinity, Blank Card, Placebo and Clear Rune"),
+        ({**item(charge=2), "id": 489}, "its charge varies"),
     ],
 )
 def test_validate_names_each_bad_shape(script: Any, record: dict[str, Any], problem: str) -> None:
@@ -146,5 +167,6 @@ def test_validate_names_each_bad_shape(script: Any, record: dict[str, Any], prob
 def test_validate_passes_good_facts_and_keeps_trinkets_to_their_own(script: Any) -> None:
     good = item(charge="timed", pools=["devil"], devilPrice=2, pickups={"keys": 99}, familiar=True, unlock=True)
     assert script.validate_game_facts("item", good) == []
+    assert script.validate_game_facts("item", {**item(charge="varies"), "id": 489}) == []
     assert script.validate_game_facts("trinket", {"name": "Penny", "effect": "x", "unlock": True}) == []
     assert "only apply to items" in script.validate_game_facts("trinket", {"name": "P", "effect": "x", "charge": 2})[0]

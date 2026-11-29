@@ -102,6 +102,7 @@
     "charges": ["{n} charge", "{n} charges"],
     "chargeTimed": "Recharges over time",
     "chargeSpecial": "Charges its own way",
+    "chargeVaries": "Changes with each use",
     "devilPrice": "Devil deal price",
     "hearts": ["{n} heart container", "{n} heart containers"],
     "gives": "Gives",

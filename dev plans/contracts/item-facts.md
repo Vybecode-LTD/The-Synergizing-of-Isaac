@@ -33,7 +33,7 @@ line reads "damage", not the tracker's "dmg".
 ## 3. Data
 | File | Field | Type | Present when | From |
 |---|---|---|---|---|
-| `items.json` | `charge` | integer ≥ 1, `"timed"` or `"special"` | an active with `maxcharges` ≥ 1, or `chargetype` timed or special. Charge 0 is left out: the file uses it for single-use items and for items usable at will alike | `items.xml` |
+| `items.json` | `charge` | integer ≥ 1, `"timed"`, `"special"` or `"varies"` | an active with `maxcharges` ≥ 1, or `chargetype` timed or special. Charge 0 is left out: the file uses it for single-use items and for items usable at will alike. `"varies"` ("Changes with each use") for the four actives whose wiki infobox says `recharge = … variable`: D infinity, Blank Card, Placebo, Clear Rune (revisions in `scripts/gamedata.py`) | `items.xml`; the wiki for the four |
 | `items.json` | `devilPrice` | 1 or 2 | the item is in the Devil Room pool: `devilprice`, else 1 | `items.xml`; the default checked against the wiki's Devil Room (Item Pool), rev 271300: the same 20 items cost 2, the other 74 cost 1 |
 | `items.json` | `pickups` | `{bombs?, keys?, coins?}`, integers ≥ 1 | `items.xml` has them | `items.xml` |
 | `items.json` | `familiar` | `true` | the entry is a `<familiar>` | `items.xml` |
@@ -74,3 +74,9 @@ the counts change (they don't).
 
 ## 8. Open questions
 None.
+
+## Changes after approval
+- 2026-11-29 (CodeRabbit on PR #19): D infinity, Blank Card, Placebo and Clear Rune say "Changes with each
+  use" instead of the file's 2 or 4, since their recharge changes with what they last used (the wiki's
+  infoboxes; a search of all item infoboxes found exactly these four). `validate` also rejects an explicit
+  null and a devil price of `true` or `1.0`.

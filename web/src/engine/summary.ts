@@ -156,6 +156,7 @@ export interface FactWords {
   charges: string[];
   chargeTimed: string;
   chargeSpecial: string;
+  chargeVaries: string;
   devilPrice: string;
   hearts: string[];
   gives: string;
@@ -191,7 +192,9 @@ export function factLines(record: Item | Trinket, words: FactWords): FactLine[] 
         ? words.chargeTimed
         : item.charge === "special"
           ? words.chargeSpecial
-          : counted(words.charges, item.charge);
+          : item.charge === "varies"
+            ? words.chargeVaries
+            : counted(words.charges, item.charge);
     lines.push({ label: words.charge, value });
   }
   if (item.devilPrice !== undefined) {

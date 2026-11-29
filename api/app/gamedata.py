@@ -153,6 +153,8 @@ class GameData:
                 value = words["chargeTimed"]
             elif charge == "special":
                 value = words["chargeSpecial"]
+            elif charge == "varies":
+                value = words["chargeVaries"]
             else:
                 value = counted(words["charges"], charge)
             lines.append((words["charge"], value))
