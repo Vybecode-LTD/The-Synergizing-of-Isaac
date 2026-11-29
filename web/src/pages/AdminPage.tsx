@@ -391,6 +391,7 @@ function FoldPanel({ onSignedOut, changes }: { onSignedOut: () => void; changes:
       );
     } catch (cause) {
       if (look < applied.current) return;
+      applied.current = look; // a newer failure outranks an older answer still on its way (CodeRabbit, PR #21)
       if (signedOut(cause)) onSignedOut();
       else setLoadError(errorMessage(cause));
     }

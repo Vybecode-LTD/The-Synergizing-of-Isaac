@@ -718,6 +718,39 @@ describe("weekly fold", () => {
     expect(within(card()).getByRole("button", { name: "Running…" })).toHaveAttribute("aria-disabled", "true");
   });
 
+  it("keeps a newer look's failure when an older look answers after it (CodeRabbit, PR #21)", async () => {
+    const first = { configured: true, checked: 0, run: run("passed"), problem: null };
+    const older = { configured: true, checked: 5, run: run("passed"), problem: null };
+    signedIn({ "PATCH /api/admin/submissions/4": [200, SUB] });
+    const base = vi.mocked(fetch);
+    let looks = 0;
+    let release: (() => void) | undefined;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url !== "/api/admin/fold" || init?.method !== "GET") return base(url, init);
+        const look = ++looks;
+        if (look === 2) {
+          await new Promise<void>((resolve) => (release = resolve)); // slow: answers after look 3
+          return new Response(JSON.stringify(older));
+        }
+        if (look === 3) return new Response(JSON.stringify(null), { status: 500 }); // newer, and fails first
+        return new Response(JSON.stringify(first));
+      }),
+    );
+    const user = await openAdmin();
+    await within(await findCard()).findByText(/only saves the backup/);
+    await screen.findByText("Ten lasers in a ring.");
+    await user.click(screen.getByRole("button", { name: "Publish" })); // look 2 waits
+    await vi.waitFor(() => expect(looks).toBe(2));
+    await user.click(screen.getByRole("button", { name: "Reject" })); // look 3 fails
+    expect(await within(card()).findByRole("alert")).toHaveTextContent("That didn't work. Try again in a moment.");
+    release?.();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(within(card()).getByRole("alert")).toHaveTextContent("That didn't work. Try again in a moment.");
+    expect(within(card()).queryByText(/^5 checked synergies/)).not.toBeInTheDocument();
+  });
+
   it("updates what's waiting after a change in the inbox (Codex, PR #21)", async () => {
     let asked = 0;
     signedIn({
