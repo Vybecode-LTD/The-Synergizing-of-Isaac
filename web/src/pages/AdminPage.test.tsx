@@ -688,6 +688,36 @@ describe("weekly fold", () => {
     expect(within(card()).queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("ignores an older look that answers after a newer one (CodeRabbit, PR #21)", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    const before = { configured: true, checked: 0, run: run("passed"), problem: null };
+    const after = { configured: true, checked: 1, run: run("running", "manual"), problem: null };
+    signedIn({ "PATCH /api/admin/submissions/4": [200, SUB] });
+    const base = vi.mocked(fetch);
+    let looks = 0;
+    let release: (() => void) | undefined;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url !== "/api/admin/fold" || init?.method !== "GET") return base(url, init);
+        const look = ++looks;
+        if (look === 2) await new Promise<void>((resolve) => (release = resolve)); // slow, and stale by the end
+        return new Response(JSON.stringify(look >= 3 ? after : before));
+      }),
+    );
+    const user = await openAdmin();
+    await within(await findCard()).findByText(/only saves the backup/);
+    await screen.findByText("Ten lasers in a ring.");
+    await user.click(screen.getByRole("button", { name: "Publish" })); // look 2 waits
+    await vi.waitFor(() => expect(looks).toBe(2));
+    await user.click(screen.getByRole("button", { name: "Reject" })); // look 3 answers first
+    expect(await within(card()).findByText("1 checked synergy is waiting to move into the curated list.")).toBeInTheDocument();
+    release?.();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(within(card()).getByText("1 checked synergy is waiting to move into the curated list.")).toBeInTheDocument();
+    expect(within(card()).getByRole("button", { name: "Running…" })).toHaveAttribute("aria-disabled", "true");
+  });
+
   it("updates what's waiting after a change in the inbox (Codex, PR #21)", async () => {
     let asked = 0;
     signedIn({

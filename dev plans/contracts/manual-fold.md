@@ -72,6 +72,9 @@ None. Approved with the goal and non-goals: the confirm step, the 10-second refr
 nothing checked (a run then only saves the backup), and the name `GITHUB_FOLD_TOKEN`.
 
 ## Changes after approval
+- 2026-11-29, CodeRabbit on PR #21: a start that failed in transit (`github_unreachable`) holds the 60-second
+  guard as if GitHub had taken it; a refused start (`token_refused`) and a failed look before the start don't.
+  The card numbers its looks and applies an answer only when it is newer than the last applied. Tests first.
 - 2026-11-29, Codex on PR #21: when GitHub can't be read for a look (`run: null` with a `problem`), the card
   keeps the run it last saw going and keeps looking, so it still sees the run end; and it looks again after
   every change in the inbox, so the waiting count matches what a run would fold. Tests first.

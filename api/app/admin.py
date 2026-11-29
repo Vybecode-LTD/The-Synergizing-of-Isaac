@@ -275,10 +275,17 @@ def routes(
                 raise problem(409, "just_started")
             try:
                 newest = await runs.latest()
-                if newest is not None and newest.going:
-                    raise problem(409, "running")
+            except fold.FoldError as error:
+                raise problem(502, error.code) from error  # nothing sent: the minute isn't held
+            if newest is not None and newest.going:
+                raise problem(409, "running")
+            try:
                 await runs.start()
             except fold.FoldError as error:
+                # A start lost in transit may still have reached GitHub, which lists it a few seconds later: hold
+                # the minute as if it had (CodeRabbit, PR #21). A refusal is certain, so it doesn't count.
+                if error.code != "token_refused":
+                    last_start[:] = [store.now()]
                 raise problem(502, error.code) from error
             last_start[:] = [store.now()]
         return {"started": True}

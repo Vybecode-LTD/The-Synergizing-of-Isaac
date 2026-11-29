@@ -367,9 +367,16 @@ function FoldPanel({ onSignedOut, changes }: { onSignedOut: () => void; changes:
     asked.current = asking;
   }, [asking]);
 
+  // Each look takes a number, and an answer applies only when it is newer than the last one applied: a slow
+  // look that answers after a newer one would put back what is no longer true (CodeRabbit, PR #21).
+  const looks = useRef(0);
+  const applied = useRef(0);
   const refresh = useCallback(async () => {
+    const look = ++looks.current;
     try {
       const fresh = await getFold();
+      if (look < applied.current) return;
+      applied.current = look;
       // GitHub out of reach (or the token refused) for a look: the run it last showed going is still the best
       // guess, so the card keeps it and keeps looking until GitHub answers again (Codex, PR #21).
       const last = shown.current?.run;
@@ -383,6 +390,7 @@ function FoldPanel({ onSignedOut, changes }: { onSignedOut: () => void; changes:
           : was,
       );
     } catch (cause) {
+      if (look < applied.current) return;
       if (signedOut(cause)) onSignedOut();
       else setLoadError(errorMessage(cause));
     }

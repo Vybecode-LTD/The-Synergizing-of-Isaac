@@ -41,6 +41,7 @@ class FakeRuns:
         self.run = run
         self.started = 0
         self.fail: str | None = None
+        self.start_fails: str | None = None  # a failure from the start alone, after the newest run was read
 
     async def latest(self) -> Run | None:
         if self.fail:
@@ -48,8 +49,8 @@ class FakeRuns:
         return self.run
 
     async def start(self) -> None:
-        if self.fail:
-            raise FoldError(self.fail)
+        if self.fail or self.start_fails:
+            raise FoldError(self.fail or self.start_fails or "")
         self.started += 1
 
 
@@ -162,6 +163,36 @@ def test_github_refusing_or_unreachable_is_said_plainly(owner: TestClient, runs:
     r = owner.post("/api/admin/fold")
     assert r.status_code == 502 and r.json()["detail"]["code"] == code
     assert runs.started == 0
+
+
+def test_a_start_github_may_have_taken_holds_the_minute(owner: TestClient, runs: FakeRuns, clock: Clock) -> None:
+    """CodeRabbit, PR #21: a start that failed in transit may still have reached GitHub, which can take a few
+    seconds to list it; a second press inside the minute would start another behind it."""
+    runs.start_fails = "github_unreachable"
+    r = owner.post("/api/admin/fold")
+    assert r.status_code == 502 and r.json()["detail"]["code"] == "github_unreachable"
+    runs.start_fails = None
+    again = owner.post("/api/admin/fold")
+    assert again.status_code == 409 and again.json()["detail"]["code"] == "just_started"
+    clock.now += datetime.timedelta(seconds=61)
+    assert owner.post("/api/admin/fold").status_code == 202
+    assert runs.started == 1
+
+
+def test_a_refused_start_does_not_hold_the_minute(owner: TestClient, runs: FakeRuns) -> None:
+    """A refusal is certain: GitHub started nothing, so the owner can try again at once with a new token."""
+    runs.start_fails = "token_refused"
+    assert owner.post("/api/admin/fold").status_code == 502
+    runs.start_fails = None
+    assert owner.post("/api/admin/fold").status_code == 202
+
+
+def test_a_failed_look_before_a_start_does_not_hold_the_minute(owner: TestClient, runs: FakeRuns) -> None:
+    """Nothing was sent to start a run when the newest one couldn't be read first."""
+    runs.fail = "github_unreachable"
+    assert owner.post("/api/admin/fold").status_code == 502
+    runs.fail = None
+    assert owner.post("/api/admin/fold").status_code == 202
 
 
 @pytest.mark.parametrize("headers", [{"origin": "https://evil.example"}, {"sec-fetch-site": "cross-site"}])

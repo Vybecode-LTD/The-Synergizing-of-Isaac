@@ -20,7 +20,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 263 passed, 99.03% of lines (2026-11-29, PR #21). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 264 passed, 99.04% of lines (2026-11-29, PR #21). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
 | `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-11-29, PR #18); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
@@ -29,7 +29,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
 | `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 371 passed, 99.48% of `app/` (2026-11-29, PR #21) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 374 passed, 99.49% of `app/` (2026-11-29, PR #21) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
@@ -160,8 +160,10 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   The card asks once, starts only on Yes, keeps the keyboard's place, waits while a run goes, looks again
   every 10 seconds and stops when it ends, and clears a failed look once the next answers (found in the
   browser). It keeps the run it last saw going when GitHub can't be read for a look, and looks again after
-  every change in the inbox (both Codex, PR #21). 14 of 14 server and 12 of 12 card mutations killed
-  (2026-11-29, PR #21). GitHub is faked in every test: the real API is first called when the owner sets the token.
+  every change in the inbox (both Codex, PR #21); an older look that answers after a newer one is ignored,
+  and a start that may have reached GitHub holds the minute, while a refused one doesn't (both CodeRabbit,
+  PR #21). 16 of 16 server and 13 of 13 card mutations killed (2026-11-29, PR #21). GitHub is faked in every
+  test: the real API is first called when the owner sets the token.
 - **New synergy found** (`app.test.tsx`): one card per find after every section of the read; each card sends
   only its own key; a failure stays on its card.
 - **The AI's answer** (`api/tests/test_reading.py`): the schema closed and complete at every level; stray
