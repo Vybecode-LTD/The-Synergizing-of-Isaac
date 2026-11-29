@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Fragment, useState, type ReactNode } from "react";
+import { Link, useSearchParams } from "react-router";
 import { Icon } from "./Icon";
 
 /** The title block every browse and detail page opens with. */
@@ -48,6 +48,47 @@ export function SearchField({ label, placeholder, value, onChange }: SearchField
         onChange={(event) => onChange(event.target.value)}
       />
     </label>
+  );
+}
+
+/**
+ * A search box's text, filled from `?q=` in the address (an item page's pool links, a shared link). Typing does
+ * not write the address back: Tag Manager counts history changes as page views (decision 0009), so each
+ * letter would be one.
+ */
+export function useUrlSearch(): [string, (value: string) => void] {
+  const [params] = useSearchParams();
+  const fromUrl = params.get("q") ?? "";
+  const [query, setQuery] = useState(fromUrl);
+  const [seen, setSeen] = useState(fromUrl);
+  if (fromUrl !== seen) {
+    setSeen(fromUrl);
+    setQuery(fromUrl);
+  }
+  return [query, setQuery];
+}
+
+interface SearchHintsProps {
+  lead: string;
+  hints: readonly string[];
+  onPick: (hint: string) => void;
+}
+
+/** "Try angel room, devil deal or shop.": each a button that puts that search in the box. */
+export function SearchHints({ lead, hints, onPick }: SearchHintsProps) {
+  return (
+    <p className="search-hints">
+      {lead}{" "}
+      {hints.map((hint, index) => (
+        <Fragment key={hint}>
+          {index > 0 && (index === hints.length - 1 ? " or " : ", ")}
+          <button type="button" className="text-link" onClick={() => onPick(hint)}>
+            {hint}
+          </button>
+        </Fragment>
+      ))}
+      .
+    </p>
   );
 }
 

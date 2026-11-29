@@ -146,6 +146,9 @@
 
   /* ---- Links that sit in running text or lists --------------------------- */
   .text-link {
+    /* A button set as a link (the search hints) keeps the browser's padding otherwise, and the
+       punctuation after it drifts off. */
+    padding: var(--space-0);
     font-weight: var(--weight-extrabold);
     color: var(--fg-link);
     text-decoration: underline;

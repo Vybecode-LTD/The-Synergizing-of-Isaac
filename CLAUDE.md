@@ -13,8 +13,10 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-11-28)
+## Current state (2026-11-29)
 
+- PR #18 (open, awaiting the owner's OK): search by room, quality, type and effect ("angel room", "devil
+  deal", "q4", "homing"), pool links on item pages (`dev plans/contracts/search-keywords.md`). Browser only.
 - PR #15 (merged and live 2026-11-28): Google Analytics through Tag Manager on production pages, never
   `/admin`; EU/UK/CH consent off by default, ads off everywhere (decision 0009). Verified in Chrome on live.
 - PR #14 (merged and live 2026-11-28): the wiki check in `/admin`, the weekly fold, a "New synergy found"

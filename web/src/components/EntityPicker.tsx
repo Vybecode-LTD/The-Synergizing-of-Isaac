@@ -1,6 +1,7 @@
 import { useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
+import { useNavigate } from "react-router";
 import { gameData } from "../engine/data";
-import { search } from "../engine/search";
+import { find } from "../engine/search";
 import type { PickupKind } from "../engine/synergy";
 import { QualityPips, Tag } from "./Badges";
 import { Icon } from "./Icon";
@@ -12,6 +13,8 @@ interface Entry {
   name: string;
   effect: string;
   quality?: number;
+  type?: "active" | "passive";
+  pools?: readonly string[];
   weight: number;
 }
 
@@ -22,6 +25,8 @@ const ENTRIES: Entry[] = [
     name: i.name,
     effect: i.effect,
     quality: i.quality,
+    type: i.type,
+    pools: i.pools,
     weight: i.quality + 1,
   })),
   ...gameData.trinkets.map((t) => ({ kind: "trinket" as const, id: t.id, name: t.name, effect: t.effect, weight: 0 })),
@@ -51,16 +56,27 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const listId = useId();
+  const navigate = useNavigate();
 
   useImperativeHandle(ref, () => ({ focus: () => inputRef.current?.focus() }), []);
 
-  const results = useMemo(() => {
+  const { results, total, filters } = useMemo(() => {
     const free = ENTRIES.filter((e) => !(e.kind === "item" ? taken.items : taken.trinkets).includes(e.id));
-    return search(query, free, 8);
+    return find(query, free, 8);
   }, [query, taken.items, taken.trinkets]);
+  // A room, quality or type in the search means every match is an item. When there are more than fit, the
+  // last row links to the Items page, with its count: everything, what is already in the build included.
+  const allItems = useMemo(
+    () => (filters.length > 0 && total > results.length ? find(query, ENTRIES, 0).total : 0),
+    [filters.length, total, results.length, query],
+  );
+  const rows = results.length + (allItems > 0 ? 1 : 0);
 
   const showList = open && query.trim().length > 0;
-  const current = results[Math.min(active, results.length - 1)];
+  const activeIndex = Math.min(active, rows - 1);
+  const current = results[activeIndex];
+  const onSeeAll = allItems > 0 && activeIndex === results.length;
+  const seeAll = () => navigate(`/items?${new URLSearchParams({ q: query.trim() })}`);
 
   useEffect(() => {
     listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
@@ -76,12 +92,15 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (results.length === 0) return;
+      if (rows === 0) return;
       setOpen(true);
       const step = event.key === "ArrowDown" ? 1 : -1;
-      setActive((n) => (Math.min(n, results.length - 1) + step + results.length) % results.length);
+      setActive((n) => (Math.min(n, rows - 1) + step + rows) % rows);
     } else if (event.key === "Enter") {
-      if (showList && current) {
+      if (showList && onSeeAll) {
+        event.preventDefault();
+        seeAll();
+      } else if (showList && current) {
         event.preventDefault();
         pick(current);
       }
@@ -115,7 +134,9 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
           aria-expanded={showList}
           aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={showList && current ? `${listId}-${current.kind}-${current.id}` : undefined}
+          aria-activedescendant={
+            !showList ? undefined : onSeeAll ? `${listId}-all` : current && `${listId}-${current.kind}-${current.id}`
+          }
           onChange={(event) => {
             setQuery(event.target.value);
             setActive(0);
@@ -136,7 +157,7 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
             id={`${listId}-${entry.kind}-${entry.id}`}
             className="picker__option"
             role="option"
-            aria-selected={entry === current}
+            aria-selected={!onSeeAll && entry === current}
             // Keep focus in the input: mousedown would blur it and close the list before the click lands.
             onMouseDown={(event) => event.preventDefault()}
             onMouseEnter={() => setActive(index)}
@@ -150,14 +171,30 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
             {entry.kind === "item" ? <QualityPips quality={entry.quality ?? 0} /> : <Tag>Trinket</Tag>}
           </li>
         ))}
+        {allItems > 0 && (
+          <li
+            id={`${listId}-all`}
+            className="picker__all"
+            role="option"
+            aria-selected={onSeeAll}
+            onMouseDown={(event) => event.preventDefault()}
+            onMouseEnter={() => setActive(results.length)}
+            onClick={seeAll}
+          >
+            See all {allItems} on the Items page
+            <Icon name="arrow" />
+          </li>
+        )}
         {results.length === 0 && (
           <li className="picker__empty" role="option" aria-selected="false" aria-disabled="true">
-            Nothing called &ldquo;{query.trim()}&rdquo;. Check the spelling, or browse all items.
+            {filters.length > 0
+              ? `Nothing matches “${query.trim()}”.`
+              : `Nothing called “${query.trim()}”. Check the spelling, or browse all items.`}
           </li>
         )}
       </ul>
       <p className="visually-hidden" role="status">
-        {showList ? `${results.length} result${results.length === 1 ? "" : "s"}` : ""}
+        {showList ? `${total} result${total === 1 ? "" : "s"}` : ""}
       </p>
     </div>
   );

@@ -1,14 +1,14 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { QualityPips, StatChips, Tag } from "../components/Badges";
-import { Breadcrumb, PageHead, SearchField, ToggleGroup, toggled } from "../components/Browse";
+import { Breadcrumb, PageHead, SearchField, SearchHints, ToggleGroup, toggled, useUrlSearch } from "../components/Browse";
 import { Icon } from "../components/Icon";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_ITEMS, addItem } from "../engine/buildCodec";
 import { gameData } from "../engine/data";
-import { matchScore } from "../engine/search";
-import { poolNames, statLines, transformationNames } from "../engine/summary";
+import { filterSummary, matchesQuery, parseQuery, poolSearch } from "../engine/search";
+import { POOL_NAMES, statLines, transformationNames } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
 import { usePage } from "../hooks/usePage";
@@ -21,11 +21,15 @@ const TYPES = [
   { value: "active" as const, label: "Active" },
 ];
 
+/** Searches the hint line offers; each is a phrase `parseQuery` knows (search.test.ts). */
+const ITEM_HINTS = ["angel room", "devil deal", "secret room", "shop", "quality 4"];
+
 export function ItemsPage() {
   const page = usePage();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useUrlSearch();
   const [qualities, setQualities] = useState<ReadonlySet<number>>(new Set());
   const [types, setTypes] = useState<ReadonlySet<"active" | "passive">>(new Set());
+  const parsed = useMemo(() => parseQuery(query), [query]);
 
   const shown = useMemo(
     () =>
@@ -33,16 +37,22 @@ export function ItemsPage() {
         (item) =>
           (qualities.size === 0 || qualities.has(item.quality)) &&
           (types.size === 0 || types.has(item.type)) &&
-          (query.trim() === "" || matchScore(query, item.name) > 0),
+          matchesQuery(parsed, item),
       ),
-    [query, qualities, types],
+    [parsed, qualities, types],
   );
+  const summary = filterSummary(parsed.filters);
 
   return (
     <div className="page">
       <PageHead title={page.h1} lede={page.lede} />
       <div className="filters">
-        <SearchField label="Filter items by name" placeholder="Filter by name…" value={query} onChange={setQuery} />
+        <SearchField
+          label="Search items"
+          placeholder="Search by name, effect or room…"
+          value={query}
+          onChange={setQuery}
+        />
         <ToggleGroup
           label="Quality"
           options={QUALITIES}
@@ -50,11 +60,13 @@ export function ItemsPage() {
           onToggle={(q) => setQualities(toggled(qualities, q))}
         />
         <ToggleGroup label="Type" options={TYPES} selected={types} onToggle={(t) => setTypes(toggled(types, t))} />
+        <SearchHints lead="Search where an item is found, or its quality. Try" hints={ITEM_HINTS} onPick={setQuery} />
       </div>
       <p className="count" role="status">
         {shown.length === gameData.items.length
           ? `${shown.length} items`
           : `${shown.length} of ${gameData.items.length} items`}
+        {summary && ` · ${summary}`}
       </p>
       {shown.length === 0 ? (
         <p className="empty-note">No item matches those filters. Clear one to see more.</p>
@@ -86,7 +98,9 @@ export function ItemPage() {
 
   const inBuild = build.items.includes(item.id);
   const buildFull = build.items.length >= MAX_ITEMS;
-  const pools = poolNames(item.pools);
+  const pools = (item.pools ?? [])
+    .map((pool) => ({ pool, label: POOL_NAMES[pool] ?? pool }))
+    .sort((a, b) => a.label.localeCompare(b.label));
   const transformations = transformationNames(
     item,
     gameData.transformations,
@@ -124,7 +138,16 @@ export function ItemPage() {
             {pools.length > 0 && (
               <div className="facts__row">
                 <dt className="facts__label">Found in</dt>
-                <dd className="facts__value">{pools.join(", ")}</dd>
+                <dd className="facts__value">
+                  {pools.map(({ pool, label }, index) => (
+                    <Fragment key={pool}>
+                      {index > 0 && ", "}
+                      <Link className="text-link" to={`/items?${new URLSearchParams({ q: poolSearch(pool) })}`}>
+                        {label}
+                      </Link>
+                    </Fragment>
+                  ))}
+                </dd>
               </div>
             )}
           </dl>

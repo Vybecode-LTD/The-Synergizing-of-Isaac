@@ -1,13 +1,13 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { StatChips, Tag } from "../components/Badges";
-import { Breadcrumb, PageHead, SearchField } from "../components/Browse";
+import { Breadcrumb, PageHead, SearchField, useUrlSearch } from "../components/Browse";
 import { Icon } from "../components/Icon";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_TRINKETS, addTrinket } from "../engine/buildCodec";
 import { gameData } from "../engine/data";
-import { matchScore } from "../engine/search";
+import { filterSummary, matchesQuery, parseQuery } from "../engine/search";
 import { statLines, transformationNames } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
@@ -17,25 +17,31 @@ import { NotFoundPage } from "./NotFoundPage";
 
 export function TrinketsPage() {
   const page = usePage();
-  const [query, setQuery] = useState("");
-  const shown = useMemo(
-    () => gameData.trinkets.filter((t) => query.trim() === "" || matchScore(query, t.name) > 0),
-    [query],
-  );
+  const [query, setQuery] = useUrlSearch();
+  const parsed = useMemo(() => parseQuery(query), [query]);
+  const shown = useMemo(() => gameData.trinkets.filter((t) => matchesQuery(parsed, t)), [parsed]);
 
   return (
     <div className="page">
       <PageHead title={page.h1} lede={page.lede} />
       <div className="filters">
-        <SearchField label="Filter trinkets by name" placeholder="Filter by name…" value={query} onChange={setQuery} />
+        <SearchField label="Search trinkets" placeholder="Search by name or effect…" value={query} onChange={setQuery} />
       </div>
       <p className="count" role="status">
         {shown.length === gameData.trinkets.length
           ? `${shown.length} trinkets`
           : `${shown.length} of ${gameData.trinkets.length} trinkets`}
       </p>
-      {shown.length === 0 ? (
-        <p className="empty-note">No trinket has that in its name.</p>
+      {parsed.filters.length > 0 ? (
+        <p className="empty-note">
+          Trinkets have no room pool, quality or type: those words only narrow down items.{" "}
+          <Link className="text-link" to={`/items?${new URLSearchParams({ q: query.trim() })}`}>
+            See items {filterSummary(parsed.filters)}
+          </Link>
+          .
+        </p>
+      ) : shown.length === 0 ? (
+        <p className="empty-note">No trinket has that in its name or effect.</p>
       ) : (
         <ul className="tile-grid" role="list">
           {shown.map((trinket) => (

@@ -8,6 +8,8 @@ import { expect, test } from "./fixtures";
 const data = (name: string): unknown[] =>
   JSON.parse(readFileSync(new URL(`../../data/${name}`, import.meta.url), "utf-8")) as unknown[];
 const SYNERGIES = data("synergies.json").length;
+const ITEMS = data("items.json") as { pools?: string[] }[];
+const inPool = (pool: string) => ITEMS.filter((i) => i.pools?.includes(pool)).length;
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -125,6 +127,21 @@ test.describe("desktop", () => {
     await expect(page).toHaveURL(/\/items\/brimstone$/);
     await expect(h1(page)).toHaveText("Brimstone");
     await expect(page).toHaveTitle("Brimstone Synergies in The Binding of Isaac | isaac.toys");
+  });
+
+  test("a pool on an item page opens the list searched for that room, and the builder finds a room", async ({ page }) => {
+    await page.goto("/items/brimstone");
+    await page.getByRole("link", { name: "Devil Room" }).click();
+    await expect(page).toHaveURL(/\/items\?q=devil\+room$/);
+    await expect(page.getByRole("searchbox", { name: "Search items" })).toHaveValue("devil room");
+    await expect(page.getByRole("status")).toHaveText(`${inPool("devil")} of ${ITEMS.length} items · found in Devil Room`);
+    await expect(page.locator(".tile")).toHaveCount(inPool("devil"));
+
+    await page.goto("/");
+    await page.getByRole("combobox", { name: "Add an item or trinket" }).fill("angel room");
+    await page.getByRole("option", { name: `See all ${inPool("angel")} on the Items page` }).click();
+    await expect(page).toHaveURL(/\/items\?q=angel\+room$/);
+    await expect(page.locator(".tile")).toHaveCount(inPool("angel"));
   });
 
   test("the synergy list shows every synergy in data/", async ({ page }) => {

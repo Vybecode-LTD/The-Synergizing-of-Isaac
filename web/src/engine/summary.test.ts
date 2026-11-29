@@ -4,7 +4,6 @@ import { gameData } from "./data";
 import {
   type TransformationProgress,
   formatStat,
-  poolNames,
   progressText,
   statLines,
   totalStats,
@@ -139,12 +138,5 @@ describe("transformationNames", () => {
   it("is empty for a pickup that counts toward nothing, and keeps an unknown id visible", () => {
     expect(names(item("The Sad Onion"))).toBe("");
     expect(transformationNames({ transformations: ["mystery"] }, [], "{name}+")).toBe("mystery");
-  });
-});
-
-describe("poolNames", () => {
-  it("names pools for people, sorted", () => {
-    expect(poolNames(["treasure", "devil", "ultraSecret"])).toEqual(["Devil Room", "Treasure Room", "Ultra Secret Room"]);
-    expect(poolNames(undefined)).toEqual([]);
   });
 });
