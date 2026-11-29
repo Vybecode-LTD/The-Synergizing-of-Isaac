@@ -33,7 +33,8 @@ The server builds the prompt from its own data; no free text is accepted from th
 
 **Public pages** (each answers with real HTML for crawlers; anything else is a true 404):
 `/`, `/items`, `/items/<slug>`, `/trinkets`, `/trinkets/<slug>`, `/characters`, `/characters/<slug>`,
-`/synergies`, `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
+`/synergies`, `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`. `/items` and `/trinkets` take
+`?q=<search>` (browser only: the server answers the bare page and canonical; `contracts/search-keywords.md`).
 
 **Environment (API).** `ANTHROPIC_API_KEY`, `AI_MODEL` (default `claude-opus-5-5`), `AI_EFFORT` (`low`),
 `AI_MAX_TOKENS` (4000), `AI_PER_VISITOR_PER_DAY` (5), `AI_SITE_PER_DAY` (200), `CLIENT_IP_HEADER`

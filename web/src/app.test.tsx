@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import itemsJson from "@data/items.json";
 import synergiesJson from "@data/synergies.json";
 import { App } from "./App";
 
@@ -66,6 +67,33 @@ describe("builder", () => {
     expect(screen.getByText(/Nothing called/)).toBeInTheDocument();
     await user.keyboard("{Escape}");
     expect(picker()).toHaveValue("");
+  });
+
+  it("lists a room's items from the search box and links to all of them", async () => {
+    const angel = itemsJson.filter((i) => i.pools?.includes("angel"));
+    const user = open("/");
+    await user.type(picker(), "angel room");
+    const names = optionNames().filter(Boolean);
+    expect(names).toHaveLength(8);
+    for (const name of names) expect(angel.map((i) => i.name)).toContain(name);
+    // Best first: the quality 4 ones lead.
+    expect(angel.find((i) => i.name === names[0])?.quality).toBe(4);
+
+    const seeAll = screen.getByRole("option", { name: `See all ${angel.length} on the Items page` });
+    await user.keyboard("{ArrowUp}");
+    expect(seeAll).toHaveAttribute("aria-selected", "true");
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("searchbox", { name: "Search items" })).toHaveValue("angel room");
+  });
+
+  it("says nothing matches a room search with no hit, and opens the full list by mouse", async () => {
+    const user = open("/");
+    await user.type(picker(), "angel room zzzz");
+    expect(screen.getByText("Nothing matches “angel room zzzz”.")).toBeInTheDocument();
+    await user.clear(picker());
+    await user.type(picker(), "shop");
+    await user.click(screen.getByRole("option", { name: /^See all \d+ on the Items page$/ }));
+    expect(screen.getByRole("searchbox", { name: "Search items" })).toHaveValue("shop");
   });
 
   it("adds a trinket and shows its stat change", async () => {
@@ -486,7 +514,7 @@ describe("browse and detail pages", () => {
   it("filters items by name, quality and type", async () => {
     const user = open("/items");
     expect(screen.getByRole("status")).toHaveTextContent("719 items");
-    await user.type(screen.getByRole("searchbox", { name: "Filter items by name" }), "brim");
+    await user.type(screen.getByRole("searchbox", { name: "Search items" }), "brim");
     expect(screen.getByRole("status")).toHaveTextContent(/^\d+ of 719 items$/);
     expect(screen.getByRole("link", { name: /^Brimstone\s*Quality 4 of 4$/ })).toBeInTheDocument();
 
@@ -497,11 +525,50 @@ describe("browse and detail pages", () => {
     expect(screen.getByText(/No item matches those filters/)).toBeInTheDocument();
   });
 
+  it("finds items by room from the box or a hint, and by a word of the effect", async () => {
+    const inPool = (pool: string) => itemsJson.filter((i) => i.pools?.includes(pool)).length;
+    const box = () => screen.getByRole("searchbox", { name: "Search items" });
+    const brimstone = { name: /^Brimstone\s*Quality 4 of 4$/ };
+    const user = open("/items");
+    await user.type(box(), "angel room");
+    expect(screen.getByRole("status")).toHaveTextContent(`${inPool("angel")} of 719 items · found in Angel Room`);
+    expect(screen.getByRole("link", { name: /^Guardian Angel/ })).toBeInTheDocument();
+    expect(screen.queryByRole("link", brimstone)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "devil deal" }));
+    expect(box()).toHaveValue("devil deal");
+    expect(screen.getByRole("status")).toHaveTextContent(`${inPool("devil")} of 719 items · found in Devil Room`);
+    expect(screen.getByRole("link", brimstone)).toBeInTheDocument();
+
+    await user.clear(box());
+    await user.type(box(), "homing tears");
+    expect(screen.getByRole("link", { name: /^Spoon Bender/ })).toBeInTheDocument();
+  });
+
+  it("opens the item list already searched from an address", () => {
+    open("/items?q=secret+room+quality+4");
+    expect(screen.getByRole("searchbox", { name: "Search items" })).toHaveValue("secret room quality 4");
+    const count = itemsJson.filter((i) => i.pools?.includes("secret") && i.quality === 4).length;
+    expect(screen.getByRole("status")).toHaveTextContent(`${count} of 719 items · found in Secret Room · Quality 4`);
+  });
+
+  it("clears the search when the Items link opens the bare list", async () => {
+    const user = open("/items?q=devil+room");
+    expect(screen.getByRole("status")).toHaveTextContent(/^\d+ of 719 items · found in Devil Room$/);
+    await user.click(screen.getByRole("link", { name: "Items" }));
+    expect(screen.getByRole("searchbox", { name: "Search items" })).toHaveValue("");
+    expect(screen.getByRole("status")).toHaveTextContent(/^719 items$/);
+  });
+
   it("shows an item with its facts and adds it to the build", async () => {
     const user = open("/items/brimstone");
     expect(screen.getByRole("heading", { level: 1, name: "Brimstone" })).toBeInTheDocument();
     expect(screen.getByText("Tears become blood laser, hits 9 times")).toBeInTheDocument();
-    expect(screen.getByText("Devil Room, Ultra Secret Room")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Devil Room" })).toHaveAttribute("href", "/items?q=devil+room");
+    expect(screen.getByRole("link", { name: "Ultra Secret Room" })).toHaveAttribute(
+      "href",
+      "/items?q=ultra+secret+room",
+    );
     expect(screen.getByRole("heading", { level: 2, name: "63 synergies with Brimstone" })).toBeInTheDocument();
     expect(screen.getByText(/The strongest are with Azazel, Crown of Light and Epic Fetus/)).toBeInTheDocument();
     expect(document.title).toBe("Brimstone Synergies in The Binding of Isaac | isaac.toys");
@@ -517,9 +584,17 @@ describe("browse and detail pages", () => {
     expect(screen.getByText("A stat item that only changes your numbers.")).toBeInTheDocument();
   });
 
+  it("says a room only narrows items when it is searched on the Trinkets page", async () => {
+    const user = open("/trinkets");
+    await user.type(screen.getByRole("searchbox", { name: "Search trinkets" }), "angel room");
+    expect(screen.getByText(/Trinkets have no room pool/)).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "See items found in Angel Room" }));
+    expect(screen.getByRole("searchbox", { name: "Search items" })).toHaveValue("angel room");
+  });
+
   it("shows a trinket and a character, and builds as that character", async () => {
     const user = open("/trinkets");
-    await user.type(screen.getByRole("searchbox", { name: "Filter trinkets by name" }), "cancer");
+    await user.type(screen.getByRole("searchbox", { name: "Search trinkets" }), "cancer");
     await user.click(screen.getByRole("link", { name: "Cancer" }));
     expect(screen.getByRole("heading", { level: 1, name: "Cancer" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Add to my build" }));

@@ -176,7 +176,3 @@ export const POOL_NAMES: Record<string, string> = {
   ultraSecret: "Ultra Secret Room",
   babyShop: "Baby Shop",
 };
-
-export function poolNames(pools: readonly string[] | undefined): string[] {
-  return (pools ?? []).map((p) => POOL_NAMES[p] ?? p).sort((a, b) => a.localeCompare(b));
-}

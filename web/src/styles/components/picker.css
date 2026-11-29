@@ -102,6 +102,25 @@
     white-space: nowrap;
   }
 
+  /* The last row when a room, quality or type narrows the search: the full list is on the Items page. */
+  .picker__all {
+    display: flex;
+    gap: var(--gap-tight);
+    align-items: center;
+    padding: var(--pad-block-sm) var(--pad-inline-sm);
+    font: var(--type-ui);
+    color: var(--fg-link);
+    text-decoration: underline;
+    text-decoration-thickness: var(--stroke-thick);
+    text-underline-offset: var(--offset-underline);
+    cursor: pointer;
+    border-radius: var(--radius-lg);
+  }
+
+  .picker__all[aria-selected="true"] {
+    background: var(--bg-selected);
+  }
+
   .picker__empty {
     padding: var(--pad-block-md) var(--pad-inline-sm);
     font: var(--type-ui);

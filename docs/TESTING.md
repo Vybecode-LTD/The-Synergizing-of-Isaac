@@ -20,13 +20,14 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 194 passed, 98.8% of lines. Fails under 85% lines |
-| `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 70.1 kB, `vendor` 256.7 kB, `data` 317.1 kB, the inbox's own `AdminPage` chunk 12.2 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 15 of 15 browser checks, none skipped, on a site without an admin (8001) and one with (the local demo, 8011) |
+| `npm run test:coverage` | `web/` | 230 passed, 98.96% of lines (2026-11-29, PR #18). Fails under 85% lines |
+| `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-11-29, PR #18); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
-| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 73 files |
+| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 75 files |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
-| same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 84 of 84 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
+| same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
+| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
 | `.venv\Scripts\python -m pytest --cov` | `api/` | 237 passed; 99% of `app/`, the new modules (`admin`, `admin_password`, `community`, `submissions`, `web`) at 100% |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
@@ -42,6 +43,12 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 - **Engine** (`web/src/engine/*.test.ts`): matching needs every piece; character synergies only for that
   character; starting items count; suggestions are exactly one pickup away; links round-trip and ignore junk.
+- **Search** (`web/src/engine/search.test.ts`, `web/src/app.test.tsx`; `dev plans/contracts/search-keywords.md`):
+  a room, quality or type in a search filters ("angel room", "devil deals", "q4", "actives"), longest phrase
+  first, the same kind OR'd and kinds AND'd; other words match names, then effects below them; no phrase is
+  part of any item or trinket name, even half typed, and every pool in `data/items.json` has one; the Items
+  page, an address (`?q=`), the hints, the pool links on item pages, the Trinkets page's note and the
+  picker's "See all" row. 16 of 16 mutations killed (2026-11-29): each rule broken in turn, restored byte for byte.
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,
@@ -78,11 +85,13 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   (WebP bytes), Brimstone's page, real 404s for a page, a file and an endpoint, robots and sitemap for the
   environment, security headers, and AI switched off (skipped when AI is on: it would be paid for). CI runs
   it against the image; after a deploy it runs against the live site.
-- **In a real browser** (`web/e2e/site.e2e.ts`, 13 tests): the server's own pages with its CSP, driven as a
+- **In a real browser** (`web/e2e/site.e2e.ts`, 16 tests): the server's own pages with its CSP, driven as a
   visitor would. Home is an empty builder served with `script-src 'self'`; two pickups added by keyboard
   give 1 synergy and the address carries the build through a reload; the theme switch pins dark before the
   app runs (read at DOMContentLoaded), moves the browser bar's colour and switches back; the logo goes home
-  and Back returns the build; an item opens from the list with its title; the synergy list prints the count
+  and Back returns the build; an item opens from the list with its title; Brimstone's Devil Room link opens
+  the list searched for that room, every tile in it, and the builder's "See all" row does the same for the
+  Angel Room; the synergy list prints the count
   in `data/synergies.json`; `/no-such-room` and `/Items` answer 404 with the empty room; the footer credits
   CarbonDSP (link to `https://carbondsp.com/`) beside the unofficial notice; at 390px the header keeps a
   44px switch on the wordmark's row, and five pages have no sideways scroll. Every test fails on a console

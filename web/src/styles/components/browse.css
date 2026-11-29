@@ -86,6 +86,13 @@
     align-items: center;
   }
 
+  /* A line of its own at the foot of the tray: what else the box understands. */
+  .search-hints {
+    flex-basis: 100%;
+    font: var(--type-small);
+    color: var(--fg-muted);
+  }
+
   .count {
     font: var(--type-ui);
     font-variant-numeric: tabular-nums;
