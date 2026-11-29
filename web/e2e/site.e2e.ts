@@ -144,10 +144,15 @@ test.describe("desktop", () => {
     await expect(page.locator(".tile")).toHaveCount(inPool("angel"));
   });
 
-  test("the synergy list shows every synergy in data/", async ({ page }) => {
+  test("the synergy list shows every synergy in data/ and every Community one the site has", async ({ page, request }) => {
+    // A fresh image (CI) has no Community synergies; a deployed site has the ones published since the last
+    // weekly fold (decision 0008), which the list counts with the curated ones.
+    const response = await request.get("/api/community");
+    expect(response.ok()).toBe(true);
+    const community = ((await response.json()) as { entries: unknown[] }).entries.length;
     await page.goto("/synergies");
     await expect(h1(page)).toHaveText("All Repentance synergies");
-    await expect(page.getByText(`${SYNERGIES} synergies`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`${SYNERGIES + community} synergies`, { exact: true })).toBeVisible();
   });
 
   test("the owner's inbox loads on its own, is never indexed, and asks for a sign-in or the set-up", async ({ page }) => {

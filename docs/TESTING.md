@@ -33,7 +33,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
-| `SITE=https://isaac.toys npm run e2e` | `web/`, the live site | 13 of 13 on 2026-11-26 after PR #9 deployed (`703fd94`), and again after PR #10 (`7a494aa`, the brandmark checks included) |
+| `SITE=https://isaac.toys npm run e2e` | `web/`, the live site | 13 of 13 on 2026-11-26 after PR #9 deployed (`703fd94`), and again after PR #10 (`7a494aa`, the brandmark checks included). 16 of 16 on 2026-11-29 after PR #19 deployed (`cc9a553`), with PR #20's count (449 curated + 9 Community = 458); before PR #20 the count check failed there (expected 449) |
 | `app.smoke https://web-production-6d147b3c.up.railway.app --ai off --indexable --site-url https://isaac.toys` | `api/`, the live site | 13 of 13, 2026-11-25, before the key was set |
 | `.venv\Scripts\python -m ruff check .`, `-m ruff format --check .`, `-m mypy` | `api/` | clean |
 | `.venv\Scripts\python -m app.parity --check` | `api/` | snapshot is current |
@@ -99,8 +99,10 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   app runs (read at DOMContentLoaded), moves the browser bar's colour and switches back; the logo goes home
   and Back returns the build; an item opens from the list with its title; Brimstone's Devil Room link opens
   the list searched for that room, every tile in it, and the builder's "See all" row does the same for the
-  Angel Room; the synergy list prints the count
-  in `data/synergies.json`; `/no-such-room` and `/Items` answer 404 with the empty room; the footer credits
+  Angel Room; the synergy list prints the count in `data/synergies.json` plus the site's own Community
+  ones from `/api/community` (none in CI's fresh image; a deployed site has those published since the last
+  fold). Ignoring them, counting them twice or adding one each turned it red against live (2026-11-29, PR
+  #20); `/no-such-room` and `/Items` answer 404 with the empty room; the footer credits
   CarbonDSP (link to `https://carbondsp.com/`) beside the unofficial notice; at 390px the header keeps a
   44px switch on the wordmark's row, and five pages have no sideways scroll. Every test fails on a console
   error or uncaught exception (`web/e2e/fixtures.ts`), which is how a CSP refusal shows. The reporter
