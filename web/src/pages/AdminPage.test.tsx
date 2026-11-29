@@ -169,10 +169,15 @@ describe("admin inbox", () => {
     await user.type(text, "Checked: ten lasers.");
     await user.type(screen.getByRole("textbox", { name: /Note to yourself/ }), "wiki, 2026-11");
     await user.click(screen.getByRole("button", { name: "Save and publish" }));
-    expect(calls.at(-2)).toEqual({
-      key: "PATCH /api/admin/submissions/4",
-      body: { rating: "S", description: "Checked: ten lasers.", note: "wiki, 2026-11", status: "approved" },
-    });
+    // Found by name: the inbox and the fold card both look again after a change (Codex, PR #21).
+    await vi.waitFor(() =>
+      expect(calls.filter((c) => c.key === "PATCH /api/admin/submissions/4")).toEqual([
+        {
+          key: "PATCH /api/admin/submissions/4",
+          body: { rating: "S", description: "Checked: ten lasers.", note: "wiki, 2026-11", status: "approved" },
+        },
+      ]),
+    );
   });
 
   it("switches tabs, and offers the export once something is live", async () => {
@@ -335,8 +340,10 @@ describe("admin inbox", () => {
     const before = calls.length;
     finish?.();
     // Wait for the refresh the finished change makes, then check which tab it asked for and what is shown.
-    await vi.waitFor(() => expect(calls.length).toBeGreaterThan(before));
-    expect(calls.at(-1)?.key).toBe("GET /api/admin/submissions?status=rejected");
+    // Only the inbox's own requests: the fold card looks again after a change too (Codex, PR #21).
+    const inboxAfter = () => calls.slice(before).filter((c) => c.key.startsWith("GET /api/admin/submissions"));
+    await vi.waitFor(() => expect(inboxAfter().length).toBeGreaterThan(0));
+    expect(inboxAfter().map((c) => c.key)).toEqual(["GET /api/admin/submissions?status=rejected"]);
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(screen.getByText("A rejected one.")).toBeInTheDocument();
     expect(screen.queryByText("A live one.")).not.toBeInTheDocument();
@@ -657,6 +664,41 @@ describe("weekly fold", () => {
     await vi.advanceTimersByTimeAsync(10_000);
     await vi.waitFor(() => expect(asked).toBe(3));
     await vi.waitFor(() => expect(within(card()).queryByRole("alert")).not.toBeInTheDocument());
+  });
+
+  it("keeps looking when GitHub can't be reached mid-run, and shows the end once it can (Codex, PR #21)", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
+    let asked = 0;
+    signedIn({
+      "GET /api/admin/fold": () => {
+        asked += 1;
+        if (asked === 2) return [200, { configured: true, checked: 9, run: null, problem: "github_unreachable" }];
+        return [200, { configured: true, checked: 9, run: run(asked < 2 ? "running" : "passed", "manual"), problem: null }];
+      },
+    });
+    await openAdmin();
+    await within(await findCard()).findByRole("button", { name: "Running…" });
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(await within(card()).findByRole("alert")).toHaveTextContent("GitHub couldn't be reached just now.");
+    // The run GitHub last showed is still the one going: the button waits and the card keeps looking.
+    expect(within(card()).getByRole("button", { name: "Running…" })).toHaveAttribute("aria-disabled", "true");
+    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.waitFor(() => expect(asked).toBe(3));
+    expect(await within(card()).findByText("Passed")).toBeInTheDocument();
+    expect(within(card()).queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("updates what's waiting after a change in the inbox (Codex, PR #21)", async () => {
+    let asked = 0;
+    signedIn({
+      "GET /api/admin/fold": () => [200, { configured: true, checked: ++asked === 1 ? 0 : 1, run: run("passed"), problem: null }],
+      "PATCH /api/admin/submissions/4": [200, SUB],
+    });
+    const user = await openAdmin();
+    expect(await within(await findCard()).findByText(/only saves the backup/)).toBeInTheDocument();
+    await screen.findByText("Ten lasers in a ring.");
+    await user.click(screen.getByRole("button", { name: "Publish" }));
+    expect(await within(card()).findByText("1 checked synergy is waiting to move into the curated list.")).toBeInTheDocument();
   });
 
   it("says how to set it up when the site has no token", async () => {

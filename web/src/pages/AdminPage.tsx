@@ -241,11 +241,14 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
   // One change at a time: while one is on its way, every card's controls wait, so two changes to the same
   // submission can never race and leave the slower one standing (CodeRabbit, PR #12).
   const [busy, setBusy] = useState(false);
+  // Counts the inbox's changes, so the fold card looks again after each one (Codex, PR #21).
+  const [changes, setChanges] = useState(0);
   const act = async (work: () => Promise<unknown>) => {
     if (busy) return;
     setBusy(true);
     try {
       await work();
+      setChanges((n) => n + 1);
       await load(shown.current);
     } catch (cause) {
       if (signedOut(cause)) expired();
@@ -277,7 +280,7 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
         </button>
       </div>
 
-      <FoldPanel onSignedOut={expired} />
+      <FoldPanel onSignedOut={expired} changes={changes} />
 
       <nav className="admin-tabs" aria-label="Submissions by status">
         {[...STATUSES, "all" as const].map((which) => (
@@ -329,6 +332,8 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
   );
 }
 
+const going = (run: FoldRun) => run.state === "queued" || run.state === "running";
+
 const runKey = (run: FoldRun | null | undefined) => (run ? `${run.url ?? ""} ${run.startedAt}` : "");
 
 const waiting = (n: number) =>
@@ -340,8 +345,9 @@ const waiting = (n: number) =>
  * The weekly backup and fold (decision 0008, points 6, 9 and 10): its last run, and a button that starts it now
  * through GitHub. The server holds the token and fixes the workflow and the branch; this only asks.
  */
-function FoldPanel({ onSignedOut }: { onSignedOut: () => void }) {
+function FoldPanel({ onSignedOut, changes }: { onSignedOut: () => void; changes: number }) {
   const [fold, setFold] = useState<Fold | null>(null);
+  const shown = useRef<Fold | null>(null);
   // Two kinds of trouble: a look that failed clears when the next one answers; a refused start stays until
   // the next start (a refresh that failed while the server restarted otherwise stayed up for good).
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -364,10 +370,17 @@ function FoldPanel({ onSignedOut }: { onSignedOut: () => void }) {
   const refresh = useCallback(async () => {
     try {
       const fresh = await getFold();
-      setFold(fresh);
+      // GitHub out of reach (or the token refused) for a look: the run it last showed going is still the best
+      // guess, so the card keeps it and keeps looking until GitHub answers again (Codex, PR #21).
+      const last = shown.current?.run;
+      const next = fresh.problem && !fresh.run && last && going(last) ? { ...fresh, run: last } : fresh;
+      shown.current = next;
+      setFold(next);
       setLoadError(null);
       setPressed((was) =>
-        was && (runKey(fresh.run) !== was.before || Date.now() - was.at > FOLD_LISTING_MS) ? null : was,
+        was && ((!fresh.problem && runKey(next.run) !== was.before) || Date.now() - was.at > FOLD_LISTING_MS)
+          ? null
+          : was,
       );
     } catch (cause) {
       if (signedOut(cause)) onSignedOut();
@@ -375,17 +388,19 @@ function FoldPanel({ onSignedOut }: { onSignedOut: () => void }) {
     }
   }, [onSignedOut]);
 
+  // On opening, and after every change in the inbox: a check or a publish changes what a run would fold
+  // (Codex, PR #21).
   useEffect(() => {
     void refresh();
-  }, [refresh]);
+  }, [refresh, changes]);
 
-  const going = fold?.run?.state === "queued" || fold?.run?.state === "running";
+  const runGoing = fold?.run ? going(fold.run) : false;
   // While a run is going, or GitHub hasn't listed the one just started, look again; leaving the page stops it.
   useEffect(() => {
-    if (!going && !pressed) return;
+    if (!runGoing && !pressed) return;
     const timer = window.setInterval(() => void refresh(), FOLD_REFRESH_MS);
     return () => window.clearInterval(timer);
-  }, [going, pressed, refresh]);
+  }, [runGoing, pressed, refresh]);
 
   const start = async () => {
     setAsking(false);
@@ -403,7 +418,7 @@ function FoldPanel({ onSignedOut }: { onSignedOut: () => void }) {
     }
   };
 
-  const waits = going || starting || pressed !== null;
+  const waits = runGoing || starting || pressed !== null;
   const run = fold?.run;
   const when = run ? new Date(run.startedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
 
@@ -489,7 +504,7 @@ function FoldPanel({ onSignedOut }: { onSignedOut: () => void }) {
                   aria-disabled={waits}
                   onClick={waits ? undefined : () => setAsking(true)}
                 >
-                  {starting ? "Starting…" : going ? "Running…" : "Run it now"}
+                  {starting ? "Starting…" : runGoing ? "Running…" : "Run it now"}
                 </button>
               </div>
             ))}

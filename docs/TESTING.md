@@ -20,7 +20,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 261 passed, 99.03% of lines (2026-11-29, PR #21). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 263 passed, 99.03% of lines (2026-11-29, PR #21). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
 | `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-11-29, PR #18); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
@@ -159,8 +159,9 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   one run, 401/403/404 → token refused, anything else → unreachable, the token never in an answer or a repr.
   The card asks once, starts only on Yes, keeps the keyboard's place, waits while a run goes, looks again
   every 10 seconds and stops when it ends, and clears a failed look once the next answers (found in the
-  browser). 14 of 14 server and 10 of 10 card mutations killed (2026-11-29, PR #21). GitHub is faked in
-  every test: the real API is first called when the owner sets the token.
+  browser). It keeps the run it last saw going when GitHub can't be read for a look, and looks again after
+  every change in the inbox (both Codex, PR #21). 14 of 14 server and 12 of 12 card mutations killed
+  (2026-11-29, PR #21). GitHub is faked in every test: the real API is first called when the owner sets the token.
 - **New synergy found** (`app.test.tsx`): one card per find after every section of the read; each card sends
   only its own key; a failure stays on its card.
 - **The AI's answer** (`api/tests/test_reading.py`): the schema closed and complete at every level; stray

@@ -72,6 +72,9 @@ None. Approved with the goal and non-goals: the confirm step, the 10-second refr
 nothing checked (a run then only saves the backup), and the name `GITHUB_FOLD_TOKEN`.
 
 ## Changes after approval
+- 2026-11-29, Codex on PR #21: when GitHub can't be read for a look (`run: null` with a `problem`), the card
+  keeps the run it last saw going and keeps looking, so it still sees the run end; and it looks again after
+  every change in the inbox, so the waiting count matches what a run would fold. Tests first.
 - 2026-11-29, while building: the inbox's lede (`data/content/pages.json`, and the parity snapshot) no longer
   calls moving live ones "optional, by export and pull request", stale since the weekly fold; the card says
   "Latest run" (it may still be going); a refresh that fails is cleared by the next one that answers, while a
