@@ -59,13 +59,17 @@ def test_an_item_page_carries_the_same_words_the_app_shows(client: TestClient, d
     html = client.get("/items/brimstone").text
     brimstone = data.item_by_slug["brimstone"]
     synergies = data.synergies_for("item", brimstone["id"])
-    assert len(synergies) == 63
-    assert "<h2>63 synergies with Brimstone</h2>" in html
+    # Read from the data: a weekly fold can add one (run 46327073935 added Brimstone + Twisted Pair).
+    count = len(synergies)
+    curated = json.loads((Path(__file__).resolve().parents[2] / "data" / "synergies.json").read_text("utf-8"))
+    assert count == sum(1 for s in curated if "Brimstone" in s["items"])  # by name, apart from the code
+    assert count > 0
+    assert f"<h2>{count} synergies with Brimstone</h2>" in html
     assert "Tears become blood laser, hits 9 times" in html
     assert "The strongest are with Azazel, Crown of Light and Epic Fetus." in html
     for s in synergies:
         assert escape(s.description) in html
-    assert html.count("<article>") == 63
+    assert html.count("<article>") == count
     assert '<a href="/?i=118.38">Open in builder</a>' in html
 
 
