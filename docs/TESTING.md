@@ -146,8 +146,11 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   from the dev file and crashed the image at start-up in PR #14's first CI run while every test passed.
 - **The weekly fold** (`test_community.py`): `add-submissions --checked-only` takes only checked entries,
   writes no `check` into the list, appends their rows to `synergy-checks.md` (a `|` escaped), and skips, not
-  refuses, ones already folded. Tests never state the synergy count; they read it from the data, so a fold
-  can't break them. The workflow itself runs only on GitHub. First proof, 2026-11-28, run 46155973486 (by
+  refuses, ones already folded. Tests never state a synergy count; they read it from the data, so a fold
+  can't break them. Two Brimstone counts (63, in `test_pages.py` and `app.test.tsx`) did, and failed the
+  first fold started from /admin (run 46327073935, 2026-11-29: 16 folded, CI red, nothing merged); PR #22
+  reads them from the data, proven by running that fold here: the old tests red on the folded data, the new
+  ones green on it and on `main`'s. The workflow itself runs only on GitHub. First proof, 2026-11-28, run 46155973486 (by
   hand): backup, fold of 4 checked entries, the three CI jobs (every step ran), merge into `main`, and
   Railway deployed it (live 449 synergies, 0 Community). A `GITHUB_TOKEN` push to `main` starts no CI there;
   the CI that counts ran on the fold branch first. Its words are copied exactly, so read each checked
@@ -316,7 +319,9 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   it the rendered-contrast gate measured `/admin` with the fold card on 2026-11-29: a passed run with "Run it
   now" clicked (8 states), running, token refused and not set up (4 each), 0 failing. The submission cards'
   colours are covered by the role pairs, not by a rendered run.
-- The fold button has never called the real GitHub API: GitHub is faked in every test and in the demo. The
-  first real call is the card loading once the owner sets `GITHUB_FOLD_TOKEN`.
+- The fold button against the real GitHub, once (2026-11-29, 7:07 pm EST, after the owner set
+  `GITHUB_FOLD_TOKEN`): the card read the runs (no refusal logged), and "Run it now" was accepted (202) and
+  started run 46327073935 as `workflow_dispatch`. Its fold failed CI on two hard-coded counts (fixed in PR
+  #22); the button and the token did their part. Every test still fakes GitHub.
 - The weekly workflow ran on GitHub by hand on 2026-11-28 (run 46155973486); its first scheduled run is
   Monday 2026-11-30, 4:17 am EST.

@@ -569,7 +569,12 @@ describe("browse and detail pages", () => {
       "href",
       "/items?q=ultra+secret+room",
     );
-    expect(screen.getByRole("heading", { level: 2, name: "63 synergies with Brimstone" })).toBeInTheDocument();
+    // Read from the data: a weekly fold can add one (run 46327073935 added Brimstone + Twisted Pair).
+    const withBrimstone = synergiesJson.filter((s) => (s.items as string[]).includes("Brimstone")).length;
+    expect(withBrimstone).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("heading", { level: 2, name: `${withBrimstone} synergies with Brimstone` }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/The strongest are with Azazel, Crown of Light and Epic Fetus/)).toBeInTheDocument();
     expect(document.title).toBe("Brimstone Synergies in The Binding of Isaac | isaac.toys");
 

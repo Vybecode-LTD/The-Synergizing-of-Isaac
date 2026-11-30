@@ -15,9 +15,11 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-11-29)
 
-- PR #21 (open): a Weekly fold card in `/admin` shows the latest run and starts it now through GitHub, with
-  a fine-grained token the owner sets as `GITHUB_FOLD_TOKEN` on Railway (decision 0008, point 10;
-  `dev plans/contracts/manual-fold.md`; steps in `docs/DEPLOY.md`). Until then the card says it isn't set up.
+- PR #22 (open): two tests read Brimstone's synergy count from the data, not 63; the first fold from the
+  button (run 46327073935) failed CI on them and merged nothing.
+- PR #21 (merged and live 2026-11-29): a Weekly fold card in `/admin` shows the latest run and starts it now
+  through GitHub (decision 0008, point 10; `dev plans/contracts/manual-fold.md`). `GITHUB_FOLD_TOKEN` is set
+  on Railway (2026-11-29) and the button started a real run.
 - PR #20 (merged and live 2026-11-29): the browser test's synergy count adds the site's live Community ones.
 - PR #19 (merged and live 2026-11-29): the game's own facts on item and trinket pages (charge, devil deal
   price, pickups, familiar, unlock) from `items.xml`, and "dmg" written out (`dev plans/contracts/item-facts.md`).
