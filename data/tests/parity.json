@@ -23,10 +23,10 @@
    "path": "/items/brimstone",
    "kind": "item",
    "title": "Brimstone Synergies in The Binding of Isaac | isaac.toys",
-   "description": "Brimstone in The Binding of Isaac: Repentance: Tears become blood laser, hits 9 times. Quality 4, 63 known synergies. Add it to your build.",
+   "description": "Brimstone in The Binding of Isaac: Repentance: Tears become blood laser, hits 9 times. Quality 4, 64 known synergies. Add it to your build.",
    "h1": "Brimstone",
    "lede": "",
-   "answer": "Brimstone has 63 known synergies in this list. The strongest are with Azazel, Crown of Light and Epic Fetus."
+   "answer": "Brimstone has 64 known synergies in this list. The strongest are with Azazel, Crown of Light and Epic Fetus."
   },
   {
    "path": "/items/the-sad-onion",
@@ -112,8 +112,8 @@
   {
    "path": "/synergies",
    "kind": "synergies",
-   "title": "All 449 Binding of Isaac: Repentance Synergies | isaac.toys",
-   "description": "449 hand-written item, trinket and character synergies for The Binding of Isaac: Repentance, rated S to D. Search by item and open any in the builder.",
+   "title": "All 465 Binding of Isaac: Repentance Synergies | isaac.toys",
+   "description": "465 hand-written item, trinket and character synergies for The Binding of Isaac: Repentance, rated S to D. Search by item and open any in the builder.",
    "h1": "All Repentance synergies",
    "lede": "The whole list, strongest first. S is run-defining, A strong, B good, C minor, and D means the items work against each other.",
    "answer": ""
@@ -623,6 +623,14 @@
     },
     {
      "kind": "item",
+     "id": 698,
+     "best": "B",
+     "completes": [
+      "brimstone+twisted-pair"
+     ]
+    },
+    {
+     "kind": "item",
      "id": 233,
      "best": "C",
      "completes": [
@@ -1095,6 +1103,14 @@
      "best": "B",
      "completes": [
       "brimstone+rotten-tomato"
+     ]
+    },
+    {
+     "kind": "item",
+     "id": 698,
+     "best": "B",
+     "completes": [
+      "brimstone+twisted-pair"
      ]
     },
     {
@@ -1693,6 +1709,14 @@
     },
     {
      "kind": "item",
+     "id": 698,
+     "best": "B",
+     "completes": [
+      "brimstone+twisted-pair"
+     ]
+    },
+    {
+     "kind": "item",
      "id": 5,
      "best": "C",
      "completes": [
@@ -1815,10 +1839,42 @@
     },
     {
      "kind": "item",
+     "id": 390,
+     "best": "B",
+     "completes": [
+      "bffs+seraphim"
+     ]
+    },
+    {
+     "kind": "item",
      "id": 417,
      "best": "B",
      "completes": [
       "bffs+succubus"
+     ]
+    },
+    {
+     "kind": "item",
+     "id": 470,
+     "best": "B",
+     "completes": [
+      "bffs+hushy"
+     ]
+    },
+    {
+     "kind": "item",
+     "id": 679,
+     "best": "B",
+     "completes": [
+      "bffs+lil-abaddon"
+     ]
+    },
+    {
+     "kind": "item",
+     "id": 519,
+     "best": "C",
+     "completes": [
+      "bffs+lil-delirium"
      ]
     },
     {

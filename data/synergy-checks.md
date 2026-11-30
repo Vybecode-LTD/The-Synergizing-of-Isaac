@@ -554,3 +554,29 @@ model wrote from those pages, not from the submitted words, and the owner accept
 | `my-reflection+number-one` | My Reflection, Number One | C | From each page's effects; words edited by the owner | Neither page names the other, but My Reflection's range-based rebound interacts with Number One's range reduction. (My Reflection 269004, Number One 269204) |
 | `sacred-heart+technology` | Technology, Sacred Heart | A | From each page's effects; words edited by the owner | No line names the pair, but Sacred Heart's damage boosts plainly power up Technology's laser. (Technology 268844, Sacred Heart 266048) |
 | `polyphemus+sacred-heart` | Polyphemus, Sacred Heart | A | From each page's effects | Neither page names the other, but their stacking damage multipliers and the homing tears support the pairing. (Polyphemus 262022, Sacred Heart 266048) |
+
+## 2026-11-30: 16 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `godhead+rubber-cement` | Rubber Cement, Godhead | B | From each page's effects | Neither page names the other, but bouncing tears that persist plainly extend Godhead's damaging aura. (Rubber Cement 267202, Godhead 267346) |
+| `bffs+seraphim` | BFFS!, Seraphim | B | From each page's effects | No line names the pair, but BFFS! doubles tear damage of familiars and Seraphim is a tear-firing familiar. (BFFS! 270065, Seraphim 274276) |
+| `bffs+lil-delirium` | BFFS!, Lil Delirium | C | From each page's effects | No line names the pair, but BFFS! boosts familiars in general and Lil Delirium's forms act like normal familiars. (BFFS! 270065, Lil Delirium 265935) |
+| `bloody-gust+c-samson` | Bloody Gust, Samson | B | From each page's effects | No line names the pair and Samson's excerpt is empty, so only Bloody Gust's own on-damage effect supports a weak pairing. (Bloody Gust 264924, Samson 274831) |
+| `20-20+sacred-heart` | Sacred Heart, 20/20 | A | From each page's effects | No line names the pair, but their own effects (double tears plus homing and a large damage boost) clearly stack. (Sacred Heart 266048, 20/20 264727) |
+| `anima-sola+car-battery` | Car Battery, Anima Sola | B | On the wiki | Anima Sola's synergy section names Car Battery directly with no version restriction. (Car Battery 274460, Anima Sola 266519) |
+| `seraphim+t-forgotten-lullaby` | Seraphim, Forgotten Lullaby | B | From each page's effects | Neither page names the other, but Seraphim is a tear-firing familiar and Forgotten Lullaby doubles familiar fire rate. (Seraphim 274276, Forgotten Lullaby 273791) |
+| `crown-of-light+holy-mantle` | Holy Mantle, Crown of Light | A | From each page's effects; words edited by the owner | No line names the pair and Crown of Light's page was unavailable, so only Holy Mantle's own effect supports the description. (Holy Mantle 274029) |
+| `brimstone+twisted-pair` | Brimstone, Twisted Pair | B | From each page's effects | No line names Brimstone and Twisted Pair as a plain pair, but Twisted Pair copying Isaac's tear effects, plus lines describing the pair's lasers in three-item setups, supports the description. (Brimstone 269708, Twisted Pair 266021) |
+| `car-battery+lemegeton` | Car Battery, Lemegeton | A | On the wiki | Lemegeton's interactions section directly names Car Battery and says it creates two wisps per use. (Car Battery 274460, Lemegeton 266593) |
+| `crickets-head+rock-bottom` | Cricket's Head, Rock Bottom | B | From each page's effects | No line names the pair, but Cricket's Head raises Damage and Rock Bottom locks in the highest stats reached. (Cricket's Head 274868, Rock Bottom 267185) |
+| `lusty-blood+rock-bottom` | Lusty Blood, Rock Bottom | A | From each page's effects | No line names the pair, but Rock Bottom's stat floor directly holds Lusty Blood's temporary room damage boost. (Lusty Blood 261579, Rock Bottom 267185) |
+| `bffs+lil-abaddon` | BFFS!, Lil Abaddon | B | On the wiki | Lil Abaddon's Synergies section directly lists BFFS! with a wider, double-damage ring. (BFFS! 270065, Lil Abaddon 265926) |
+| `bffs+hushy` | BFFS!, Hushy | B | From each page's effects | Neither page names the other, but BFFS! doubles familiar contact damage and Hushy deals contact damage. (BFFS! 270065, Hushy 228526) |
+| `9-volt+mega-blast+the-battery` | The Battery, 9 Volt, Mega Blast | C | From each page's effects; words edited by the owner | No line names Mega Blast with the others, but the members' own effects and the 9 Volt–Battery interaction line describe how the trio behaves. (The Battery 270153, 9 Volt 274252, Mega Blast 268534) |
+| `gnawed-leaf+hushy` | Gnawed Leaf, Hushy | C | From each page's effects | Neither page names the other, but Hushy's independent contact damage fits Gnawed Leaf's idle invulnerability. (Gnawed Leaf 267237, Hushy 228526) |
