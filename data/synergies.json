@@ -4995,5 +4995,184 @@
   "characters": [],
   "rating": "A",
   "description": "Both items multiply your damage, so together each tear hits extremely hard, and Sacred Heart's homing helps those slow, rare shots actually land. Polyphemus also lets a tear that kills an enemy keep travelling with its leftover damage. The cost is a much slower fire rate, since both items lower your tears."
+ },
+ {
+  "id": "godhead+rubber-cement",
+  "items": [
+   "Rubber Cement",
+   "Godhead"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Godhead tears home in and carry a damaging aura, and Rubber Cement makes them bounce off walls, enemies and obstacles instead of breaking. A bounced tear can hit the same enemy again, so each aura-wrapped shot stays in play longer and keeps dealing aura damage. Godhead's lower tear rate and shot speed still apply."
+ },
+ {
+  "id": "bffs+seraphim",
+  "items": [
+   "BFFS!",
+   "Seraphim"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "BFFS! doubles the damage of familiars that shoot tears, so Seraphim's homing tears hit twice as hard. The angel familiar also appears bigger."
+ },
+ {
+  "id": "bffs+lil-delirium",
+  "items": [
+   "BFFS!",
+   "Lil Delirium"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "BFFS! enlarges Lil Delirium and doubles the tear damage of whichever familiar it is currently imitating, since those forms deal the same damage as the normal familiars. Lil Delirium's forms do no contact damage, so BFFS! gives nothing extra there. Forms that generate pickups should also drop them more often."
+ },
+ {
+  "id": "bloody-gust+c-samson",
+  "items": [
+   "Bloody Gust"
+  ],
+  "trinkets": [],
+  "characters": [
+   "Samson"
+  ],
+  "rating": "B",
+  "description": "Bloody Gust grants speed and fire rate each time you take damage, stacking up to six times for the rest of the floor. Its fire rate bonus can go past the normal cap. The excerpts give nothing about Samson's own effects, so the only support is that a character who takes hits benefits from Bloody Gust's per-hit bonuses."
+ },
+ {
+  "id": "20-20+sacred-heart",
+  "items": [
+   "Sacred Heart",
+   "20/20"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "20/20 makes Isaac fire two tears at once, which helps make up for Sacred Heart's tears penalty, and Sacred Heart's homing applies to both shots. In Repentance 20/20 cuts damage a little, but Sacred Heart's large damage multiplier and flat damage bonus still leave each tear hitting hard. Together you get two strong homing shots per attack."
+ },
+ {
+  "id": "anima-sola+car-battery",
+  "items": [
+   "Car Battery",
+   "Anima Sola"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "With Car Battery, Anima Sola chains down two enemies at once instead of one. If only one valid enemy is in the room, it stays chained for twice as long. Using Anima Sola again releases the chained enemy closest to Isaac first."
+ },
+ {
+  "id": "seraphim+t-forgotten-lullaby",
+  "items": [
+   "Seraphim"
+  ],
+  "trinkets": [
+   "Forgotten Lullaby"
+  ],
+  "characters": [],
+  "rating": "B",
+  "description": "Forgotten Lullaby doubles the fire rate of your familiars, so the Seraphim angel shoots its homing tears twice as often. That roughly doubles the damage the angel adds to a run."
+ },
+ {
+  "id": "crown-of-light+holy-mantle",
+  "items": [
+   "Holy Mantle",
+   "Crown of Light"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Holy Mantle absorbs the first hit each room, which helps keep Crown of Light's double damage active."
+ },
+ {
+  "id": "brimstone+twisted-pair",
+  "items": [
+   "Brimstone",
+   "Twisted Pair"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "The two Twisted Pair familiars copy Isaac's tear effects, so with Brimstone they fire their own blood lasers alongside his, each at a reduced share of his damage. This adds extra beam coverage on top of Brimstone's piercing, spectral laser. With The Ludovico Technique also held, they instead add two smaller controllable laser rings next to the main one."
+ },
+ {
+  "id": "car-battery+lemegeton",
+  "items": [
+   "Car Battery",
+   "Lemegeton"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "With Car Battery, each use of Lemegeton summons two item wisps instead of one, though only the second item's name is shown. Because each wisp grants a passive item while it survives, this doubles how many items you get per charge."
+ },
+ {
+  "id": "crickets-head+rock-bottom",
+  "items": [
+   "Cricket's Head",
+   "Rock Bottom"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Cricket's Head adds flat damage and a damage multiplier, and Rock Bottom keeps your damage from ever dropping below the highest value it has reached. So the boosted damage you gain becomes a floor that later damage-lowering effects can't push you under. Rock Bottom doesn't change how the multiplier itself is calculated, though."
+ },
+ {
+  "id": "lusty-blood+rock-bottom",
+  "items": [
+   "Lusty Blood",
+   "Rock Bottom"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Lusty Blood's per-room damage from kills normally resets when you leave the room, but Rock Bottom keeps your stats from dropping below the highest values reached. Clear a room with enough kills and the boosted damage stays with you after leaving."
+ },
+ {
+  "id": "bffs+lil-abaddon",
+  "items": [
+   "BFFS!",
+   "Lil Abaddon"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "With BFFS!, Lil Abaddon's black ring becomes wider and deals double damage. That makes the familiar's ring, normally a short burst after a brief charge, much better at clearing nearby enemies."
+ },
+ {
+  "id": "bffs+hushy",
+  "items": [
+   "BFFS!",
+   "Hushy"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "BFFS! makes Hushy bigger and doubles the contact damage it deals while it bounces around the room, making it a much stronger roaming damage source. Hushy still stops and blocks enemy shots while you fire. Only in Repentance+ does Hushy also fire rings of blue projectiles when stopped; the excerpts don't say whether BFFS! changes those."
+ },
+ {
+  "id": "9-volt+mega-blast+the-battery",
+  "items": [
+   "The Battery",
+   "9 Volt",
+   "Mega Blast"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "The battery items help Mega Blast come back sooner and let it store an extra charge for back-to-back beams."
+ },
+ {
+  "id": "gnawed-leaf+hushy",
+  "items": [
+   "Gnawed Leaf",
+   "Hushy"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "Gnawed Leaf makes Isaac an invulnerable statue while he stands still without moving or attacking, and Hushy keeps bouncing around the room dealing contact damage on its own, so it can chip at enemies while you wait safely. Because Hushy only stops to block shots (and, in Repentance+, fire rings of projectiles) while you are firing, and firing breaks the statue, the two never work at the same moment. The result is a small bit of passive damage during statue time and nothing more."
  }
 ]
