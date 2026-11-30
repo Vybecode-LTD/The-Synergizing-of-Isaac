@@ -1,0 +1,53 @@
+# State history
+
+Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-context pass): what each
+merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
+the latest session.
+
+## As of 2026-11-29
+
+- PR #22 (open): two tests read Brimstone's synergy count from the data, not 63; the first fold from the
+  button (run 46327073935) failed CI on them and merged nothing.
+- PR #21 (merged and live 2026-11-29): a Weekly fold card in `/admin` shows the latest run and starts it now
+  through GitHub (decision 0008, point 10; `dev plans/contracts/manual-fold.md`). `GITHUB_FOLD_TOKEN` is set
+  on Railway (2026-11-29) and the button started a real run.
+- PR #20 (merged and live 2026-11-29): the browser test's synergy count adds the site's live Community ones.
+- PR #19 (merged and live 2026-11-29): the game's own facts on item and trinket pages (charge, devil deal
+  price, pickups, familiar, unlock) from `items.xml`, and "dmg" written out (`dev plans/contracts/item-facts.md`).
+- PR #18 (merged and live 2026-11-29): search by room, quality, type and effect ("angel room", "devil deal",
+  "q4", "homing"), pool links on item pages (`dev plans/contracts/search-keywords.md`). Browser only.
+- PR #15 (merged and live 2026-11-28): Google Analytics through Tag Manager on production pages, never
+  `/admin`; EU/UK/CH consent off by default, ads off everywhere (decision 0009). Verified in Chrome on live.
+- PR #14 (merged and live 2026-11-28): the wiki check in `/admin`, the weekly fold, a "New synergy found"
+  card per AI find (decision 0008, points 7 to 9; the contract's 2026-11-28 amendment). The owner checks a
+  submission against the wiki with one click (the model writes from the wiki pages, never the submitted
+  words); every Monday `community-backup.yml` folds the checked live ones into `data/synergies.json`, runs
+  the full CI on a branch and merges it into `main` itself. Unchecked ones stay Community. Tests read the
+  synergy count from the data. **Proven live** (2026-11-28): four wiki checks from Railway, then the fold
+  run by hand (backup, fold, CI, merge, deploy) took the list to 449; PR #17 added two missing full stops.
+- PR #13 (merged and live 2026-11-28): the first three Community synergies, checked by hand, in the curated
+  list (all three had a claim the wiki contradicts).
+- PR #12 (merged and live 2026-11-27): synergy submissions and Community synergies (decision 0008,
+  `dev plans/contracts/synergy-submissions.md`): published at `/admin`, live at once from SQLite, marked
+  Community, backed up weekly to `backup/community`. The AI read is JSON in sections (a paid live run passed
+  on 2026-11-28). The admin login is set on Railway (2026-11-28).
+
+- Web app, API, data pipeline, tests and CI are on `main` (PR #1, merged 2026-11-25). **Live at
+  `isaac.toys` with AI on** since 2026-11-26 (Railway; `docs/DEPLOY.md` has the ids; checks 1 to 5 passed,
+  apart from check 3's other-network half).
+- PR #9 (merged and live 2026-11-26): a browser end-to-end test in CI's `docker` job (`web/e2e/`,
+  Playwright), and a footer credit, "Built by CarbonDSP for the TBOI community", linked to carbondsp.com.
+- PR #10 (merged and live 2026-11-26): the game data and the libraries load as chunks of their own
+  (`web/vite.config.ts`), so no file passes 500 kB and a deploy that changes only the app leaves them
+  cached; `npm run bundle:check` holds it in CI. Also the CarbonDSP brandmark in the footer, the reverse
+  version for the dark band (decision 0007).
+- AI: 10 fresh analyses per visitor per day (`AI_PER_VISITOR_PER_DAY` on Railway, owner, 2026-11-26).
+- PR #7 (merged 2026-11-26): a light/dark switch, the logo goes home to an empty builder, an original
+  favicon (decision 0005, amended).
+- Every synergy checked against the wiki for Repentance (`data/synergy-checks.md`): S and D in PR #2, A, B
+  and C in PR #4 (merged 2026-11-25), the first three Community ones in PR #13.
+- The Toy Box look (decision 0005, PR #3) is on `main`: light by default, a dark Toy Box by system
+  setting or the header switch. See `docs/HANDOFF.md` for what is next.
+- PR #5 (merged): CI builds and smoke-tests the Docker image. Transformations follow Repentance with the
+  Repentance+ differences marked (decision 0006, PR #6, merged 2026-11-26).
+- Owner decisions on record: `docs/decisions/`. Open questions for the owner: `docs/HANDOFF.md`.

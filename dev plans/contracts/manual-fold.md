@@ -1,6 +1,6 @@
 ---
 feature: Run the weekly fold from /admin
-status: approved     # draft → approved → done, or superseded (link the replacement)
+status: done         # built in PR #21; proven live 2026-11-29 (run 46328893168, after PR #22's test fix)
 approved: 2026-11-29 # the owner chose a real button using a GitHub token, then said "Approved" to this page
 plan: this file (one PR)
 pr: 21
