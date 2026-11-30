@@ -3,53 +3,407 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-11-28",
-    "edited": true,
+    "date": "2026-11-29",
+    "edited": false,
     "pages": [
      {
-      "revision": 269204,
-      "title": "Number One"
+      "revision": 267202,
+      "title": "Rubber Cement"
      },
      {
-      "revision": 265391,
-      "title": "Trisagion"
+      "revision": 267346,
+      "title": "Godhead"
      }
     ],
     "verdict": "from_effects",
-    "why": "No line names the pair, but the members' own tear rate, range and blast effects combine plainly."
+    "why": "Neither page names the other, but bouncing tears that persist plainly extend Godhead's damaging aura."
    },
-   "description": "Number One speeds up your firing but cuts your range, so Trisagion's piercing light blasts come out faster and die out sooner. The blasts still hit each enemy they touch many times per second at a fraction of normal damage. It works best up close.",
-   "id": "number-one+trisagion",
+   "description": "Godhead tears home in and carry a damaging aura, and Rubber Cement makes them bounce off walls, enemies and obstacles instead of breaking. A bounced tear can hit the same enemy again, so each aura-wrapped shot stays in play longer and keeps dealing aura damage. Godhead's lower tear rate and shot speed still apply.",
+   "id": "godhead+rubber-cement",
    "items": [
-    "Number One",
-    "Trisagion"
+    "Rubber Cement",
+    "Godhead"
    ],
-   "rating": "D",
+   "rating": "B",
    "trinkets": []
   },
   {
    "characters": [],
    "check": {
-    "date": "2026-11-28",
-    "edited": true,
+    "date": "2026-11-29",
+    "edited": false,
     "pages": [
      {
-      "revision": 269004,
-      "title": "My Reflection"
+      "revision": 270065,
+      "title": "BFFS!"
      },
      {
-      "revision": 269204,
-      "title": "Number One"
+      "revision": 274276,
+      "title": "Seraphim"
      }
     ],
     "verdict": "from_effects",
-    "why": "Neither page names the other, but My Reflection's range-based rebound interacts with Number One's range reduction."
+    "why": "No line names the pair, but BFFS! doubles tear damage of familiars and Seraphim is a tear-firing familiar."
    },
-   "description": "My Reflection's boomerang tears turn back after a distance set by your Range. Number One cuts Range, but My Reflection's own 2x + 1.5 Range more than makes up for it, so the tears still travel further than they would with neither item. You keep Number One's extra tears and My Reflection's damage up; beyond that the two just add their stats",
-   "id": "my-reflection+number-one",
+   "description": "BFFS! doubles the damage of familiars that shoot tears, so Seraphim's homing tears hit twice as hard. The angel familiar also appears bigger.",
+   "id": "bffs+seraphim",
    "items": [
-    "My Reflection",
-    "Number One"
+    "BFFS!",
+    "Seraphim"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 270065,
+      "title": "BFFS!"
+     },
+     {
+      "revision": 265935,
+      "title": "Lil Delirium"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but BFFS! boosts familiars in general and Lil Delirium's forms act like normal familiars."
+   },
+   "description": "BFFS! enlarges Lil Delirium and doubles the tear damage of whichever familiar it is currently imitating, since those forms deal the same damage as the normal familiars. Lil Delirium's forms do no contact damage, so BFFS! gives nothing extra there. Forms that generate pickups should also drop them more often.",
+   "id": "bffs+lil-delirium",
+   "items": [
+    "BFFS!",
+    "Lil Delirium"
+   ],
+   "rating": "C",
+   "trinkets": []
+  },
+  {
+   "characters": [
+    "Samson"
+   ],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 264924,
+      "title": "Bloody Gust"
+     },
+     {
+      "revision": 274831,
+      "title": "Samson"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair and Samson's excerpt is empty, so only Bloody Gust's own on-damage effect supports a weak pairing."
+   },
+   "description": "Bloody Gust grants speed and fire rate each time you take damage, stacking up to six times for the rest of the floor. Its fire rate bonus can go past the normal cap. The excerpts give nothing about Samson's own effects, so the only support is that a character who takes hits benefits from Bloody Gust's per-hit bonuses.",
+   "id": "bloody-gust+c-samson",
+   "items": [
+    "Bloody Gust"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 266048,
+      "title": "Sacred Heart"
+     },
+     {
+      "revision": 264727,
+      "title": "20/20"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but their own effects (double tears plus homing and a large damage boost) clearly stack."
+   },
+   "description": "20/20 makes Isaac fire two tears at once, which helps make up for Sacred Heart's tears penalty, and Sacred Heart's homing applies to both shots. In Repentance 20/20 cuts damage a little, but Sacred Heart's large damage multiplier and flat damage bonus still leave each tear hitting hard. Together you get two strong homing shots per attack.",
+   "id": "20-20+sacred-heart",
+   "items": [
+    "Sacred Heart",
+    "20/20"
+   ],
+   "rating": "A",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 274460,
+      "title": "Car Battery"
+     },
+     {
+      "revision": 266519,
+      "title": "Anima Sola"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "Anima Sola's synergy section names Car Battery directly with no version restriction."
+   },
+   "description": "With Car Battery, Anima Sola chains down two enemies at once instead of one. If only one valid enemy is in the room, it stays chained for twice as long. Using Anima Sola again releases the chained enemy closest to Isaac first.",
+   "id": "anima-sola+car-battery",
+   "items": [
+    "Car Battery",
+    "Anima Sola"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 274276,
+      "title": "Seraphim"
+     },
+     {
+      "revision": 273791,
+      "title": "Forgotten Lullaby"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but Seraphim is a tear-firing familiar and Forgotten Lullaby doubles familiar fire rate."
+   },
+   "description": "Forgotten Lullaby doubles the fire rate of your familiars, so the Seraphim angel shoots its homing tears twice as often. That roughly doubles the damage the angel adds to a run.",
+   "id": "seraphim+t-forgotten-lullaby",
+   "items": [
+    "Seraphim"
+   ],
+   "rating": "B",
+   "trinkets": [
+    "Forgotten Lullaby"
+   ]
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": true,
+    "pages": [
+     {
+      "revision": 274029,
+      "title": "Holy Mantle"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair and Crown of Light's page was unavailable, so only Holy Mantle's own effect supports the description."
+   },
+   "description": "Holy Mantle absorbs the first hit each room, which helps keep Crown of Light's double damage active.",
+   "id": "crown-of-light+holy-mantle",
+   "items": [
+    "Holy Mantle",
+    "Crown of Light"
+   ],
+   "rating": "A",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 269708,
+      "title": "Brimstone"
+     },
+     {
+      "revision": 266021,
+      "title": "Twisted Pair"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names Brimstone and Twisted Pair as a plain pair, but Twisted Pair copying Isaac's tear effects, plus lines describing the pair's lasers in three-item setups, supports the description."
+   },
+   "description": "The two Twisted Pair familiars copy Isaac's tear effects, so with Brimstone they fire their own blood lasers alongside his, each at a reduced share of his damage. This adds extra beam coverage on top of Brimstone's piercing, spectral laser. With The Ludovico Technique also held, they instead add two smaller controllable laser rings next to the main one.",
+   "id": "brimstone+twisted-pair",
+   "items": [
+    "Brimstone",
+    "Twisted Pair"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 274460,
+      "title": "Car Battery"
+     },
+     {
+      "revision": 266593,
+      "title": "Lemegeton"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "Lemegeton's interactions section directly names Car Battery and says it creates two wisps per use."
+   },
+   "description": "With Car Battery, each use of Lemegeton summons two item wisps instead of one, though only the second item's name is shown. Because each wisp grants a passive item while it survives, this doubles how many items you get per charge.",
+   "id": "car-battery+lemegeton",
+   "items": [
+    "Car Battery",
+    "Lemegeton"
+   ],
+   "rating": "A",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 274868,
+      "title": "Cricket's Head"
+     },
+     {
+      "revision": 267185,
+      "title": "Rock Bottom"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but Cricket's Head raises Damage and Rock Bottom locks in the highest stats reached."
+   },
+   "description": "Cricket's Head adds flat damage and a damage multiplier, and Rock Bottom keeps your damage from ever dropping below the highest value it has reached. So the boosted damage you gain becomes a floor that later damage-lowering effects can't push you under. Rock Bottom doesn't change how the multiplier itself is calculated, though.",
+   "id": "crickets-head+rock-bottom",
+   "items": [
+    "Cricket's Head",
+    "Rock Bottom"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 261579,
+      "title": "Lusty Blood"
+     },
+     {
+      "revision": 267185,
+      "title": "Rock Bottom"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but Rock Bottom's stat floor directly holds Lusty Blood's temporary room damage boost."
+   },
+   "description": "Lusty Blood's per-room damage from kills normally resets when you leave the room, but Rock Bottom keeps your stats from dropping below the highest values reached. Clear a room with enough kills and the boosted damage stays with you after leaving.",
+   "id": "lusty-blood+rock-bottom",
+   "items": [
+    "Lusty Blood",
+    "Rock Bottom"
+   ],
+   "rating": "A",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 270065,
+      "title": "BFFS!"
+     },
+     {
+      "revision": 265926,
+      "title": "Lil Abaddon"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "Lil Abaddon's Synergies section directly lists BFFS! with a wider, double-damage ring."
+   },
+   "description": "With BFFS!, Lil Abaddon's black ring becomes wider and deals double damage. That makes the familiar's ring, normally a short burst after a brief charge, much better at clearing nearby enemies.",
+   "id": "bffs+lil-abaddon",
+   "items": [
+    "BFFS!",
+    "Lil Abaddon"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 270065,
+      "title": "BFFS!"
+     },
+     {
+      "revision": 228526,
+      "title": "Hushy"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but BFFS! doubles familiar contact damage and Hushy deals contact damage."
+   },
+   "description": "BFFS! makes Hushy bigger and doubles the contact damage it deals while it bounces around the room, making it a much stronger roaming damage source. Hushy still stops and blocks enemy shots while you fire. Only in Repentance+ does Hushy also fire rings of blue projectiles when stopped; the excerpts don't say whether BFFS! changes those.",
+   "id": "bffs+hushy",
+   "items": [
+    "BFFS!",
+    "Hushy"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-29",
+    "edited": true,
+    "pages": [
+     {
+      "revision": 270153,
+      "title": "The Battery"
+     },
+     {
+      "revision": 274252,
+      "title": "9 Volt"
+     },
+     {
+      "revision": 268534,
+      "title": "Mega Blast"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names Mega Blast with the others, but the members' own effects and the 9 Volt–Battery interaction line describe how the trio behaves."
+   },
+   "description": "The battery items help Mega Blast come back sooner and let it store an extra charge for back-to-back beams.",
+   "id": "9-volt+mega-blast+the-battery",
+   "items": [
+    "The Battery",
+    "9 Volt",
+    "Mega Blast"
    ],
    "rating": "C",
    "trinkets": []
@@ -57,55 +411,28 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-11-28",
-    "edited": true,
-    "pages": [
-     {
-      "revision": 268844,
-      "title": "Technology"
-     },
-     {
-      "revision": 266048,
-      "title": "Sacred Heart"
-     }
-    ],
-    "verdict": "from_effects",
-    "why": "No line names the pair, but Sacred Heart's damage boosts plainly power up Technology's laser."
-   },
-   "description": "Technology turns your tears into a piercing laser with unlimited range, and Sacred Heart adds a large damage multiplier plus flat damage, a heart container and homing. Each laser hits much harder, which makes up for the lower tear rate. Sacred Heart's homing does carry over for the laser tears as well",
-   "id": "sacred-heart+technology",
-   "items": [
-    "Technology",
-    "Sacred Heart"
-   ],
-   "rating": "A",
-   "trinkets": []
-  },
-  {
-   "characters": [],
-   "check": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "edited": false,
     "pages": [
      {
-      "revision": 262022,
-      "title": "Polyphemus"
+      "revision": 267237,
+      "title": "Gnawed Leaf"
      },
      {
-      "revision": 266048,
-      "title": "Sacred Heart"
+      "revision": 228526,
+      "title": "Hushy"
      }
     ],
     "verdict": "from_effects",
-    "why": "Neither page names the other, but their stacking damage multipliers and the homing tears support the pairing."
+    "why": "Neither page names the other, but Hushy's independent contact damage fits Gnawed Leaf's idle invulnerability."
    },
-   "description": "Both items multiply your damage, so together each tear hits extremely hard, and Sacred Heart's homing helps those slow, rare shots actually land. Polyphemus also lets a tear that kills an enemy keep travelling with its leftover damage. The cost is a much slower fire rate, since both items lower your tears.",
-   "id": "polyphemus+sacred-heart",
+   "description": "Gnawed Leaf makes Isaac an invulnerable statue while he stands still without moving or attacking, and Hushy keeps bouncing around the room dealing contact damage on its own, so it can chip at enemies while you wait safely. Because Hushy only stops to block shots (and, in Repentance+, fire rings of projectiles) while you are firing, and firing breaks the statue, the two never work at the same moment. The result is a small bit of passive damage during statue time and nothing more.",
+   "id": "gnawed-leaf+hushy",
    "items": [
-    "Polyphemus",
-    "Sacred Heart"
+    "Gnawed Leaf",
+    "Hushy"
    ],
-   "rating": "A",
+   "rating": "C",
    "trinkets": []
   }
  ]
