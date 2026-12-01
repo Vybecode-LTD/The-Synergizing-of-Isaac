@@ -580,3 +580,14 @@ model wrote from those pages, not from the submitted words, and the owner accept
 | `bffs+hushy` | BFFS!, Hushy | B | From each page's effects | Neither page names the other, but BFFS! doubles familiar contact damage and Hushy deals contact damage. (BFFS! 270065, Hushy 228526) |
 | `9-volt+mega-blast+the-battery` | The Battery, 9 Volt, Mega Blast | C | From each page's effects; words edited by the owner | No line names Mega Blast with the others, but the members' own effects and the 9 Volt–Battery interaction line describe how the trio behaves. (The Battery 270153, 9 Volt 274252, Mega Blast 268534) |
 | `gnawed-leaf+hushy` | Gnawed Leaf, Hushy | C | From each page's effects | Neither page names the other, but Hushy's independent contact damage fits Gnawed Leaf's idle invulnerability. (Gnawed Leaf 267237, Hushy 228526) |
+
+## 2026-12-01: 1 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `4-5-volt+the-battery` | The Battery, 4.5 Volt | B | From each page's effects | Neither page names the other, but 4.5 Volt's damage charging plus The Battery's overcharge combine directly. (The Battery 270153, 4.5 Volt 269934) |
