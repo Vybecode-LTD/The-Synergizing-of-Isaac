@@ -5174,5 +5174,16 @@
   "characters": [],
   "rating": "C",
   "description": "Gnawed Leaf makes Isaac an invulnerable statue while he stands still without moving or attacking, and Hushy keeps bouncing around the room dealing contact damage on its own, so it can chip at enemies while you wait safely. Because Hushy only stops to block shots (and, in Repentance+, fire rings of projectiles) while you are firing, and firing breaks the statue, the two never work at the same moment. The result is a small bit of passive damage during statue time and nothing more."
+ },
+ {
+  "id": "4-5-volt+the-battery",
+  "items": [
+   "The Battery",
+   "4.5 Volt"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "4.5 Volt charges your active item by dealing damage instead of clearing rooms, and The Battery lets that item store one extra full charge. Together, damage you deal after the item is full keeps building toward a second stored use, so you can bank a spare activation for when you need it."
  }
 ]
