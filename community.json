@@ -1,3 +1,31 @@
 {
- "entries": []
+ "entries": [
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-11-30",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 270153,
+      "title": "The Battery"
+     },
+     {
+      "revision": 269934,
+      "title": "4.5 Volt"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but 4.5 Volt's damage charging plus The Battery's overcharge combine directly."
+   },
+   "description": "4.5 Volt charges your active item by dealing damage instead of clearing rooms, and The Battery lets that item store one extra full charge. Together, damage you deal after the item is full keeps building toward a second stored use, so you can bank a spare activation for when you need it.",
+   "id": "4-5-volt+the-battery",
+   "items": [
+    "The Battery",
+    "4.5 Volt"
+   ],
+   "rating": "B",
+   "trinkets": []
+  }
+ ]
 }
