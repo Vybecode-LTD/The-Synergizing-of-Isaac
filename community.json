@@ -3,29 +3,73 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-11-30",
+    "date": "2026-12-02",
     "edited": false,
     "pages": [
      {
-      "revision": 270153,
-      "title": "The Battery"
+      "revision": 265922,
+      "title": "Incubus"
      },
      {
-      "revision": 269934,
-      "title": "4.5 Volt"
+      "revision": 266021,
+      "title": "Twisted Pair"
      }
     ],
     "verdict": "from_effects",
-    "why": "Neither page names the other, but 4.5 Volt's damage charging plus The Battery's overcharge combine directly."
+    "why": "The only line naming the pair compares the two items rather than describing an interaction, so the verdict rests on their stacking familiar effects and shared Conjoined contribution."
    },
-   "description": "4.5 Volt charges your active item by dealing damage instead of clearing rooms, and The Battery lets that item store one extra full charge. Together, damage you deal after the item is full keeps building toward a second stored use, so you can bank a spare activation for when you need it.",
-   "id": "4-5-volt+the-battery",
+   "description": "Incubus and Twisted Pair each add familiars that copy Isaac's tears, so together you get three extra shooters alongside Isaac. Both also count toward the Conjoined transformation, putting you two items closer to it.",
+   "id": "incubus+twisted-pair",
    "items": [
-    "The Battery",
-    "4.5 Volt"
+    "Incubus",
+    "Twisted Pair"
    ],
    "rating": "B",
    "trinkets": []
+  },
+  {
+   "characters": [
+    "Lilith"
+   ],
+   "check": {
+    "date": "2026-12-02",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 265922,
+      "title": "Incubus"
+     },
+     {
+      "revision": 266021,
+      "title": "Twisted Pair"
+     },
+     {
+      "revision": 257884,
+      "title": "Baby-Bender"
+     },
+     {
+      "revision": 273791,
+      "title": "Forgotten Lullaby"
+     },
+     {
+      "revision": 268661,
+      "title": "Lilith"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "The wiki names Forgotten Lullaby with Incubus and Twisted Pair, Lilith's boosted familiar damage, and Baby-Bender's homing on Lilith's familiar."
+   },
+   "description": "As Lilith, all her demon familiars shoot for her: her own Incubus and an extra Incubus deal her full damage, and the two Twisted Pair demons deal half her damage each. Forgotten Lullaby doubles their fire rate, which helps until your fire rate gets very high (around 27.5 it stops helping, and beyond that it cuts their output). Baby-Bender gives all of these familiar shots homing, including Lilith's own Incubus.",
+   "id": "incubus+twisted-pair+t-baby-bender+t-forgotten-lullaby+c-lilith",
+   "items": [
+    "Incubus",
+    "Twisted Pair"
+   ],
+   "rating": "A",
+   "trinkets": [
+    "Baby-Bender",
+    "Forgotten Lullaby"
+   ]
   }
  ]
 }
