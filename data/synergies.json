@@ -5212,5 +5212,28 @@
   ],
   "rating": "A",
   "description": "As Lilith, all her demon familiars shoot for her: her own Incubus and an extra Incubus deal her full damage, and the two Twisted Pair demons deal half her damage each. Forgotten Lullaby doubles their fire rate, which helps until your fire rate gets very high (around 27.5 it stops helping, and beyond that it cuts their output). Baby-Bender gives all of these familiar shots homing, including Lilith's own Incubus."
+ },
+ {
+  "id": "deaths-touch+incubus+twisted-pair",
+  "items": [
+   "Death's Touch",
+   "Incubus",
+   "Twisted Pair"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Death's Touch makes Isaac fire large piercing scythes, and Incubus and the two Twisted Pair familiars copy his tears and tear effects, so all of them fire piercing scythes too. The familiars deal reduced damage, but together they add a lot of extra piercing shots. Incubus and Twisted Pair also both count toward the Conjoined transformation."
+ },
+ {
+  "id": "9-volt+car-battery",
+  "items": [
+   "9 Volt",
+   "Car Battery"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "9 Volt makes your active item recharge faster (refunding a bar on use, or starting timed items at half charge), while Car Battery doubles or upgrades what eligible active items do. Together you use a boosted active item more often."
  }
 ]
