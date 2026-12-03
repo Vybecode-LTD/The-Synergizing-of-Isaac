@@ -603,3 +603,15 @@ model wrote from those pages, not from the submitted words, and the owner accept
 |---|---|---|---|---|
 | `incubus+twisted-pair` | Incubus, Twisted Pair | B | From each page's effects | The only line naming the pair compares the two items rather than describing an interaction, so the verdict rests on their stacking familiar effects and shared Conjoined contribution. (Incubus 265922, Twisted Pair 266021) |
 | `incubus+twisted-pair+t-baby-bender+t-forgotten-lullaby+c-lilith` | Incubus, Twisted Pair, Baby-Bender, Forgotten Lullaby, Lilith | A | On the wiki | The wiki names Forgotten Lullaby with Incubus and Twisted Pair, Lilith's boosted familiar damage, and Baby-Bender's homing on Lilith's familiar. (Incubus 265922, Twisted Pair 266021, Baby-Bender 257884, Forgotten Lullaby 273791, Lilith 268661) |
+
+## 2026-12-03: 2 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `deaths-touch+incubus+twisted-pair` | Death's Touch, Incubus, Twisted Pair | B | From each page's effects | No line names Death's Touch with the familiars, but the familiars' own copy-tear effects support the combination. (Death's Touch 267328, Incubus 265922, Twisted Pair 266021) |
+| `9-volt+car-battery` | 9 Volt, Car Battery | B | From each page's effects; words edited by the owner | No line names the pair, but both items improve active item use in compatible ways. (9 Volt 274252, Car Battery 274460) |
