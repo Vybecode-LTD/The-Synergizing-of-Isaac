@@ -5235,5 +5235,29 @@
   "characters": [],
   "rating": "B",
   "description": "9 Volt makes your active item recharge faster (refunding a bar on use, or starting timed items at half charge), while Car Battery doubles or upgrades what eligible active items do. Together you use a boosted active item more often."
+ },
+ {
+  "id": "car-battery+dark-arts",
+  "items": [
+   "Car Battery",
+   "Dark Arts"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Car Battery doubles Dark Arts' duration to 2 seconds, giving more time to dash through enemies and bullets. If you end the effect within the first second, the item fires again, letting you hit the same enemies a second time."
+ },
+ {
+  "id": "growth-hormones+roid-rage+speed-ball+synthoil",
+  "items": [
+   "Roid Rage",
+   "Growth Hormones",
+   "Speed Ball",
+   "Synthoil"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "All four items count toward the Spun transformation, so collecting them together completes it on top of their own stat boosts. Between them they add damage from Growth Hormones and Synthoil, speed from Roid Rage, Growth Hormones and Speed Ball, range from Roid Rage and Synthoil, and shot speed from Speed Ball."
  }
 ]
