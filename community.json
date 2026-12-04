@@ -3,31 +3,26 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "edited": false,
     "pages": [
      {
-      "revision": 267328,
-      "title": "Death's Touch"
+      "revision": 274460,
+      "title": "Car Battery"
      },
      {
-      "revision": 265922,
-      "title": "Incubus"
-     },
-     {
-      "revision": 266021,
-      "title": "Twisted Pair"
+      "revision": 274143,
+      "title": "Dark Arts"
      }
     ],
-    "verdict": "from_effects",
-    "why": "No line names Death's Touch with the familiars, but the familiars' own copy-tear effects support the combination."
+    "verdict": "on_wiki",
+    "why": "Both pages explicitly describe Car Battery doubling Dark Arts' duration with no version restriction."
    },
-   "description": "Death's Touch makes Isaac fire large piercing scythes, and Incubus and the two Twisted Pair familiars copy his tears and tear effects, so all of them fire piercing scythes too. The familiars deal reduced damage, but together they add a lot of extra piercing shots. Incubus and Twisted Pair also both count toward the Conjoined transformation.",
-   "id": "deaths-touch+incubus+twisted-pair",
+   "description": "Car Battery doubles Dark Arts' duration to 2 seconds, giving more time to dash through enemies and bullets. If you end the effect within the first second, the item fires again, letting you hit the same enemies a second time.",
+   "id": "car-battery+dark-arts",
    "items": [
-    "Death's Touch",
-    "Incubus",
-    "Twisted Pair"
+    "Car Battery",
+    "Dark Arts"
    ],
    "rating": "B",
    "trinkets": []
@@ -35,28 +30,38 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-12-03",
-    "edited": true,
+    "date": "2026-12-04",
+    "edited": false,
     "pages": [
      {
-      "revision": 274252,
-      "title": "9 Volt"
+      "revision": 273905,
+      "title": "Roid Rage"
      },
      {
-      "revision": 274460,
-      "title": "Car Battery"
+      "revision": 273903,
+      "title": "Growth Hormones"
+     },
+     {
+      "revision": 265990,
+      "title": "Speed Ball"
+     },
+     {
+      "revision": 266002,
+      "title": "Synthoil"
      }
     ],
     "verdict": "from_effects",
-    "why": "No line names the pair, but both items improve active item use in compatible ways."
+    "why": "No page names the others, but each lists itself as a Spun contributor and its own stat ups."
    },
-   "description": "9 Volt makes your active item recharge faster (refunding a bar on use, or starting timed items at half charge), while Car Battery doubles or upgrades what eligible active items do. Together you use a boosted active item more often.",
-   "id": "9-volt+car-battery",
+   "description": "All four items count toward the Spun transformation, so collecting them together completes it on top of their own stat boosts. Between them they add damage from Growth Hormones and Synthoil, speed from Roid Rage, Growth Hormones and Speed Ball, range from Roid Rage and Synthoil, and shot speed from Speed Ball.",
+   "id": "growth-hormones+roid-rage+speed-ball+synthoil",
    "items": [
-    "9 Volt",
-    "Car Battery"
+    "Roid Rage",
+    "Growth Hormones",
+    "Speed Ball",
+    "Synthoil"
    ],
-   "rating": "B",
+   "rating": "A",
    "trinkets": []
   }
  ]
