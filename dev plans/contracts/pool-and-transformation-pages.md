@@ -81,3 +81,6 @@ None.
 - Folded in from the assessment's small fixes: `/favicon.ico` redirects to `/favicon.svg`; a character with no
   starting items reads "The game's own character table gives no starting items."
 - Parity also carries every pool's lists and every transformation's members, not only the six pages.
+- A transformation whose list is shorter than what it needs (Stompy: 2 items, and One Makes You Larger pills
+  make up the rest) reads "3 in all, from 2 and more" and "To transform, pick up 3 in all: these 2 count, and
+  so do the pickups noted below." (Codex review, PR #25). `/transformations/stompy` joins parity.

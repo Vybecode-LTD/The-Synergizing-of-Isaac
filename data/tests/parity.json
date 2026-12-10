@@ -158,18 +158,27 @@
    "path": "/transformations/guppy",
    "kind": "transformation",
    "title": "Guppy Transformation: Every Item That Counts | isaac.toys",
-   "description": "Every item and trinket that counts toward the Guppy transformation in The Binding of Isaac, and how many you need: any 3 of these 8.",
+   "description": "Every item and trinket that counts toward the Guppy transformation in The Binding of Isaac, and how many you need: any 3 of 8.",
    "h1": "Guppy",
-   "lede": "Pick up any 3 of these 8 items and trinkets to transform.",
+   "lede": "To transform, pick up any 3 of these 8 items and trinkets.",
    "answer": ""
   },
   {
    "path": "/transformations/necromancer",
    "kind": "transformation",
    "title": "Necromancer Transformation | Binding of Isaac | isaac.toys",
-   "description": "Repentance+ only. Every item and trinket that counts toward the Necromancer transformation in The Binding of Isaac, and how many you need: any 3 of these 3.",
+   "description": "Repentance+ only. Every item and trinket that counts toward the Necromancer transformation in The Binding of Isaac, and how many you need: any 3 of 3.",
    "h1": "Necromancer",
-   "lede": "Repentance+ only. Pick up any 3 of these 3 items and trinkets to transform.",
+   "lede": "Repentance+ only. To transform, pick up any 3 of these 3 items and trinkets.",
+   "answer": ""
+  },
+  {
+   "path": "/transformations/stompy",
+   "kind": "transformation",
+   "title": "Stompy Transformation: Every Item That Counts | isaac.toys",
+   "description": "Every item and trinket that counts toward the Stompy transformation in The Binding of Isaac, and how many you need: 3 in all, from 2 and more.",
+   "h1": "Stompy",
+   "lede": "To transform, pick up 3 in all: these 2 count, and so do the pickups noted below.",
    "answer": ""
   },
   {

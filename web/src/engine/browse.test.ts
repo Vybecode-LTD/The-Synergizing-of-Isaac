@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { poolList, poolSlug, transformationCount, transformationMembers, wikiPageUrl } from "./browse";
+import { poolList, poolSlug, transformationCount, transformationMembers, transformationNeeds, wikiPageUrl } from "./browse";
 import { gameData } from "./data";
 import type { Item } from "./types";
 
@@ -65,6 +65,18 @@ describe("transformations", () => {
   it("counts what Repentance counts, or what Repentance+ counts for Necromancer", () => {
     expect(transformationCount(transformation("guppy"))).toEqual({ n: 8, plusOnly: false });
     expect(transformationCount(transformation("necromancer"))).toEqual({ n: 3, plusOnly: true });
+  });
+
+  it("never asks for more of a list than it holds", () => {
+    expect(transformationNeeds(transformation("guppy"), "transformationNeeds")).toBe("Any 3 of 8");
+    expect(transformationNeeds(transformation("guppy"), "transformationChoose")).toBe("any 3 of these 8 items and trinkets");
+    // Stompy needs 3 and lists 2 items: One Makes You Larger pills make up the rest.
+    expect(transformationNeeds(transformation("stompy"), "transformationNeeds")).toBe("3 in all, from 2 and more");
+    expect(transformationNeeds(transformation("stompy"), "transformationChoose")).toBe(
+      "3 in all: these 2 count, and so do the pickups noted below",
+    );
+    const short = gameData.transformations.filter((t) => transformationCount(t).n < t.needs).map((t) => t.id);
+    expect(short).toEqual(["stompy"]);
   });
 
   it("links the wiki page its list was read from", () => {

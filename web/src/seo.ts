@@ -1,7 +1,7 @@
 import aboutJson from "@data/content/about.json";
 import pagesJson from "@data/content/pages.json";
 import metaJson from "@data/meta.json";
-import { poolList, transformationCount, type Pool } from "./engine/browse";
+import { poolList, transformationCount, transformationNeeds, type Pool } from "./engine/browse";
 import { gameData, type GameData } from "./engine/data";
 import { synergiesFor, topPartners, type SubjectKind } from "./engine/synergy";
 import type { Character, Item, Transformation, Trinket } from "./engine/types";
@@ -124,7 +124,15 @@ function poolValues(pool: Pool): Values {
 /** Necromancer counts only in Repentance+, so its page counts what Repentance+ counts and says so. */
 function transformationValues(t: Transformation): Values {
   const { n, plusOnly } = transformationCount(t);
-  return { name: t.name, needs: t.needs, n, versionLead: plusOnly ? `${pagesJson.copy.plusOnlyTag}. ` : "" };
+  const needs = transformationNeeds(t, "transformationNeeds");
+  return {
+    name: t.name,
+    needs: t.needs,
+    n,
+    versionLead: plusOnly ? `${pagesJson.copy.plusOnlyTag}. ` : "",
+    needsText: needs.charAt(0).toLowerCase() + needs.slice(1),
+    choose: transformationNeeds(t, "transformationChoose"),
+  };
 }
 
 /**

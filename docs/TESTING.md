@@ -20,7 +20,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 308 passed (2026-12-10, PR #25). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 312 passed (2026-12-10, PR #25). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
 | `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-12-10, PR #25: the pool link now opens `/pools/devil-room`); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
@@ -29,7 +29,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
 | `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 443 passed, 99% of `app/` (2026-12-10, PR #25) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 444 passed, 99% of `app/` (2026-12-10, PR #25) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
@@ -76,7 +76,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   code-point order on both sides; what Repentance+ adds to and takes out of a pool comes from each item's
   `plus` (Dry Baby joins the Devil Room, Brother Bobby and Sister Maggy leave it); a transformation lists
   items, then trinkets, Repentance's before Repentance+'s, marked; Necromancer's page says Repentance+ only;
-  the wiki link names its revision; every new page has one `h1`, a canonical, JSON-LD, breadcrumbs and a
+  the wiki link names its revision; a list shorter than what it needs (Stompy: 2 items, pills make up the rest) never reads "any 3 of these 2" (Codex on PR #25, red first on both sides); every new page has one `h1`, a canonical, JSON-LD, breadcrumbs and a
   real 404 for a wrong slug (`/pools/devil`, `/transformations/Guppy`); the sitemap and `llms.txt` list them;
   "Found in" and "Counts toward" link the new pages on both sides; `/favicon.ico` redirects to the SVG (red
   first: 404); Isaac's page words. Parity carries every pool's lists and every transformation's members,

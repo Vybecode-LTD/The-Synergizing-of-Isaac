@@ -14,7 +14,7 @@ from typing import Any
 from urllib.parse import quote
 
 from .gamedata import GameData, Synergy, pool_slug
-from .pages import Page, all_paths, fill, site_values
+from .pages import Page, all_paths, fill, site_values, transformation_count, transformation_needs
 
 RATING_MEANING = {
     "S": "run-defining",
@@ -237,10 +237,8 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
     elif page.kind == "transformations":
         rows = []
         for t in data.transformations:
-            counted = len(t["items"]) + len(t["trinkets"])
-            plus = len(t["plusItems"]) + len(t["plusTrinkets"])
-            needs = fill(pages["copy"]["transformationNeeds"], {"needs": t["needs"], "n": counted or plus})
-            tag = f" ({pages['copy']['plusOnlyTag']})" if not counted else ""
+            needs = transformation_needs(data, t, "transformationNeeds")
+            tag = f" ({pages['copy']['plusOnlyTag']})" if transformation_count(t)[1] else ""
             rows.append(f"<li>{_a(f'/transformations/{t["id"]}', t['name'])}{escape(tag)}: {escape(needs)}</li>")
         out.append("<ul>" + "".join(rows) + "</ul>")
 

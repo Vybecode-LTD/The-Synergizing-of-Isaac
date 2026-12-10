@@ -39,6 +39,7 @@ PATHS = [
     "/transformations",
     "/transformations/guppy",
     "/transformations/necromancer",
+    "/transformations/stompy",
     "/about",
     "/admin",
     "/pools/devil",

@@ -116,12 +116,13 @@ def test_the_transformation_list_links_each_with_what_it_needs(client: TestClien
     assert body.count('<a href="/transformations/') == 15
     assert '<a href="/transformations/guppy">Guppy</a>: Any 3 of 8' in body
     assert '<a href="/transformations/necromancer">Necromancer</a> (Repentance+ only): Any 3 of 3' in body
+    assert '<a href="/transformations/stompy">Stompy</a>: 3 in all, from 2 and more' in body
 
 
 def test_a_transformation_page_lists_what_counts_and_its_source(client: TestClient) -> None:
     body = main(client.get("/transformations/guppy").text)
     assert "<h1>Guppy</h1>" in body
-    assert "<p>Pick up any 3 of these 8 items and trinkets to transform.</p>" in body
+    assert "<p>To transform, pick up any 3 of these 8 items and trinkets.</p>" in body
     assert '<li><a href="/items/guppys-head">Guppy&#x27;s Head</a></li>' in body
     assert '<li><a href="/trinkets/kids-drawing">Kid&#x27;s Drawing</a></li>' in body
     assert 'href="https://bindingofisaacrebirth.wiki.gg/wiki/Guppy">' in body
@@ -130,12 +131,23 @@ def test_a_transformation_page_lists_what_counts_and_its_source(client: TestClie
 
 def test_a_transformation_only_repentance_plus_counts_says_so(client: TestClient) -> None:
     body = main(client.get("/transformations/necromancer").text)
-    assert "<p>Repentance+ only. Pick up any 3 of these 3 items and trinkets to transform.</p>" in body
+    assert "<p>Repentance+ only. To transform, pick up any 3 of these 3 items and trinkets.</p>" in body
     assert body.count("(Repentance+ only)</a></li>") == 3
 
 
 def test_a_transformation_note_is_shown(client: TestClient) -> None:
     assert "<p>One Makes You Larger pills count too.</p>" in main(client.get("/transformations/stompy").text)
+
+
+def test_a_transformation_its_list_cannot_complete_never_asks_for_the_impossible(
+    client: TestClient, data: GameData
+) -> None:
+    """Stompy needs 3 and lists 2 items: its pills make up the rest. It read "any 3 of these 2" (Codex, PR #25)."""
+    html = client.get("/transformations/stompy").text
+    assert "<p>To transform, pick up 3 in all: these 2 count, and so do the pickups noted below.</p>" in main(html)
+    page = describe("/transformations/stompy", data, "isaac.toys")
+    assert page.description.endswith("how many you need: 3 in all, from 2 and more.")
+    assert "3 of these 2" not in html and "any 3 of 2" not in html.lower()
 
 
 def test_an_item_page_links_the_pools_it_is_found_in(client: TestClient) -> None:

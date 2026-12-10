@@ -71,6 +71,16 @@ export function transformationCount(t: Transformation): { n: number; plusOnly: b
   return counted > 0 ? { n: counted, plusOnly: false } : { n: t.plusItems.length + t.plusTrinkets.length, plusOnly: true };
 }
 
+/**
+ * "Any 3 of 8", or, when the list is shorter than what it needs (Stompy: 2 items, and pills make up the
+ * rest), "3 in all, from 2 and more". Mirrors `transformation_needs` in api/app/pages.py.
+ */
+export function transformationNeeds(t: Transformation, key: "transformationNeeds" | "transformationChoose"): string {
+  const { n } = transformationCount(t);
+  const template = n < t.needs ? pagesJson.copy[`${key}More`] : pagesJson.copy[key];
+  return template.replace("{needs}", String(t.needs)).replace("{n}", String(n));
+}
+
 /** The wiki page a transformation's list was read from. */
 export function wikiPageUrl(page: string): string {
   return `${transformationsJson.source}wiki/${encodeURIComponent(page.replace(/ /g, "_"))}`;

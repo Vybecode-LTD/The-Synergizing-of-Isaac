@@ -107,12 +107,32 @@ def _pool_values(pool: dict[str, Any]) -> dict[str, Any]:
     return {"name": pool["name"], "n": len(pool["items"])}
 
 
+def transformation_count(t: dict[str, Any]) -> tuple[int, bool]:
+    """How many pickups its page lists, and whether only Repentance+ counts it (Necromancer: its page counts
+    what Repentance+ counts). Mirrors `transformationCount` in web/src/engine/browse.ts."""
+    counted = len(t["items"]) + len(t["trinkets"])
+    return (counted, False) if counted else (len(t["plusItems"]) + len(t["plusTrinkets"]), True)
+
+
+def transformation_needs(data: GameData, t: dict[str, Any], key: str) -> str:
+    """ "Any 3 of 8", or, when the list is shorter than what it needs (Stompy: 2 items, and pills make up the
+    rest), "3 in all, from 2 and more". `key` is transformationNeeds or transformationChoose."""
+    n, _ = transformation_count(t)
+    copy = data.content["pages"]["copy"]
+    return fill(copy[key + ("More" if n < t["needs"] else "")], {"needs": t["needs"], "n": n})
+
+
 def _transformation_values(data: GameData, t: dict[str, Any]) -> dict[str, Any]:
-    """Necromancer counts only in Repentance+, so its page counts what Repentance+ counts and says so."""
-    plus_only = not t["items"] and not t["trinkets"]
-    n = len(t["plusItems"]) + len(t["plusTrinkets"]) if plus_only else len(t["items"]) + len(t["trinkets"])
-    lead = data.content["pages"]["copy"]["plusOnlyTag"] + ". " if plus_only else ""
-    return {"name": t["name"], "needs": t["needs"], "n": n, "versionLead": lead}
+    n, plus_only = transformation_count(t)
+    needs = transformation_needs(data, t, "transformationNeeds")
+    return {
+        "name": t["name"],
+        "needs": t["needs"],
+        "n": n,
+        "versionLead": data.content["pages"]["copy"]["plusOnlyTag"] + ". " if plus_only else "",
+        "needsText": needs[:1].lower() + needs[1:],
+        "choose": transformation_needs(data, t, "transformationChoose"),
+    }
 
 
 def _page(

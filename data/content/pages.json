@@ -86,9 +86,9 @@
   },
   "transformation": {
     "titles": ["{name} Transformation: Every Item That Counts | {domain}", "{name} Transformation | Binding of Isaac | {domain}", "{name} Transformation | {domain}"],
-    "description": "{versionLead}Every item and trinket that counts toward the {name} transformation in The Binding of Isaac, and how many you need: any {needs} of these {n}.",
+    "description": "{versionLead}Every item and trinket that counts toward the {name} transformation in The Binding of Isaac, and how many you need: {needsText}.",
     "h1": "{name}",
-    "lede": "{versionLead}Pick up any {needs} of these {n} items and trinkets to transform."
+    "lede": "{versionLead}To transform, pick up {choose}."
   },
   "about": {
     "titles": ["About {domain}: Data Sources, Ratings and AI Analysis"],
@@ -125,6 +125,9 @@
     "poolPlusRemoved": "Not in this pool in Repentance+",
     "transformationSource": "This list follows the wiki’s {name} page, revision {revision}.",
     "transformationNeeds": "Any {needs} of {n}",
+    "transformationNeedsMore": "{needs} in all, from {n} and more",
+    "transformationChoose": "any {needs} of these {n} items and trinkets",
+    "transformationChooseMore": "{needs} in all: these {n} count, and so do the pickups noted below",
     "poolsLink": "Item pools",
     "transformationsLink": "Transformations"
   },

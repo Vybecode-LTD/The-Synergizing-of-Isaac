@@ -718,7 +718,7 @@ describe("item pool and transformation pages", () => {
   it("shows what counts toward a transformation, trinkets and Repentance+ marks included", () => {
     open("/transformations/guppy");
     expect(screen.getByRole("heading", { level: 1, name: "Guppy" })).toBeInTheDocument();
-    expect(screen.getByText("Pick up any 3 of these 8 items and trinkets to transform.")).toBeInTheDocument();
+    expect(screen.getByText("To transform, pick up any 3 of these 8 items and trinkets.")).toBeInTheDocument();
     const members = tiles("Guppy");
     expect(members).toHaveLength(8);
     expect(members.at(-1)).toHaveAttribute("href", "/trinkets/kids-drawing");
@@ -731,8 +731,19 @@ describe("item pool and transformation pages", () => {
 
   it("says when only Repentance+ counts a transformation", () => {
     open("/transformations/necromancer");
-    expect(screen.getByText("Repentance+ only. Pick up any 3 of these 3 items and trinkets to transform.")).toBeInTheDocument();
+    expect(screen.getByText("Repentance+ only. To transform, pick up any 3 of these 3 items and trinkets.")).toBeInTheDocument();
     for (const tile of tiles("Necromancer")) expect(tile).toHaveTextContent("Repentance+ only");
+  });
+
+  it("never asks for more of a list than it holds: Stompy's pills make up the rest", () => {
+    open("/transformations/stompy");
+    expect(screen.getByText("To transform, pick up 3 in all: these 2 count, and so do the pickups noted below.")).toBeInTheDocument();
+    expect(screen.getByText("One Makes You Larger pills count too.")).toBeInTheDocument();
+  });
+
+  it("badges Stompy by what it needs in all", () => {
+    open("/transformations");
+    expect(screen.getByRole("link", { name: /^Stompy\s*3 in all, from 2 and more$/ })).toBeInTheDocument();
   });
 
   it("links what a pickup counts toward to its transformation", () => {
