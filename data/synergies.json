@@ -5259,5 +5259,73 @@
   "characters": [],
   "rating": "A",
   "description": "All four items count toward the Spun transformation, so collecting them together completes it on top of their own stat boosts. Between them they add damage from Growth Hormones and Synthoil, speed from Roid Rage, Growth Hormones and Speed Ball, range from Roid Rage and Synthoil, and shot speed from Speed Ball."
+ },
+ {
+  "id": "incubus+king-baby",
+  "items": [
+   "Incubus",
+   "King Baby"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "King Baby leads the familiar chain, and while it sits still glowing during firing, familiars that follow closely behind Isaac stop too and shooting familiars fire automatically at nearby enemies. Incubus is a shooting familiar that copies Isaac's tears, so it can end up parked with King Baby and auto-targeting instead of following Isaac. Both items also count toward the Conjoined transformation."
+ },
+ {
+  "id": "4-5-volt+car-battery+tammys-head",
+  "items": [
+   "Tammy's Head",
+   "Car Battery",
+   "4.5 Volt"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Car Battery doubles Tammy's Head, so each use fires 20 tears in a circle, each dealing your damage plus a flat 25. With 4.5 Volt, Tammy's Head recharges from the damage you deal instead of from clearing rooms, and the big burst of tears can feed back into its own charge, especially against high-health bosses."
+ },
+ {
+  "id": "maggys-bow+c-tainted-magdalene",
+  "items": [
+   "Maggy's Bow"
+  ],
+  "trinkets": [],
+  "characters": [
+   "Tainted Magdalene"
+  ],
+  "rating": "B",
+  "description": "Maggy's Bow adds a Red Heart container and makes Red Hearts heal double their value, so each heart Tainted Magdalene picks up refills twice as much of her health. The excerpts give nothing about her own abilities, so this is just the general heart-doubling effect applied to her."
+ },
+ {
+  "id": "monstros-lung+proptosis",
+  "items": [
+   "Monstro's Lung",
+   "Proptosis"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "Monstro's Lung's burst of tears all shrink and fade the longer they fly, and since each tear starts at a random size, they vanish at different distances. The burst hits hard up close but falls off quickly at range, on top of the Lung's big fire rate penalty. With Technology added as well, the lasers regain their boosted damage each time they arc, which mostly cancels the range penalty."
+ },
+ {
+  "id": "camo-undies+neptunus",
+  "items": [
+   "Camo Undies",
+   "Neptunus"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Neptunus builds its charge while you aren't firing, so you can walk into a room camouflaged and keep the camo up while the charge fills. When you finally fire, you break camouflage and release Neptunus's stored barrage at the same moment, so the burst lands with Camo Undies' temporary damage and tears boost behind it."
+ },
+ {
+  "id": "brimstone-bombs+pyro",
+  "items": [
+   "Pyro",
+   "Brimstone bombs"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Pyro hands you a huge stock of bombs at once. With Brimstone Bombs, every one of those bombs becomes a Brimstone bomb, so you get a large supply of them to use freely."
  }
 ]
