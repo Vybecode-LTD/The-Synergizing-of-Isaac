@@ -33,8 +33,16 @@ PATHS = [
     "/characters/azazel",
     "/characters/tainted-lost",
     "/synergies",
+    "/pools",
+    "/pools/devil-room",
+    "/pools/moms-chest",
+    "/transformations",
+    "/transformations/guppy",
+    "/transformations/necromancer",
     "/about",
     "/admin",
+    "/pools/devil",
+    "/transformations/Guppy",
     "/items/no-such-item",
     "/nowhere/at/all",
 ]
@@ -126,7 +134,21 @@ def snapshot(data: GameData) -> dict[str, Any]:
         {"kind": kind, "id": pickup, "lines": [list(line) for line in data.fact_lines(lookup[kind][pickup])]}
         for kind, pickup in FACTS
     ]
-    return {"domain": DOMAIN, "pages": pages, "builds": builds, "countsToward": counts_toward, "facts": facts}
+    # Every pool's address and lists, and every transformation's members: browse.ts must agree on each.
+    pools = [{k: p[k] for k in ("id", "slug", "name", "items", "plusAdded", "plusRemoved")} for p in data.pool_list()]
+    members = [
+        {"id": t["id"], "members": [[kind, r["id"], plus] for kind, r, plus in data.transformation_members(t)]}
+        for t in data.transformations
+    ]
+    return {
+        "domain": DOMAIN,
+        "pages": pages,
+        "builds": builds,
+        "countsToward": counts_toward,
+        "facts": facts,
+        "pools": pools,
+        "transformationMembers": members,
+    }
 
 
 def main() -> int:

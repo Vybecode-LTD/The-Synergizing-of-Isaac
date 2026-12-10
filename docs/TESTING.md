@@ -20,16 +20,16 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 273 passed (2026-12-10, PR #24). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 308 passed (2026-12-10, PR #25). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-11-29, PR #18); 15 of 15 before it on the local demo with an admin (8011) |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-12-10, PR #25: the pool link now opens `/pools/devil-room`); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
-| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 75 files |
+| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 79 files |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
-| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
+| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 410 passed, 99.49% of `app/` (2026-12-10, PR #24) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 443 passed, 99% of `app/` (2026-12-10, PR #25) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
@@ -69,6 +69,18 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   control: the import on the 1.7.9b files reproduces the stored `quality`, `pools`, `players` and
   `itemFacts` exactly. 7 of 7 mutations killed (2026-12-10), each by its named test; the first run left one
   alive (the server's lower-case charge word), closed by adding Kidney Bean to parity.
+- **Item-pool and transformation pages** (`api/tests/test_browse_pages.py`, `test_pages.py`,
+  `web/src/engine/browse.test.ts`, `app.test.tsx`, parity, `e2e/site.e2e.ts`;
+  `dev plans/contracts/pool-and-transformation-pages.md`): a pool's address from its name (apostrophes
+  dropped, both kinds); every pool in the data has a page; a pool lists best quality first, then by name in
+  code-point order on both sides; what Repentance+ adds to and takes out of a pool comes from each item's
+  `plus` (Dry Baby joins the Devil Room, Brother Bobby and Sister Maggy leave it); a transformation lists
+  items, then trinkets, Repentance's before Repentance+'s, marked; Necromancer's page says Repentance+ only;
+  the wiki link names its revision; every new page has one `h1`, a canonical, JSON-LD, breadcrumbs and a
+  real 404 for a wrong slug (`/pools/devil`, `/transformations/Guppy`); the sitemap and `llms.txt` list them;
+  "Found in" and "Counts toward" link the new pages on both sides; `/favicon.ico` redirects to the SVG (red
+  first: 404); Isaac's page words. Parity carries every pool's lists and every transformation's members,
+  plus six new pages. 12 of 12 mutations killed (2026-12-10), each by its named test.
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,

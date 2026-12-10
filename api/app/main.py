@@ -9,7 +9,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 
 from . import admin, fold, server_copy, submissions
 from .analysis import (
@@ -229,6 +229,11 @@ def create_app(
     @app.get("/robots.txt", include_in_schema=False)
     async def robots() -> PlainTextResponse:
         return PlainTextResponse(server_copy.robots_txt(settings.site_url, settings.indexable))
+
+    @app.get("/favicon.ico", include_in_schema=False)
+    async def favicon() -> RedirectResponse:
+        # Asked for whatever the page links; the icon the site has is the SVG.
+        return RedirectResponse("/favicon.svg", status_code=301)
 
     @app.get("/llms.txt", include_in_schema=False)
     async def llms() -> PlainTextResponse:

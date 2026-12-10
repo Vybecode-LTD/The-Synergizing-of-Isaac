@@ -1,5 +1,8 @@
+import pagesJson from "@data/content/pages.json";
 import { Fragment, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
+import { gameData } from "../engine/data";
+import type { Item } from "../engine/types";
 import { Icon } from "./Icon";
 
 /** The title block every browse and detail page opens with. */
@@ -48,6 +51,33 @@ export function SearchField({ label, placeholder, value, onChange }: SearchField
         onChange={(event) => onChange(event.target.value)}
       />
     </label>
+  );
+}
+
+/**
+ * What a pickup counts toward, each name a link to its transformation's page. Reads as `transformationNames`
+ * writes it: "Conjoined, Seraphim (Repentance+ only)".
+ */
+export function TransformationLinks({ record }: { record: Pick<Item, "transformations" | "transformationsPlus"> }) {
+  const names = new Map(gameData.transformations.map((t) => [t.id, t.name]));
+  const links = [
+    ...(record.transformations ?? []).map((id) => ({ id, text: names.get(id) ?? id })),
+    ...(record.transformationsPlus ?? []).map((id) => ({
+      id,
+      text: pagesJson.copy.repentancePlusOnly.replace("{name}", names.get(id) ?? id),
+    })),
+  ];
+  return (
+    <>
+      {links.map(({ id, text }, index) => (
+        <Fragment key={id}>
+          {index > 0 && ", "}
+          <Link className="text-link" to={`/transformations/${id}`}>
+            {text}
+          </Link>
+        </Fragment>
+      ))}
+    </>
   );
 }
 

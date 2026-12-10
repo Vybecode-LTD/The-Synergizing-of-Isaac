@@ -129,13 +129,19 @@ test.describe("desktop", () => {
     await expect(page).toHaveTitle("Brimstone Synergies in The Binding of Isaac | isaac.toys");
   });
 
-  test("a pool on an item page opens the list searched for that room, and the builder finds a room", async ({ page }) => {
+  test("a pool on an item page opens that pool's page, and the builder finds a room", async ({ page }) => {
     await page.goto("/items/brimstone");
     await page.getByRole("link", { name: "Devil Room" }).click();
-    await expect(page).toHaveURL(/\/items\?q=devil\+room$/);
-    await expect(page.getByRole("searchbox", { name: "Search items" })).toHaveValue("devil room");
-    await expect(page.getByRole("status")).toHaveText(`${inPool("devil")} of ${ITEMS.length} items · found in Devil Room`);
-    await expect(page.locator(".tile")).toHaveCount(inPool("devil"));
+    await expect(page).toHaveURL(/\/pools\/devil-room$/);
+    await expect(h1(page)).toHaveText("Devil Room items");
+    await expect(page).toHaveTitle("Devil Room Items: Binding of Isaac Repentance | isaac.toys");
+    // The pool itself, then what Repentance+ adds to it.
+    await expect(page.getByRole("list", { name: "Devil Room items" }).locator(".tile")).toHaveCount(inPool("devil"));
+    await expect(page.getByRole("list", { name: "Also in this pool in Repentance+" }).locator(".tile")).toHaveCount(1);
+
+    await page.goto("/transformations/guppy");
+    await expect(h1(page)).toHaveText("Guppy");
+    await expect(page.getByRole("list", { name: "Guppy" }).locator(".tile")).toHaveCount(8);
 
     await page.goto("/");
     await page.getByRole("combobox", { name: "Add an item or trinket" }).fill("angel room");

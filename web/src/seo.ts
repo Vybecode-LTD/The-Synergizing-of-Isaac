@@ -1,9 +1,10 @@
 import aboutJson from "@data/content/about.json";
 import pagesJson from "@data/content/pages.json";
 import metaJson from "@data/meta.json";
+import { poolList, transformationCount, type Pool } from "./engine/browse";
 import { gameData, type GameData } from "./engine/data";
 import { synergiesFor, topPartners, type SubjectKind } from "./engine/synergy";
-import type { Character, Item, Trinket } from "./engine/types";
+import type { Character, Item, Transformation, Trinket } from "./engine/types";
 import { SITE } from "./site";
 
 /**
@@ -23,6 +24,10 @@ export type PageKind =
   | "characters"
   | "character"
   | "synergies"
+  | "pools"
+  | "pool"
+  | "transformations"
+  | "transformation"
   | "about"
   | "admin"
   | "notFound";
@@ -36,6 +41,9 @@ export interface PageMeta {
   lede: string;
   answer: string;
   subject?: Item | Trinket | Character;
+  /** The pool or transformation a pool or transformation page is about. */
+  pool?: Pool;
+  transformation?: Transformation;
 }
 
 const TITLE_LIMIT = 60;
@@ -86,6 +94,8 @@ export function siteValues(data: GameData = gameData, domain: string = SITE.doma
     trinkets: data.trinkets.length,
     characters: data.characters.length,
     synergies: data.synergies.length,
+    pools: Object.keys(pagesJson.poolNames).length,
+    transformations: data.transformations.length,
     updated: longDate(metaJson.updated),
   };
 }
@@ -107,17 +117,34 @@ function subjectValues(data: GameData, kind: SubjectKind, record: Item | Trinket
   };
 }
 
+function poolValues(pool: Pool): Values {
+  return { name: pool.name, n: pool.items.length };
+}
+
+/** Necromancer counts only in Repentance+, so its page counts what Repentance+ counts and says so. */
+function transformationValues(t: Transformation): Values {
+  const { n, plusOnly } = transformationCount(t);
+  return { name: t.name, needs: t.needs, n, versionLead: plusOnly ? `${pagesJson.copy.plusOnlyTag}. ` : "" };
+}
+
+/**
+ * `record` is an item, trinket or character, whose synergies the page answers for; `extra` fills a pool's or a
+ * transformation's page, which has no synergy answer.
+ */
 function page(
   data: GameData,
   domain: string,
   kind: PageKind,
   path: string,
   record?: Item | Trinket | Character,
+  extra?: Values,
 ): PageMeta {
   const template = templates[kind];
   const values = siteValues(data, domain);
   let answer = "";
-  if (record) {
+  if (extra) {
+    Object.assign(values, extra);
+  } else if (record) {
     Object.assign(values, subjectValues(data, kind as SubjectKind, record));
     answer = fill((values.n ? template.answer : template.answerNone) ?? "", values);
   }
@@ -138,6 +165,8 @@ const LISTS: Record<string, PageKind> = {
   "/trinkets": "trinkets",
   "/characters": "characters",
   "/synergies": "synergies",
+  "/pools": "pools",
+  "/transformations": "transformations",
   "/about": "about",
   // The owner's inbox. A page like the others, but never indexed and never in the sitemap.
   "/admin": "admin",
@@ -162,6 +191,14 @@ export function describePage(path: string, data: GameData = gameData, domain: st
             : undefined;
     const kind = section === "items" ? "item" : section === "trinkets" ? "trinket" : "character";
     if (record) return page(data, domain, kind, clean, record);
+    if (section === "pools") {
+      const pool = poolList(data).find((p) => p.slug === slug);
+      if (pool) return { ...page(data, domain, "pool", clean, undefined, poolValues(pool)), pool };
+    }
+    if (section === "transformations") {
+      const t = data.transformations.find((x) => x.id === slug);
+      if (t) return { ...page(data, domain, "transformation", clean, undefined, transformationValues(t)), transformation: t };
+    }
   }
   return page(data, domain, "notFound", clean);
 }

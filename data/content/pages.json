@@ -66,6 +66,30 @@
     "h1": "All Repentance synergies",
     "lede": "The whole list, strongest first. S is run-defining, A strong, B good, C minor, and D means the items work against each other."
   },
+  "pools": {
+    "titles": ["All {pools} Binding of Isaac Item Pools | {domain}"],
+    "description": "Every item pool in The Binding of Isaac: Repentance, from the Treasure Room to the beggars, with every item in it and what Repentance+ changed.",
+    "h1": "Item pools",
+    "lede": "Where each item can turn up. Open a pool to see everything in it, best quality first."
+  },
+  "pool": {
+    "titles": ["{name} Items: Binding of Isaac Repentance | {domain}", "{name} Items | Binding of Isaac | {domain}", "{name} Items | {domain}"],
+    "description": "All {n} items in the {name} pool in The Binding of Isaac: Repentance, best first, with what Repentance+ adds and removes. Open any for its synergies.",
+    "h1": "{name} items",
+    "lede": "{n} items can come from the {name} pool in Repentance, best quality first."
+  },
+  "transformations": {
+    "titles": ["All {transformations} Binding of Isaac Transformations | {domain}"],
+    "description": "Every transformation in The Binding of Isaac: Repentance and the items and trinkets that count toward it, with what counts only in Repentance+.",
+    "h1": "Transformations",
+    "lede": "Pick up enough of one set and Isaac transforms. Open one to see every pickup that counts."
+  },
+  "transformation": {
+    "titles": ["{name} Transformation: Every Item That Counts | {domain}", "{name} Transformation | Binding of Isaac | {domain}", "{name} Transformation | {domain}"],
+    "description": "{versionLead}Every item and trinket that counts toward the {name} transformation in The Binding of Isaac, and how many you need: any {needs} of these {n}.",
+    "h1": "{name}",
+    "lede": "{versionLead}Pick up any {needs} of these {n} items and trinkets to transform."
+  },
   "about": {
     "titles": ["About {domain}: Data Sources, Ratings and AI Analysis"],
     "description": "What {domain} is, where its Binding of Isaac item data comes from, how synergy ratings and the AI analysis work, and what happens to your data.",
@@ -93,9 +117,16 @@
     "examplesLede": "Type an item’s name in the box, or open one of these to see how it works:",
     "browseAll": "Browse all {synergies} synergies",
     "startingItemsNote": "Starting items come from the game’s own character table. Items the game hands out in code, such as an unlockable starting item, aren’t listed.",
-    "noStartingItems": "No items listed in the game's character table.",
+    "noStartingItems": "The game's own character table gives no starting items.",
     "countsToward": "Counts toward",
-    "repentancePlusOnly": "{name} (Repentance+ only)"
+    "repentancePlusOnly": "{name} (Repentance+ only)",
+    "plusOnlyTag": "Repentance+ only",
+    "poolPlusAdded": "Also in this pool in Repentance+",
+    "poolPlusRemoved": "Not in this pool in Repentance+",
+    "transformationSource": "This list follows the wiki’s {name} page, revision {revision}.",
+    "transformationNeeds": "Any {needs} of {n}",
+    "poolsLink": "Item pools",
+    "transformationsLink": "Transformations"
   },
   "facts": {
     "charge": "Charge",

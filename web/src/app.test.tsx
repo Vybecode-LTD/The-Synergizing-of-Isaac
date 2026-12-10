@@ -564,11 +564,8 @@ describe("browse and detail pages", () => {
     const user = open("/items/brimstone");
     expect(screen.getByRole("heading", { level: 1, name: "Brimstone" })).toBeInTheDocument();
     expect(screen.getByText("Tears become blood laser, hits 9 times")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Devil Room" })).toHaveAttribute("href", "/items?q=devil+room");
-    expect(screen.getByRole("link", { name: "Ultra Secret Room" })).toHaveAttribute(
-      "href",
-      "/items?q=ultra+secret+room",
-    );
+    expect(screen.getByRole("link", { name: "Devil Room" })).toHaveAttribute("href", "/pools/devil-room");
+    expect(screen.getByRole("link", { name: "Ultra Secret Room" })).toHaveAttribute("href", "/pools/ultra-secret-room");
     // Read from the data: a weekly fold can add one (run 46327073935 added Brimstone + Twisted Pair).
     const withBrimstone = synergiesJson.filter((s) => (s.items as string[]).includes("Brimstone")).length;
     expect(withBrimstone).toBeGreaterThan(0);
@@ -671,5 +668,95 @@ describe("browse and detail pages", () => {
     open("/items/not-a-real-item");
     expect(screen.getByRole("heading", { level: 1, name: "This room is empty" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Browse all items" })).toHaveAttribute("href", "/items");
+  });
+});
+
+describe("item pool and transformation pages", () => {
+  const inPool = (pool: string) => itemsJson.filter((i) => i.pools?.includes(pool));
+  const tiles = (name: string) => within(screen.getByRole("list", { name })).getAllByRole("link");
+
+  it("lists every pool with how many items it holds", () => {
+    open("/pools");
+    expect(screen.getByRole("heading", { level: 1, name: "Item pools" })).toBeInTheDocument();
+    expect(tiles("Item pools")).toHaveLength(24);
+    expect(screen.getByRole("link", { name: new RegExp(`^Devil Room\\s*${inPool("devil").length} items$`) })).toHaveAttribute(
+      "href",
+      "/pools/devil-room",
+    );
+    expect(document.title).toBe("All 24 Binding of Isaac Item Pools | isaac.toys");
+  });
+
+  it("shows a pool's items best first and what Repentance+ changes in it", () => {
+    open("/pools/devil-room");
+    expect(screen.getByRole("heading", { level: 1, name: "Devil Room items" })).toBeInTheDocument();
+    const devil = tiles("Devil Room items");
+    expect(devil).toHaveLength(inPool("devil").length);
+    expect(devil[0]).toHaveAttribute("href", "/items/abyss");
+    expect(within(screen.getByRole("navigation", { name: "Breadcrumb" })).getByRole("link")).toHaveAttribute(
+      "href",
+      "/pools",
+    );
+    expect(tiles("Also in this pool in Repentance+").map((a) => a.getAttribute("href"))).toEqual(["/items/dry-baby"]);
+    expect(tiles("Not in this pool in Repentance+").map((a) => a.getAttribute("href"))).toEqual([
+      "/items/brother-bobby",
+      "/items/sister-maggy",
+    ]);
+  });
+
+  it("leaves out the Repentance+ sections where nothing changes", () => {
+    open("/pools/angel-room");
+    expect(screen.queryByRole("heading", { name: /Repentance\+/ })).not.toBeInTheDocument();
+  });
+
+  it("lists every transformation with what it needs", () => {
+    open("/transformations");
+    expect(tiles("Transformations")).toHaveLength(15);
+    expect(screen.getByRole("link", { name: /^Guppy\s*Any 3 of 8$/ })).toHaveAttribute("href", "/transformations/guppy");
+    expect(screen.getByRole("link", { name: /^Necromancer\s*Any 3 of 3\s*Repentance\+ only$/ })).toBeInTheDocument();
+  });
+
+  it("shows what counts toward a transformation, trinkets and Repentance+ marks included", () => {
+    open("/transformations/guppy");
+    expect(screen.getByRole("heading", { level: 1, name: "Guppy" })).toBeInTheDocument();
+    expect(screen.getByText("Pick up any 3 of these 8 items and trinkets to transform.")).toBeInTheDocument();
+    const members = tiles("Guppy");
+    expect(members).toHaveLength(8);
+    expect(members.at(-1)).toHaveAttribute("href", "/trinkets/kids-drawing");
+    expect(members.at(-1)).toHaveTextContent("Trinket");
+    expect(screen.getByRole("link", { name: /revision 262417/ })).toHaveAttribute(
+      "href",
+      "https://bindingofisaacrebirth.wiki.gg/wiki/Guppy",
+    );
+  });
+
+  it("says when only Repentance+ counts a transformation", () => {
+    open("/transformations/necromancer");
+    expect(screen.getByText("Repentance+ only. Pick up any 3 of these 3 items and trinkets to transform.")).toBeInTheDocument();
+    for (const tile of tiles("Necromancer")) expect(tile).toHaveTextContent("Repentance+ only");
+  });
+
+  it("links what a pickup counts toward to its transformation", () => {
+    open("/items/seraphim");
+    const row = screen.getByText("Counts toward", { selector: "dt" }).nextElementSibling!;
+    expect(row.textContent).toBe("Conjoined, Seraphim (Repentance+ only)");
+    expect(within(row as HTMLElement).getByRole("link", { name: "Seraphim (Repentance+ only)" })).toHaveAttribute(
+      "href",
+      "/transformations/seraphim",
+    );
+  });
+
+  it.each(["/pools/devil", "/pools/nowhere", "/transformations/nope", "/transformations/Guppy"])(
+    "answers %s with the not-found page",
+    (path) => {
+      open(path);
+      expect(screen.getByRole("heading", { level: 1, name: "This room is empty" })).toBeInTheDocument();
+    },
+  );
+
+  it("links both lists from the footer", () => {
+    open("/");
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByRole("link", { name: "Item pools" })).toHaveAttribute("href", "/pools");
+    expect(within(footer).getByRole("link", { name: "Transformations" })).toHaveAttribute("href", "/transformations");
   });
 });
