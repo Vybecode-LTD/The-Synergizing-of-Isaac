@@ -43,6 +43,17 @@ export interface Item {
   familiar?: true;
   /** An achievement unlocks it. */
   unlock?: true;
+  /** What Repentance+ changes about it, where anything does (dev plans/contracts/repentance-plus-facts.md). */
+  plus?: PlusDifferences;
+}
+
+/** Only the fields that differ in Repentance+; the record itself stays Repentance (decision 0006). */
+export interface PlusDifferences {
+  quality?: 0 | 1 | 2 | 3 | 4;
+  charge?: number | "timed" | "special" | "varies";
+  devilPrice?: 1 | 2;
+  poolsAdded?: string[];
+  poolsRemoved?: string[];
 }
 
 export type PickupKindName = "bombs" | "keys" | "coins";

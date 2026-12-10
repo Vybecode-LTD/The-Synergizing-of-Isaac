@@ -1,3 +1,4 @@
+import pagesJson from "@data/content/pages.json";
 import type { Item, StatKey, Stats, Transformation, Trinket } from "./types";
 
 export const STAT_LABELS: Record<StatKey, string> = {
@@ -165,6 +166,12 @@ export interface FactWords {
   coins: string[];
   unlock: string;
   unlockNeeded: string;
+  plus: string;
+  plusQuality: string;
+  plusCharge: string;
+  plusDevilPrice: string;
+  plusPoolsAdded: string;
+  plusPoolsRemoved: string;
 }
 
 export interface FactLine {
@@ -179,23 +186,45 @@ function counted([one, many]: string[], n: number): string {
 
 /**
  * What the game's files say about a pickup beyond its effect (dev plans/contracts/item-facts.md), in order:
- * Charge, Devil deal price, Gives, Unlock; each only when it applies. Mirrors `GameData.fact_lines` in
+ * Charge, Devil deal price, Gives, Unlock, In Repentance+ (contracts/repentance-plus-facts.md); each only
+ * when it applies. Mirrors `GameData.fact_lines` in
  * api/app/gamedata.py; checked through data/tests/parity.json.
  */
+function chargeValue(charge: NonNullable<Item["charge"]>, words: FactWords): string {
+  if (charge === "timed") return words.chargeTimed;
+  if (charge === "special") return words.chargeSpecial;
+  if (charge === "varies") return words.chargeVaries;
+  return counted(words.charges, charge);
+}
+
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+const upperFirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/**
+ * "Quality 2; devil deal price 1 heart container; also in Devil Room": what Repentance+ changes, in the
+ * order dev plans/contracts/repentance-plus-facts.md gives. Empty when nothing does.
+ */
+function plusValue(plus: NonNullable<Item["plus"]>, words: FactWords): string {
+  const pools = (ids: string[]) => ids.map((id) => POOL_NAMES[id] ?? id).join(", ");
+  const parts: string[] = [];
+  if (plus.quality !== undefined) parts.push(words.plusQuality.replace("{n}", String(plus.quality)));
+  if (plus.charge !== undefined) {
+    parts.push(words.plusCharge.replace("{charge}", lowerFirst(chargeValue(plus.charge, words))));
+  }
+  if (plus.devilPrice !== undefined) {
+    parts.push(words.plusDevilPrice.replace("{hearts}", counted(words.hearts, plus.devilPrice)));
+  }
+  if (plus.poolsAdded) parts.push(words.plusPoolsAdded.replace("{pools}", pools(plus.poolsAdded)));
+  if (plus.poolsRemoved) parts.push(words.plusPoolsRemoved.replace("{pools}", pools(plus.poolsRemoved)));
+  return upperFirst(parts.join("; "));
+}
+
 export function factLines(record: Item | Trinket, words: FactWords): FactLine[] {
   const lines: FactLine[] = [];
   // A trinket has none of the item-only fields, so reading it as a partial item finds nothing there.
   const item: Partial<Item> = record;
   if (item.charge !== undefined) {
-    const value =
-      item.charge === "timed"
-        ? words.chargeTimed
-        : item.charge === "special"
-          ? words.chargeSpecial
-          : item.charge === "varies"
-            ? words.chargeVaries
-            : counted(words.charges, item.charge);
-    lines.push({ label: words.charge, value });
+    lines.push({ label: words.charge, value: chargeValue(item.charge, words) });
   }
   if (item.devilPrice !== undefined) {
     lines.push({ label: words.devilPrice, value: counted(words.hearts, item.devilPrice) });
@@ -206,32 +235,9 @@ export function factLines(record: Item | Trinket, words: FactWords): FactLine[] 
   });
   if (pickups.length > 0) lines.push({ label: words.gives, value: pickups.join(", ") });
   if (record.unlock) lines.push({ label: words.unlock, value: words.unlockNeeded });
+  if (item.plus) lines.push({ label: words.plus, value: plusValue(item.plus, words) });
   return lines;
 }
 
-export const POOL_NAMES: Record<string, string> = {
-  treasure: "Treasure Room",
-  shop: "Shop",
-  boss: "Boss",
-  devil: "Devil Room",
-  angel: "Angel Room",
-  secret: "Secret Room",
-  library: "Library",
-  curse: "Curse Room",
-  planetarium: "Planetarium",
-  goldenChest: "Golden Chest",
-  redChest: "Red Chest",
-  beggar: "Beggar",
-  demonBeggar: "Devil Beggar",
-  keyMaster: "Key Master",
-  bombBum: "Bomb Bum",
-  batteryBum: "Battery Bum",
-  rottenBeggar: "Rotten Beggar",
-  momsChest: "Mom's Chest",
-  oldChest: "Old Chest",
-  woodenChest: "Wooden Chest",
-  shellGame: "Shell Game",
-  craneGame: "Crane Game",
-  ultraSecret: "Ultra Secret Room",
-  babyShop: "Baby Shop",
-};
+/** The game's pool ids by the names the pages show: one copy, data/content/pages.json, read by both sides. */
+export const POOL_NAMES: Record<string, string> = pagesJson.poolNames;

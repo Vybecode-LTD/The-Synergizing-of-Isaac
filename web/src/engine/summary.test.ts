@@ -161,6 +161,33 @@ describe("factLines", () => {
     const trinket: Trinket = { ...TRINKETS[0]!, unlock: true };
     expect(factLines(trinket, pageContent.facts).map((l) => l.label)).toEqual(["Unlock"]);
   });
+
+  // dev plans/contracts/repentance-plus-facts.md
+  it("ends with what Repentance+ changes, in the contract's order", () => {
+    const plus = {
+      poolsRemoved: ["beggar", "shop"],
+      poolsAdded: ["devil"],
+      devilPrice: 1 as const,
+      charge: 4,
+      quality: 3 as const,
+    };
+    expect(lines({ unlock: true, plus })).toEqual([
+      "Unlock: Locked until you earn its achievement",
+      "In Repentance+: Quality 3; 4 charges; devil deal price 1 heart container; also found in Devil Room; " +
+        "no longer found in Beggar, Shop",
+    ]);
+  });
+
+  it("starts the Repentance+ line with a capital, and keeps the charge's own words lower case after it", () => {
+    expect(lines({ plus: { charge: "timed" } })).toEqual(["In Repentance+: Recharges over time"]);
+    expect(lines({ plus: { quality: 0, charge: "special" } })).toEqual([
+      "In Repentance+: Quality 0; charges its own way",
+    ]);
+  });
+
+  it("names a pool it has no name for by its id rather than dropping it", () => {
+    expect(lines({ plus: { poolsAdded: ["attic"] } })).toEqual(["In Repentance+: Also found in attic"]);
+  });
 });
 
 describe("transformationNames", () => {

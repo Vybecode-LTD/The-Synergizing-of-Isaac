@@ -20,7 +20,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 273 passed (2026-12-10, PR #24). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
 | `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-11-29, PR #18); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
@@ -29,7 +29,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
 | `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 374 passed, 99.49% of `app/` (2026-11-29, PR #21) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 410 passed, 99.49% of `app/` (2026-12-10, PR #24) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
@@ -57,6 +57,18 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   and a price of `true` or `1.0` among them; both sides write the same lines (eleven parity cases, every
   kind of line and two with none), singular and plural; the item page, a familiar's tag, a trinket's unlock and the
   server's copy show them. 18 of 18 mutations killed (2026-11-29), across the script, both sides and the pages.
+- **What Repentance+ changes** (`api/tests/test_repentance_plus.py`, `test_item_facts.py`, `test_pages.py`,
+  `summary.test.ts`, parity; `dev plans/contracts/repentance-plus-facts.md`): each XML reader (tags only where
+  there are some, pools in the file's order, starting items and pocket actives); `import-game-files` writes
+  both games and never reads Repentance+'s `players.xml`; only differences are kept (quality, charge, devil
+  price by the Devil Room rule, pools added and removed, Greed Mode left out); D infinity varies in both;
+  Mega Bean's contradicted charge is left out; `build` stops on a change the pages cannot show (pickups,
+  unlock, a dropped charge); `validate` names fourteen bad `plus` shapes and an unnamed pool; the line's order,
+  capitals and words on both sides (seven parity cases using every part); the shipped data carries what the
+  wiki confirms. `import-sources` no longer drops `plus` (red on the old code: `KeyError: 'plus'`). Positive
+  control: the import on the 1.7.9b files reproduces the stored `quality`, `pools`, `players` and
+  `itemFacts` exactly. 7 of 7 mutations killed (2026-12-10), each by its named test; the first run left one
+  alive (the server's lower-case charge word), closed by adding Kidney Bean to parity.
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,

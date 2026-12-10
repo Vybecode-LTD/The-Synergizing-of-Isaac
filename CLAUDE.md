@@ -67,7 +67,7 @@ the machine's global Python 3.14 lacks wheels for some packages).
 | Web production build | `npm run build` |
 | API tests, lint, types | `.venv\Scripts\python -m pytest --cov`, `-m ruff check .`, `-m mypy` |
 | Run the built site locally | `.venv\Scripts\python -m uvicorn app.server:app --port 8001` (after `npm run build`) |
-| Rebuild data from sources | `python scripts/gamedata.py build` then `validate` (repo root); `import-item-facts <items.xml>` refreshes charges, devil prices and unlocks |
+| Rebuild data from sources | `python scripts/gamedata.py build` then `validate` (repo root); `import-game-files` re-reads both games' XML facts (steps in `data/README.md`) |
 | Refresh the browser/server snapshot | `.venv\Scripts\python -m app.parity` (in `api/`) |
 | Bundle layout (data in its own chunk, nothing over 500 kB) | `npm run bundle:check` (after `npm run build`) |
 | Browser end-to-end test (installed Chrome here; site running) | `npm run e2e` (in `web/`; `SITE=<url>` for another site, e.g. live, at no cost) |

@@ -138,7 +138,8 @@ class GameData:
 
     def fact_lines(self, record: dict[str, Any]) -> list[tuple[str, str]]:
         """What the game's files say about a pickup beyond its effect (dev plans/contracts/item-facts.md):
-        Charge, Devil deal price, Gives, Unlock, each only when it applies.
+        Charge, Devil deal price, Gives, Unlock, In Repentance+ (contracts/repentance-plus-facts.md), each
+        only when it applies.
 
         Mirrors `factLines` in web/src/engine/summary.ts."""
         words = self.content["pages"]["facts"]
@@ -146,18 +147,19 @@ class GameData:
         def counted(pair: list[str], n: int) -> str:
             return (pair[0] if n == 1 else pair[1]).replace("{n}", str(n))
 
+        def charge_value(charge: int | str) -> str:
+            if charge == "timed":
+                return str(words["chargeTimed"])
+            if charge == "special":
+                return str(words["chargeSpecial"])
+            if charge == "varies":
+                return str(words["chargeVaries"])
+            return counted(words["charges"], int(charge))
+
         lines: list[tuple[str, str]] = []
         charge = record.get("charge")
         if charge is not None:
-            if charge == "timed":
-                value = words["chargeTimed"]
-            elif charge == "special":
-                value = words["chargeSpecial"]
-            elif charge == "varies":
-                value = words["chargeVaries"]
-            else:
-                value = counted(words["charges"], charge)
-            lines.append((words["charge"], value))
+            lines.append((words["charge"], charge_value(charge)))
         if record.get("devilPrice") is not None:
             lines.append((words["devilPrice"], counted(words["hearts"], record["devilPrice"])))
         pickups = record.get("pickups", {})
@@ -166,6 +168,27 @@ class GameData:
             lines.append((words["gives"], ", ".join(given)))
         if record.get("unlock"):
             lines.append((words["unlock"], words["unlockNeeded"]))
+        plus = record.get("plus")
+        if plus:
+            pool_names = self.content["pages"]["poolNames"]
+
+            def pools(ids: list[str]) -> str:
+                return ", ".join(pool_names.get(p, p) for p in ids)
+
+            parts: list[str] = []
+            if "quality" in plus:
+                parts.append(words["plusQuality"].replace("{n}", str(plus["quality"])))
+            if "charge" in plus:
+                text = charge_value(plus["charge"])
+                parts.append(words["plusCharge"].replace("{charge}", text[:1].lower() + text[1:]))
+            if "devilPrice" in plus:
+                parts.append(words["plusDevilPrice"].replace("{hearts}", counted(words["hearts"], plus["devilPrice"])))
+            if plus.get("poolsAdded"):
+                parts.append(words["plusPoolsAdded"].replace("{pools}", pools(plus["poolsAdded"])))
+            if plus.get("poolsRemoved"):
+                parts.append(words["plusPoolsRemoved"].replace("{pools}", pools(plus["poolsRemoved"])))
+            value = "; ".join(parts)
+            lines.append((words["plus"], value[:1].upper() + value[1:]))
         return lines
 
     def effective_items(self, build: Build) -> set[int]:

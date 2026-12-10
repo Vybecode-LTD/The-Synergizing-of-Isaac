@@ -227,6 +227,16 @@ def test_the_game_files_facts_are_in_the_copy_crawlers_read(client: TestClient) 
     assert "Charge:" not in onion and "Unlock:" not in onion and "Familiar" not in onion
 
 
+def test_what_repentance_plus_changes_is_in_the_copy_crawlers_read(client: TestClient) -> None:
+    """contracts/repentance-plus-facts.md: the line the app shows, last among the facts."""
+    dry_baby = client.get("/items/dry-baby").text
+    assert "<p>In Repentance+: Devil deal price 1 heart container; also found in Devil Room.</p>" in dry_baby
+    assert "<p>In Repentance+: Quality 3; 4 charges.</p>" in client.get("/items/void").text
+    # Controls: an item Repentance+ leaves alone, and Mega Bean, whose one change the wiki contradicts.
+    assert "In Repentance+" not in client.get("/items/the-sad-onion").text
+    assert "In Repentance+" not in client.get("/items/mega-bean").text
+
+
 # ---------------------------------------------------------------- transformations as Repentance counts them
 
 
