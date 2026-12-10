@@ -627,3 +627,19 @@ model wrote from those pages, not from the submitted words, and the owner accept
 |---|---|---|---|---|
 | `car-battery+dark-arts` | Car Battery, Dark Arts | B | On the wiki | Both pages explicitly describe Car Battery doubling Dark Arts' duration with no version restriction. (Car Battery 274460, Dark Arts 274143) |
 | `growth-hormones+roid-rage+speed-ball+synthoil` | Roid Rage, Growth Hormones, Speed Ball, Synthoil | A | From each page's effects | No page names the others, but each lists itself as a Spun contributor and its own stat ups. (Roid Rage 273905, Growth Hormones 273903, Speed Ball 265990, Synthoil 266002) |
+
+## 2026-12-10: 6 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `incubus+king-baby` | Incubus, King Baby | C | From each page's effects | No line names the pair, but King Baby's Repentance effect on shooting familiars applies to Incubus as described on its page. (Incubus 265922, King Baby 265934) |
+| `4-5-volt+car-battery+tammys-head` | Tammy's Head, Car Battery, 4.5 Volt | A | On the wiki | The wiki names Tammy's Head with Car Battery (20 tears), and the 4.5 Volt page notes that Tammy's Head can recharge itself through its own damage. (Tammy's Head 274870, Car Battery 274460, 4.5 Volt 269934) |
+| `maggys-bow+c-tainted-magdalene` | Maggy's Bow, Tainted Magdalene | B | From each page's effects | No line names the pair and Tainted Magdalene's page shows no effects, so the rating rests only on Maggy's Bow's general Red Heart doubling. (Maggy's Bow 274717, Tainted Magdalene 265587) |
+| `monstros-lung+proptosis` | Monstro's Lung, Proptosis | C | On the wiki | Proptosis's Interactions section names Monstro's Lung directly, and the Lung page notes a three-way case with Technology. (Monstro's Lung 264611, Proptosis 268995) |
+| `camo-undies+neptunus` | Camo Undies, Neptunus | B | On the wiki | Both pages' synergy sections name the pair and describe the enhanced opening burst. (Camo Undies 268181, Neptunus 267280) |
+| `brimstone-bombs+pyro` | Pyro, Brimstone bombs | A | From each page's effects | No line names the pair and the Brimstone Bombs page could not be read, so this rests on Pyro's bomb grant together with the item's name. (Pyro 266131) |
