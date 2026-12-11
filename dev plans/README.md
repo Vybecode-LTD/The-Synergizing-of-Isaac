@@ -16,6 +16,7 @@ Plans, contracts, design sources and starting prompts for this project.
 | `contracts/item-facts.md` | Contract for the game's own facts on item and trinket pages (charge, devil deal price, pickups, familiar, unlock) and "dmg" written out. Approved 2026-11-29; PR #19 |
 | `contracts/manual-fold.md` | Contract for running the weekly backup and fold from a button in `/admin`, with a GitHub token on Railway (decision 0008). Done: PR #21, proven live 2026-11-29 (run 46328893168) |
 | `contracts/search-keywords.md` | Contract for search by room, quality, type and effect ("angel room", "devil deal", "q4"), and the pool links on item pages. Approved 2026-11-29; PR #18 |
+| `assessment-2026-12-10-whats-next.md` | What would make the site a better Isaac resource: coverage and traffic evidence, the competitor and Repentance+ survey, 14 ranked recommendations and the owner's decisions. Nothing built from it yet |
 | `contracts/web-app-seams.md` | Contract for the web app's seams: build-link format, `/api/analyze`, the SQLite tables, public URLs, environment variables. Status: draft, with open questions for the owner |
 
 Decisions are in `docs/decisions/`, the current state in `docs/HANDOFF.md`.

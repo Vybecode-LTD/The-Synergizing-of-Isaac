@@ -2667,6 +2667,10 @@
     [
      "Devil deal price",
      "1 heart container"
+    ],
+    [
+     "In Repentance+",
+     "No longer found in Devil Room"
     ]
    ]
   },
@@ -2691,6 +2695,10 @@
     [
      "Gives",
      "99 keys"
+    ],
+    [
+     "In Repentance+",
+     "Quality 2; also found in Key Master"
     ]
    ]
   },
@@ -2713,6 +2721,90 @@
    "kind": "trinket",
    "id": 106,
    "lines": []
+  },
+  {
+   "kind": "item",
+   "id": 265,
+   "lines": [
+    [
+     "In Repentance+",
+     "Devil deal price 1 heart container; also found in Devil Room"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 477,
+   "lines": [
+    [
+     "Charge",
+     "6 charges"
+    ],
+    [
+     "Devil deal price",
+     "1 heart container"
+    ],
+    [
+     "Unlock",
+     "Locked until you earn its achievement"
+    ],
+    [
+     "In Repentance+",
+     "Quality 3; 4 charges"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 606,
+   "lines": [
+    [
+     "Devil deal price",
+     "2 heart containers"
+    ],
+    [
+     "In Repentance+",
+     "Quality 2; devil deal price 1 heart container"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 177,
+   "lines": [
+    [
+     "In Repentance+",
+     "No longer found in Beggar, Shop"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 111,
+   "lines": [
+    [
+     "Charge",
+     "1 charge"
+    ],
+    [
+     "In Repentance+",
+     "Recharges over time"
+    ]
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 421,
+   "lines": [
+    [
+     "Charge",
+     "1 charge"
+    ],
+    [
+     "In Repentance+",
+     "Quality 0; recharges over time"
+    ]
+   ]
   }
  ]
 }

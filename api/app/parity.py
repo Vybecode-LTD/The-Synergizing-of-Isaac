@@ -78,6 +78,13 @@ FACTS: list[tuple[str, int]] = [
     ("item", 1),  # The Sad Onion: nothing to say
     ("trinket", 1),  # Swallowed Penny: unlock
     ("trinket", 106),  # Lost Cork: nothing to say
+    # What Repentance+ changes (contracts/repentance-plus-facts.md); Brother Bobby above leaves the Devil Room.
+    ("item", 265),  # Dry Baby: devil deal price, joins the Devil Room
+    ("item", 477),  # Void: quality and charge
+    ("item", 606),  # Ocular Rift: quality and devil deal price
+    ("item", 177),  # Portable Slot: leaves two pools
+    ("item", 111),  # The Bean: a timed charge opens the line, with a capital
+    ("item", 421),  # Kidney Bean: the same words in lower case after its quality
 ]
 
 

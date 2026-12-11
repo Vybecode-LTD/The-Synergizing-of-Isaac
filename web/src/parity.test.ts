@@ -32,9 +32,20 @@ describe("the browser agrees with the server", () => {
   it("has fact cases, with every kind of line among them", () => {
     const labels = new Set(parityJson.facts.flatMap((f) => f.lines.map(([label]) => label)));
     expect([...labels].sort()).toEqual(
-      [pageContent.facts.charge, pageContent.facts.devilPrice, pageContent.facts.gives, pageContent.facts.unlock].sort(),
+      [
+        pageContent.facts.charge,
+        pageContent.facts.devilPrice,
+        pageContent.facts.gives,
+        pageContent.facts.unlock,
+        pageContent.facts.plus,
+      ].sort(),
     );
     expect(parityJson.facts.some((f) => f.lines.length === 0)).toBe(true);
+    // Every part of the "In Repentance+" line is among the cases (contracts/repentance-plus-facts.md).
+    const plusParts = parityJson.facts.map((f) => gameData.itemById.get(f.id)?.plus ?? {});
+    for (const part of ["quality", "charge", "devilPrice", "poolsAdded", "poolsRemoved"]) {
+      expect(plusParts.some((plus) => part in plus)).toBe(true);
+    }
   });
 
   it.each(parityJson.facts.map((f) => [`${f.kind} ${f.id}`, f] as const))(

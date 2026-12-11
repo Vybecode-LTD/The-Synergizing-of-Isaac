@@ -100,6 +100,32 @@ def test_import_sources_keeps_the_item_facts(script: Any, tmp_path: Path, monkey
     assert written["itemFacts"] == {"items": {"1": {"unlock": True}}}
 
 
+def test_import_sources_keeps_what_the_game_files_import_wrote(script: Any, tmp_path: Path, monkeypatch: Any) -> None:
+    """contracts/repentance-plus-facts.md: refreshing the tracker once dropped every part but itemFacts, so it
+    would have dropped Repentance+'s `plus`. Without --facts it keeps quality, pools and players too."""
+    sources, facts_dir, tracker = tmp_path / "sources", tmp_path / "facts", tmp_path / "tracker"
+    for folder in (sources, facts_dir, tracker / "collectibles"):
+        folder.mkdir(parents=True)
+    previous = {"quality": {"q": 1}, "pools": {"p": 1}, "players": {"x": 1}, "itemFacts": {}, "plus": {"source": "s"}}
+    (sources / "game-facts.json").write_text(json.dumps(previous))
+    for name in ("quality", "players", "pools"):
+        (facts_dir / f"{name}.json").write_text(json.dumps({"new": name}))
+    (tracker / "items.json").write_text("{}")
+    (tracker / "LICENSE.txt").write_text("BSD")
+    monkeypatch.setattr(script, "SOURCES", sources)
+    monkeypatch.setattr(script, "SPRITES", tmp_path / "sprites")
+    monkeypatch.setattr(script, "CHARACTERS", [])
+
+    script.import_sources(tracker, facts_dir)
+    written = json.loads((sources / "game-facts.json").read_text(encoding="utf-8"))
+    assert written["plus"] == {"source": "s"}
+    assert written["quality"] == {"new": "quality"}
+
+    (sources / "game-facts.json").write_text(json.dumps(previous))
+    script.import_sources(tracker)
+    assert json.loads((sources / "game-facts.json").read_text(encoding="utf-8")) == previous
+
+
 def test_build_gives_a_devil_price_to_devil_room_items_only(script: Any) -> None:
     tags = {("item", "transformations"): {}, ("item", "transformationsPlus"): {}}
     raw = {"name": "Thing", "text": "does a thing"}

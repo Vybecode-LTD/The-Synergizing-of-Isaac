@@ -22,7 +22,9 @@ The one copy of the data the site runs on. The web app bundles it, the API reads
 | Item and trinket IDs, names, effect line, stat changes, DLC | `sources/tracker-items.json`, copied unchanged from [Rebirth Item Tracker](https://github.com/Rchardon/RebirthItemTracker) at commit `7ef885a`. `build` writes its "dmg" out as "damage" | BSD-2-Clause; notice kept in `sources/TRACKER-LICENSE.txt` |
 | An active's charge, devil deal price, pickups given, familiar, unlock (items and trinkets) | `sources/game-facts.json` `itemFacts`, read out of the game's `items.xml` (same mirror as below) by `import-item-facts` ([contract](../dev%20plans/contracts/item-facts.md)). A Devil Room item the file gives no price costs 1 heart container: checked against the wiki's [Devil Room (Item Pool)](https://bindingofisaacrebirth.wiki.gg/wiki/Devil_Room_(Item_Pool)), rev 271300, on 2026-11-29 (the same 20 items cost 2, the other 74 cost 1). Timed charges are frames, so they are shown as "recharges over time"; charge 0 is left out. D infinity, Blank Card, Placebo and Clear Rune show "Changes with each use", not the file's count: the wiki's infobox marks their recharge variable in Repentance (revisions in `scripts/gamedata.py`, `VARIABLE_CHARGE`) | Facts |
 | Item and trinket sprites | Same repository, `collectibles/` | The artwork is the game's (Nicalis / Edmund McMillen); used as an unofficial fan reference |
-| Quality (0-4), item pools, starting items | `sources/game-facts.json`: numbers read out of the game's `items_metadata.xml`, `itempools.xml` and `players.xml` for Repentance 1.7.9b (mirror: `Derugon/TBoIR-resources`, folder `1.7.9b.J835/resources-dlc3`). Only the extracted facts are stored, not the files | Facts |
+| Quality (0-4), item pools, starting items | `sources/game-facts.json`: numbers read out of the game's `items_metadata.xml`, `itempools.xml` and `players.xml` for Repentance 1.7.9b (mirror: `Derugon/TBoIR-resources`, folder `1.7.9b.J835/resources-dlc3`) by `import-game-files`. Only the extracted facts are stored, not the files | Facts |
+| What Repentance+ changes: quality, item pools, an active's charge, devil deal price (`plus` on items) | `sources/game-facts.json` `plus`, read by `import-game-files` from the same mirror's branch `1.9.7.15.J374`, folder `resources` (Repentance+ reads `resources`; its `resources-dlc3` is an unused copy of Repentance's, as the mirror's README says). Its `players.xml` is not read: it drops Cain's, Eve's and Samson's starting items, which Repentance+ grants in code. Checked on 2026-12-10 ([contract](../dev%20plans/contracts/repentance-plus-facts.md)): the import reproduces the 1.7.9b facts byte for byte; all 143 quality changes arrived in 1.9.7.4, and the 82 the wiki's [Repentance+](https://bindingofisaacrebirth.wiki.gg/wiki/The_Binding_of_Isaac:_Repentance%2B) page (rev 274844) lists all match, as do the infoboxes of five it does not list (The Inner Eye rev 262126, Skeleton Key 267195, Guillotine 275982, Transcendence 269085, Rock Bottom 267185); its 17 pool changes and Ocular Rift's price match the page; Void (276170), The Bean (267248) and Kidney Bean (266591) match their infoboxes. Mega Bean's charge is left out: the file says 6, its infobox (rev 266599) 3 rooms (`PLUS_UNCONFIRMED`). The patches since, [1.9.7.16](https://bindingofisaacrebirth.wiki.gg/wiki/V1.9.7.16) (rev 275870), 1.9.7.17 (275871), 1.9.7.19 (275883), its hotfix (275873) and 1.9.7.20 (275874), change none of these (1.9.7.16 only a Greed Mode pool, which the site leaves out) | Facts |
+| Expansion of Metal Plate and Contagion | The tracker says "Unknown"; the wiki's pages say Afterbirth+ (Metal Plate rev 261958, Contagion rev 246658). `ITEM_DLC_OVERRIDES` in `scripts/gamedata.py` | Facts |
 | Synergy descriptions and ratings | Carried over from the desktop app's hand-curated list | **S and D entries checked** against the [wiki](https://bindingofisaacrebirth.wiki.gg/) for Repentance on 2026-11-24 ([`synergy-checks.md`](synergy-checks.md)): 27 confirmed, 28 corrected, 17 re-rated, 5 removed. **A, B and C entries checked** on 2026-11-25: 148 confirmed, 194 corrected, 28 re-rated, 11 removed. Every entry has been checked once. The first three Community synergies, checked on 2026-11-28 as they were added: 2 corrected, 1 re-rated |
 
 ## What was wrong before (2026-11-24)
@@ -42,14 +44,23 @@ list lacked; they resolve now.
   machine-readable source was found. The site shows starting items only.
 - Starting items come from `players.xml`, which leaves out items the game grants in code (Isaac's D6 after
   its unlock, for example).
-- Repentance+ balance changes after 1.7.9b are not reflected in quality or pools.
+- Repentance+ changes made in code rather than in the files (Jar of Wisps' fixed charge, Abyss's locusts,
+  stat changes) are not shown; the base the site shows is Repentance (decision 0006), with Repentance+'s
+  file changes marked on each item.
+- 1.9.7.19's Easter-egg trinket (Weapon) is not in the tracker, so not in the roster.
 
 ## Refreshing
 
 ```
 git clone --depth 1 https://github.com/Rchardon/RebirthItemTracker <tmp>/tracker
-python scripts/gamedata.py import-sources --tracker <tmp>/tracker --facts <dir with quality.json, players.json, pools.json>
-python scripts/gamedata.py import-item-facts <the mirror's 1.7.9b.J835/resources-dlc3/items.xml>
+python scripts/gamedata.py import-sources --tracker <tmp>/tracker
+python scripts/gamedata.py import-game-files --repentance <the mirror's master: 1.7.9b.J835/resources-dlc3> --repentance-label "Derugon/TBoIR-resources 1.7.9b.J835 resources-dlc3" --plus <its branch 1.9.7.15.J374: resources> --plus-label "Derugon/TBoIR-resources 1.9.7.15.J374 resources"
 python scripts/gamedata.py build
 python scripts/gamedata.py validate
 ```
+
+`import-game-files` reads four files from each folder (`items_metadata.xml`, `itempools.xml`, `players.xml`,
+`items.xml`; Repentance+'s `players.xml` is skipped); `gh api -H "Accept: application/vnd.github.raw"
+repos/Derugon/TBoIR-resources/contents/<path>?ref=<branch>` fetches one. A newer Repentance+ branch: check
+its patch pages first, since `build` stops on a change the pages have no words for, and read new
+differences against the wiki as above. `import-item-facts <items.xml>` still refreshes `itemFacts` alone.

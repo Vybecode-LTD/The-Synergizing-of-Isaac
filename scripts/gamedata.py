@@ -1,7 +1,9 @@
 """Game data pipeline for the web app. Standard library only.
 
-    python scripts/gamedata.py import-sources --tracker <clone> --facts <dir>   # refresh data/sources + sprites
+    python scripts/gamedata.py import-sources --tracker <clone> [--facts <dir>] # refresh data/sources + sprites
     python scripts/gamedata.py import-item-facts <items.xml>                    # charges, devil prices, unlocks
+    python scripts/gamedata.py import-game-files --repentance <dir> --repentance-label <text> \
+                                                 --plus <dir> --plus-label <text>  # both games' XML facts
     python scripts/gamedata.py build                                            # sources -> items/trinkets/characters
     python scripts/gamedata.py migrate-synergies                                # one-off: legacy desktop synergies -> data/
     python scripts/gamedata.py validate                                         # exit 1 on any problem
@@ -62,6 +64,9 @@ ITEM_SLUG_OVERRIDES = {15: "less-than-three"}
 ITEM_NAME_OVERRIDES = {551: "Broken Shovel (second piece)"}
 # Internal variants the game never offers on a pedestal.
 ITEM_HIDDEN = {59, 656}
+# The tracker leaves these two "Unknown"; the wiki's pages name the expansion (revisions in data/README.md).
+ITEM_DLC_OVERRIDES = {449: "Afterbirth+", 466: "Afterbirth+"}
+GAME_VERSION = "Repentance 1.7.9b; Repentance+ 1.9.7.15"
 
 # game player id -> (slug, name, in-game name or None, sprite file in the legacy app)
 CHARACTERS = [
@@ -183,21 +188,20 @@ def sentence(text: str) -> str:
 # ---------------------------------------------------------------- import-sources
 
 
-def import_sources(tracker: Path, facts: Path) -> None:
-    """Copy the files we use out of a tracker clone and the extracted game facts. Nothing is executed."""
+def import_sources(tracker: Path, facts: Path | None = None) -> None:
+    """Copy the files we use out of a tracker clone, and the extracted game facts if a folder of them is given.
+    Nothing is executed. Every part of game-facts.json it is not given (itemFacts and plus, which the import
+    commands write from the game's files, and the facts themselves without `--facts`) is kept."""
     SOURCES.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(tracker / "items.json", SOURCES / "tracker-items.json")
     shutil.copyfile(tracker / "LICENSE.txt", SOURCES / "TRACKER-LICENSE.txt")
 
-    merged = {}
-    for name in ("quality", "players", "pools"):
-        part = read_json(facts / f"{name}.json")
-        merged[name] = part
-    # import-item-facts writes this part from items.xml on its own: keep it.
     current = SOURCES / "game-facts.json"
-    if current.exists() and "itemFacts" in (previous := read_json(current)):
-        merged["itemFacts"] = previous["itemFacts"]
-    write_json(SOURCES / "game-facts.json", merged)
+    merged = read_json(current) if current.exists() else {}
+    if facts is not None:
+        for name in ("quality", "players", "pools"):
+            merged[name] = read_json(facts / f"{name}.json")
+    write_json(current, merged)
 
     roster = read_json(SOURCES / "tracker-items.json")
     src = tracker / "collectibles"
@@ -241,6 +245,17 @@ CHARGE_WORDS = ("timed", "special", "varies")
 VARIABLE_CHARGE = {489: "D infinity", 286: "Blank Card", 348: "Placebo", 263: "Clear Rune"}
 
 
+def read_game_xml(path: Path) -> ElementTree.Element:
+    """One of the game's XML files, as UTF-8 or as the UTF-16 PowerShell writes. Parsed, never executed."""
+    raw = path.read_bytes()
+    text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
+    return ElementTree.fromstring(text)
+
+
+def by_game_id(found: dict) -> dict:
+    return dict(sorted(found.items(), key=lambda kv: int(kv[0])))
+
+
 def extract_item_facts(items_xml: Path) -> dict:
     """What the pages show from the game's own items.xml (dev plans/contracts/item-facts.md).
 
@@ -249,11 +264,9 @@ def extract_item_facts(items_xml: Path) -> dict:
     written, the bombs, keys and coins it gives, whether it is a familiar, whether an achievement unlocks it.
     Trinkets: the achievement. The file is the game's data: it is parsed, never executed.
     """
-    raw = items_xml.read_bytes()
-    text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
     items: dict[str, dict] = {}
     trinkets: dict[str, dict] = {}
-    for el in ElementTree.fromstring(text):
+    for el in read_game_xml(items_xml):
         game_id = el.get("id")
         if el.tag == "trinket":
             if el.get("achievement"):
@@ -280,8 +293,7 @@ def extract_item_facts(items_xml: Path) -> dict:
             facts["unlock"] = True
         if facts:
             items[game_id] = facts
-    by_id = lambda found: dict(sorted(found.items(), key=lambda kv: int(kv[0])))  # noqa: E731
-    return {"items": by_id(items), "trinkets": by_id(trinkets)}
+    return {"items": by_game_id(items), "trinkets": by_game_id(trinkets)}
 
 
 def import_item_facts(items_xml: Path) -> None:
@@ -291,6 +303,76 @@ def import_item_facts(items_xml: Path) -> None:
     facts["itemFacts"] = extract_item_facts(items_xml)
     write_json(path, facts)
     print(f"imported: {len(facts['itemFacts']['items'])} items and {len(facts['itemFacts']['trinkets'])} trinkets with facts")
+
+
+# ---------------------------------------------------------------- import-game-files
+
+
+def extract_quality(metadata_xml: Path) -> dict:
+    """items_metadata.xml: each item's and trinket's quality, and its tags when it has any."""
+    found: dict[str, dict[str, dict]] = {"items": {}, "trinkets": {}}
+    for el in read_game_xml(metadata_xml):
+        if el.tag not in ("item", "trinket"):
+            continue
+        rec: dict = {"quality": int(el.get("quality", "0"))}
+        tags = (el.get("tags") or "").split()
+        if tags:
+            rec["tags"] = tags
+        found[f"{el.tag}s"][el.get("id")] = rec
+    return {kind: dict(sorted(recs.items())) for kind, recs in found.items()}
+
+
+def extract_pools(itempools_xml: Path) -> dict[str, list[str]]:
+    """itempools.xml: the pools each item is in, in the file's order of pools (Greed Mode's included)."""
+    pools: dict[str, list[str]] = {}
+    for pool in read_game_xml(itempools_xml):
+        name = pool.get("Name")
+        for entry in pool:
+            if entry.tag == "Item":
+                pools.setdefault(entry.get("Id"), []).append(name)
+    return dict(sorted(pools.items()))
+
+
+def extract_players(players_xml: Path) -> dict[str, dict]:
+    """players.xml: the items each character starts with and its pocket active, as written in the file."""
+    players: dict[str, dict] = {}
+    for el in read_game_xml(players_xml):
+        if el.tag != "player":
+            continue
+        items = [int(n) for n in (el.get("items") or "").split(",") if n.strip()]
+        pocket = el.get("pocketActive")
+        players[el.get("id")] = {"items": items, "pocketActive": int(pocket) if pocket else None}
+    return dict(sorted(players.items()))
+
+
+def import_game_files(repentance: Path, repentance_label: str, plus: Path, plus_label: str) -> None:
+    """Read both games' files into game-facts.json (dev plans/contracts/repentance-plus-facts.md).
+
+    Repentance (`resources-dlc3` up to 1.7.9b) stays the base the site shows. Repentance+ (its `resources`
+    folder) goes under `plus`, without players.xml: Repentance+ hands Cain, Eve and Samson their starting
+    items in code, so its file lists none for them although the game still gives them.
+    """
+    path = SOURCES / "game-facts.json"
+    facts = read_json(path)
+    quality = extract_quality(repentance / "items_metadata.xml")
+    facts["quality"] = {
+        "items": quality["items"],
+        "source": f"{repentance_label}/items_metadata.xml",
+        "trinkets": quality["trinkets"],
+    }
+    facts["pools"] = {"pools": extract_pools(repentance / "itempools.xml"),
+                      "source": f"{repentance_label}/itempools.xml"}
+    facts["players"] = {"players": extract_players(repentance / "players.xml"),
+                        "source": f"{repentance_label}/players.xml"}
+    facts["itemFacts"] = extract_item_facts(repentance / "items.xml")
+    facts["plus"] = {
+        "source": plus_label,
+        "quality": extract_quality(plus / "items_metadata.xml"),
+        "pools": extract_pools(plus / "itempools.xml"),
+        "itemFacts": extract_item_facts(plus / "items.xml"),
+    }
+    write_json(path, facts)
+    print(f"imported: Repentance from {repentance_label}, Repentance+ from {plus_label}")
 
 
 # ---------------------------------------------------------------- build
@@ -342,6 +424,46 @@ def build_record(
     return rec
 
 
+# What the "In Repentance+" line can say (dev plans/contracts/repentance-plus-facts.md), and the facts it
+# cannot: build stops if Repentance+ changes one of those, rather than leaving it out without a word.
+PLUS_SHOWN = ("charge", "devilPrice")
+PLUS_UNSHOWN = ("pickups", "familiar", "unlock")
+# Repentance+ facts the files give but the wiki contradicts: left out, not guessed. Mega Bean: items.xml says
+# 6 charges; its wiki infobox (rev 266599, 2026-12-10) says 3 rooms with no Repentance+ change, where The Bean
+# and Kidney Bean show theirs.
+PLUS_UNCONFIRMED: dict[int, tuple[str, ...]] = {351: ("charge",)}
+
+
+def plus_differences(base: dict, key: str, raw: dict, plus: dict, tags: dict) -> dict:
+    """What Repentance+ changes about one item, as items.json keeps it: its own record built by the same
+    rules from Repentance+'s files, compared field by field with the Repentance one."""
+    quality = plus["quality"]["items"].get(key)
+    pools = sorted({p for p in plus["pools"].get(key, []) if not p.startswith(SKIP_POOL_PREFIX)})
+    other = build_record(base["id"], raw, quality, pools, "item", tags, plus["itemFacts"]["items"].get(key))
+    where = f"item {base['id']} {base['name']!r}"
+    for field in PLUS_UNSHOWN:
+        if other.get(field) != base.get(field):
+            raise SystemExit(f"{where}: Repentance+ changes its {field}, which the pages have no words for")
+    diff: dict = {}
+    if other.get("quality") != base.get("quality"):
+        diff["quality"] = other["quality"]
+    for field in PLUS_SHOWN:
+        if field in PLUS_UNCONFIRMED.get(base["id"], ()):
+            continue
+        if other.get(field) != base.get(field):
+            if field not in other and not (field == "devilPrice" and "devil" not in pools):
+                raise SystemExit(f"{where}: Repentance+ drops its {field}, which the pages have no words for")
+            if field in other:
+                diff[field] = other[field]
+    added = sorted(set(pools) - set(base.get("pools", [])))
+    removed = sorted(set(base.get("pools", [])) - set(pools))
+    if added:
+        diff["poolsAdded"] = added
+    if removed:
+        diff["poolsRemoved"] = removed
+    return diff
+
+
 def assign_slugs(records: list[dict], overrides: dict[int, str]) -> None:
     seen: dict[str, int] = {}
     for rec in records:
@@ -375,7 +497,10 @@ def build() -> None:
                 n, raw, quality["items"].get(key), sorted(set(pools)), "item", tags, game["items"].get(key)
             )
             rec["name"] = ITEM_NAME_OVERRIDES.get(n, rec["name"])
+            rec["dlc"] = ITEM_DLC_OVERRIDES.get(n, rec["dlc"])
             rec["type"] = "active" if raw.get("space") else "passive"
+            if "plus" in facts and (diff := plus_differences(rec, key, raw, facts["plus"], tags)):
+                rec["plus"] = diff
             items.append(rec)
         elif 2000 < n < 3000:
             if not raw.get("shown", True):
@@ -417,7 +542,7 @@ def write_meta() -> None:
 
     write_json(
         DATA / "meta.json",
-        {"updated": datetime.date.today().isoformat(), "gameVersion": "Repentance 1.7.9b"},
+        {"updated": datetime.date.today().isoformat(), "gameVersion": GAME_VERSION},
     )
 
 
@@ -496,12 +621,14 @@ def validate(data_dir: Path = DATA) -> list[str]:
             if not r.get("slug") or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r["slug"]):
                 problems.append(f"{label} {r.get('name')!r}: bad slug {r.get('slug')!r}")
 
+    pool_names = set(read_json(data_dir / "content" / "pages.json").get("poolNames", {}))
     for r in items:
         if r.get("quality") not in (0, 1, 2, 3, 4):
             problems.append(f"item {r['name']!r}: quality missing or out of range")
         if r.get("type") not in ("active", "passive"):
             problems.append(f"item {r['name']!r}: bad type")
         problems += validate_game_facts("item", r)
+        problems += validate_plus(r, pool_names)
     for r in trinkets:
         problems += validate_game_facts("trinket", r)
 
@@ -595,6 +722,40 @@ def validate_game_facts(kind: str, r: dict) -> list[str]:
         problems.append(f"{where}: pickups must name bombs, keys or coins, each 1 or more")
     if r.get("familiar", True) is not True:
         problems.append(f"{where}: familiar must be true or left out")
+    return problems
+
+
+PLUS_FIELDS = ("quality", "charge", "devilPrice", "poolsAdded", "poolsRemoved")
+
+
+def validate_plus(r: dict, pool_names: set[str]) -> list[str]:
+    """Every pool has a name the pages can show, and `plus` (contracts/repentance-plus-facts.md) has the
+    shape build writes: only differences, each a real value."""
+    where = f"item {r.get('name')!r}"
+    problems = [f"{where}: pool {p!r} has no name in pages.json poolNames" for p in r.get("pools", []) if p not in pool_names]
+    if "plus" not in r:
+        return problems
+    plus = r["plus"]
+    if not isinstance(plus, dict) or not plus:
+        return problems + [f"{where}: plus must list at least one difference"]
+    unknown = sorted(set(plus) - set(PLUS_FIELDS))
+    if unknown:
+        problems.append(f"{where}: plus has fields the pages cannot show: {', '.join(unknown)}")
+    if "quality" in plus and (plus["quality"] not in (0, 1, 2, 3, 4) or plus["quality"] == r.get("quality")):
+        problems.append(f"{where}: plus quality must be 0 to 4 and differ from Repentance's")
+    if "charge" in plus:
+        charge = plus["charge"]
+        if not (charge in CHARGE_WORDS or (type(charge) is int and charge >= 1)) or charge == r.get("charge"):
+            problems.append(f"{where}: plus charge must be a count or a charge word, and differ from Repentance's")
+    if "devilPrice" in plus and (plus["devilPrice"] not in (1, 2) or plus["devilPrice"] == r.get("devilPrice")):
+        problems.append(f"{where}: plus devil price must be 1 or 2, and differ from Repentance's")
+    base = set(r.get("pools", []))
+    for field, wrong in (("poolsAdded", lambda p: p in base), ("poolsRemoved", lambda p: p not in base)):
+        if field not in plus:
+            continue
+        pools = plus[field]
+        if not isinstance(pools, list) or not pools or any(p not in pool_names or wrong(p) for p in pools):
+            problems.append(f"{where}: plus {field} must name known pools it {'lacks' if field == 'poolsAdded' else 'has'} in Repentance")
     return problems
 
 
@@ -770,9 +931,16 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     imp = sub.add_parser("import-sources")
     imp.add_argument("--tracker", type=Path, required=True)
-    imp.add_argument("--facts", type=Path, required=True)
+    imp.add_argument("--facts", type=Path, help="quality.json, players.json and pools.json; import-game-files reads them now")
     facts = sub.add_parser("import-item-facts", help="read charges, devil prices, pickups and unlocks from items.xml")
     facts.add_argument("items_xml", type=Path)
+    files = sub.add_parser(
+        "import-game-files", help="quality, tags, pools, starting items and item facts for Repentance and Repentance+"
+    )
+    files.add_argument("--repentance", type=Path, required=True, help="Repentance's resources-dlc3 folder")
+    files.add_argument("--repentance-label", required=True, help="where it came from, e.g. the mirror and version")
+    files.add_argument("--plus", type=Path, required=True, help="Repentance+'s resources folder")
+    files.add_argument("--plus-label", required=True)
     sub.add_parser("build")
     sub.add_parser("migrate-synergies")
     sub.add_parser("validate")
@@ -789,6 +957,8 @@ def main(argv: list[str] | None = None) -> int:
         import_sources(args.tracker, args.facts)
     elif args.command == "import-item-facts":
         import_item_facts(args.items_xml)
+    elif args.command == "import-game-files":
+        import_game_files(args.repentance, args.repentance_label, args.plus, args.plus_label)
     elif args.command == "build":
         build()
     elif args.command == "migrate-synergies":
