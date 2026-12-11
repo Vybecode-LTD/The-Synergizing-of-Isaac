@@ -11,9 +11,10 @@ import json
 import math
 from html import escape
 from typing import Any
+from urllib.parse import quote
 
-from .gamedata import GameData, Synergy
-from .pages import Page, all_paths, fill, site_values
+from .gamedata import GameData, Synergy, pool_slug
+from .pages import Page, all_paths, fill, site_values, transformation_count, transformation_needs
 
 RATING_MEANING = {
     "S": "run-defining",
@@ -88,6 +89,32 @@ def _count_heading(count: int, tail: str, none: str) -> str:
     return none if count == 0 else f"{count} {'synergy' if count == 1 else 'synergies'} {tail}"
 
 
+def _item_list(data: GameData, ids: list[int]) -> str:
+    """Items as links with their quality: a pool's list, best first."""
+    rows = []
+    for n in ids:
+        item = data.item_by_id[n]
+        rows.append(f"<li>{_a(f'/items/{item["slug"]}', item['name'])}, quality {item['quality']}</li>")
+    return "<ul>" + "".join(rows) + "</ul>"
+
+
+def _transformation_links(data: GameData, record: dict[str, Any]) -> str:
+    """What a pickup counts toward, each name a link: the words transformation_names writes."""
+    names = {t["id"]: t["name"] for t in data.transformations}
+    plus_only = data.content["pages"]["copy"]["repentancePlusOnly"]
+    links = [_a(f"/transformations/{t}", names.get(t, t)) for t in record.get("transformations", [])]
+    links += [
+        _a(f"/transformations/{t}", plus_only.replace("{name}", names.get(t, t)))
+        for t in record.get("transformationsPlus", [])
+    ]
+    return ", ".join(links)
+
+
+def wiki_page_url(data: GameData, page: str) -> str:
+    """The wiki page a transformation's list was read from. Mirrors `wikiPageUrl` in browse.ts."""
+    return data.transformations_source + "wiki/" + quote(page.replace(" ", "_"), safe="'()!*")
+
+
 def _segments(segments: list[Any], values: dict[str, Any]) -> str:
     out = []
     for segment in segments:
@@ -123,6 +150,8 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             ("/trinkets", "All trinkets"),
             ("/characters", "All characters"),
             ("/synergies", fill(copy["browseAll"], values)),
+            ("/pools", copy["poolsLink"]),
+            ("/transformations", copy["transformationsLink"]),
             ("/about", "About, sources and credits"),
         ):
             out.append(f"<li>{_a(href, text)}</li>")
@@ -162,9 +191,13 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             )
         for label, value in data.fact_lines(record):
             out.append(f"<p>{escape(label)}: {escape(value)}.</p>")
-        names = data.transformation_names(record)
-        if names:
-            out.append(f"<p>{escape(pages['copy']['countsToward'])}: {escape(names)}.</p>")
+        if data.transformation_names(record):
+            out.append(f"<p>{escape(pages['copy']['countsToward'])}: {_transformation_links(data, record)}.</p>")
+        if record.get("pools"):
+            names = pages["poolNames"]
+            found = sorted((names.get(p, p) for p in record["pools"]), key=str.lower)
+            links = ", ".join(_a(f"/pools/{pool_slug(name)}", name) for name in found)
+            out.append(f"<p>Found in: {links}.</p>")
         key = record["id"]
         synergies = data.synergies_for(page.kind, key)
         heading = _count_heading(len(synergies), f"with {record['name']}", "No synergies written down yet")
@@ -186,6 +219,41 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             len(synergies), f"only {record['name']} gets", "No character-only synergies written down yet"
         )
         out.append(_synergy_section(data, page, heading, synergies))
+
+    elif page.kind == "pools":
+        rows = [
+            f"<li>{_a(f'/pools/{pool["slug"]}', pool['name'])}: {len(pool['items'])} items</li>"
+            for pool in data.pool_list()
+        ]
+        out.append("<ul>" + "".join(rows) + "</ul>")
+
+    elif page.kind == "pool":
+        pool = page.subject
+        out.append(_item_list(data, pool["items"]))
+        for key, ids in (("poolPlusAdded", pool["plusAdded"]), ("poolPlusRemoved", pool["plusRemoved"])):
+            if ids:
+                out.append(f"<h2>{escape(pages['copy'][key])}</h2>" + _item_list(data, ids))
+
+    elif page.kind == "transformations":
+        rows = []
+        for t in data.transformations:
+            needs = transformation_needs(data, t, "transformationNeeds")
+            tag = f" ({pages['copy']['plusOnlyTag']})" if transformation_count(t)[1] else ""
+            rows.append(f"<li>{_a(f'/transformations/{t["id"]}', t['name'])}{escape(tag)}: {escape(needs)}</li>")
+        out.append("<ul>" + "".join(rows) + "</ul>")
+
+    elif page.kind == "transformation":
+        t = page.subject
+        rows = []
+        plus_only_name = pages["copy"]["repentancePlusOnly"]
+        for kind, record, plus_only in data.transformation_members(t):
+            name = plus_only_name.replace("{name}", record["name"]) if plus_only else record["name"]
+            rows.append(f"<li>{_a(f'/{kind}s/{record["slug"]}', name)}</li>")
+        out.append("<ul>" + "".join(rows) + "</ul>")
+        if t.get("note"):
+            out.append(f"<p>{escape(t['note'])}</p>")
+        source = fill(pages["copy"]["transformationSource"], {"name": t["name"], "revision": t["revision"]})
+        out.append(f"<p>{_a(wiki_page_url(data, t['page']), source)}</p>")
 
     elif page.kind == "synergies":
         ordered = sorted(data.synergies, key=lambda s: "SABCD".index(s.rating))
@@ -215,12 +283,15 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
 # ---------------------------------------------------------------- head
 
 
-def _breadcrumbs(page: Page, site_url: str) -> dict[str, Any] | None:
+def _breadcrumbs(page: Page, data: GameData, site_url: str) -> dict[str, Any] | None:
+    data_labels = data.content["pages"]["copy"]
     labels = {
         "items": "Items",
         "trinkets": "Trinkets",
         "characters": "Characters",
         "synergies": "Synergies",
+        "pools": data_labels["poolsLink"],
+        "transformations": data_labels["transformationsLink"],
         "about": "About",
     }
     parts = page.path.strip("/").split("/")
@@ -275,7 +346,7 @@ def structured_data(page: Page, data: GameData, site_url: str, domain: str) -> l
         if page.subject is not None:
             webpage["about"] = {"@type": "Thing", "name": page.subject["name"]}
         out.append(webpage)
-    crumbs = _breadcrumbs(page, site_url)
+    crumbs = _breadcrumbs(page, data, site_url)
     if crumbs:
         out.append(crumbs)
     return out
@@ -344,6 +415,8 @@ def llms_txt(data: GameData, site_url: str, domain: str) -> str:
         f"- [All items]({site_url}/items): every item, with one page each at /items/<slug>",
         f"- [All trinkets]({site_url}/trinkets): every trinket, with one page each at /trinkets/<slug>",
         f"- [All characters]({site_url}/characters): starting items and character-only synergies",
+        f"- [Item pools]({site_url}/pools): every item each pool holds, at /pools/<slug>",
+        f"- [Transformations]({site_url}/transformations): what counts toward each, at /transformations/<slug>",
         f"- [About]({site_url}/about): data sources, how ratings and the AI analysis work",
         "",
         "## Strongest synergies",

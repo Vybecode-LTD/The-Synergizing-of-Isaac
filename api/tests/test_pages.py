@@ -24,6 +24,12 @@ ROUTES = [
     "/characters",
     "/characters/lilith",
     "/synergies",
+    "/pools",
+    "/pools/devil-room",
+    "/pools/moms-chest",
+    "/transformations",
+    "/transformations/guppy",
+    "/transformations/necromancer",
     "/about",
 ]
 
@@ -86,7 +92,20 @@ def test_json_ld_cannot_close_its_script_tag(client: TestClient) -> None:
         assert "</" not in block
 
 
-@pytest.mark.parametrize("path", ["/items/not-a-real-item", "/nowhere", "/items/brimstone/extra", "/characters/"])
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/items/not-a-real-item",
+        "/nowhere",
+        "/items/brimstone/extra",
+        "/characters/",
+        "/pools/nowhere",
+        "/pools/devil",
+        "/pools/devil-room/extra",
+        "/transformations/nope",
+        "/transformations/Guppy",
+    ],
+)
 def test_an_address_the_site_does_not_have_is_a_real_404(client: TestClient, path: str) -> None:
     r = client.get(path)
     if path == "/characters/":
@@ -112,11 +131,17 @@ def test_sitemap_lists_every_public_page(client: TestClient, data: GameData) -> 
     root = ET.fromstring(r.text)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    assert len(locs) == 6 + 719 + 188 + 34 == len(all_paths(data))
+    pages = 8 + len(data.items) + len(data.trinkets) + len(data.characters)
+    assert len(locs) == pages + 24 + 15 == len(all_paths(data))  # 24 item pools, 15 transformations
     assert "https://isaac.toys/items/brimstone" in locs and "https://isaac.toys/" in locs
     assert all(e.text == data.meta["updated"] for e in root.findall("s:url/s:lastmod", ns))
     # Every listed page really answers.
-    for loc in ("https://isaac.toys/trinkets/cancer", "https://isaac.toys/characters/tainted-jacob"):
+    for loc in (
+        "https://isaac.toys/trinkets/cancer",
+        "https://isaac.toys/characters/tainted-jacob",
+        "https://isaac.toys/pools/moms-chest",
+        "https://isaac.toys/transformations/yes-mother",
+    ):
         assert client.get(loc.removeprefix("https://isaac.toys")).status_code == 200
 
 
@@ -140,6 +165,8 @@ def test_llms_txt_summarises_the_site(client: TestClient, data: GameData) -> Non
     lede = f"# isaac.toys\n\n> isaac.toys checks your character, items and trinkets against {len(data.synergies)}"
     assert text.startswith(lede)
     assert "- [All items](https://isaac.toys/items)" in text
+    assert "- [Item pools](https://isaac.toys/pools)" in text
+    assert "- [Transformations](https://isaac.toys/transformations)" in text
     assert "## Strongest synergies" in text
 
 
@@ -243,10 +270,17 @@ def test_what_repentance_plus_changes_is_in_the_copy_crawlers_read(client: TestC
 @pytest.mark.parametrize(
     ("path", "line"),
     [
-        ("/items/infestation", "<p>Counts toward: Beelzebub (Repentance+ only).</p>"),
-        ("/items/seraphim", "<p>Counts toward: Conjoined, Seraphim (Repentance+ only).</p>"),
-        ("/trinkets/kids-drawing", "<p>Counts toward: Guppy.</p>"),
-        ("/trinkets/bobs-bladder", "<p>Counts toward: Bob (Repentance+ only).</p>"),
+        (
+            "/items/infestation",
+            '<p>Counts toward: <a href="/transformations/beelzebub">Beelzebub (Repentance+ only)</a>.</p>',
+        ),
+        (
+            "/items/seraphim",
+            '<p>Counts toward: <a href="/transformations/conjoined">Conjoined</a>, '
+            '<a href="/transformations/seraphim">Seraphim (Repentance+ only)</a>.</p>',
+        ),
+        ("/trinkets/kids-drawing", '<p>Counts toward: <a href="/transformations/guppy">Guppy</a>.</p>'),
+        ("/trinkets/bobs-bladder", '<p>Counts toward: <a href="/transformations/bob">Bob (Repentance+ only)</a>.</p>'),
     ],
 )
 def test_a_page_says_what_its_pickup_counts_toward(client: TestClient, path: str, line: str) -> None:
@@ -326,3 +360,15 @@ def test_the_policy_lets_tag_manager_and_analytics_in_and_nothing_inline(client:
     assert "google.com" not in policy["img-src"].replace("google-analytics.com", "")
     assert "doubleclick" not in client.get("/").headers["content-security-policy"]
     assert "frame-src" not in policy
+
+
+def test_the_old_favicon_address_points_at_the_real_icon(client: TestClient) -> None:
+    """Browsers and crawlers ask for /favicon.ico whatever the page links; it answered 404 (2026-12-10)."""
+    r = client.get("/favicon.ico", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/favicon.svg"
+
+
+def test_a_character_without_starting_items_says_where_that_comes_from(client: TestClient) -> None:
+    """Isaac's page read "No items listed in the game's character table", which looked like a gap (2026-12-10)."""
+    body = client.get("/characters/isaac").text
+    assert "<p>The game&#x27;s own character table gives no starting items.</p>" in body

@@ -7,6 +7,7 @@ checked by both test suites, so the two cannot drift apart unnoticed.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -60,6 +61,11 @@ def combo_key(items: Iterable[int], trinkets: Iterable[int], characters: Iterabl
     )
 
 
+def pool_slug(name: str) -> str:
+    """Mom's Chest -> moms-chest: the address of a pool's page. Mirrors `poolSlug` in browse.ts."""
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"['\N{RIGHT SINGLE QUOTATION MARK}]", "", name.lower())).strip("-")
+
+
 @dataclass
 class GameData:
     items: list[dict[str, Any]]
@@ -74,6 +80,8 @@ class GameData:
     trinket_by_slug: dict[str, dict[str, Any]] = field(default_factory=dict)
     character_by_slug: dict[str, dict[str, Any]] = field(default_factory=dict)
     transformations: list[dict[str, Any]] = field(default_factory=list)
+    # Where transformations.json's lists were read: the wiki's address.
+    transformations_source: str = ""
     # The curated entries by their pickups, sorted, whatever characters they need.
     synergies_by_pieces: dict[tuple[tuple[int, ...], tuple[int, ...]], list[str]] = field(default_factory=dict)
 
@@ -95,6 +103,7 @@ class GameData:
                 return json.load(f)
 
         items, trinkets, characters = read("items.json"), read("trinkets.json"), read("characters.json")
+        transformations = read("transformations.json")
         item_by_name = {i["name"]: i["id"] for i in items}
         trinket_by_name = {t["name"]: t["id"] for t in trinkets}
         character_by_name = {c["name"]: c["slug"] for c in characters}
@@ -121,7 +130,50 @@ class GameData:
             trinket_by_id={t["id"]: t for t in trinkets},
             trinket_by_slug={t["slug"]: t for t in trinkets},
             character_by_slug={c["slug"]: c for c in characters},
-            transformations=read("transformations.json")["transformations"],
+            transformations=transformations["transformations"],
+            transformations_source=transformations["source"],
+        )
+
+    # ------------------------------------------------------------ pools and transformations
+    # dev plans/contracts/pool-and-transformation-pages.md; mirrors web/src/engine/browse.ts.
+
+    def pool_list(self) -> list[dict[str, Any]]:
+        """Every item pool, in the order pages.json names them: its items in Repentance, highest quality first
+        and then by name, and the items Repentance+ adds to it or takes out (from each item's `plus`)."""
+
+        def ordered(records: list[dict[str, Any]]) -> list[int]:
+            return [r["id"] for r in sorted(records, key=lambda r: (-r["quality"], r["name"]))]
+
+        out = []
+        for pool, name in self.content["pages"]["poolNames"].items():
+            out.append(
+                {
+                    "id": pool,
+                    "slug": pool_slug(name),
+                    "name": name,
+                    "items": ordered([i for i in self.items if pool in i.get("pools", [])]),
+                    "plusAdded": ordered([i for i in self.items if pool in i.get("plus", {}).get("poolsAdded", [])]),
+                    "plusRemoved": ordered(
+                        [i for i in self.items if pool in i.get("plus", {}).get("poolsRemoved", [])]
+                    ),
+                }
+            )
+        return out
+
+    def pool_by_slug(self, slug: str) -> dict[str, Any] | None:
+        return next((p for p in self.pool_list() if p["slug"] == slug), None)
+
+    def transformation_by_slug(self, slug: str) -> dict[str, Any] | None:
+        return next((t for t in self.transformations if t["id"] == slug), None)
+
+    def transformation_members(self, t: dict[str, Any]) -> list[tuple[str, dict[str, Any], bool]]:
+        """(kind, record, Repentance+ only) for every pickup that counts: items, then trinkets, Repentance's
+        before Repentance+'s, each group in the file's order."""
+        return (
+            [("item", self.item_by_id[i], False) for i in t["items"]]
+            + [("trinket", self.trinket_by_id[i], False) for i in t["trinkets"]]
+            + [("item", self.item_by_id[i], True) for i in t["plusItems"]]
+            + [("trinket", self.trinket_by_id[i], True) for i in t["plusTrinkets"]]
         )
 
     # ------------------------------------------------------------ rules

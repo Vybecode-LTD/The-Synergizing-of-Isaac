@@ -8,6 +8,7 @@ import {
   SearchField,
   SearchHints,
   ToggleGroup,
+  TransformationLinks,
   toggled,
   useUrlSearch,
 } from "../components/Browse";
@@ -16,7 +17,8 @@ import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_ITEMS, addItem } from "../engine/buildCodec";
 import { gameData } from "../engine/data";
-import { filterSummary, matchesQuery, parseQuery, poolSearch } from "../engine/search";
+import { poolSlug } from "../engine/browse";
+import { filterSummary, matchesQuery, parseQuery } from "../engine/search";
 import { POOL_NAMES, factLines, statLines, transformationNames } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
@@ -144,13 +146,17 @@ export function ItemPage() {
                 {value}
               </FactRow>
             ))}
-            {transformations && <FactRow label={pageContent.copy.countsToward}>{transformations}</FactRow>}
+            {transformations && (
+              <FactRow label={pageContent.copy.countsToward}>
+                <TransformationLinks record={item} />
+              </FactRow>
+            )}
             {pools.length > 0 && (
               <FactRow label="Found in" wide>
                 {pools.map(({ pool, label }, index) => (
                   <Fragment key={pool}>
                     {index > 0 && ", "}
-                    <Link className="text-link" to={`/items?${new URLSearchParams({ q: poolSearch(pool) })}`}>
+                    <Link className="text-link" to={`/pools/${poolSlug(label)}`}>
                       {label}
                     </Link>
                   </Fragment>

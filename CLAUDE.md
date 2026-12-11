@@ -13,14 +13,15 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-11-29)
+## Current state (2026-12-10)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `1d7907c`: 719
-  items, 465 curated synergies. Visitors send synergies; the owner publishes them at `/admin` as Community,
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `48664b0`: 719
+  items, 478 curated synergies. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
   fold card) moves the checked ones into `data/synergies.json` after the full CI (decision 0008).
-- Last completed: PR #22 (tests read counts from the data), after PR #21, the fold button, proven live on
-  2026-11-29. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
+- Open, not merged: PR #24 (what Repentance+ changes on item pages) and PR #25, stacked on it (item-pool and
+  transformation pages, small fixes), from the 2026-12-10 assessment. What each merged PR added:
+  `docs/archive/STATE-HISTORY.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -38,7 +39,7 @@ it reads its own old data and gets no new work unless the owner asks.
 | `docs/TESTING.md` | What each suite proves and the last results. Read when writing or running tests |
 | `docs/decisions/` | The owner's decisions (0001 to 0009). Read before re-deciding anything |
 | `docs/archive/` | `STATE-HISTORY.md` (what each merged PR added), `HANDOFF-ARCHIVE.md`, `desktop-app/` |
-| `dev plans/` | Contracts and the next session's starting prompt (`README.md` lists them) |
+| `dev plans/` | Contracts, the 2026-12-10 assessment and the next session's starting prompt (`README.md` lists them) |
 | `src/`, `*.sln`, `build_mosaic.py` | The frozen desktop app |
 
 ## Stack

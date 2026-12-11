@@ -51,7 +51,8 @@ def long_date(iso: str) -> str:
 
 @dataclass(frozen=True)
 class Page:
-    # home | items | item | trinkets | trinket | characters | character | synergies | about | admin | notFound
+    # home | items | item | trinkets | trinket | characters | character | synergies | pools | pool |
+    # transformations | transformation | about | admin | notFound
     kind: str
     path: str
     title: str
@@ -59,7 +60,7 @@ class Page:
     h1: str
     lede: str
     answer: str = ""
-    subject: Any = None  # the item, trinket or character record
+    subject: Any = None  # the item, trinket, character, pool or transformation record
 
     @property
     def found(self) -> bool:
@@ -79,6 +80,8 @@ def site_values(data: GameData, domain: str) -> dict[str, Any]:
         "trinkets": len(data.trinkets),
         "characters": len(data.characters),
         "synergies": len(data.synergies),
+        "pools": len(data.content["pages"]["poolNames"]),
+        "transformations": len(data.transformations),
         "updated": long_date(data.meta["updated"]),
     }
 
@@ -100,11 +103,54 @@ def _subject_values(data: GameData, kind: str, record: dict[str, Any]) -> dict[s
     }
 
 
-def _page(data: GameData, domain: str, kind: str, path: str, record: dict[str, Any] | None = None) -> Page:
+def _pool_values(pool: dict[str, Any]) -> dict[str, Any]:
+    return {"name": pool["name"], "n": len(pool["items"])}
+
+
+def transformation_count(t: dict[str, Any]) -> tuple[int, bool]:
+    """How many pickups its page lists, and whether only Repentance+ counts it (Necromancer: its page counts
+    what Repentance+ counts). Mirrors `transformationCount` in web/src/engine/browse.ts."""
+    counted = len(t["items"]) + len(t["trinkets"])
+    return (counted, False) if counted else (len(t["plusItems"]) + len(t["plusTrinkets"]), True)
+
+
+def transformation_needs(data: GameData, t: dict[str, Any], key: str) -> str:
+    """ "Any 3 of 8", or, when the list is shorter than what it needs (Stompy: 2 items, and pills make up the
+    rest), "3 in all, from 2 and more". `key` is transformationNeeds or transformationChoose."""
+    n, _ = transformation_count(t)
+    copy = data.content["pages"]["copy"]
+    return fill(copy[key + ("More" if n < t["needs"] else "")], {"needs": t["needs"], "n": n})
+
+
+def _transformation_values(data: GameData, t: dict[str, Any]) -> dict[str, Any]:
+    n, plus_only = transformation_count(t)
+    needs = transformation_needs(data, t, "transformationNeeds")
+    return {
+        "name": t["name"],
+        "needs": t["needs"],
+        "n": n,
+        "versionLead": data.content["pages"]["copy"]["plusOnlyTag"] + ". " if plus_only else "",
+        "needsText": needs[:1].lower() + needs[1:],
+        "choose": transformation_needs(data, t, "transformationChoose"),
+    }
+
+
+def _page(
+    data: GameData,
+    domain: str,
+    kind: str,
+    path: str,
+    record: dict[str, Any] | None = None,
+    extra: dict[str, Any] | None = None,
+) -> Page:
+    """`record` is an item, trinket or character, whose synergies the page answers for; `extra` fills a pool's or
+    a transformation's page, which has no synergy answer."""
     template = data.content["pages"][kind]
     values = site_values(data, domain)
     answer = ""
-    if record is not None:
+    if extra is not None:
+        values.update(extra)
+    elif record is not None:
         values.update(_subject_values(data, kind, record))
         answer = fill(template["answer"] if values["n"] else template["answerNone"], values)
     return Page(
@@ -124,6 +170,8 @@ LISTS = {
     "/trinkets": "trinkets",
     "/characters": "characters",
     "/synergies": "synergies",
+    "/pools": "pools",
+    "/transformations": "transformations",
     "/about": "about",
     # The owner's inbox. A page like the others, but never indexed and never in the sitemap.
     "/admin": "admin",
@@ -145,14 +193,22 @@ def describe(path: str, data: GameData, domain: str) -> Page:
         record = table.get(parts[1])
         if record is not None:
             return _page(data, domain, kind, clean, record)
+    if len(parts) == 2 and parts[0] == "pools" and (pool := data.pool_by_slug(parts[1])) is not None:
+        return _page(data, domain, "pool", clean, pool, _pool_values(pool))
+    if len(parts) == 2 and parts[0] == "transformations":
+        t = data.transformation_by_slug(parts[1])
+        if t is not None:
+            return _page(data, domain, "transformation", clean, t, _transformation_values(data, t))
     return _page(data, domain, "notFound", clean)
 
 
 def all_paths(data: GameData) -> list[str]:
     """Every public URL, for the sitemap."""
     return (
-        ["/", "/items", "/trinkets", "/characters", "/synergies", "/about"]
+        ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations", "/about"]
         + [f"/items/{i['slug']}" for i in data.items]
         + [f"/trinkets/{t['slug']}" for t in data.trinkets]
         + [f"/characters/{c['slug']}" for c in data.characters]
+        + [f"/pools/{p['slug']}" for p in data.pool_list()]
+        + [f"/transformations/{t['id']}" for t in data.transformations]
     )

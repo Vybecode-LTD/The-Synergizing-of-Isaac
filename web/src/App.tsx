@@ -12,8 +12,11 @@ import { BuilderPage, EMPTIED } from "./pages/BuilderPage";
 import { CharacterPage, CharactersPage } from "./pages/CharacterPages";
 import { ItemPage, ItemsPage } from "./pages/ItemPages";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PoolPage, PoolsPage } from "./pages/PoolPages";
 import { SynergiesPage } from "./pages/SynergiesPage";
+import { TransformationPage, TransformationsPage } from "./pages/TransformationPages";
 import { TrinketPage, TrinketsPage } from "./pages/TrinketPages";
+import { pageContent } from "./seo";
 import { SITE, wordmarkParts } from "./site";
 
 // The owner's inbox is a chunk of its own: no visitor downloads it.
@@ -105,6 +108,14 @@ function Shell() {
               Nicalis. The Binding of Isaac and its artwork belong to their owners.
             </p>
             <p>
+              <Link className="site-footer__link" to="/pools">
+                {pageContent.copy.poolsLink}
+              </Link>
+              {" · "}
+              <Link className="site-footer__link" to="/transformations">
+                {pageContent.copy.transformationsLink}
+              </Link>
+              {" · "}
               <Link className="site-footer__link" to="/about">
                 About, sources and credits
               </Link>
@@ -130,6 +141,10 @@ export function App() {
           <Route path="characters" caseSensitive element={<CharactersPage />} />
           <Route path="characters/:slug" caseSensitive element={<CharacterPage />} />
           <Route path="synergies" caseSensitive element={<SynergiesPage />} />
+          <Route path="pools" caseSensitive element={<PoolsPage />} />
+          <Route path="pools/:slug" caseSensitive element={<PoolPage />} />
+          <Route path="transformations" caseSensitive element={<TransformationsPage />} />
+          <Route path="transformations/:slug" caseSensitive element={<TransformationPage />} />
           <Route path="about" caseSensitive element={<AboutPage />} />
           <Route
             path="admin"

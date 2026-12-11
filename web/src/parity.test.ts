@@ -1,5 +1,6 @@
 import parityJson from "@data/tests/parity.json";
 import { describe, expect, it } from "vitest";
+import { poolList, transformationMembers } from "./engine/browse";
 import { gameData } from "./engine/data";
 import { factLines, transformationNames } from "./engine/summary";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
@@ -16,6 +17,20 @@ describe("the browser agrees with the server", () => {
     expect(parityJson.pages.length).toBeGreaterThanOrEqual(12);
     expect(parityJson.builds.length).toBeGreaterThanOrEqual(8);
     expect(parityJson.countsToward.length).toBeGreaterThanOrEqual(9);
+    expect(parityJson.pools).toHaveLength(24);
+    expect(parityJson.transformationMembers).toHaveLength(15);
+  });
+
+  it("gives every pool the same address and the same lists", () => {
+    expect(poolList(gameData)).toEqual(parityJson.pools);
+  });
+
+  it("counts the same pickups toward each transformation", () => {
+    const members = gameData.transformations.map((t) => ({
+      id: t.id,
+      members: transformationMembers(t, gameData).map(({ kind, record, plusOnly }) => [kind, record.id, plusOnly]),
+    }));
+    expect(members).toEqual(parityJson.transformationMembers);
   });
 
   it.each(parityJson.countsToward.map((c) => [`${c.kind} ${c.id}`, c] as const))(
@@ -96,7 +111,11 @@ describe("page text rules", () => {
       "/trinkets",
       "/characters",
       "/synergies",
+      "/pools",
+      "/transformations",
       "/about",
+      ...poolList(gameData).map((p) => `/pools/${p.slug}`),
+      ...gameData.transformations.map((t) => `/transformations/${t.id}`),
       ...gameData.items.map((i) => `/items/${i.slug}`),
       ...gameData.trinkets.map((t) => `/trinkets/${t.slug}`),
       ...gameData.characters.map((c) => `/characters/${c.slug}`),

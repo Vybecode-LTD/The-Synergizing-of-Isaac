@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { StatChips, Tag } from "../components/Badges";
-import { Breadcrumb, FactRow, PageHead, SearchField, useUrlSearch } from "../components/Browse";
+import { Breadcrumb, FactRow, PageHead, SearchField, TransformationLinks, useUrlSearch } from "../components/Browse";
 import { Icon } from "../components/Icon";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
@@ -98,7 +98,11 @@ export function TrinketPage() {
                 {value}
               </FactRow>
             ))}
-            {transformations && <FactRow label={pageContent.copy.countsToward}>{transformations}</FactRow>}
+            {transformations && (
+              <FactRow label={pageContent.copy.countsToward}>
+                <TransformationLinks record={trinket} />
+              </FactRow>
+            )}
           </dl>
           <div className="entity__actions">
             {inBuild ? (
