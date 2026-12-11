@@ -4,15 +4,14 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## State (verified 2026-12-11, 3:45 pm EST / 20:45 UTC)
 
-- **isaac.toys is live from `main` `51551ac`**. The owner said "go ahead and merge them", so PR #24 and then
-  PR #25 were merged with merge commits, each pinned to the head its CI passed on. Railway deployed both
-  (deployment `34c5addc` is SUCCESS), and CI on `main` is green for both merges. Their branches are deleted.
+- **isaac.toys is live from `main` `b004563`**. With the owner's OK each time, PRs #24, #25 and #27 were
+  merged with merge commits, each pinned to the head its CI passed on, and each checked live after Railway
+  deployed it. CI on `main` is green. Their branches are deleted. PR #26 (docs) merged at `56a34f7`.
 - Live health: AI on, 719 items, **478 synergies**, 0 Community.
-- PR #26 (this handoff's first version) merged at `56a34f7`.
-- **PR #27** `feat/which-should-i-take` → `main`: "Which should I take?" in the builder, the assessment's #7
-  (`dev plans/contracts/which-should-i-take.md`). Browser only: no server, data or parity change. Not merged.
-- The assessment's approved work is done: its small fixes, #2 (Repentance+ facts) and #3 (pool and
-  transformation pages). `dev plans/assessment-2026-12-10-whats-next.md` has the order for the rest.
+- **PR #28** `feat/offline-app` → `main`: the installable offline app, the assessment's #8
+  (`dev plans/contracts/offline-app.md`). Not merged.
+- Done from the assessment: its small fixes, #2 (Repentance+ facts), #3 (pool and transformation pages)
+  and #7 ("Which should I take?"). `dev plans/assessment-2026-12-10-whats-next.md` has the order for the rest.
 
 ## Verified on live, after the deploy
 
@@ -21,18 +20,22 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - Stompy's page says "3 in all, from 2 and more". Dry Baby says "In Repentance+: Devil deal price 1 heart
   container…". Brimstone links to `/pools/devil-room`. The sitemap has 988 entries.
 - `SITE=https://isaac.toys npm run e2e`: 16 of 16 passed, none skipped.
+- After #27: the live bundle went from 0 to 1 match for "Which should I take?", and the live browser
+  checks passed 18 of 18.
 
-## PR #27, verified locally (2026-12-11)
+## PR #28, verified locally (2026-12-11)
 
-- Web 343 passed, lint, types, design audit; browser checks 18 of 18 on the built site; mutations 17 of 17
-  (engine) and 8 of 8 (wiring); the contrast gate with four choices seeded, 0 failing (`docs/TESTING.md`).
-- Before merging #25, it was combined with `main` in a throwaway branch: parity current, browse and parity
-  tests 83 of 83, and the page tests passed. #25's own CI never saw the 2026-12-10 fold.
+- Web 361 passed, lint, types, design audit, bundle check; the API suite (`docs/TESTING.md`).
+- Browser checks 19 of 19 on the built site (8001), and again on a production-mode copy with Google's tag
+  (8002). With service workers blocked, the offline check fails. Mutations: 24 of 24 killed.
+- The maskable icon was looked at: the mascot sits inside the safe zone, on the light canvas colour.
 
 ## Next steps
 
-1. Merge PR #27 with the owner's OK, then check it live: the panel on `/?i=118` with two choices.
-2. From the assessment, with no decision needed: **#8 the offline app (PWA)**, a contract first, then its PR.
+1. Merge PR #28 with the owner's OK. Then, live: `/sw.js` and `/manifest.webmanifest` answer `no-cache`,
+   and `SITE=https://isaac.toys npm run e2e` passes 19 of 19, the offline check included.
+2. From the assessment, with no decision needed: **#6's checklist** (unlocks kept in the browser), a
+   contract first. Its Steam import waits for the owner's answer on the key.
 3. Left out of #3: tag pages beyond transformations (food, batteries…). Books are covered by Bookworm.
 
 ## Waiting on the owner
@@ -52,3 +55,5 @@ the site's base switch from Repentance to Repentance+? Older ones: Railway's "Wa
 - The wiki answers 403 to scripted requests from this PC, so read it in Chrome. Never list Railway variables.
 - Text written through tool calls turns `\uXXXX` into the character. Build escapes with `chr(92)`.
 - Restart the 8001 server after every `npm run build`. `tokens.css` writes the dark roles twice.
+- A production build registers a service worker: a browser that visited a built site answers from its
+  store until the next build's worker replaces it. Wait for 200 from 8001 before `npm run e2e`.

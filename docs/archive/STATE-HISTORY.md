@@ -6,6 +6,9 @@ the latest session.
 
 ## As of 2026-12-11
 
+- PR #27 (merged and live 2026-12-11, `b004563`): "Which should I take?" in the builder: up to four pickups
+  compared against the build, with the synergies and transformation progress each would add, a Best fit and
+  Take it (`dev plans/contracts/which-should-i-take.md`). Browser only. PR #26 was the session's docs.
 - PR #25 (merged and live 2026-12-11, `51551ac`): a page per item pool (`/pools`, `/pools/<slug>`, 24) and
   per transformation (`/transformations`, `/transformations/<id>`, 15), linked from item and trinket pages,
   the footer, `llms.txt` and the sitemap (988 pages). A list shorter than its count ("Stompy": 3 in all, from

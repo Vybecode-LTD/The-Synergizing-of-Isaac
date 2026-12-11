@@ -96,6 +96,53 @@ test.describe("desktop", () => {
     expect(new URL(page.url()).searchParams.get("i")?.split(".").sort()).toEqual(["118", "38"]);
   });
 
+  test("installs as an app, and with the network cut still opens a build, an item and a pool", async ({
+    page,
+    context,
+    problems,
+  }) => {
+    await page.goto("/");
+    const href = await page.locator('link[rel="manifest"]').getAttribute("href");
+    const manifest = (await (await page.request.get(href!)).json()) as {
+      display: string;
+      start_url: string;
+      icons: { src: string; sizes: string }[];
+    };
+    expect(manifest).toMatchObject({ display: "standalone", start_url: "/" });
+    expect(manifest.icons.length).toBeGreaterThanOrEqual(3);
+    for (const icon of manifest.icons) {
+      const response = await page.request.get(icon.src);
+      expect(response.headers()["content-type"], icon.src).toBe("image/png");
+    }
+
+    // The worker takes over the page once it has stored everything it lists.
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
+    const stored = await page.evaluate(async () => {
+      const name = (await caches.keys()).find((key) => key.startsWith("isaac-toys-"));
+      return name ? (await (await caches.open(name)).keys()).map((r) => new URL(r.url).pathname) : [];
+    });
+    expect(stored).toContain("/");
+    expect(stored.some((path) => path.startsWith("/assets/data-"))).toBe(true);
+    expect(stored).toContain("/sprites/items.webp");
+
+    await context.setOffline(true);
+    try {
+      await page.goto("/?i=118.38");
+      await expect(results(page)).toHaveText("1 synergy");
+      // The sprite sheet comes from the worker's store: no network could give it now.
+      expect(await page.evaluate(async () => (await fetch("/sprites/items.webp")).ok)).toBe(true);
+      await page.goto("/items/brimstone");
+      await expect(h1(page)).toContainText("Brimstone");
+      await page.goto("/pools/devil-room");
+      await expect(h1(page)).toHaveText("Devil Room items");
+    } finally {
+      await context.setOffline(false);
+    }
+    // With no network, a visit's own tags (Google's, on the live site) can't load: that and only that is expected.
+    problems.splice(0, problems.length, ...problems.filter((p) => !p.includes("ERR_INTERNET_DISCONNECTED")));
+  });
+
   test("the theme switch pins dark before the app runs, and switches back", async ({ page }) => {
     await page.goto("/?i=118.38");
     await expect(results(page)).toHaveText("1 synergy");

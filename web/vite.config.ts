@@ -4,6 +4,8 @@ import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
+import { writeOffline } from "./scripts/offline";
+import { SITE } from "./src/site";
 
 const data = fileURLToPath(new URL("../data", import.meta.url));
 const dataPrefix = `${data.replaceAll("\\", "/").toLowerCase()}/`;
@@ -32,11 +34,30 @@ function chunkReport(): Plugin {
   };
 }
 
+/**
+ * The installable offline app (dev plans/contracts/offline-app.md): once the build has written everything,
+ * the manifest and the service worker, whose version follows every file it stores.
+ */
+function offlineApp(): Plugin {
+  let outDir = "";
+  return {
+    name: "isaac-toys:offline-app",
+    apply: "build",
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    closeBundle() {
+      const { version, precache } = writeOffline(outDir, SITE);
+      this.info(`offline worker ${version}: ${precache.length} files stored at install`);
+    },
+  };
+}
+
 // The API runs on 8001 locally: Windows reserves 8000 on the owner's machine.
 const api = process.env.VITE_API_PROXY ?? "http://127.0.0.1:8001";
 
 export default defineConfig({
-  plugins: [react(), chunkReport()],
+  plugins: [react(), chunkReport(), offlineApp()],
   resolve: {
     alias: { "@data": data },
   },

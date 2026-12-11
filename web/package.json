@@ -9,9 +9,10 @@
   "scripts": {
     "sprites": "node scripts/build-sprites.mjs",
     "og": "node scripts/build-og.mjs",
-    "predev": "node scripts/build-sprites.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "predev": "node scripts/build-sprites.mjs && node scripts/build-icons.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-sprites.mjs",
+    "prebuild": "node scripts/build-sprites.mjs && node scripts/build-icons.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

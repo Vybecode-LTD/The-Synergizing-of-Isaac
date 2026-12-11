@@ -15,19 +15,18 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
   never try other user agents. `@coderabbitai review` posts as the owner, so ask each time.
 
 ## 3. State when written (verify before trusting)
-- `main` `51551ac`: PRs #24 (Repentance+ facts) and #25 (pool and transformation pages) merged 2026-12-11
-  and live. CI on `main` green. Live: 719 items, 478 synergies, 0 Community, AI on; 16 of 16 browser checks
-  passed against live.
-- PR #26 (docs) merged at `56a34f7`. **PR #27** `feat/which-should-i-take` → `main`: "Which should I
-  take?" in the builder (assessment #7), browser only, not merged. Keep `backup/community`.
+- `main` `b004563`: PRs #24, #25 and #27 ("Which should I take?") merged 2026-12-11 and live. CI on
+  `main` green. Live: 719 items, 478 synergies, 0 Community, AI on; 18 of 18 browser checks passed live.
+- **PR #28** `feat/offline-app` → `main`: the installable offline app (assessment #8), not merged.
+  Keep `backup/community`.
 
 ## 4. First job, then the order
-1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 27`, and
-   `/api/health`. If #27 is open, ask the owner to merge it; after the deploy, check the panel live
-   (`/?i=118`, add two choices) and run `SITE=https://isaac.toys npm run e2e`.
+1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 28`, and
+   `/api/health`. If #28 is open, ask the owner to merge it; after the deploy, check `/sw.js` answers
+   `no-cache` and run `SITE=https://isaac.toys npm run e2e` (19 checks, one offline).
 2. From the assessment (`dev plans/assessment-2026-12-10-whats-next.md`), with no decision needed:
-   **#8 the offline app (PWA)**: a contract (`_templates/feature-CONTRACT.md`) first, then its own PR.
-   The cache must be versioned by build so a fold reaches it.
+   **#6's checklist** (unlocks kept in the browser): a contract first, then its own PR. The Steam
+   import waits for the owner's answer on the key.
 3. Later: tag pages beyond transformations (food, batteries…), which #3 left out.
 
 ## 5. Waiting on the owner (ask, do not decide)
@@ -46,7 +45,7 @@ Rename "1UP" and "Number two"? Check 3's paid half? Google signals in GA4?
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0009` (next `0010`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 28.
+`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 29.
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
 1. A mirror's folder name can lie: its README says which folder the game reads.
