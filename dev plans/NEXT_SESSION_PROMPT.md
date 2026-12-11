@@ -1,11 +1,11 @@
-# Starting prompt — isaac.toys (written 2026-12-10, end of the eleventh session)
+# Starting prompt — isaac.toys (written 2026-12-11, end of the eleventh session)
 
 Work in `C:\DEV\The-Synergizing-of-Isaac`. Read `CLAUDE.md`, then `docs/HANDOFF.md` (what exists).
 
 ## 1. What this is
 `isaac.toys`: a free web companion for *The Binding of Isaac: Repentance*. React in `web/`, FastAPI in
-`api/`, data in `data/`. **Live at <https://isaac.toys>** on Railway (deploys every push to `main`).
-Public repo: CI is free and its full suite is the gate.
+`api/`, data in `data/`. **Live at <https://isaac.toys>** on Railway (deploys every push to `main`, without
+waiting for CI). Public repo: CI is free and its full suite is the gate.
 
 ## 2. Rules beyond `CLAUDE.md`
 - **Never merge, change Railway or GitHub settings, or spend on the AI without the owner's explicit OK.**
@@ -15,23 +15,20 @@ Public repo: CI is free and its full suite is the gate.
   never try other user agents. `@coderabbitai review` posts as the owner, so ask each time.
 
 ## 3. State when written (verify before trusting)
-- `main` `48664b0`, today's manual fold (run 48554893182). Live: 478 synergies, 0 Community, AI on.
-- **PR #24** `feat/repentance-plus-facts` → `main`: Repentance+ facts. CI 3 of 3 green, no review findings.
-- **PR #25** `feat/pool-and-transformation-pages` → `feat/repentance-plus-facts` (stacked): pool and
-  transformation pages, `/favicon.ico`, Isaac's wording, and this handoff. CI was running at close.
-- Both, merged onto today's `main` in a throwaway branch, passed parity and the page tests.
-- Keep `backup/community`. `community/fold-2026-12-10-48554893182-1` is merged.
+- `main` `51551ac`: PRs #24 (Repentance+ facts) and #25 (pool and transformation pages) merged 2026-12-11
+  and live. CI on `main` green. Live: 719 items, 478 synergies, 0 Community, AI on; 16 of 16 browser checks
+  passed against live.
+- **PR #26** `docs/merged-2026-12-11` → `main`: this handoff, docs only, waiting for the owner's OK.
+- Keep `backup/community`. No other branches are open.
 
 ## 4. First job, then the order
-1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`, and
-   `gh pr checks 25`. If a fold landed since, merge it onto both PRs in a throwaway branch and run
-   `python -m app.parity --check` (in `api/`).
-2. Ask the owner to merge **#24, then #25**, and merge only on their word. After #24, GitHub moves #25 onto
-   `main` without rerunning CI. Check that #25 still merges cleanly. Then check the deploy with probes only
-   the change passes: `/pools/devil-room` answers 200, `/items/dry-baby` says "In Repentance+", and
-   `/favicon.ico` answers 301.
-3. Next from the assessment (`dev plans/assessment-2026-12-10-whats-next.md`), needing no decision:
-   **#7 "Which should I take?"** and then **#8 the offline app (PWA)**, each a contract first, then its own PR.
+1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, and `/api/health`. If #26
+   is still open, ask the owner to merge it. If a fold landed since, it changes nothing below.
+2. From the assessment (`dev plans/assessment-2026-12-10-whats-next.md`), with no decision needed:
+   **#7 "Which should I take?"** first, then **#8 the offline app (PWA)**. Each gets a contract
+   (`_templates/feature-CONTRACT.md`) first, then its own PR. #7 touches the engine, so it needs parity on
+   both sides.
+3. Later: tag pages beyond transformations (food, batteries…), which #3 left out.
 
 ## 5. Waiting on the owner (ask, do not decide)
 The assessment's six questions: the text source, a wiki-check budget, a Steam key or keyless import, Pillow,
@@ -44,12 +41,12 @@ Rename "1UP" and "Number two"? Check 3's paid half? Google signals in GA4?
 - Write commit messages and PR bodies to a file, then `-F` / `--body-file`. Write patch scripts with the
   Write tool, or as Python with `chr(92)` for backslashes: tool calls turn `\uXXXX` into the character.
 - A hidden browser pane refuses navigation; the contrast gate runs its own Chrome. Restart 8001 after
-  every `npm run build`.
-- Repentance+ facts: `python scripts/gamedata.py import-game-files` (steps in `data/README.md`).
+  every `npm run build`. `SITE=https://isaac.toys npm run e2e` checks live at no cost.
+- Merge with `gh pr merge N --merge --match-head-commit <sha>` (merge commits, as before).
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0009` (next `0010`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 26.
+`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 27.
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
 1. A mirror's folder name can lie: its README says which folder the game reads.
