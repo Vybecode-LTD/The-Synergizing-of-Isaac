@@ -4,6 +4,18 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
+## As of 2026-12-11
+
+- PR #25 (merged and live 2026-12-11, `51551ac`): a page per item pool (`/pools`, `/pools/<slug>`, 24) and
+  per transformation (`/transformations`, `/transformations/<id>`, 15), linked from item and trinket pages,
+  the footer, `llms.txt` and the sitemap (988 pages). A list shorter than its count ("Stompy": 3 in all, from
+  2 and more) says so. `/favicon.ico` redirects to the SVG; Isaac's page no longer reads like a gap
+  (`dev plans/contracts/pool-and-transformation-pages.md`).
+- PR #24 (merged and live 2026-12-11, `1a36da2`): item pages say what Repentance+ changes (quality, charge,
+  devil price, pools) for 158 items, imported from both games' files (decision 0006).
+- PRs #22 and #23 (merged 2026-11-30): Brimstone's synergy count read from the data, and the 2026-11-29
+  handoff with a leaner `CLAUDE.md`. Weekly folds since then are merges of `community/fold-*` branches.
+
 ## As of 2026-11-29
 
 - PR #22 (open): two tests read Brimstone's synergy count from the data, not 63; the first fold from the

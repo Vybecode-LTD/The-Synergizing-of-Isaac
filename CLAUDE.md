@@ -13,14 +13,14 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-12-10)
+## Current state (2026-12-11)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `48664b0`: 719
-  items, 478 curated synergies. Visitors send synergies; the owner publishes them at `/admin` as Community,
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `51551ac`: 719
+  items, 478 curated synergies, a page per item pool (24) and per transformation (15), and what Repentance+
+  changes on each item page. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
   fold card) moves the checked ones into `data/synergies.json` after the full CI (decision 0008).
-- Open, not merged: PR #24 (what Repentance+ changes on item pages) and PR #25, stacked on it (item-pool and
-  transformation pages, small fixes), from the 2026-12-10 assessment. What each merged PR added:
+- PRs #24 and #25 (from the 2026-12-10 assessment) merged and live 2026-12-11. What each merged PR added:
   `docs/archive/STATE-HISTORY.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
