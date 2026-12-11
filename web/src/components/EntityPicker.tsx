@@ -185,7 +185,7 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
             <Icon name="arrow" />
           </li>
         )}
-        {results.length === 0 && (
+        {results.length === 0 && query.trim() && (
           <li className="picker__empty" role="option" aria-selected="false" aria-disabled="true">
             {filters.length > 0
               ? `Nothing matches “${query.trim()}”.`

@@ -73,6 +73,29 @@ test.describe("desktop", () => {
     await expect(results(page)).toHaveText("1 synergy");
   });
 
+  test("compares two choices against the build, keeps them for the tab, and takes the best fit", async ({ page }) => {
+    await page.goto("/?i=118");
+    const picker = page.getByRole("combobox", { name: "Add a pickup you could take" });
+    for (const name of ["tammy", "breakfast"]) {
+      await picker.fill(name);
+      await picker.press("Enter");
+    }
+    const choices = page.getByRole("list", { name: "Your choices" });
+    const tammy = choices.getByRole("listitem", { name: "Tammy's Head", exact: true });
+    await expect(tammy.getByText("Best fit")).toBeVisible();
+    await expect(tammy.getByText("S synergy with Brimstone")).toBeVisible();
+    await expect(choices.getByRole("listitem", { name: "Breakfast", exact: true })).toContainText(
+      "No known synergy with this build.",
+    );
+
+    await page.reload();
+    await expect(tammy.getByText("Best fit")).toBeVisible();
+    await tammy.getByRole("button", { name: "Take Tammy's Head" }).click();
+    await expect(results(page)).toHaveText("1 synergy");
+    await expect(choices).toHaveCount(0);
+    expect(new URL(page.url()).searchParams.get("i")?.split(".").sort()).toEqual(["118", "38"]);
+  });
+
   test("the theme switch pins dark before the app runs, and switches back", async ({ page }) => {
     await page.goto("/?i=118.38");
     await expect(results(page)).toHaveText("1 synergy");
@@ -209,6 +232,17 @@ test.describe("phone", () => {
 
     await page.getByRole("button", { name: "Switch to light theme" }).click();
     expect(await theme(page)).toBe("light");
+  });
+
+  test("no sideways scroll at phone width with four choices on the builder", async ({ page }) => {
+    await page.addInitScript(() => {
+      const picks = [38, 25, 1, 22].map((id) => ({ kind: "item", id }));
+      sessionStorage.setItem("isaac-toys:choices:v1", JSON.stringify(picks));
+    });
+    await page.goto("/?i=118");
+    await expect(page.locator(".choice")).toHaveCount(4);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width).toBeLessThanOrEqual(PHONE.width);
   });
 
   for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/about", "/admin"]) {

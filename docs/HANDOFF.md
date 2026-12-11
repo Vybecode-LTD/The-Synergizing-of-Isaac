@@ -1,4 +1,4 @@
-# Handoff — 2026-12-11 (eleventh session, closed)
+# Handoff — 2026-12-11 (eleventh session)
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
@@ -8,7 +8,9 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   PR #25 were merged with merge commits, each pinned to the head its CI passed on. Railway deployed both
   (deployment `34c5addc` is SUCCESS), and CI on `main` is green for both merges. Their branches are deleted.
 - Live health: AI on, 719 items, **478 synergies**, 0 Community.
-- **PR #26** `docs/merged-2026-12-11` → `main`: this handoff. Docs only. It merges with the owner's OK.
+- PR #26 (this handoff's first version) merged at `56a34f7`.
+- **PR #27** `feat/which-should-i-take` → `main`: "Which should I take?" in the builder, the assessment's #7
+  (`dev plans/contracts/which-should-i-take.md`). Browser only: no server, data or parity change. Not merged.
 - The assessment's approved work is done: its small fixes, #2 (Repentance+ facts) and #3 (pool and
   transformation pages). `dev plans/assessment-2026-12-10-whats-next.md` has the order for the rest.
 
@@ -19,14 +21,18 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - Stompy's page says "3 in all, from 2 and more". Dry Baby says "In Repentance+: Devil deal price 1 heart
   container…". Brimstone links to `/pools/devil-room`. The sitemap has 988 entries.
 - `SITE=https://isaac.toys npm run e2e`: 16 of 16 passed, none skipped.
+
+## PR #27, verified locally (2026-12-11)
+
+- Web 342 passed, lint, types, design audit; browser checks 18 of 18 on the built site; mutations 17 of 17
+  (engine) and 8 of 8 (wiring); the contrast gate with four choices seeded, 0 failing (`docs/TESTING.md`).
 - Before merging #25, it was combined with `main` in a throwaway branch: parity current, browse and parity
   tests 83 of 83, and the page tests passed. #25's own CI never saw the 2026-12-10 fold.
 
 ## Next steps
 
-1. Merge PR #26 with the owner's OK. It is docs only.
-2. From the assessment, two items need no decision: **#7 "Which should I take?"** and **#8 the offline app
-   (PWA)**. Each gets a contract first, then its own PR.
+1. Merge PR #27 with the owner's OK, then check it live: the panel on `/?i=118` with two choices.
+2. From the assessment, with no decision needed: **#8 the offline app (PWA)**, a contract first, then its PR.
 3. Left out of #3: tag pages beyond transformations (food, batteries…). Books are covered by Bookworm.
 
 ## Waiting on the owner

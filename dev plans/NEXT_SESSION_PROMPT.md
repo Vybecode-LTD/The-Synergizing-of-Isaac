@@ -18,16 +18,16 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - `main` `51551ac`: PRs #24 (Repentance+ facts) and #25 (pool and transformation pages) merged 2026-12-11
   and live. CI on `main` green. Live: 719 items, 478 synergies, 0 Community, AI on; 16 of 16 browser checks
   passed against live.
-- **PR #26** `docs/merged-2026-12-11` → `main`: this handoff, docs only, waiting for the owner's OK.
-- Keep `backup/community`. No other branches are open.
+- PR #26 (docs) merged at `56a34f7`. **PR #27** `feat/which-should-i-take` → `main`: "Which should I
+  take?" in the builder (assessment #7), browser only, not merged. Keep `backup/community`.
 
 ## 4. First job, then the order
-1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, and `/api/health`. If #26
-   is still open, ask the owner to merge it. If a fold landed since, it changes nothing below.
+1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 27`, and
+   `/api/health`. If #27 is open, ask the owner to merge it; after the deploy, check the panel live
+   (`/?i=118`, add two choices) and run `SITE=https://isaac.toys npm run e2e`.
 2. From the assessment (`dev plans/assessment-2026-12-10-whats-next.md`), with no decision needed:
-   **#7 "Which should I take?"** first, then **#8 the offline app (PWA)**. Each gets a contract
-   (`_templates/feature-CONTRACT.md`) first, then its own PR. #7 touches the engine, so it needs parity on
-   both sides.
+   **#8 the offline app (PWA)**: a contract (`_templates/feature-CONTRACT.md`) first, then its own PR.
+   The cache must be versioned by build so a fold reaches it.
 3. Later: tag pages beyond transformations (food, batteries…), which #3 left out.
 
 ## 5. Waiting on the owner (ask, do not decide)
@@ -46,7 +46,7 @@ Rename "1UP" and "Number two"? Check 3's paid half? Google signals in GA4?
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0009` (next `0010`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 27.
+`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 28.
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
 1. A mirror's folder name can lie: its README says which folder the game reads.

@@ -8,6 +8,7 @@ import { AiPanel } from "../components/builder/AiPanel";
 import { BuildShelf } from "../components/builder/BuildShelf";
 import { BuildSummary } from "../components/builder/BuildSummary";
 import { CharacterPicker } from "../components/builder/CharacterPicker";
+import { Choices } from "../components/builder/Choices";
 import { Suggestions } from "../components/builder/Suggestions";
 import { EntityPicker, type EntityPickerHandle } from "../components/EntityPicker";
 import { Icon } from "../components/Icon";
@@ -50,7 +51,7 @@ const EXAMPLES = gameData.synergies
 
 export function BuilderPage() {
   const page = usePage();
-  const { build: stored, setBuild } = useBuildStore();
+  const { build: stored, setBuild, choices: storedChoices, setChoices } = useBuildStore();
   const [params, setParams] = useSearchParams();
   const urlHasBuild = params.has("c") || params.has("i") || params.has("t");
   const fromUrl = useMemo(() => decodeBuild(params, gameData), [params]);
@@ -104,6 +105,12 @@ export function BuilderPage() {
   const full = build.items.length >= MAX_ITEMS && build.trinkets.length >= MAX_TRINKETS;
 
   const onPick = (kind: PickupKind, id: number) => update(kind === "item" ? addItem(build, id) : addTrinket(build, id));
+  // A choice that has since gone into the build by another way is no longer a choice.
+  const choices = storedChoices.filter((c) => !(c.kind === "item" ? build.items : build.trinkets).includes(c.id));
+  const clearAll = () => {
+    setChoices([]);
+    update(EMPTY_BUILD);
+  };
 
   const copyLink = async () => {
     try {
@@ -148,7 +155,7 @@ export function BuilderPage() {
               <Icon name={copied ? "check" : "link"} />
               {copied ? "Link copied" : "Copy link to this build"}
             </button>
-            <button type="button" className="button" data-variant="quiet" data-size="sm" onClick={() => update(EMPTY_BUILD)}>
+            <button type="button" className="button" data-variant="quiet" data-size="sm" onClick={clearAll}>
               Clear all
             </button>
           </div>
@@ -261,6 +268,17 @@ export function BuilderPage() {
                 </div>
               )}
             </section>
+
+            <Choices
+              build={build}
+              synergies={synergies}
+              picks={choices}
+              onChange={setChoices}
+              onTake={(pick) => {
+                setChoices([]);
+                onPick(pick.kind, pick.id);
+              }}
+            />
 
             <Suggestions suggestions={suggestions} onAdd={onPick} />
 

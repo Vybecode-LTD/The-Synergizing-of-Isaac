@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { partnersText } from "../../engine/choices";
 import { gameData } from "../../engine/data";
 import type { PickupKind, Suggestion } from "../../engine/synergy";
-import type { Synergy } from "../../engine/types";
 import { RatingBadge } from "../Badges";
 import { Icon } from "../Icon";
 import { Sprite } from "../Sprite";
@@ -10,16 +10,6 @@ const FIRST = 6;
 
 function nameOf(kind: PickupKind, id: number): string {
   return (kind === "item" ? gameData.itemById.get(id)?.name : gameData.trinketById.get(id)?.name) ?? "";
-}
-
-/** "with Brimstone and Tech X": the other pieces of the synergy this pickup completes. */
-function partners(synergy: Synergy, kind: PickupKind, id: number): string {
-  const names = [
-    ...synergy.itemIds.filter((i) => !(kind === "item" && i === id)).map((i) => nameOf("item", i)),
-    ...synergy.trinketIds.filter((t) => !(kind === "trinket" && t === id)).map((t) => nameOf("trinket", t)),
-  ];
-  if (names.length === 0) return "for this character";
-  return `with ${new Intl.ListFormat("en", { type: "conjunction" }).format(names)}`;
 }
 
 interface SuggestionsProps {
@@ -53,7 +43,7 @@ export function Suggestions({ suggestions, onAdd }: SuggestionsProps) {
               <span className="suggestion__text">
                 <span className="suggestion__name">{name}</span>
                 <span className="suggestion__why">
-                  {partners(first, s.kind, s.id)}
+                  {partnersText(first, s.kind, s.id, gameData)}
                   {more > 0 ? `, and ${more} more` : ""}
                 </span>
               </span>
