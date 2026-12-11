@@ -20,7 +20,7 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 342 passed (2026-12-11, PR #27). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 343 passed (2026-12-11, PR #27). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
 | `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 18 of 18 browser checks, none skipped, on 8001 (2026-12-11, PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
@@ -91,7 +91,8 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   first: it said "for this character" for both); stored choices are checked like the address bar's build;
   sessionStorage, not localStorage. In the builder: the panel's search leaves out the build and the
   choices, takes four at most, keeps the choices across an item page and a reload, drops one that joins
-  the build, and Take it and Clear all clear them. Mutations: 17 of 17 in the engine (the first run left a
+  the build, and Take it and Clear all clear them; it shows on an empty builder and keeps its choices when
+  the last pickup goes (Codex on PR #27, red first: the panel was missing there). Mutations: 17 of 17 in the engine (the first run left a
   check that could never change the result, removed, and the starting-items case, tested) and 8 of 8 in the
   wiring (the first left Take it keeping the others alive, fixed by taking with two choices on screen).
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),

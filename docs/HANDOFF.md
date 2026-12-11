@@ -24,7 +24,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## PR #27, verified locally (2026-12-11)
 
-- Web 342 passed, lint, types, design audit; browser checks 18 of 18 on the built site; mutations 17 of 17
+- Web 343 passed, lint, types, design audit; browser checks 18 of 18 on the built site; mutations 17 of 17
   (engine) and 8 of 8 (wiring); the contrast gate with four choices seeded, 0 failing (`docs/TESTING.md`).
 - Before merging #25, it was combined with `main` in a throwaway branch: parity current, browse and parity
   tests 83 of 83, and the page tests passed. #25's own CI never saw the 2026-12-10 fold.

@@ -309,6 +309,22 @@ describe("which should I take", () => {
     expect(within(choices()).queryByRole("listitem", { name: "Dinner" })).toBeNull();
   });
 
+  it("compares the first pickups of a run on an empty builder, and keeps choices when the last pickup goes", async () => {
+    const user = open("/");
+    expect(screen.getByRole("heading", { name: "Start with what’s in your run" })).toBeInTheDocument();
+    await addChoice(user, "tammy");
+    await addChoice(user, "breakfast");
+    expect(within(choice("Tammy's Head")).getByText("No known synergy with this build.")).toBeInTheDocument();
+    expect(within(choices()).queryByText("Best fit")).toBeNull();
+    await user.click(within(choice("Breakfast")).getByRole("button", { name: "Take Breakfast" }));
+    expect(within(shelf()).getByRole("link", { name: "Breakfast" })).toBeInTheDocument();
+
+    await addChoice(user, "tammy");
+    await user.click(screen.getByRole("button", { name: "Remove Breakfast" }));
+    expect(screen.getByRole("heading", { name: "Start with what’s in your run" })).toBeInTheDocument();
+    expect(choice("Tammy's Head")).toBeInTheDocument();
+  });
+
   it("brings the choices back after a reload of the tab", () => {
     sessionStorage.setItem("isaac-toys:choices:v1", JSON.stringify([{ kind: "item", id: 38 }]));
     open("/?i=118");

@@ -85,5 +85,7 @@ the builder's tile and sticker styles (`.suggestion`, `.transformation`); the `v
 - `bestFit` has no separate "the leader adds nothing" check: such choices all score the worst, so they can
   only tie. The behaviour in section 2 is unchanged.
 - The full panel's search box says "Remove a choice to add one" (the longer text was cut off at 390px).
+- The panel shows on an empty builder too, after the examples (Codex on PR #27): the first choice of a run
+  comes before anything is in the build, and removing the last pickup no longer hides the choices.
 - `EntityPicker` writes its "Nothing called" row only when something was typed: with two pickers on the
   builder, the empty one's hidden row made two.
