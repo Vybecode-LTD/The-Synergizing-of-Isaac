@@ -20,7 +20,8 @@ it reads its own old data and gets no new work unless the owner asks.
   changes on each item page. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
   fold card) moves the checked ones into `data/synergies.json` after the full CI (decision 0008).
-- PRs #24 and #25 (from the 2026-12-10 assessment) merged and live 2026-12-11. What each merged PR added:
+- PRs #24 and #25 (from the 2026-12-10 assessment) merged and live 2026-12-11. Open, not merged: PR #27,
+  "Which should I take?" in the builder (the assessment's #7). What each merged PR added:
   `docs/archive/STATE-HISTORY.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 

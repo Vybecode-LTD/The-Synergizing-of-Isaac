@@ -20,14 +20,14 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 312 passed (2026-12-10, PR #25). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 343 passed (2026-12-11, PR #27). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 16 of 16 browser checks, none skipped, on 8001 (2026-12-10, PR #25: the pool link now opens `/pools/devil-room`); 15 of 15 before it on the local demo with an admin (8011) |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 18 of 18 browser checks, none skipped, on 8001 (2026-12-11, PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
-| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 79 files |
+| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 83 files (2026-12-11) |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
-| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1 |
+| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1. PR #27: the builder with four choices seeded (`/?i=118.145.212`: best fit, a finished transformation, a trinket, no synergy), 4 states with `--hover-every-state`, 0 failing, 2026-12-11. The gate has no way to set page state, so a temporary copy added `--init-script` (Playwright's `addInitScript`) to fill the tab's stored choices; a screenshot run with the same script counted the four cards and the best fit, the positive control |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
 | `.venv\Scripts\python -m pytest --cov` | `api/` | 444 passed, 99% of `app/` (2026-12-10, PR #25) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
@@ -81,6 +81,20 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   "Found in" and "Counts toward" link the new pages on both sides; `/favicon.ico` redirects to the SVG (red
   first: 404); Isaac's page words. Parity carries every pool's lists and every transformation's members,
   plus six new pages. 12 of 12 mutations killed (2026-12-10), each by its named test.
+- **Which should I take?** (`web/src/engine/choices.test.ts`, `hooks/storage.test.ts`, `app.test.tsx`,
+  `e2e/site.e2e.ts`; `dev plans/contracts/which-should-i-take.md`): a choice gains only synergies the build
+  lacks, best first; a character's own synergy counts for that character, and what the character starts
+  with counts toward synergies and transformations; a trinket choice; finishing a transformation (and not
+  one already finished), and a Repentance+ only count; the choice's own stats; Best fit by rating, then
+  count, then a finished transformation, with none for one choice or a tie (a later, better choice breaks
+  an earlier tie); "on its own" for a pickup's solo synergy, "for this character" for a character's (red
+  first: it said "for this character" for both); stored choices are checked like the address bar's build;
+  sessionStorage, not localStorage. In the builder: the panel's search leaves out the build and the
+  choices, takes four at most, keeps the choices across an item page and a reload, drops one that joins
+  the build, and Take it and Clear all clear them; it shows on an empty builder and keeps its choices when
+  the last pickup goes (Codex on PR #27, red first: the panel was missing there). Mutations: 17 of 17 in the engine (the first run left a
+  check that could never change the result, removed, and the starting-items case, tested) and 8 of 8 in the
+  wiring (the first left Take it keeping the others alive, fixed by taking with two choices on screen).
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,

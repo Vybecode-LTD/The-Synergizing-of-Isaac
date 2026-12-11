@@ -238,6 +238,119 @@ describe("builder", () => {
   });
 });
 
+describe("which should I take", () => {
+  const choicePicker = () => screen.getByRole("combobox", { name: "Add a pickup you could take" });
+  const choices = () => screen.getByRole("list", { name: "Your choices" });
+  const choice = (name: string) => within(choices()).getByRole("listitem", { name });
+  const addChoice = async (user: ReturnType<typeof open>, text: string) => {
+    await user.type(choicePicker(), text);
+    await user.keyboard("{Enter}");
+  };
+
+  it("compares choices against the build, names the best fit, and takes one", async () => {
+    const user = open("/?i=118");
+    await addChoice(user, "tammy");
+    await addChoice(user, "breakfast");
+    const tammy = choice("Tammy's Head");
+    expect(within(tammy).getByText("Best fit")).toBeInTheDocument();
+    expect(within(tammy).getByText("S synergy with Brimstone")).toBeInTheDocument();
+    const breakfast = choice("Breakfast");
+    expect(within(breakfast).getByText("No known synergy with this build.")).toBeInTheDocument();
+    expect(within(breakfast).getByText("Red hearts")).toBeInTheDocument();
+    expect(within(breakfast).queryByText("Best fit")).toBeNull();
+
+    // With one choice left there is nothing to compare it with.
+    await user.click(within(breakfast).getByRole("button", { name: "Remove Breakfast from the choices" }));
+    expect(within(choices()).queryByText("Best fit")).toBeNull();
+
+    // Taking one clears the others too.
+    await addChoice(user, "breakfast");
+    await user.click(within(tammy).getByRole("button", { name: "Take Tammy's Head" }));
+    expect(within(shelf()).getByRole("link", { name: "Tammy's Head" })).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Your choices" })).toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "1 synergy" })).toBeInTheDocument();
+  });
+
+  it("shows the transformation a choice completes, its devil price, and its synergy for the character", async () => {
+    const user = open("/?c=blue-baby&i=145.212");
+    await addChoice(user, "guppy's paw");
+    const paw = choice("Guppy's Paw");
+    expect(within(paw).getByText("Guppy")).toBeInTheDocument();
+    expect(within(paw).getByText("3 of 3, transformed")).toBeInTheDocument();
+    expect(within(paw).getByText("Devil deal price: 1 heart container")).toBeInTheDocument();
+    expect(within(paw).getByText("for this character")).toBeInTheDocument();
+  });
+
+  it("compares a trinket, whose synergy needs nothing else", async () => {
+    const user = open("/?i=118");
+    await user.type(choicePicker(), "cancer");
+    await user.click(screen.getAllByRole("option").find((o) => within(o).queryByText("Trinket"))!);
+    const cancer = choice("Cancer");
+    expect(within(cancer).getByText("Trinket")).toBeInTheDocument();
+    expect(within(cancer).getByText("on its own")).toBeInTheDocument();
+    expect(within(cancer).getByRole("link", { name: "Cancer" })).toHaveAttribute("href", "/trinkets/cancer");
+  });
+
+  it("leaves out what is in the build or already a choice, and takes four at most", async () => {
+    const user = open("/?i=118");
+    await user.type(choicePicker(), "brimstone");
+    expect(optionNames()).not.toContain("Brimstone");
+    await user.clear(choicePicker());
+    await addChoice(user, "tammy");
+    await user.type(choicePicker(), "tammy");
+    expect(optionNames()).not.toContain("Tammy's Head");
+    await user.clear(choicePicker());
+    for (const name of ["breakfast", "sad onion", "lunch"]) await addChoice(user, name);
+    expect(within(choices()).getAllByRole("listitem", { name: /./ }).filter((li) => li.parentElement === choices())).toHaveLength(4);
+    expect(choicePicker()).toHaveAttribute("placeholder", "Remove a choice to add one");
+    await user.type(choicePicker(), "dinner");
+    expect(optionNames()[0]).toBe("Dinner");
+    await user.keyboard("{Enter}");
+    expect(within(choices()).queryByRole("listitem", { name: "Dinner" })).toBeNull();
+  });
+
+  it("compares the first pickups of a run on an empty builder, and keeps choices when the last pickup goes", async () => {
+    const user = open("/");
+    expect(screen.getByRole("heading", { name: "Start with what’s in your run" })).toBeInTheDocument();
+    await addChoice(user, "tammy");
+    await addChoice(user, "breakfast");
+    expect(within(choice("Tammy's Head")).getByText("No known synergy with this build.")).toBeInTheDocument();
+    expect(within(choices()).queryByText("Best fit")).toBeNull();
+    await user.click(within(choice("Breakfast")).getByRole("button", { name: "Take Breakfast" }));
+    expect(within(shelf()).getByRole("link", { name: "Breakfast" })).toBeInTheDocument();
+
+    await addChoice(user, "tammy");
+    await user.click(screen.getByRole("button", { name: "Remove Breakfast" }));
+    expect(screen.getByRole("heading", { name: "Start with what’s in your run" })).toBeInTheDocument();
+    expect(choice("Tammy's Head")).toBeInTheDocument();
+  });
+
+  it("brings the choices back after a reload of the tab", () => {
+    sessionStorage.setItem("isaac-toys:choices:v1", JSON.stringify([{ kind: "item", id: 38 }]));
+    open("/?i=118");
+    expect(within(choice("Tammy's Head")).getByText("with Brimstone")).toBeInTheDocument();
+  });
+
+  it("keeps the choices while you read an item's page, drops one that joins the build, and Clear all clears them", async () => {
+    const user = open("/?i=118");
+    await addChoice(user, "tammy");
+    await addChoice(user, "breakfast");
+    await user.click(within(choice("Tammy's Head")).getByRole("link", { name: "Tammy's Head" }));
+    expect(screen.getByRole("heading", { level: 1, name: /Tammy's Head/ })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: "Builder" }));
+    expect(choice("Tammy's Head")).toBeInTheDocument();
+
+    await user.type(picker(), "breakfast");
+    await user.keyboard("{Enter}");
+    expect(within(choices()).queryByRole("listitem", { name: "Breakfast" })).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Clear all" }));
+    await user.type(picker(), "brimstone");
+    await user.keyboard("{Enter}");
+    expect(screen.queryByRole("list", { name: "Your choices" })).toBeNull();
+  });
+});
+
 describe("AI analysis", () => {
   const answer = (body: unknown, status = 200) =>
     vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } }));

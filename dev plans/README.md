@@ -19,6 +19,7 @@ Plans, contracts, design sources and starting prompts for this project.
 | `assessment-2026-12-10-whats-next.md` | What would make the site a better Isaac resource: coverage and traffic evidence, the competitor and Repentance+ survey, 14 ranked recommendations and the owner's decisions. Approved 2026-12-10 ("Yes, start there"): #2 is PR #24, #3 and the small fixes are PR #25 |
 | `contracts/repentance-plus-facts.md` | Contract for saying what Repentance+ changes on each item page (quality, charge, devil price, pools), from both games' files. Approved 2026-12-10; PR #24 |
 | `contracts/pool-and-transformation-pages.md` | Contract for a page per item pool and per transformation, linked from item pages, the footer and the sitemap. Approved 2026-12-10; PR #25 |
+| `contracts/which-should-i-take.md` | Contract for "Which should I take?" in the builder: compare up to four pickups against the build, the best fit by known synergies, Take it. Approved 2026-12-11; PR #27 |
 | `contracts/web-app-seams.md` | Contract for the web app's seams: build-link format, `/api/analyze`, the SQLite tables, public URLs, environment variables. Status: draft, with open questions for the owner |
 
 Decisions are in `docs/decisions/`, the current state in `docs/HANDOFF.md`.

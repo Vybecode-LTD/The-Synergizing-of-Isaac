@@ -1,14 +1,19 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { decodeBuild, encodeBuild } from "../engine/buildCodec";
+import { readChoices, type Pick } from "../engine/choices";
 import { gameData } from "../engine/data";
 import type { Build } from "../engine/types";
 import { readStored, writeStored } from "./storage";
 
 const KEY = "isaac-toys:build:v1";
+/** "Which should I take?": kept for this tab only (dev plans/contracts/which-should-i-take.md). */
+const CHOICES_KEY = "isaac-toys:choices:v1";
 
 interface BuildStore {
   build: Build;
   setBuild: (next: Build) => void;
+  choices: Pick[];
+  setChoices: (next: Pick[]) => void;
 }
 
 const Context = createContext<BuildStore | null>(null);
@@ -23,7 +28,14 @@ export function BuildProvider({ children }: { children: ReactNode }) {
     setState(next);
     writeStored(KEY, encodeBuild(next));
   }, []);
-  const value = useMemo(() => ({ build, setBuild }), [build, setBuild]);
+  const [choices, setChoiceState] = useState<Pick[]>(() =>
+    readChoices(readStored<unknown>(CHOICES_KEY, [], true), gameData),
+  );
+  const setChoices = useCallback((next: Pick[]) => {
+    setChoiceState(next);
+    writeStored(CHOICES_KEY, next, true);
+  }, []);
+  const value = useMemo(() => ({ build, setBuild, choices, setChoices }), [build, setBuild, choices, setChoices]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 

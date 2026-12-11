@@ -385,6 +385,109 @@
     color: var(--fg-muted);
   }
 
+  /* ---- Which should I take?: one card per choice, the best fit on the selected ground ---- */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--width-card-min), 100%), 1fr));
+    gap: var(--gap-separate);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  .choice {
+    --sprite-zoom: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-related);
+    padding: var(--pad-card);
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--elevation-card);
+  }
+
+  .choice[data-fit="true"] {
+    background: var(--bg-selected);
+    box-shadow: var(--elevation-raised);
+  }
+
+  .choice__head {
+    display: flex;
+    gap: var(--gap-related);
+    align-items: center;
+  }
+
+  .choice__title {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--gap-fused);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .choice__name {
+    overflow-wrap: anywhere;
+    font: var(--type-tile);
+    color: var(--fg-strong);
+    text-decoration: underline;
+    text-decoration-thickness: var(--stroke-thick);
+    text-underline-offset: var(--offset-underline);
+  }
+
+  .choice__name:hover { text-decoration-thickness: var(--stroke-ink); }
+
+  .choice__name:focus-visible {
+    outline: var(--stroke-focus) solid var(--border-focus);
+    outline-offset: var(--stroke-focus);
+  }
+
+  .choice__fit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight);
+    align-items: center;
+    font: var(--type-ui);
+    color: var(--fg-strong);
+  }
+
+  .choice__effect {
+    font: var(--type-body);
+    color: var(--fg-default);
+  }
+
+  .choice__gains {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-tight);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  .choice__gain {
+    display: flex;
+    gap: var(--gap-tight);
+    align-items: center;
+    font: var(--type-ui);
+    color: var(--fg-strong);
+  }
+
+  .choice__more,
+  .choice__none,
+  .choice__note {
+    font: var(--type-small);
+    color: var(--fg-default);
+  }
+
+  .choice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-related);
+    align-items: center;
+    margin-block-start: auto;
+  }
+
   /* ---- Empty state examples --------------------------------------------------------- */
   .examples {
     display: grid;

@@ -8,6 +8,7 @@ import { AiPanel } from "../components/builder/AiPanel";
 import { BuildShelf } from "../components/builder/BuildShelf";
 import { BuildSummary } from "../components/builder/BuildSummary";
 import { CharacterPicker } from "../components/builder/CharacterPicker";
+import { Choices } from "../components/builder/Choices";
 import { Suggestions } from "../components/builder/Suggestions";
 import { EntityPicker, type EntityPickerHandle } from "../components/EntityPicker";
 import { Icon } from "../components/Icon";
@@ -50,7 +51,7 @@ const EXAMPLES = gameData.synergies
 
 export function BuilderPage() {
   const page = usePage();
-  const { build: stored, setBuild } = useBuildStore();
+  const { build: stored, setBuild, choices: storedChoices, setChoices } = useBuildStore();
   const [params, setParams] = useSearchParams();
   const urlHasBuild = params.has("c") || params.has("i") || params.has("t");
   const fromUrl = useMemo(() => decodeBuild(params, gameData), [params]);
@@ -104,6 +105,25 @@ export function BuilderPage() {
   const full = build.items.length >= MAX_ITEMS && build.trinkets.length >= MAX_TRINKETS;
 
   const onPick = (kind: PickupKind, id: number) => update(kind === "item" ? addItem(build, id) : addTrinket(build, id));
+  // A choice that has since gone into the build by another way is no longer a choice.
+  const choices = storedChoices.filter((c) => !(c.kind === "item" ? build.items : build.trinkets).includes(c.id));
+  const clearAll = () => {
+    setChoices([]);
+    update(EMPTY_BUILD);
+  };
+  // Shown on an empty builder too: the first choice of a run comes before anything is in the build.
+  const choicePanel = (
+    <Choices
+      build={build}
+      synergies={synergies}
+      picks={choices}
+      onChange={setChoices}
+      onTake={(pick) => {
+        setChoices([]);
+        onPick(pick.kind, pick.id);
+      }}
+    />
+  );
 
   const copyLink = async () => {
     try {
@@ -148,7 +168,7 @@ export function BuilderPage() {
               <Icon name={copied ? "check" : "link"} />
               {copied ? "Link copied" : "Copy link to this build"}
             </button>
-            <button type="button" className="button" data-variant="quiet" data-size="sm" onClick={() => update(EMPTY_BUILD)}>
+            <button type="button" className="button" data-variant="quiet" data-size="sm" onClick={clearAll}>
               Clear all
             </button>
           </div>
@@ -160,36 +180,39 @@ export function BuilderPage() {
 
       <div className="builder__results">
         {pickups === 0 && !build.character ? (
-          <section className="empty" aria-labelledby="empty-title">
-            <h2 id="empty-title" className="results__title">
-              {pageContent.copy.examplesHeading}
-            </h2>
-            <p className="results__lede">{pageContent.copy.examplesLede}</p>
-            <ul className="examples" role="list">
-              {EXAMPLES.map((s) => (
-                <li key={s.id}>
-                  <Link className="example" to={builderPath(buildFor(s))}>
-                    <RatingBadge rating={s.rating} size="sm" />
-                    <span className="example__sprites">
-                      {s.itemIds.map((id) => (
-                        <Sprite key={id} kind="item" id={id} />
-                      ))}
-                    </span>
-                    <span className="example__name">
-                      {s.itemIds.map((id) => gameData.itemById.get(id)!.name).join(" + ")}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <h2 className="results__title">{fill(pageContent.intro.heading, siteValues())}</h2>
-            <p className="results__lede">{fill(pageContent.intro.text, siteValues())}</p>
-            <p className="results__lede">
-              <Link className="text-link" to="/synergies">
-                {fill(pageContent.copy.browseAll, siteValues())}
-              </Link>
-            </p>
-          </section>
+          <>
+            <section className="empty" aria-labelledby="empty-title">
+              <h2 id="empty-title" className="results__title">
+                {pageContent.copy.examplesHeading}
+              </h2>
+              <p className="results__lede">{pageContent.copy.examplesLede}</p>
+              <ul className="examples" role="list">
+                {EXAMPLES.map((s) => (
+                  <li key={s.id}>
+                    <Link className="example" to={builderPath(buildFor(s))}>
+                      <RatingBadge rating={s.rating} size="sm" />
+                      <span className="example__sprites">
+                        {s.itemIds.map((id) => (
+                          <Sprite key={id} kind="item" id={id} />
+                        ))}
+                      </span>
+                      <span className="example__name">
+                        {s.itemIds.map((id) => gameData.itemById.get(id)!.name).join(" + ")}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <h2 className="results__title">{fill(pageContent.intro.heading, siteValues())}</h2>
+              <p className="results__lede">{fill(pageContent.intro.text, siteValues())}</p>
+              <p className="results__lede">
+                <Link className="text-link" to="/synergies">
+                  {fill(pageContent.copy.browseAll, siteValues())}
+                </Link>
+              </p>
+            </section>
+            {choicePanel}
+          </>
         ) : (
           <>
             <section className="results__section" aria-labelledby="synergies-title">
@@ -261,6 +284,8 @@ export function BuilderPage() {
                 </div>
               )}
             </section>
+
+            {choicePanel}
 
             <Suggestions suggestions={suggestions} onAdd={onPick} />
 
