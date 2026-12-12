@@ -33,7 +33,8 @@ everything else is written:
   plus `favicon.svg`, `theme.js` and `manifest.webmanifest`; never `index.html`, `sw.js`, `og.png`,
   `analytics.js` or the owner's inbox chunk (`assets/AdminPage-*`). Sorted, as `/`-rooted paths.
 - `cacheVersion(entries: { path: string; hash: string }[]): string`: the first 12 hex characters of a
-  SHA-256 over the sorted paths and their content hashes. Any change to any precached file changes it.
+  SHA-256 over the sorted paths and their content hashes. Any change to any precached file, or to the
+  worker's own code, changes it.
 - `webManifest(site, canvas): object` and `renderWorker(template, version, precache): string`.
 
 **The worker** (`sw.template.js`), one cache `isaac-toys-<VERSION>`:
@@ -42,6 +43,9 @@ everything else is written:
 - fetch, GET and same origin only; anything else is left to the browser:
   - `/api/…` and `/admin…`: left to the network.
   - a page (navigation): the network first; offline, the cached `/`, whose app draws the page asked for.
+    After a good answer online, the stored `/` is refreshed (the page itself on a builder visit, since the
+    server draws `/` the same whatever the build; else a fetch of `/`), so offline Community synergies
+    are as fresh as the last visit.
   - anything else: the cache first, then the network, keeping a good response in the cache.
 
 **Registration**: `web/src/offline/register.ts`, `registerOffline(nav = navigator, production = import.meta.env.PROD, win = window)`: only in a
@@ -83,8 +87,8 @@ positive control).
   carries the name from `site.ts` and the colour from `index.html`.
 - `sw.test.ts` (the worker in a fake service-worker world): install caches `/` and the list; activate
   deletes an old version's cache and keeps its own; a page comes from the network when there is one and
-  from the cached `/` when there isn't; an asset comes from the cache; `/api/` and other origins are left
-  alone.
+  from the cached `/` when there isn't; an online visit refreshes the cached `/`; an asset comes from the
+  cache; `/api/` and other origins are left alone.
 - `register.test.ts`: no registration in development or without `serviceWorker`; one after `load` in
   production.
 - `api/tests/test_pages.py`: the manifest's type, and `no-cache` on both files.
@@ -96,6 +100,9 @@ positive control).
 ## Changes after approval
 - The build's helpers are TypeScript (`offline.ts`, and its tests), not `.mjs`: `vite.config.ts` imports
   them, and `tsc` now checks `web/scripts/`.
+- Codex on PR #28: the stored `/` was written only at install, so offline Community synergies stayed as
+  they were then, not as last seen. An online visit now refreshes it (section 2). The worker's own code
+  is part of its version, so a changed worker starts a clean store even when no built file changed.
 - A file left off the install list is still kept once fetched, as section 2 says: on a production page
   that is `/analytics.js`, and in the owner's browser the inbox's chunk. Only the owner loads that chunk,
   and the inbox's data (`/api/admin/...`) is never stored.

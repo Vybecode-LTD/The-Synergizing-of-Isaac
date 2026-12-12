@@ -25,9 +25,11 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## PR #28, verified locally (2026-12-11)
 
-- Web 361 passed, lint, types, design audit, bundle check; the API suite (`docs/TESTING.md`).
+- Web 365 passed, lint, types, design audit, bundle check; the API suite (`docs/TESTING.md`).
 - Browser checks 19 of 19 on the built site (8001), and again on a production-mode copy with Google's tag
   (8002). With service workers blocked, the offline check fails. Mutations: 24 of 24 killed.
+- Codex's P2 fixed: an online visit refreshes the stored copy of `/`, so offline Community synergies
+  are as fresh as the last visit. Red first; mutations 34 of 34; real Chrome sees the refresh.
 - The maskable icon was looked at: the mascot sits inside the safe zone, on the light canvas colour.
 
 ## Next steps

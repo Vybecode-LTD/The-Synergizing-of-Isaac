@@ -131,4 +131,11 @@ describe("writeOffline", () => {
     writeFileSync(path.join(dist, "assets", "index-a1.js"), "apq");
     expect(writeOffline(dist, SITE).version).not.toBe(first);
   });
+
+  it("gives a new version when the worker's own code changes, so a new worker starts from a clean store", () => {
+    const dist = fakeDist();
+    const first = writeOffline(dist, SITE).version;
+    expect(writeOffline(dist, SITE, "self.changed = true;").version).not.toBe(first);
+    expect(readFileSync(path.join(dist, "sw.js"), "utf-8").endsWith("self.changed = true;")).toBe(true);
+  });
 });

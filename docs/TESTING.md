@@ -20,7 +20,7 @@ app, PR #28). Each row below says when it last ran.
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 361 passed (2026-12-11, PR #28). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 365 passed (2026-12-11, PR #28). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
 | `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
@@ -101,14 +101,20 @@ app, PR #28). Each row below says when it last ran.
   changes with one byte of a stored file and not with a left-out one; the manifest takes its name from
   `site.ts` and its colour from `index.html`. The worker itself, run in a fake service-worker world: install
   stores `/` and the list past the HTTP cache, activate drops only an older isaac.toys cache, a page comes
-  from the network and, offline, from the stored `/`, a file from the store with no network, a failed
-  answer is never kept, and `/api/`, `/admin`, other sites and anything but GET are left to the browser
-  (`/administrator` is not). It registers only in production, after `load`. The server sends the manifest
+  from the network and, offline, from the stored `/`; an online visit refreshes the stored `/` (a builder
+  visit with no second request; a 404 or a failed refresh keeps the old one), so offline Community
+  synergies are as fresh as the last visit (Codex on PR #28, red first); a file comes from the store with
+  no network, a failed or non-plain answer is never kept, every write finishes inside `waitUntil` (the
+  fake's writes take time, so a write left outside it fails), and `/api/`, `/admin`, other sites and
+  anything but GET are left to the browser (`/administrator` is not). A change to the worker's code
+  changes its version. It registers only in production, after `load`. The server sends the manifest
   as `application/manifest+json` and both files `no-cache`. In real Chrome: the manifest and its three
-  icons load, the worker takes over and stores `/`, the data chunk and the sprites; then, with the network
-  cut, the builder (`/?i=118.38`, "1 synergy"), Brimstone and the Devil Room pool open and the sprite
+  icons load, the worker takes over and stores `/`, the data chunk and the sprites; online, Brimstone's
+  page still comes from the server and the stored `/` is then replaced (its `date` header changes); with
+  the network cut, the builder (`/?i=118.38`, "1 synergy"), Brimstone and the Devil Room pool open and the sprite
   sheet comes from the store. With service workers blocked the same test fails. Mutations: 24 of 24
-  killed on the first run, across the worker, the build step and registration.
+  killed on the first run; after the fix, 34 of 34 (three survived the first try, all gaps in the fake
+  world: instant cache writes and no non-plain answer, both fixed).
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,

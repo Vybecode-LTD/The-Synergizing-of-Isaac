@@ -81,17 +81,23 @@ function listFiles(dir: string, prefix = ""): string[] {
 
 const TEMPLATE = new URL("./sw.template.js", import.meta.url);
 
-/** Writes manifest.webmanifest and sw.js into a finished build. Returns what the worker will store. */
-export function writeOffline(dist: string, site: SiteName): { version: string; precache: string[] } {
+/**
+ * Writes manifest.webmanifest and sw.js into a finished build. Returns what the worker will store. The
+ * version follows the worker's own code as well as every stored file, so a new worker starts a clean store.
+ */
+export function writeOffline(
+  dist: string,
+  site: SiteName,
+  template: string = readFileSync(TEMPLATE, "utf-8"),
+): { version: string; precache: string[] } {
   const canvas = canvasColor(readFileSync(path.join(dist, "index.html"), "utf-8"));
   writeFileSync(path.join(dist, "manifest.webmanifest"), `${JSON.stringify(webManifest(site, canvas), null, 2)}\n`);
   const precache = precacheList(listFiles(dist));
-  const version = cacheVersion(
-    precache.map((file) => ({
-      path: file,
-      hash: createHash("sha256").update(readFileSync(path.join(dist, file.slice(1)))).digest("hex"),
-    })),
-  );
-  writeFileSync(path.join(dist, "sw.js"), renderWorker(readFileSync(TEMPLATE, "utf-8"), version, precache));
+  const sha = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
+  const version = cacheVersion([
+    { path: "/sw.js", hash: sha(template) },
+    ...precache.map((file) => ({ path: file, hash: sha(readFileSync(path.join(dist, file.slice(1)))) })),
+  ]);
+  writeFileSync(path.join(dist, "sw.js"), renderWorker(template, version, precache));
   return { version, precache };
 }

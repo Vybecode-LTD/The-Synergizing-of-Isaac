@@ -26,25 +26,47 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-/** The network first; with none, the stored shell. */
-async function page(request) {
+/** Whether a response is worth keeping: a whole answer from this site. */
+const good = (response) => response.ok && response.type === "basic";
+
+/**
+ * The shell, kept as fresh as the last online visit: every page carries the live Community synergies, so
+ * an offline visit shows the list as last seen, not as it was at install. The server draws "/" the same
+ * whatever build the address holds, so a builder visit is the shell itself; any other page fetches it.
+ */
+async function refreshShell(request, response) {
   try {
-    return await fetch(request);
+    const fresh = new URL(request.url).pathname === SHELL ? response : await fetch(SHELL);
+    if (good(fresh)) await (await caches.open(CACHE)).put(SHELL, fresh);
+  } catch {
+    // No network for the shell: the one already stored stays.
+  }
+}
+
+/** The network first, refreshing the stored shell; with no network, the stored shell. */
+async function page(event) {
+  const { request } = event;
+  let response;
+  try {
+    response = await fetch(request);
   } catch (error) {
     const shell = await caches.match(SHELL, { cacheName: CACHE });
     if (shell) return shell;
     throw error;
   }
+  if (good(response)) event.waitUntil(refreshShell(request, response.clone()));
+  return response;
 }
 
 /** The store first; then the network, keeping a good answer for next time. */
-async function file(request) {
+async function file(event) {
+  const { request } = event;
   const kept = await caches.match(request, { cacheName: CACHE });
   if (kept) return kept;
   const response = await fetch(request);
-  if (response.ok && response.type === "basic") {
+  if (good(response)) {
     const copy = response.clone();
-    caches.open(CACHE).then((cache) => cache.put(request, copy));
+    event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
   }
   return response;
 }
@@ -56,5 +78,5 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   // The AI read, synergy sending and the owner's inbox need the network, and the inbox must never be stored.
   if (url.pathname.startsWith("/api/") || url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return;
-  event.respondWith(request.mode === "navigate" ? page(request) : file(request));
+  event.respondWith(request.mode === "navigate" ? page(event) : file(event));
 });

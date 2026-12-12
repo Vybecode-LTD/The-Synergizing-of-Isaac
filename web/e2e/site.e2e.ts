@@ -126,6 +126,22 @@ test.describe("desktop", () => {
     expect(stored.some((path) => path.startsWith("/assets/data-"))).toBe(true);
     expect(stored).toContain("/sprites/items.webp");
 
+    // Online, a page still comes from the server, and the worker then refreshes its stored "/", so an offline
+    // visit shows the Community synergies as last seen (Codex on PR #28). The date header counts whole seconds.
+    const storedDate = () =>
+      page.evaluate(async () => {
+        const name = (await caches.keys()).find((key) => key.startsWith("isaac-toys-"));
+        const kept = name ? await (await caches.open(name)).match("/") : undefined;
+        return kept?.headers.get("date") ?? null;
+      });
+    const installed = await storedDate();
+    expect(installed).not.toBeNull();
+    await page.waitForTimeout(1_100);
+    const online = await page.goto("/items/brimstone");
+    expect(online!.fromServiceWorker()).toBe(true);
+    expect(await online!.text()).toContain("<title>Brimstone");
+    await expect.poll(storedDate).not.toBe(installed);
+
     await context.setOffline(true);
     try {
       await page.goto("/?i=118.38");
