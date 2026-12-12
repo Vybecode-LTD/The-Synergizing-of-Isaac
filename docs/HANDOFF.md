@@ -2,19 +2,29 @@
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (written before PR #33's merge)
+## State (verified 2026-12-12, about 12:55 pm EST / 17:55 UTC)
 
-- **isaac.toys is live from `main` `7db8823`**: PR #32 (docs) merged 2026-12-12 at 8:18 am EST, CI green.
-  Live health: AI on, 719 items, 484 synergies, 0 Community.
-- **PR #33 `feat/this-looks-wrong` → `main`, not merged: the assessment's #10, "This looks wrong".** The owner
-  approved the contract's goal and limits (`dev plans/contracts/this-looks-wrong.md`). Every curated and
+- **isaac.toys is live from `main` `5003fac`**: PR #33, the assessment's #10, "This looks wrong", merged with
+  the owner's OK at 12:47 pm EST, pinned to the head its CI passed on (`52759a1`; Codex found nothing). CI on
+  `main` is green. Live health: AI on, 719 items, 484 synergies, 0 Community.
+- What it does (the owner approved its goal and limits, `dev plans/contracts/this-looks-wrong.md`): every curated and
   Community synergy has the button; a visitor picks one of five reasons, with a few words and a link if they
   like. `/admin` has a **Reports** tab: each report beside what the site says now, closed as Fixed or Right as
   it is. A report changes nothing by itself, and its words are shown to the signed-in owner only.
 - **PR #30** (`test/choices-card-gaps`): another session's draft, CI green. Waits for the owner.
-- Done from the assessment: its small fixes, #2, #3, #7, #8, #6's checklist, and #10 once #33 merges.
+- Open: this docs PR (#34, `docs/merged-33`).
+- Done from the assessment: its small fixes, #2, #3, #7, #8, #6's checklist, and #10.
 
-## How #33 was proven
+## Verified on live, after #33's deploy
+
+- Before the merge `POST /api/reports` answered "No such endpoint"; at 17:49:01 UTC it answered 404
+  `not_listed` for a made-up id. `app.smoke` 13 of 13 (the paid AI check is skipped with AI on), and
+  `SITE=https://isaac.toys npm run e2e` 23 of 23, none skipped. Signed out, the three admin report routes
+  answer 401. None of this stored a report.
+- **Not yet done:** a real report sent on live and closed at `/admin`. That is the owner's, and the
+  contract's last acceptance line; it stays `approved`, not `done`, until then.
+
+## How #33 was proven before the merge
 
 API 512 passed, web 418, browser 23 of 23 and smoke 14 of 14 on the built site, parity current, `validate` 0
 problems, contrast 0 failing in both themes and widths, no sideways scroll at 390. Mutations: API 24 of 24,
@@ -23,10 +33,7 @@ Details: `docs/TESTING.md`, "This looks wrong".
 
 ## Next steps
 
-1. Merge #33 with the owner's OK, then on live: `app.smoke https://isaac.toys --ai skip --indexable
-   --site-url https://isaac.toys` (14 of 14 wanted) and `SITE=https://isaac.toys npm run e2e` (23 of 23).
-   Neither stores a report. Then the owner sends one real report and closes it at `/admin`, which is the
-   contract's last acceptance line; mark the contract done.
+1. Once the owner has sent and closed a real report, mark `dev plans/contracts/this-looks-wrong.md` done.
 2. Tag pages beyond transformations (food, batteries…), left out of #3.
 3. Once the owner answers: the Steam import (#6), the text source (then #4 and #5), a wiki-check budget (#1).
 

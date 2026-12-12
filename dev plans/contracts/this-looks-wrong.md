@@ -3,7 +3,7 @@ feature: This looks wrong
 status: approved     # draft → approved → done, or superseded (link the replacement)
 approved: 2026-12-12 (owner, §1 and §6)
 plan: this file (one PR); dev plans/assessment-2026-12-10-whats-next.md (#10)
-pr: 33 (predicted)
+pr: 33 (merged and live 2026-12-12; `done` once the owner has sent and closed a real report)
 ---
 
 # Contract: "This looks wrong" on every synergy
