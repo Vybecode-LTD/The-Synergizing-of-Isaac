@@ -69,7 +69,11 @@ BUILT_TYPES = {
     ".webp": "image/webp",
     ".png": "image/png",
     ".svg": "image/svg+xml",
+    ".webmanifest": "application/manifest+json",
 }
+# The offline worker and its manifest (dev plans/contracts/offline-app.md) are checked on every visit, so a
+# new build reaches an installed copy at once; the worker's own version then decides what it replaces.
+ALWAYS_CHECKED = {"sw.js", "manifest.webmanifest"}
 
 
 class AnalyzeRequest(BuildRequest):
@@ -261,7 +265,10 @@ def create_app(
         found = built_file(path)
         if found is not None:
             # Vite puts a content hash in everything under /assets, so those never change.
-            cache = "public, max-age=31536000, immutable" if path.startswith("assets/") else "public, max-age=3600"
+            if path.startswith("assets/"):
+                cache = "public, max-age=31536000, immutable"
+            else:
+                cache = "no-cache" if path in ALWAYS_CHECKED else "public, max-age=3600"
             guessed = mimetypes.guess_type(found.name)[0]
             media_type = BUILT_TYPES.get(found.suffix.lower()) or guessed or "application/octet-stream"
             return FileResponse(found, media_type=media_type, headers={"Cache-Control": cache})

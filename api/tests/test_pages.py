@@ -302,6 +302,9 @@ BUILT_TYPES = {
     "sprites/items.webp": "image/webp",
     "sprites/characters/isaac.png": "image/png",
     "favicon.svg": "image/svg+xml",
+    "manifest.webmanifest": "application/manifest+json",
+    "sw.js": "text/javascript",
+    "icons/icon-192.png": "image/png",
 }
 
 
@@ -326,6 +329,31 @@ def test_built_files_are_served_with_their_type_on_any_host(
 
     served = {name: client.get("/" + name).headers["content-type"].split(";")[0] for name in BUILT_TYPES}
     assert served == BUILT_TYPES
+
+
+def test_the_offline_worker_and_manifest_are_checked_on_every_visit(
+    make_client: Callable[..., TestClient], tmp_path: Path
+) -> None:
+    """A new build must reach an installed copy at once (dev plans/contracts/offline-app.md): the worker and
+    the manifest are never kept by the HTTP cache, while the icons and other public files are, for an hour."""
+    dist = tmp_path / "dist"
+    (dist / "icons").mkdir(parents=True)
+    (dist / "index.html").write_text(
+        "<html><head><!--head-start--><!--head-end--></head>"
+        "<body><div id='root'><!--server-copy--></div></body></html>",
+        encoding="utf-8",
+    )
+    for name in ("sw.js", "manifest.webmanifest", "icons/icon-192.png", "theme.js"):
+        (dist / name).write_bytes(b"x")
+    client = make_client(web_dist=dist)
+
+    for name in ("sw.js", "manifest.webmanifest"):
+        response = client.get("/" + name)
+        assert response.status_code == 200 and response.headers["cache-control"] == "no-cache", name
+        # The page's own policy covers the worker and the manifest: no host but this one.
+        assert "default-src 'self'" in response.headers["content-security-policy"], name
+    for name in ("icons/icon-192.png", "theme.js"):
+        assert client.get("/" + name).headers["cache-control"] == "public, max-age=3600", name
 
 
 # ---------------------------------------------------------------- Google Analytics (owner, 2026-11-28)

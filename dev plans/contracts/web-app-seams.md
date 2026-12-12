@@ -35,7 +35,9 @@ The server builds the prompt from its own data; no free text is accepted from th
 `/`, `/items`, `/items/<slug>`, `/trinkets`, `/trinkets/<slug>`, `/characters`, `/characters/<slug>`,
 `/synergies`, `/pools`, `/pools/<slug>`, `/transformations`, `/transformations/<slug>` (PR #25,
 `contracts/pool-and-transformation-pages.md`), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
-`/favicon.ico` answers 301 to `/favicon.svg`. `/items` and `/trinkets` take
+`/favicon.ico` answers 301 to `/favicon.svg`. The installable app's files (PR #28,
+`contracts/offline-app.md`): `/manifest.webmanifest` and `/sw.js`, both sent `no-cache`, and `/icons/*.png`.
+`/items` and `/trinkets` take
 `?q=<search>` (browser only: the server answers the bare page and canonical; `contracts/search-keywords.md`).
 
 **Environment (API).** `ANTHROPIC_API_KEY`, `AI_MODEL` (default `claude-opus-5-5`), `AI_EFFORT` (`low`),

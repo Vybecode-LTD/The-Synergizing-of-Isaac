@@ -16,10 +16,11 @@ Plans, contracts, design sources and starting prompts for this project.
 | `contracts/item-facts.md` | Contract for the game's own facts on item and trinket pages (charge, devil deal price, pickups, familiar, unlock) and "dmg" written out. Approved 2026-11-29; PR #19 |
 | `contracts/manual-fold.md` | Contract for running the weekly backup and fold from a button in `/admin`, with a GitHub token on Railway (decision 0008). Done: PR #21, proven live 2026-11-29 (run 46328893168) |
 | `contracts/search-keywords.md` | Contract for search by room, quality, type and effect ("angel room", "devil deal", "q4"), and the pool links on item pages. Approved 2026-11-29; PR #18 |
-| `assessment-2026-12-10-whats-next.md` | What would make the site a better Isaac resource: coverage and traffic evidence, the competitor and Repentance+ survey, 14 ranked recommendations and the owner's decisions. Approved 2026-12-10 ("Yes, start there"): #2 is PR #24, #3 and the small fixes are PR #25 |
+| `assessment-2026-12-10-whats-next.md` | What would make the site a better Isaac resource: coverage and traffic evidence, the competitor and Repentance+ survey, 14 ranked recommendations and the owner's decisions. Approved 2026-12-10 ("Yes, start there"): #2 is PR #24, #3 and the small fixes are PR #25, #7 is PR #27, #8 is PR #28 |
 | `contracts/repentance-plus-facts.md` | Contract for saying what Repentance+ changes on each item page (quality, charge, devil price, pools), from both games' files. Approved 2026-12-10; PR #24 |
 | `contracts/pool-and-transformation-pages.md` | Contract for a page per item pool and per transformation, linked from item pages, the footer and the sitemap. Approved 2026-12-10; PR #25 |
-| `contracts/which-should-i-take.md` | Contract for "Which should I take?" in the builder: compare up to four pickups against the build, the best fit by known synergies, Take it. Approved 2026-12-11; PR #27 |
+| `contracts/which-should-i-take.md` | Contract for "Which should I take?" in the builder: compare up to four pickups against the build, the best fit by known synergies, Take it. Approved 2026-12-11; PR #27, merged and live 2026-12-11 |
+| `contracts/offline-app.md` | Contract for the installable offline app: manifest, home-screen icons, a service worker versioned by the build, pages from the network and the stored shell offline. Approved 2026-12-11 (the assessment's #8); PR #28 |
 | `contracts/web-app-seams.md` | Contract for the web app's seams: build-link format, `/api/analyze`, the SQLite tables, public URLs, environment variables. Status: draft, with open questions for the owner |
 
 Decisions are in `docs/decisions/`, the current state in `docs/HANDOFF.md`.

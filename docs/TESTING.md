@@ -1,7 +1,7 @@
 # Testing
 
-Last run: 2026-11-28, on the owner's Windows machine, branch `feat/wiki-check-and-weekly-fold` (the wiki
-check in /admin, the weekly fold, a "New synergy found" card per AI find; decision 0008, points 7 to 9).
+Last run: 2026-12-11, on the owner's Windows machine, branch `feat/offline-app` (the installable offline
+app, PR #28). Each row below says when it last ran.
 
 ## Frameworks
 
@@ -20,20 +20,20 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 343 passed (2026-12-11, PR #27). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 365 passed (2026-12-11, PR #28). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 18 of 18 browser checks, none skipped, on 8001 (2026-12-11, PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
-| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 83 files (2026-12-11) |
+| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 85 files (2026-12-11, PR #28) |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
 | `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1. PR #27: the builder with four choices seeded (`/?i=118.145.212`: best fit, a finished transformation, a trinket, no synergy), 4 states with `--hover-every-state`, 0 failing, 2026-12-11. The gate has no way to set page state, so a temporary copy added `--init-script` (Playwright's `addInitScript`) to fill the tab's stored choices; a screenshot run with the same script counted the four cards and the best fit, the positive control |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 444 passed, 99% of `app/` (2026-12-10, PR #25) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 445 passed, 99% of `app/` (2026-12-11, PR #28) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
-| `SITE=https://isaac.toys npm run e2e` | `web/`, the live site | 13 of 13 on 2026-11-26 after PR #9 deployed (`703fd94`), and again after PR #10 (`7a494aa`, the brandmark checks included). 16 of 16 on 2026-11-29 after PR #19 deployed (`cc9a553`), with PR #20's count (449 curated + 9 Community = 458); before PR #20 the count check failed there (expected 449). 16 of 16 on 2026-12-11 after PRs #24 and #25 deployed (`51551ac`, the `/pools/devil-room` step included) |
+| `SITE=https://isaac.toys npm run e2e` | `web/`, the live site | 13 of 13 on 2026-11-26 after PR #9 deployed (`703fd94`), and again after PR #10 (`7a494aa`, the brandmark checks included). 16 of 16 on 2026-11-29 after PR #19 deployed (`cc9a553`), with PR #20's count (449 curated + 9 Community = 458); before PR #20 the count check failed there (expected 449). 16 of 16 on 2026-12-11 after PRs #24 and #25 deployed (`51551ac`, the `/pools/devil-room` step included). 18 of 18 on 2026-12-11 after PR #27 deployed (`b004563`) |
 | `app.smoke https://web-production-6d147b3c.up.railway.app --ai off --indexable --site-url https://isaac.toys` | `api/`, the live site | 13 of 13, 2026-11-25, before the key was set |
 | `.venv\Scripts\python -m ruff check .`, `-m ruff format --check .`, `-m mypy` | `api/` | clean |
 | `.venv\Scripts\python -m app.parity --check` | `api/` | snapshot is current |
@@ -95,6 +95,26 @@ check in /admin, the weekly fold, a "New synergy found" card per AI find; decisi
   the last pickup goes (Codex on PR #27, red first: the panel was missing there). Mutations: 17 of 17 in the engine (the first run left a
   check that could never change the result, removed, and the starting-items case, tested) and 8 of 8 in the
   wiring (the first left Take it keeping the others alive, fixed by taking with two choices on screen).
+- **Offline app** (`web/scripts/offline.test.ts`, `sw.test.ts`, `src/offline/register.test.ts`,
+  `api/tests/test_pages.py`, `e2e/site.e2e.ts`; `dev plans/contracts/offline-app.md`): the worker stores
+  every built file but the page, the worker, the share card, Google's tag and the inbox's chunk; its version
+  changes with one byte of a stored file and not with a left-out one; the manifest takes its name from
+  `site.ts` and its colour from `index.html`. The worker itself, run in a fake service-worker world: install
+  stores `/` and the list past the HTTP cache, activate drops only an older isaac.toys cache, a page comes
+  from the network and, offline, from the stored `/`; an online visit refreshes the stored `/` (a builder
+  visit with no second request; a 404 or a failed refresh keeps the old one), so offline Community
+  synergies are as fresh as the last visit (Codex on PR #28, red first); a file comes from the store with
+  no network, a failed or non-plain answer is never kept, every write finishes inside `waitUntil` (the
+  fake's writes take time, so a write left outside it fails), and `/api/`, `/admin`, other sites and
+  anything but GET are left to the browser (`/administrator` is not). A change to the worker's code
+  changes its version. It registers only in production, after `load`. The server sends the manifest
+  as `application/manifest+json` and both files `no-cache`. In real Chrome: the manifest and its three
+  icons load, the worker takes over and stores `/`, the data chunk and the sprites; online, Brimstone's
+  page still comes from the server and the stored `/` is then replaced (its `date` header changes); with
+  the network cut, the builder (`/?i=118.38`, "1 synergy"), Brimstone and the Devil Room pool open and the sprite
+  sheet comes from the store. With service workers blocked the same test fails. Mutations: 24 of 24
+  killed on the first run; after the fix, 34 of 34 (three survived the first try, all gaps in the fake
+  world: instant cache writes and no non-plain answer, both fixed).
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,
