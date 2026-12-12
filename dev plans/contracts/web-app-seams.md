@@ -99,3 +99,5 @@ Skills `railway-deploy-playbook` (bind `$PORT`, client IP behind the edge, never
 
 - 2026-11-27: the non-goal "no community submission of synergies" is replaced by decision 0008
   (`contracts/synergy-submissions.md`); `/api/analyze` answers in sections (`read`, `found`), not `text`.
+- 2026-12-12: `POST /api/reports` (no auth) takes a visitor's "This looks wrong" on a live synergy, and the
+  database gains a `reports` table (`contracts/this-looks-wrong.md`, decision 0008 point 11).

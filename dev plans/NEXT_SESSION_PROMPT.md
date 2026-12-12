@@ -1,4 +1,4 @@
-# Starting prompt — isaac.toys (written 2026-12-12, end of the eleventh session)
+# Starting prompt — isaac.toys (written 2026-12-12, end of the twelfth session)
 
 Work in `C:\DEV\The-Synergizing-of-Isaac`. Read `CLAUDE.md`, then `docs/HANDOFF.md` (what exists).
 
@@ -16,43 +16,41 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner.
 
 ## 3. State when written (verify before trusting)
-- `main` `05a0047`: PR #31 (the unlock checklist, `/unlocks`) merged 2026-12-12 and live; CI on `main`
-  green. Live: 719 items, 484 synergies, 0 Community, AI on; 21 of 21 browser checks passed live.
-- **PR #32** `docs/merged-31` → `main`: docs only (handoff, this file, state, the contract marked done).
-  Not merged. **PR #30** `test/choices-card-gaps`: a draft from another session. Keep `backup/community`.
+- `main` `7db8823`, live and green: 719 items, 484 synergies, 0 Community, AI on.
+- **PR #33** `feat/this-looks-wrong` → `main`: "This looks wrong" on every synergy and a Reports tab at
+  `/admin`. Not merged when this was written. **PR #30** `test/choices-card-gaps`: a draft from another
+  session. Keep `backup/community`.
 
 ## 4. First job, then the order
-1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 32`, and
-   `/api/health`. If #32 is open and green, ask the owner to merge it.
-2. From the assessment (`dev plans/assessment-2026-12-10-whats-next.md`), with no decision needed:
-   **#10, "This looks wrong" on every synergy**, into the `/admin` inbox. A contract first
-   (`C:\DEV\_templates\feature-CONTRACT.md`), then its own PR. No free text reaches the AI (rule 5).
-3. Later: tag pages beyond transformations (food, batteries…), which #3 left out.
+1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 33`, and
+   `/api/health`. If #33 is open and green with its review comments answered, ask the owner to merge it.
+2. After the merge, prove it live (commands in `docs/HANDOFF.md`, "Next steps" 1), ask the owner to send and
+   close one real report, then mark `dev plans/contracts/this-looks-wrong.md` done and add #33 to
+   `docs/archive/STATE-HISTORY.md`.
+3. Next from the assessment with no decision needed: tag pages beyond transformations (food, batteries…),
+   which #3 left out. A contract first (`C:\DEV\_templates\feature-CONTRACT.md`), the owner's OK, then its PR.
 
 ## 5. Waiting on the owner (ask, do not decide)
-The assessment's six questions: the text source (it also decides the 396 achievements shown without a
-condition), a wiki-check budget, a Steam key or keyless import (#6's second half), Pillow, a Bag of Crafting
-spike, and Search Console. PR #30: finish, merge or close? Should the base switch to Repentance+? Railway's
-"Wait for CI"? Rename "1UP" and "Number two"? Check 3's paid half? Google signals in GA4?
+The assessment's six questions (`dev plans/assessment-2026-12-10-whats-next.md`): the text source, a wiki-check
+budget, a Steam key or keyless import, Pillow, a Bag of Crafting spike, and Search Console. PR #30: finish,
+merge or close? Should the base switch to Repentance+? Railway's "Wait for CI"? Rename "1UP" and "Number two"?
+Check 3's paid half? Google signals in GA4?
 
 ## 6. Environment and traps
-- Start with `cd web; npm run check`, then `cd ../api; .venv\Scripts\python -m pytest --cov`. `-q` prints no
-  summary line here: read the exit code. Run `ruff format --check .` too: CI does.
+- Suites: `cd web; npm run check`, `cd ../api; .venv\Scripts\python -m pytest --cov`, `ruff format --check .`.
+  `-q` prints no summary line: add `-o addopts=`. On a busy PC use `npx vitest run --maxWorkers=1`.
 - Write commit messages and PR bodies to a file, then `-F` / `--body-file`. Write patch scripts with the
-  Write tool, with `chr(92)` for backslashes and `chr(13)` for CR: `dev plans/` working copies are CRLF.
+  Write tool: `dev plans/` working copies and `CLAUDE.md` are CRLF.
 - Restart 8001 after every `npm run build` and wait for 200 before `npm run e2e`.
-  `SITE=https://isaac.toys npm run e2e` checks live at no cost.
 - Merge with `gh pr merge N --merge --match-head-commit <sha>` (merge commits, as before).
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0009` (next `0010`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 33 (check `gh pr list
+`dev plans/contracts/`. Memory: `twelfth-session-promotion-candidates`. Next PR: 34 (check `gh pr list
 --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
-1. Run every command CI runs, read from the workflow: `ruff check` passed locally, `ruff format --check`
-   failed in CI.
-2. A store over `localStorage` must keep its state when a write throws (quota, blocked storage), or the
-   feature dies for those visitors; cache by the raw string last seen.
-3. A link to a row a filter hides must clear the filter before it scrolls.
-4. Check `gh pr list --state all` right before writing a PR number into docs; grep for it afterwards.
+1. A mutation run must prove the unbroken tests pass first, and keep one harmless break as a control.
+2. An allowance test needs the site-wide cap as well as the visitor's, or a shared counter goes unseen.
+3. The rendered-contrast gate needs steps (open, error, sent), each proving its state was on screen.
+4. Vitest's "Failed to start forks worker" is a busy machine, not a failing test: retry with one worker.

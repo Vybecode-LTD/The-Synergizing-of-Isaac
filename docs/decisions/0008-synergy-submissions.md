@@ -39,6 +39,12 @@ Contract: `dev plans/contracts/synergy-submissions.md`.
    `main`. The server holds a fine-grained token for this repository with Actions read and write only
    (`GITHUB_FOLD_TOKEN` on Railway); the browser sends nothing but the click
    (`dev plans/contracts/manual-fold.md`).
+11. **A visitor can say a synergy looks wrong** (owner, 2026-12-12). "This looks wrong" on every curated and
+   Community synergy takes a reason, and a few words and a link if they like, with no account. Reports have
+   their own table, because an approved row in `submissions` is live on the site, and their own **Reports**
+   tab at `/admin`. A report changes nothing by itself: the owner corrects the list as before and closes the
+   report as fixed or as right as it is. Its words go to the signed-in owner only, never to the AI, the wiki
+   check, a public page, the export or the backup (`dev plans/contracts/this-looks-wrong.md`).
 
 ## Why the database, and not the curated file, holds them
 

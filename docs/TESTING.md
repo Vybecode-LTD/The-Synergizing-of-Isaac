@@ -1,7 +1,7 @@
 # Testing
 
-Last run: 2026-12-11, on the owner's Windows machine, branch `feat/offline-app` (the installable offline
-app, PR #28); the browser checks again against live after it merged. Each row below says when it last ran.
+Last run: 2026-12-12, on the owner's Windows machine, branch `feat/this-looks-wrong` (PR #33). Each row
+below says when it last ran.
 
 ## Frameworks
 
@@ -20,17 +20,17 @@ app, PR #28); the browser checks again against live after it merged. Each row be
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 403 passed (2026-12-12, PR #31; 365 at PR #28). Fails under 85% lines |
-| `npm run bundle:check` | `web/`, after `npm run build` | passes, all nine data modules (`achievements.json` since PR #31) in the data chunk: entry 94.8 kB, `vendor` 256.7 kB, `data` 389.4 kB, the inbox's own `AdminPage` chunk 20.2 kB, runtime 0.6 kB (2026-12-11, PR #31); the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 21 of 21 on 8001 (2026-12-11, PR #31: a tick on `/unlocks` shows on The D6's page and clears its Locked mark in the builder; `/unlocks` at phone width); 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 418 passed (2026-12-12, PR #33; 403 at PR #31). Fails under 85% lines |
+| `npm run bundle:check` | `web/`, after `npm run build` | passes, all nine data modules (`achievements.json` since PR #31) in the data chunk: entry 99.9 kB, `vendor` 256.7 kB, `data` 392.2 kB, the inbox's own `AdminPage` chunk 26.6 kB, runtime 0.6 kB (2026-12-12, PR #33); the single 630.8 kB bundle before the split fails it |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 23 of 23 on 8001 (2026-12-12, PR #33: the report dialog asks for a reason, then for words on "Something else", closes with Escape back to its button, and fits a phone; it never sends); 21 of 21 on 8001 (2026-12-11, PR #31: a tick on `/unlocks` shows on The D6's page and clears its Locked mark in the builder; `/unlocks` at phone width); 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
-| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 93 files (2026-12-11, PR #31) |
+| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 99 files (2026-12-12, PR #33) |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
-| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1. PR #27: the builder with four choices seeded (`/?i=118.145.212`: best fit, a finished transformation, a trinket, no synergy), 4 states with `--hover-every-state`, 0 failing, 2026-12-11. The gate has no way to set page state, so a temporary copy added `--init-script` (Playwright's `addInitScript`) to fill the tab's stored choices; a screenshot run with the same script counted the four cards and the best fit, the positive control. PR #31: `/unlocks` with `--click-each ".segmented__option, .unlocks__actions button"` (24 states) and again with `--click-each "#achievement-1 input"` (8 states, a ticked row and "Worth unlocking next"); `/items/the-d6` and `/characters/magdalene` with `--click-each ".unlock-box"`, 8 states each (twice the 4 of no click, so the box was found and ticked); 0 failing in all, self-test ok, 2026-12-11 |
+| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1. PR #27: the builder with four choices seeded (`/?i=118.145.212`: best fit, a finished transformation, a trinket, no synergy), 4 states with `--hover-every-state`, 0 failing, 2026-12-11. The gate has no way to set page state, so a temporary copy added `--init-script` (Playwright's `addInitScript`) to fill the tab's stored choices; a screenshot run with the same script counted the four cards and the best fit, the positive control. PR #31: `/unlocks` with `--click-each ".segmented__option, .unlocks__actions button"` (24 states) and again with `--click-each "#achievement-1 input"` (8 states, a ticked row and "Worth unlocking next"); `/items/the-d6` and `/characters/magdalene` with `--click-each ".unlock-box"`, 8 states each (twice the 4 of no click, so the box was found and ticked); 0 failing in all, self-test ok, 2026-12-11. PR #33: the card and the dialog (open, no reason, needs words, typed, sent) on `/?i=118.38`, 28 states; a Community card on `/items/the-sad-onion`, 4; the Reports tab on a signed-in demo (new, asking to delete, fixed, all, the Live card it opens), 24; 0 failing, self-test ok, 2026-12-12. A scratch copy added `--steps`, where each step must show a named element before it is measured, and kept the hover pass to the new controls |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 478 passed, 99% of `app/` (2026-12-11, PR #31; 445 at PR #28) |
-| `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 512 passed, 99% of `app/`, all of `reports.py` and `store.py` (2026-12-12, PR #33; 478 at PR #31) |
+| `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 14 of 14 checks pass (2026-12-12, PR #33; 13 before it) |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
 | `SITE=https://isaac.toys npm run e2e` | `web/`, the live site | 13 of 13 on 2026-11-26 after PR #9 deployed (`703fd94`), and again after PR #10 (`7a494aa`, the brandmark checks included). 16 of 16 on 2026-11-29 after PR #19 deployed (`cc9a553`), with PR #20's count (449 curated + 9 Community = 458); before PR #20 the count check failed there (expected 449). 16 of 16 on 2026-12-11 after PRs #24 and #25 deployed (`51551ac`, the `/pools/devil-room` step included). 18 of 18 on 2026-12-11 after PR #27 deployed (`b004563`) |
@@ -161,11 +161,12 @@ app, PR #28); the browser checks again against live after it merged. Each row be
   is Repentance+ only, Guardian Angel no longer counts for Seraphim, Stompy carries its pill note; both
   sides write the same "Counts toward" line; the validator names seven kinds of broken transformation file
   and stale built tags.
-- **A running copy of the site** (`api/app/smoke.py`, tested by `api/tests/test_smoke.py`): 13 checks over
+- **A running copy of the site** (`api/app/smoke.py`, tested by `api/tests/test_smoke.py`): 14 checks over
   HTTP, standard library only. Health and its counts, the home page, every script and stylesheet it links
   (type, not empty, cached as immutable), every font the stylesheets load (WOFF2 bytes), both sprite sheets
   (WebP bytes), Brimstone's page, real 404s for a page, a file and an endpoint, robots and sitemap for the
-  environment, security headers, and AI switched off (skipped when AI is on: it would be paid for). CI runs
+  environment, security headers, a report on a synergy no list has refused with 404 (which stores nothing),
+  and AI switched off (skipped when AI is on: it would be paid for). CI runs
   it against the image; after a deploy it runs against the live site.
 - **In a real browser** (`web/e2e/site.e2e.ts`, 16 tests): the server's own pages with its CSP, driven as a
   visitor would. Home is an empty builder served with `script-src 'self'`; two pickups added by keyboard
@@ -203,6 +204,22 @@ app, PR #28); the browser checks again against live after it merged. Each row be
   lock that visitor out for the day and nobody else, the cookie's flags, a new token at every sign-in, idle and
   absolute expiry, a password change signing out everywhere, another site's `Origin` or `Sec-Fetch-Site`
   refused on every write, no inbox without a session, `no-store`; then the inbox: edit, publish, delete, export.
+- **"This looks wrong"** (`api/tests/test_reports.py`, `web/src/components/ReportDialog.test.tsx`,
+  `src/pages/AdminReports.test.tsx`, `e2e/site.e2e.ts`; `dev plans/contracts/this-looks-wrong.md`): every
+  curated synergy and a Community one can be reported, kept in the server's own words whatever the browser
+  adds; an id that has left the list is a 404; "Something else" needs words; bad links, long texts and the
+  honeypot store and charge nothing; a repeat replaces the one waiting and is free at the limit; the allowance
+  is apart from the AI's and the submissions', the visitor's and the whole site's. A marker in a report's
+  words and link reaches the Reports tab and nothing else: not the analyze prompt, the wiki check's prompt, a
+  page, `/api/community`, the export, the inbox or a log line. Ten reports change no byte of four pages. What
+  the site says now follows a Community synergy through a fold, and is empty once it leaves. Signed out 401
+  on every route, another site's `Origin` 403 on both writes; an older database file gains the table;
+  reopening a report its visitor has sent again is a 409, not a crash. The card's button is on curated and
+  Community cards only; the form keeps its words after a failure and sends once however often it is pressed.
+  Mutations: API 24 of 24, the first run leaving one alive (reports counted against the AI's site-wide
+  budget), closed by capping the whole site in that test; web 25 of 25, after a doubled "busy" check that
+  could never matter was removed. The first API run was thrown away: a wrong test already failed, so every
+  break looked caught. The script now proves the unbroken tests pass first.
 - **The wiki check** (`api/tests/test_wiki.py`, `api/tests/test_check.py`, `AdminPage.test.tsx`): an excerpt
   keeps the Effects section and only the bullets naming another member, with the bullet above and those
   below; a name counts only whole; the submitted words never reach the prompt (a planted leak turns it red);
