@@ -70,8 +70,11 @@ function UnlockRow({ a, ticked, onToggle }: { a: Achievement; ticked: boolean; o
   );
 }
 
-/** The locked items and trinkets in the most synergies, once the visitor has said what they have. */
-function WorthUnlocking({ have }: { have: ReadonlySet<number> }) {
+/**
+ * The locked items and trinkets in the most synergies, once the visitor has said what they have. `reveal` runs
+ * before a link to a row is followed, so a filter can't hide the row it points at (Codex on PR #31).
+ */
+function WorthUnlocking({ have, reveal }: { have: ReadonlySet<number>; reveal: () => void }) {
   const worth = useMemo(() => worthUnlocking(have, gameData), [have]);
   return (
     <section className="results__section" aria-labelledby="unlocks-worth">
@@ -92,7 +95,7 @@ function WorthUnlocking({ have }: { have: ReadonlySet<number> }) {
                 <span>{w.name}</span>
               </Link>
               <span className="count">{counted(copy.worthUnlockingCount, w.synergies)}</span>
-              <Link className="text-link worth-list__how" to={`#achievement-${w.achievement.id}`}>
+              <Link className="text-link worth-list__how" to={`#achievement-${w.achievement.id}`} onClick={reveal}>
                 {w.achievement.how ?? `Achievement ${w.achievement.id}`}
               </Link>
             </li>
@@ -146,7 +149,10 @@ export function UnlocksPage() {
           </button>
         </div>
       </div>
-      {started && <WorthUnlocking have={have} />}
+      {started && (
+        // Every suggestion is still locked, so only Unlocked hides its row.
+        <WorthUnlocking have={have} reveal={() => filter === "unlocked" && setFilter("all")} />
+      )}
       {GROUPS.map((group) => {
         const rows = group.achievements.filter(shows);
         const ticked = group.achievements.filter((a) => have.has(a.id)).length;

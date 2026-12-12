@@ -20,7 +20,7 @@ app, PR #28); the browser checks again against live after it merged. Each row be
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 400 passed (2026-12-11, PR #31; 365 at PR #28). Fails under 85% lines |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 403 passed (2026-12-12, PR #31; 365 at PR #28). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all nine data modules (`achievements.json` since PR #31) in the data chunk: entry 94.8 kB, `vendor` 256.7 kB, `data` 389.4 kB, the inbox's own `AdminPage` chunk 20.2 kB, runtime 0.6 kB (2026-12-11, PR #31); the single 630.8 kB bundle before the split fails it |
 | `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 21 of 21 on 8001 (2026-12-11, PR #31: a tick on `/unlocks` shows on The D6's page and clears its Locked mark in the builder; `/unlocks` at phone width); 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
@@ -121,8 +121,10 @@ app, PR #28); the browser checks again against live after it merged. Each row be
   `dev plans/contracts/unlock-checklist.md`): the four groups take each achievement once, in order
   (characters, items, trinkets, everything else); nothing reads as Locked until the first tick; "Worth
   unlocking next" lists only locked pickups with a synergy, most first. The stored ticks drop unknown ids and
-  junk, survive a reload and follow another tab. The page ticks, filters, ticks all, and unticks all only
-  after the dialog; a link to `#achievement-N` scrolls to its row. Item, trinket and character pages tick the
+  junk, survive a reload and follow another tab; with storage full or blocked, ticks still work for the
+  visit (Codex on PR #31, red first). The page ticks, filters, ticks all, and unticks all only
+  after the dialog; a link to `#achievement-N` scrolls to its row, and a suggestion followed under the
+  Unlocked filter switches to All so its row is there (Codex on PR #31, red first). Item, trinket and character pages tick the
   same box, and the builder's picker, suggestions and character picker mark locked pickups. The server writes
   all 641 rows for crawlers, under the same four headings with the same counts, and a character page names
   its achievement. In real Chrome, a tick on `/unlocks` shows on The D6's page and clears its Locked mark in

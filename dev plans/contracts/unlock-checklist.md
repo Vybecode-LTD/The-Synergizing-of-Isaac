@@ -28,8 +28,8 @@ in the most curated synergies. The Steam import is the second half of #6 and wai
 - Browser store, `web/src/hooks/useUnlocks.ts`: key `isaac-toys:unlocks:v1`, a JSON array of achievement ids,
   kept only if they are in `achievements.json`. `useUnlocks()` → `{ have: ReadonlySet<number>, started:
   boolean, toggle(id: number): void, setAll(ids: number[]): void }`, one shared store
-  (`useSyncExternalStore`), updated across tabs by the `storage` event. `started` is true once any id is
-  stored. `isLocked(unlock: number | undefined, unlocks)` is false when nothing needs unlocking or nothing
+  (`useSyncExternalStore`), updated across tabs by the `storage` event. When storage is full or blocked,
+  ticks still work for the visit, unsaved. `started` is true once any id is ticked. `isLocked(unlock: number | undefined, unlocks)` is false when nothing needs unlocking or nothing
   is started.
 - React: `UnlocksPage` (`web/src/pages/UnlocksPage.tsx`): the progress count, filter (All, Still locked,
   Unlocked), groups Characters, Items, Trinkets, Everything else, Tick all, and Untick all behind the site's
@@ -92,3 +92,6 @@ None for this half. The owner's text-source answer decides whether the other con
   to earn it)". The detail pages' link reads "Open the unlocks checklist", so it differs from the footer's.
   The page kind's values are `{achievements}`, `{achievementsBase}` and `{achievementsHow}`, site values on
   both sides, not `{n}`, `{base}`, `{how}`.
+- 2026-12-12, Codex on PR #31: when storage refuses a write, the ticks stay in memory for the visit
+  (storage replaces them only when it changes: another tab, a clear). Following a "Worth unlocking next"
+  link under the Unlocked filter switches to All first, so the row it points at is there.

@@ -25,20 +25,26 @@ function readRaw(): string | null {
 }
 
 const EMPTY: ReadonlySet<number> = new Set();
-let cached: { raw: string | null; have: ReadonlySet<number> } = { raw: null, have: EMPTY };
 
-/** The same set for as long as what is stored doesn't change: React compares snapshots by identity. */
+function parse(raw: string | null): ReadonlySet<number> {
+  try {
+    return new Set(sanitizeUnlocks(raw === null ? [] : JSON.parse(raw)));
+  } catch {
+    return EMPTY;
+  }
+}
+
+/**
+ * `have` is what the page shows; `seen` is what storage held when it was last read or written. Only a change
+ * in storage (another tab, a clear) replaces `have`, so when storage is full or blocked the visitor's ticks
+ * still work for this visit, just unsaved (Codex on PR #31).
+ */
+let cached: { seen: string | null; have: ReadonlySet<number> } = { seen: null, have: EMPTY };
+
+/** The same set until something changes: React compares snapshots by identity. */
 function snapshot(): ReadonlySet<number> {
   const raw = readRaw();
-  if (raw !== cached.raw) {
-    let parsed: unknown = [];
-    try {
-      parsed = raw === null ? [] : JSON.parse(raw);
-    } catch {
-      parsed = [];
-    }
-    cached = { raw, have: new Set(sanitizeUnlocks(parsed)) };
-  }
+  if (raw !== cached.seen) cached = { seen: raw, have: parse(raw) };
   return cached.have;
 }
 
@@ -62,7 +68,9 @@ function subscribe(listener: () => void): () => void {
 }
 
 function save(ids: Iterable<number>): void {
-  writeStored(UNLOCKS_KEY, sanitizeUnlocks([...ids]));
+  const have = sanitizeUnlocks([...ids]);
+  writeStored(UNLOCKS_KEY, have);
+  cached = { seen: readRaw(), have: new Set(have) };
   notify();
 }
 

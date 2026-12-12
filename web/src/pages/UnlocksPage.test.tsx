@@ -103,6 +103,22 @@ describe("the unlocks page", () => {
     expect(scroll).toHaveBeenCalledTimes(1);
     expect(scroll.mock.contexts[0]).toBe(row(29));
   });
+
+  // Codex on PR #31: under Unlocked the suggested rows are hidden, so the link had nowhere to go.
+  it("shows the row a suggestion links to, even under the Unlocked filter", async () => {
+    store([6]);
+    const user = open("/unlocks");
+    await user.click(screen.getByRole("button", { name: "Unlocked" }));
+    const worth = screen.getByRole("region", { name: "Worth unlocking next" });
+    const how = within(within(worth).getAllByRole("listitem")[0]!).getAllByRole("link")[1]!;
+    const id = Number(/#achievement-(\d+)$/.exec(how.getAttribute("href")!)![1]);
+    expect(document.getElementById(`achievement-${id}`)).toBeNull();
+    const scroll = vi.spyOn(Element.prototype, "scrollIntoView");
+    await user.click(how);
+    expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
+    expect(scroll).toHaveBeenCalled();
+    expect(scroll.mock.contexts.at(-1)).toBe(row(id));
+  });
 });
 
 describe("the tick box on item, trinket and character pages", () => {

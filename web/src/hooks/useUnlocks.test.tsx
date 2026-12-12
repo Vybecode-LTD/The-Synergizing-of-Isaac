@@ -1,5 +1,5 @@
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { UNLOCKS_KEY, sanitizeUnlocks, useUnlocks } from "./useUnlocks";
 
 // dev plans/contracts/unlock-checklist.md
@@ -82,5 +82,47 @@ describe("useUnlocks", () => {
       window.dispatchEvent(new StorageEvent("storage", { key: null }));
     });
     expect(result.current.have.size).toBe(0);
+  });
+
+  // Codex on PR #31: a refused write used to undo the tick, so with storage full or blocked nothing could be ticked.
+  it("keeps ticks for this visit when storage is full, and another tab's save still wins", () => {
+    localStorage.setItem(UNLOCKS_KEY, JSON.stringify([1]));
+    const { result } = renderHook(() => useUnlocks());
+    const full = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    try {
+      act(() => result.current.toggle(29));
+      expect([...result.current.have]).toEqual([1, 29]);
+      act(() => result.current.setAll([6, 29]));
+      expect([...result.current.have]).toEqual([6, 29]);
+      expect(stored()).toEqual([1]);
+    } finally {
+      full.mockRestore();
+    }
+    act(() => {
+      localStorage.setItem(UNLOCKS_KEY, JSON.stringify([2]));
+      window.dispatchEvent(new StorageEvent("storage", { key: UNLOCKS_KEY }));
+    });
+    expect([...result.current.have]).toEqual([2]);
+  });
+
+  it("works for the visit when storage is blocked outright", () => {
+    const blocked = () => {
+      throw new DOMException("blocked", "SecurityError");
+    };
+    const read = vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+    const write = vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+    const { result } = renderHook(() => useUnlocks());
+    try {
+      act(() => result.current.toggle(29));
+      expect(result.current.have.has(29)).toBe(true);
+      expect(result.current.started).toBe(true);
+    } finally {
+      read.mockRestore();
+      write.mockRestore();
+      // The ticks live in the module for the visit: clear them so the next test starts empty.
+      act(() => result.current.setAll([]));
+    }
   });
 });

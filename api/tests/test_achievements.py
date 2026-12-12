@@ -36,8 +36,7 @@ ACHIEVEMENTS = """<achievements gfxroot="gfx/ui/achievement/">
 # Repentance+ keeps every Repentance entry and adds its own at the end.
 PLUS = ACHIEVEMENTS.replace(
     "</achievements>",
-    '\t<achievement id="638" text="Played Online" gfx="l.png" steam_name="Play Online" />\n'
-    "</achievements>",
+    '\t<achievement id="638" text="Played Online" gfx="l.png" steam_name="Play Online" />\n</achievements>',
 )
 
 
@@ -120,7 +119,17 @@ def test_import_keeps_repentance_whole_and_repentance_plus_only_for_its_own(
     written = json.loads((sources / "game-facts.json").read_text(encoding="utf-8"))
     assert written["achievements"]["source"] == "mirror rep/achievements.xml"
     assert set(written["achievements"]["achievements"]) == {
-        "1", "6", "8", "9", "38", "227", "334", "371", "390", "404", "637"
+        "1",
+        "6",
+        "8",
+        "9",
+        "38",
+        "227",
+        "334",
+        "371",
+        "390",
+        "404",
+        "637",
     }
     assert written["plus"]["achievements"] == {"638": {"name": "Play Online"}}
 
@@ -164,8 +173,10 @@ def test_import_stops_when_repentance_plus_renames_an_achievement(
         ("kill Satan with Maggy", "Kill Satan with Magdalene"),
         ("beat Chest with ???", "Beat Chest with Blue Baby"),
         ("beat ??? with Lilith", "Beat ??? with Lilith"),  # the boss keeps its name
-        ("collect 2 of Bob's Rotten Head, Dead Cat, Max's Head, Tammy's Head",
-         "Collect 2 of Bob's Rotten Head, Dead Cat, Cricket's Head, Tammy's Head"),
+        (
+            "collect 2 of Bob's Rotten Head, Dead Cat, Max's Head, Tammy's Head",
+            "Collect 2 of Bob's Rotten Head, Dead Cat, Cricket's Head, Tammy's Head",
+        ),
         ("become Lord of the Flies", "Become Beelzebub"),
         ("beat Boss Rush with lilith", "Beat Boss Rush with Lilith"),
     ],
@@ -176,12 +187,14 @@ def test_how_reads_as_the_pages_say_it(script: Any, raw: str, words: str) -> Non
 
 def test_build_lists_what_each_unlocks_and_leaves_out_what_the_wiki_contradicts(script: Any) -> None:
     facts = {
-        "achievements": {"achievements": {
-            "6": {"name": "A Cube of Meat", "how": "beat Mom for the 1st time"},
-            "95": {"name": "Rune of Berkano", "how": "Beat Challenge #7"},
-            "2": {"name": "Cain", "how": "hold 55 pennies at one time"},
-            "300": {"name": "Something"},
-        }},
+        "achievements": {
+            "achievements": {
+                "6": {"name": "A Cube of Meat", "how": "beat Mom for the 1st time"},
+                "95": {"name": "Rune of Berkano", "how": "Beat Challenge #7"},
+                "2": {"name": "Cain", "how": "hold 55 pennies at one time"},
+                "300": {"name": "Something"},
+            }
+        },
         "plus": {"achievements": {"638": {"name": "Play Online"}}},
     }
     items = [{"id": 73, "unlock": 6}, {"id": 207, "unlock": 6}, {"id": 1}]
