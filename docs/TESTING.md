@@ -95,6 +95,11 @@ app, PR #28); the browser checks again against live after it merged. Each row be
   the last pickup goes (Codex on PR #27, red first: the panel was missing there). Mutations: 17 of 17 in the engine (the first run left a
   check that could never change the result, removed, and the starting-items case, tested) and 8 of 8 in the
   wiring (the first left Take it keeping the others alive, fixed by taking with two choices on screen).
+  A 2026-12-12 rerun of 39 mutations (engine, card, store, page) left 6 alive on the card, all now killed by
+  two app tests: a full build disables Take it for an item, with its "Your build is full" note, while a
+  trinket still fits; a card lists three gains then "and N more", under the pickup's effect line. The one
+  survivor left, dropping the `Set` around the build's trinkets in `choices.ts`, can't change a result: the
+  address bar's build never holds a repeat.
 - **Offline app** (`web/scripts/offline.test.ts`, `sw.test.ts`, `src/offline/register.test.ts`,
   `api/tests/test_pages.py`, `e2e/site.e2e.ts`; `dev plans/contracts/offline-app.md`): the worker stores
   every built file but the page, the worker, the share card, Google's tag and the inbox's chunk; its version
