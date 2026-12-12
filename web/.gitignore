@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+# TypeScript's incremental build file
+*.tsbuildinfo
 # Playwright's traces and failure screenshots (npm run e2e)
 test-results/
 playwright-report/

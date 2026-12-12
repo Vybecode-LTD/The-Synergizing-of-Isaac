@@ -1,5 +1,6 @@
 import type { Rating } from "../engine/types";
 import { deleteJson, getJson, patchJson, postJson } from "./http";
+import type { Reason } from "./reports";
 
 /** The owner's inbox (api/app/admin.py). Every call rides on the HttpOnly session cookie. */
 
@@ -55,6 +56,38 @@ export const pageAt = (title: string, revision: number) =>
 export interface Inbox {
   submissions: Submission[];
   counts: Record<Status, number>;
+  /** How many reports are new, for the Reports tab. */
+  reports: number;
+}
+
+export const REPORT_STATUSES = ["new", "fixed", "kept"] as const;
+export type ReportStatus = (typeof REPORT_STATUSES)[number];
+
+/** A visitor's "This looks wrong" (api/app/reports.py). */
+export interface ReportRow {
+  id: number;
+  createdAt: string;
+  /** The synergy's id when it was reported. */
+  synergyId: string;
+  itemIds: number[];
+  trinketIds: number[];
+  characterSlugs: string[];
+  reason: Reason;
+  details: string | null;
+  sourceUrl: string | null;
+  status: ReportStatus;
+  closedAt: string | null;
+  /** How many other reports are for the same combination. */
+  alsoReported: number;
+  /** What the site said when it was reported. */
+  reported: { rating: Rating; description: string };
+  /** What the site says about the combination now, or null once it has left the list. */
+  now: { id: string; rating: Rating; description: string } | null;
+}
+
+export interface ReportList {
+  reports: ReportRow[];
+  counts: Record<ReportStatus, number>;
 }
 
 export interface Export {
@@ -93,6 +126,11 @@ export const getInbox = (status: Status | "all") =>
 export const review = (id: number, changes: Review) =>
   patchJson(`/api/admin/submissions/${id}`, changes) as Promise<Submission>;
 export const removeSubmission = (id: number) => deleteJson(`/api/admin/submissions/${id}`);
+export const getReports = (status: ReportStatus | "all") =>
+  getJson(`/api/admin/reports?status=${encodeURIComponent(status)}`) as Promise<ReportList>;
+export const closeReport = (id: number, status: ReportStatus) =>
+  patchJson(`/api/admin/reports/${id}`, { status }) as Promise<ReportRow>;
+export const removeReport = (id: number) => deleteJson(`/api/admin/reports/${id}`);
 export const getExport = () => getJson("/api/admin/export") as Promise<Export>;
 export const checkSubmission = (id: number) =>
   postJson(`/api/admin/submissions/${id}/check`, {}) as Promise<Submission>;

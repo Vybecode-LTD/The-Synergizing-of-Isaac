@@ -886,6 +886,48 @@
     color: var(--fg-success);
   }
 
+  /* ---- "This looks wrong": one row per reason, each a full-size target ------------------- */
+  .report-form__reasons {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .report-form__reason {
+    display: flex;
+    gap: var(--gap-related);
+    align-items: center;
+    min-block-size: var(--tap-min);
+    font: var(--type-body);
+    color: var(--fg-default);
+    cursor: pointer;
+  }
+
+  /* The browser's own radio is 13px and nearly the panel's colour in the dark: drawn in ink instead. */
+  .report-form__radio {
+    flex: none;
+    inline-size: var(--size-check);
+    block-size: var(--size-check);
+    cursor: pointer;
+    appearance: none;
+    background: var(--bg-surface);
+    border: var(--stroke-thick) solid var(--border-ink);
+    border-radius: var(--radius-full);
+  }
+
+  .report-form__radio:checked {
+    background: var(--bg-ink);
+    box-shadow: inset 0 0 0 var(--stroke-ink) var(--bg-surface);
+  }
+
+  .report-form__radio:focus-visible {
+    outline: var(--stroke-focus) solid var(--border-focus);
+    outline-offset: var(--stroke-thick);
+  }
+
+  @media (forced-colors: active) {
+    .report-form__radio { appearance: auto; }
+  }
+
   .field__optional {
     font-weight: var(--weight-regular);
     color: var(--fg-muted);

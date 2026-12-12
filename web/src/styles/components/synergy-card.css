@@ -106,4 +106,27 @@
     align-items: center;
     font: var(--type-ui);
   }
+
+  /* "This looks wrong": always there, never loud. At the footer's end, and a full-size target. */
+  .synergy-card__report {
+    min-block-size: var(--tap-min);
+    margin-inline-start: auto;
+    font: var(--type-small);
+    color: var(--fg-muted);
+    text-decoration: underline;
+    text-decoration-thickness: var(--stroke-hairline);
+    text-underline-offset: var(--offset-underline);
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+  }
+
+  .synergy-card__report:hover {
+    color: var(--fg-strong);
+    text-decoration-thickness: var(--stroke-thick);
+  }
+
+  .synergy-card__report:focus-visible {
+    outline: var(--stroke-focus) solid var(--border-focus);
+    outline-offset: var(--stroke-thick);
+  }
 }
