@@ -5,7 +5,7 @@
   "name": "Swallowed Penny",
   "dlc": "Rebirth",
   "effect": "Spawn 1-2 pennies on hit",
-  "unlock": true
+  "unlock": 101
  },
  {
   "id": 2,
@@ -99,7 +99,7 @@
   "name": "Store Credit",
   "dlc": "Rebirth",
   "effect": "First shop item you will take while holding the trinket will be free",
-  "unlock": true
+  "unlock": 118
  },
  {
   "id": 14,
@@ -114,7 +114,7 @@
   "name": "Lucky Rock",
   "dlc": "Rebirth",
   "effect": "33% for rocks to drop coins when broken",
-  "unlock": true
+  "unlock": 85
  },
  {
   "id": 16,
@@ -129,7 +129,7 @@
   "name": "Black Lipstick",
   "dlc": "Rebirth",
   "effect": "+10% chance for black hearts to appear",
-  "unlock": true
+  "unlock": 111
  },
  {
   "id": 18,
@@ -158,7 +158,7 @@
   "name": "Mysterious Paper",
   "dlc": "Rebirth",
   "effect": "Copies effect of either A Missing Page, The Polaroid, The Negative, or Missing Poster",
-  "unlock": true
+  "unlock": 123
  },
  {
   "id": 22,
@@ -166,7 +166,7 @@
   "name": "Daemon's Tail",
   "dlc": "Rebirth",
   "effect": "Heart drops are rerolled into a black heart, 80% to replace a heart drop with a key",
-  "unlock": true
+  "unlock": 127
  },
  {
   "id": 23,
@@ -174,7 +174,7 @@
   "name": "Missing Poster",
   "dlc": "Rebirth",
   "effect": "+1 life (will respawn as The Lost), 33% chance to reveal the super secret room on floor enter",
-  "unlock": true
+  "unlock": 149
  },
  {
   "id": 24,
@@ -217,7 +217,7 @@
   "name": "Broken Ankh",
   "dlc": "Rebirth",
   "effect": "22.22% chance to respawn as Blue Baby on death",
-  "unlock": true
+  "unlock": 117
  },
  {
   "id": 29,
@@ -270,7 +270,7 @@
   "stats": {
    "damage": 2
   },
-  "unlock": true
+  "unlock": 52
  },
  {
   "id": 36,
@@ -329,7 +329,7 @@
   "stats": {
    "luck": 1
   },
-  "unlock": true
+  "unlock": 61
  },
  {
   "id": 43,
@@ -375,7 +375,7 @@
   "name": "Bloody Penny",
   "dlc": "Rebirth",
   "effect": "25% chance to spawn a 1/2 red heart upon picking up a coin",
-  "unlock": true
+  "unlock": 55
  },
  {
   "id": 50,
@@ -383,7 +383,7 @@
   "name": "Burnt Penny",
   "dlc": "Rebirth",
   "effect": "25% chance to spawn a bomb upon picking up a coin",
-  "unlock": true
+  "unlock": 60
  },
  {
   "id": 51,
@@ -398,7 +398,7 @@
   "name": "Counterfeit Penny",
   "dlc": "Rebirth",
   "effect": "50% chance to gain an extra cent upon picking up a coin",
-  "unlock": true
+  "unlock": 64
  },
  {
   "id": 53,
@@ -413,7 +413,7 @@
   "name": "Isaac's Head",
   "dlc": "Rebirth",
   "effect": "Familiar (3.5 damage / tear, piercing)",
-  "unlock": true
+  "unlock": 70
  },
  {
   "id": 55,
@@ -421,7 +421,7 @@
   "name": "Maggy's Faith",
   "dlc": "Rebirth",
   "effect": "Gives an eternal heart at the beginning of every floor",
-  "unlock": true
+  "unlock": 71
  },
  {
   "id": 56,
@@ -429,7 +429,7 @@
   "name": "Judas' Tongue",
   "dlc": "Rebirth",
   "effect": "Devil deal items that cost 2 hearts are reduced to 1 heart",
-  "unlock": true
+  "unlock": 72
  },
  {
   "id": 57,
@@ -437,7 +437,7 @@
   "name": "???'s Soul",
   "dlc": "Rebirth",
   "effect": "Familiar that moves like DVD logo, shoots in the same direction as the player",
-  "unlock": true
+  "unlock": 73
  },
  {
   "id": 58,
@@ -445,7 +445,7 @@
   "name": "Samson's Lock",
   "dlc": "Rebirth",
   "effect": "6.66% chance to temporarily gain 0.5 damage when killing an enemy",
-  "unlock": true
+  "unlock": 74
  },
  {
   "id": 59,
@@ -453,7 +453,7 @@
   "name": "Cain's Eye",
   "dlc": "Rebirth",
   "effect": "25% chance to gain The Compass effect at the beginning of every floor",
-  "unlock": true
+  "unlock": 75
  },
  {
   "id": 60,
@@ -461,7 +461,7 @@
   "name": "Eve's Bird Foot",
   "dlc": "Rebirth",
   "effect": "Chance to spawn a Dead Bird familiar when killing an enemy (2 damage / tick)",
-  "unlock": true
+  "unlock": 76
  },
  {
   "id": 61,
@@ -469,7 +469,7 @@
   "name": "The Left Hand",
   "dlc": "Rebirth",
   "effect": "All chests become Red Chests",
-  "unlock": true
+  "unlock": 77
  },
  {
   "id": 62,
@@ -519,7 +519,7 @@
   "name": "Cracked Dice",
   "dlc": "Afterbirth",
   "effect": "50% chance to randomly activate D6, D10, D20, D8, or D12 on hit",
-  "unlock": true
+  "unlock": 196
  },
  {
   "id": 68,
@@ -572,7 +572,7 @@
   "name": "Stud Finder",
   "dlc": "Afterbirth",
   "effect": "Increased chance to find crawlspaces when breaking rocks",
-  "unlock": true
+  "unlock": 230
  },
  {
   "id": 75,
@@ -587,7 +587,7 @@
   "name": "Poker Chip",
   "dlc": "Afterbirth",
   "effect": "Chests now have a 50/50 chance to give extra pickups or have nothing",
-  "unlock": true
+  "unlock": 229
  },
  {
   "id": 77,
@@ -616,7 +616,7 @@
   "name": "Black Feather",
   "dlc": "Afterbirth",
   "effect": "+0.5 damage per \"evil\" item",
-  "unlock": true
+  "unlock": 197
  },
  {
   "id": 81,
@@ -624,7 +624,7 @@
   "name": "Blind Rage",
   "dlc": "Afterbirth",
   "effect": "Extra invulnerability frames on hit",
-  "unlock": true
+  "unlock": 185
  },
  {
   "id": 82,
@@ -639,7 +639,7 @@
   "name": "Store Key",
   "dlc": "Afterbirth",
   "effect": "Shops do not require keys",
-  "unlock": true
+  "unlock": 249
  },
  {
   "id": 84,
@@ -647,7 +647,7 @@
   "name": "Rib of Greed",
   "dlc": "Afterbirth",
   "effect": "Greed and Super Greed can no longer appear",
-  "unlock": true
+  "unlock": 204
  },
  {
   "id": 85,
@@ -655,7 +655,7 @@
   "name": "Karma",
   "dlc": "Afterbirth",
   "effect": "Reduce chances of Donation Machine jamming. Chance to heal or refund a coin when donating to a machine or a beggar",
-  "unlock": true
+  "unlock": 239
  },
  {
   "id": 86,
@@ -698,7 +698,7 @@
   "name": "Meconium",
   "dlc": "Afterbirth+",
   "effect": "Increased chance for Black Poops",
-  "unlock": true
+  "unlock": 300
  },
  {
   "id": 92,
@@ -706,7 +706,7 @@
   "name": "Cracked Crown",
   "dlc": "Afterbirth+",
   "effect": "Stat bonuses are increased by 20%",
-  "unlock": true
+  "unlock": 336
  },
  {
   "id": 93,
@@ -816,7 +816,7 @@
   "name": "Crow Heart",
   "dlc": "Afterbirth+",
   "effect": "Red heart containers are depleted first",
-  "unlock": true
+  "unlock": 302
  },
  {
   "id": 108,
@@ -838,7 +838,7 @@
   "name": "Silver Dollar",
   "dlc": "Afterbirth+",
   "effect": "Shops will appear on the Womb",
-  "unlock": true
+  "unlock": 284
  },
  {
   "id": 111,
@@ -846,7 +846,7 @@
   "name": "Bloody Crown",
   "dlc": "Afterbirth+",
   "effect": "Treasure Rooms will appear on the Womb",
-  "unlock": true
+  "unlock": 287
  },
  {
   "id": 112,
@@ -861,7 +861,7 @@
   "name": "Locust of Wrath",
   "dlc": "Afterbirth+",
   "effect": "Spawns a Red (exploding) Locust upon entering a room",
-  "unlock": true
+  "unlock": 310
  },
  {
   "id": 114,
@@ -869,7 +869,7 @@
   "name": "Locust of Pestilence",
   "dlc": "Afterbirth+",
   "effect": "Spawns a Green (poison) Locust upon entering a room",
-  "unlock": true
+  "unlock": 311
  },
  {
   "id": 115,
@@ -877,7 +877,7 @@
   "name": "Locust of Famine",
   "dlc": "Afterbirth+",
   "effect": "Spawns a Yellow (slowing) Locust upon entering a room",
-  "unlock": true
+  "unlock": 312
  },
  {
   "id": 116,
@@ -885,7 +885,7 @@
   "name": "Locust of Death",
   "dlc": "Afterbirth+",
   "effect": "Spawns a Black (4x damage) Locust upon entering a room",
-  "unlock": true
+  "unlock": 313
  },
  {
   "id": 117,
@@ -893,7 +893,7 @@
   "name": "Locust of Conquest",
   "dlc": "Afterbirth+",
   "effect": "Spawns 2-5 White Locusts upon entering a room",
-  "unlock": true
+  "unlock": 314
  },
  {
   "id": 118,
@@ -901,7 +901,7 @@
   "name": "Bat Wing",
   "dlc": "Afterbirth+",
   "effect": "Chance to gain flight when killing an enemy",
-  "unlock": true
+  "unlock": 304
  },
  {
   "id": 119,
@@ -909,7 +909,7 @@
   "name": "Stem Cell",
   "dlc": "Afterbirth+",
   "effect": "Heals 50% of empty red hearts when traveling to the next floor",
-  "unlock": true
+  "unlock": 301
  },
  {
   "id": 120,
@@ -917,7 +917,7 @@
   "name": "Hairpin",
   "dlc": "Booster Pack #1",
   "effect": "Fully recharges active item at the start of each boss",
-  "unlock": true
+  "unlock": 358
  },
  {
   "id": 121,
@@ -925,7 +925,7 @@
   "name": "Wooden Cross",
   "dlc": "Booster Pack #1",
   "effect": "Gives 1-hit shield at the start of each floor",
-  "unlock": true
+  "unlock": 359
  },
  {
   "id": 122,
@@ -933,7 +933,7 @@
   "name": "Butter!",
   "dlc": "Booster Pack #1",
   "effect": "Using active items drops them on the ground, 2% chance to drop passive items on hit",
-  "unlock": true
+  "unlock": 360
  },
  {
   "id": 123,
@@ -941,7 +941,7 @@
   "name": "Filigree Feather",
   "dlc": "Booster Pack #2",
   "effect": "Angels will drop Angel Room items instead of key pieces",
-  "unlock": true
+  "unlock": 370
  },
  {
   "id": 124,
@@ -949,7 +949,7 @@
   "name": "Door Stop",
   "dlc": "Booster Pack #3",
   "effect": "Doors that you go through stay open",
-  "unlock": true
+  "unlock": 375
  },
  {
   "id": 125,
@@ -957,7 +957,7 @@
   "name": "Extension Cord",
   "dlc": "Booster Pack #4",
   "effect": "Yellow laser chain flows through familiars",
-  "unlock": true
+  "unlock": 381
  },
  {
   "id": 126,
@@ -965,7 +965,7 @@
   "name": "Rotten Penny",
   "dlc": "Booster Pack #5",
   "effect": "+1 blue fly upon picking up a coin",
-  "unlock": true
+  "unlock": 388
  },
  {
   "id": 127,
@@ -973,7 +973,7 @@
   "name": "Baby-Bender",
   "dlc": "Booster Pack #5",
   "effect": "Familiars have homing shots",
-  "unlock": true
+  "unlock": 389
  },
  {
   "id": 128,
@@ -981,7 +981,7 @@
   "name": "Finger Bone",
   "dlc": "Booster Pack #5",
   "effect": "4% chance to gain a bone heart on hit",
-  "unlock": true
+  "unlock": 399
  },
  {
   "id": 129,
@@ -1003,7 +1003,7 @@
   "name": "Blessed Penny",
   "dlc": "Antibirth",
   "effect": "Chance to spawn half a soul heart when picking up a coin",
-  "unlock": true
+  "unlock": 419
  },
  {
   "id": 132,
@@ -1053,7 +1053,7 @@
   "name": "'M",
   "dlc": "Antibirth",
   "effect": "Reroll your active item upon use",
-  "unlock": true
+  "unlock": 458
  },
  {
   "id": 139,
@@ -1075,7 +1075,7 @@
   "name": "Forgotten Lullaby",
   "dlc": "Antibirth",
   "effect": "Double the fire rate of familiars",
-  "unlock": true
+  "unlock": 408
  },
  {
   "id": 142,
@@ -1083,7 +1083,7 @@
   "name": "Beth's Faith",
   "dlc": "Antibirth",
   "effect": "Spawn 4 wisps at the start of each floor",
-  "unlock": true
+  "unlock": 421
  },
  {
   "id": 143,
@@ -1091,7 +1091,7 @@
   "name": "Old Capacitor",
   "dlc": "Antibirth",
   "effect": "Your active item don't charge but you have a chance to spawn an extra battery drop on room clear",
-  "unlock": true
+  "unlock": 545
  },
  {
   "id": 144,
@@ -1113,7 +1113,7 @@
   "name": "Devil's Crown",
   "dlc": "Antibirth",
   "effect": "Treasure rooms are replaced with Devil Deals",
-  "unlock": true
+  "unlock": 454
  },
  {
   "id": 147,
@@ -1121,7 +1121,7 @@
   "name": "Charged Penny",
   "dlc": "Antibirth",
   "effect": "Chance to replenish 1 bar of charge when picking up pennies",
-  "unlock": true
+  "unlock": 523
  },
  {
   "id": 148,
@@ -1143,7 +1143,7 @@
   "name": "Blue Key",
   "dlc": "Repentance",
   "effect": "Locked doors can be opened for free but you have to go through a Blue Womb room with enemies",
-  "unlock": true
+  "unlock": 493
  },
  {
   "id": 151,
@@ -1158,7 +1158,7 @@
   "name": "Telescope Lens",
   "dlc": "Repentance",
   "effect": "+9% chance of finding Planetarium + allows them to appear in chapter 4",
-  "unlock": true
+  "unlock": 406
  },
  {
   "id": 153,
@@ -1166,7 +1166,7 @@
   "name": "Mom's Lock",
   "dlc": "Repentance",
   "effect": "Chance of triggering a Mom item effect every room",
-  "unlock": true
+  "unlock": 548
  },
  {
   "id": 154,
@@ -1174,7 +1174,7 @@
   "name": "Dice Bag",
   "dlc": "Repentance",
   "effect": "Chance to obtain a single use dice item in your card slot that only lasts for the current room",
-  "unlock": true
+  "unlock": 549
  },
  {
   "id": 155,
@@ -1182,7 +1182,7 @@
   "name": "Holy Crown",
   "dlc": "Repentance",
   "effect": "Treasure rooms and shops will appear in the Cathedral",
-  "unlock": true
+  "unlock": 550
  },
  {
   "id": 156,
@@ -1190,7 +1190,7 @@
   "name": "Mother's Kiss",
   "dlc": "Repentance",
   "effect": "Gives one empty heart container",
-  "unlock": true
+  "unlock": 551
  },
  {
   "id": 157,
@@ -1198,7 +1198,7 @@
   "name": "Torn Card",
   "dlc": "Repentance",
   "effect": "Shoot an Ipecac + My Reflection tear every 15 shots",
-  "unlock": true
+  "unlock": 565
  },
  {
   "id": 158,
@@ -1206,7 +1206,7 @@
   "name": "Torn Pocket",
   "dlc": "Repentance",
   "effect": "Spawns 2 pickups you have on the ground when damaged",
-  "unlock": true
+  "unlock": 564
  },
  {
   "id": 159,
@@ -1214,7 +1214,7 @@
   "name": "Gilded Key",
   "dlc": "Repentance",
   "effect": "All chests become locked chests containing mixed pickups (including cards/pills/runes/batteries)",
-  "unlock": true
+  "unlock": 552
  },
  {
   "id": 160,
@@ -1222,7 +1222,7 @@
   "name": "Lucky Sack",
   "dlc": "Repentance",
   "effect": "A sack spawns in every starting room",
-  "unlock": true
+  "unlock": 553
  },
  {
   "id": 161,
@@ -1230,7 +1230,7 @@
   "name": "Wicked Crown",
   "dlc": "Repentance",
   "effect": "Treasure rooms and shops will appear in Sheol",
-  "unlock": true
+  "unlock": 562
  },
  {
   "id": 162,
@@ -1238,7 +1238,7 @@
   "name": "Azazel's Stump",
   "dlc": "Repentance",
   "effect": "Chance to become Azazel on room clear until the next room clear",
-  "unlock": true
+  "unlock": 563
  },
  {
   "id": 163,
@@ -1246,7 +1246,7 @@
   "name": "Dingle Berry",
   "dlc": "Repentance",
   "effect": "Spawns a charmed Dip on room clear",
-  "unlock": true
+  "unlock": 556
  },
  {
   "id": 164,
@@ -1254,7 +1254,7 @@
   "name": "Ring Cap",
   "dlc": "Repentance",
   "effect": "2 bombs spawn each time you place 1 bomb",
-  "unlock": true
+  "unlock": 557
  },
  {
   "id": 165,
@@ -1262,7 +1262,7 @@
   "name": "Nuh uh!",
   "dlc": "Repentance",
   "effect": "Prevents coins and keys from spawning after the Depths",
-  "unlock": true
+  "unlock": 566
  },
  {
   "id": 166,
@@ -1270,7 +1270,7 @@
   "name": "Modeling Clay",
   "dlc": "Repentance",
   "effect": "Chance of giving you a random passive item each room until room clear",
-  "unlock": true
+  "unlock": 567
  },
  {
   "id": 167,
@@ -1278,7 +1278,7 @@
   "name": "Polished Bone",
   "dlc": "Repentance",
   "effect": "25% chance of spawning a charmed bony on room clear",
-  "unlock": true
+  "unlock": 576
  },
  {
   "id": 168,
@@ -1286,7 +1286,7 @@
   "name": "Hollow Heart",
   "dlc": "Repentance",
   "effect": "Gain an empty bone heart at the start of each floor",
-  "unlock": true
+  "unlock": 577
  },
  {
   "id": 169,
@@ -1297,7 +1297,7 @@
   "transformations": [
    "guppy"
   ],
-  "unlock": true
+  "unlock": 568
  },
  {
   "id": 170,
@@ -1305,7 +1305,7 @@
   "name": "Crystal Key",
   "dlc": "Repentance",
   "effect": "Chance of Red Key effect on room clear (33% in normal room, 12.5% in red room)",
-  "unlock": true
+  "unlock": 569
  },
  {
   "id": 171,
@@ -1313,7 +1313,7 @@
   "name": "Keeper's Bargain",
   "dlc": "Repentance",
   "effect": "50% chance each devil deal will cost coins",
-  "unlock": true
+  "unlock": 572
  },
  {
   "id": 172,
@@ -1321,7 +1321,7 @@
   "name": "Cursed Penny",
   "dlc": "Repentance",
   "effect": "Teleports you every time you pick up a coin. Has a chance to teleport to a special room depending of the coin",
-  "unlock": true
+  "unlock": 573
  },
  {
   "id": 173,
@@ -1329,7 +1329,7 @@
   "name": "Your Soul",
   "dlc": "Repentance",
   "effect": "One free devil deal in exchange for the trinket",
-  "unlock": true
+  "unlock": 554
  },
  {
   "id": 174,
@@ -1337,7 +1337,7 @@
   "name": "Number Magnet",
   "dlc": "Repentance",
   "effect": "Devil rooms always have at least a black heart and 2 enemies inside",
-  "unlock": true
+  "unlock": 555
  },
  {
   "id": 175,
@@ -1345,7 +1345,7 @@
   "name": "Strange Key",
   "dlc": "Repentance",
   "effect": "Removes the time limit for Blue Womb. Spawns 6 random items with Pandora's Box",
-  "unlock": true
+  "unlock": 558
  },
  {
   "id": 176,
@@ -1353,7 +1353,7 @@
   "name": "Lil Clot",
   "dlc": "Repentance",
   "effect": "Spawns one Lil Clot which respawns in the next room if killed",
-  "unlock": true
+  "unlock": 559
  },
  {
   "id": 177,
@@ -1361,7 +1361,7 @@
   "name": "Temporary Tattoo",
   "dlc": "Repentance",
   "effect": "Challenge rooms drop a chest on clear, Boss Challenge rooms drop an extra boss item on clear",
-  "unlock": true
+  "unlock": 560
  },
  {
   "id": 178,
@@ -1369,7 +1369,7 @@
   "name": "Swallowed M80",
   "dlc": "Repentance",
   "effect": "50% chance to trigger Kamikaze effect on hit",
-  "unlock": true
+  "unlock": 561
  },
  {
   "id": 179,
@@ -1377,7 +1377,7 @@
   "name": "RC Remote",
   "dlc": "Repentance",
   "effect": "Familiars are now controlled like Jacob&Esau",
-  "unlock": true
+  "unlock": 580
  },
  {
   "id": 180,
@@ -1385,7 +1385,7 @@
   "name": "Found soul",
   "dlc": "Repentance",
   "effect": "Spawns a controllable baby Lost at the start of each floor that acts like a co-op baby",
-  "unlock": true
+  "unlock": 581
  },
  {
   "id": 181,
@@ -1393,7 +1393,7 @@
   "name": "Expansion Pack",
   "dlc": "Repentance",
   "effect": "Using an active item will also trigger the effect of a random 1-2 charge item",
-  "unlock": true
+  "unlock": 578
  },
  {
   "id": 182,
@@ -1401,7 +1401,7 @@
   "name": "Beth's Essence",
   "dlc": "Repentance",
   "effect": "Enter an angel room = 5 wisps, donate to a beggar = 1 wisp",
-  "unlock": true
+  "unlock": 579
  },
  {
   "id": 183,
@@ -1409,7 +1409,7 @@
   "name": "The Twins",
   "dlc": "Repentance",
   "effect": "Chance of doubling one of your familiars each room, get Brother Bobby or Sister Maggy if no familiars",
-  "unlock": true
+  "unlock": 570
  },
  {
   "id": 184,
@@ -1417,7 +1417,7 @@
   "name": "Adoption Papers",
   "dlc": "Repentance",
   "effect": "Familiars now replace items in shops and are on sale",
-  "unlock": true
+  "unlock": 571
  },
  {
   "id": 185,
@@ -1425,7 +1425,7 @@
   "name": "Cricket Leg",
   "dlc": "Repentance",
   "effect": "16.6% chance of spawning a random locust per enemy killed",
-  "unlock": true
+  "unlock": 574
  },
  {
   "id": 186,
@@ -1433,7 +1433,7 @@
   "name": "Apollyon's Best Friend",
   "dlc": "Repentance",
   "effect": "Spawns one of Tainted Apollyon's red locusts",
-  "unlock": true
+  "unlock": 575
  },
  {
   "id": 187,
@@ -1441,7 +1441,7 @@
   "name": "Broken Glasses",
   "dlc": "Repentance",
   "effect": "33% chance of extra blind item option on main path, reveals blind item on alt path",
-  "unlock": true
+  "unlock": 521
  },
  {
   "id": 188,
@@ -1449,7 +1449,7 @@
   "name": "Ice Cube",
   "dlc": "Repentance",
   "effect": "20% chance of enemies being frozen when you enter the room",
-  "unlock": true
+  "unlock": 522
  },
  {
   "id": 189,
@@ -1457,6 +1457,6 @@
   "name": "Sigil of Baphomet",
   "dlc": "Repentance",
   "effect": "Grants a 1 second shield every time you kill an enemy",
-  "unlock": true
+  "unlock": 518
  }
 ]

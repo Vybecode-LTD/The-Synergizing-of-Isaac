@@ -347,7 +347,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 8,
   "type": "passive",
   "plus": {
    "quality": 2
@@ -561,7 +561,7 @@
    "craneGame",
    "goldenChest"
   ],
-  "unlock": true,
+  "unlock": 139,
   "type": "passive"
  },
  {
@@ -620,7 +620,7 @@
    "secret"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 36,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -884,7 +884,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 11,
   "type": "passive"
  },
  {
@@ -1200,7 +1200,7 @@
    "ultraSecret"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 6,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -1220,7 +1220,7 @@
   "pickups": {
    "coins": 25
   },
-  "unlock": true,
+  "unlock": 10,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -1279,7 +1279,7 @@
    "treasure"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 7,
   "type": "active"
  },
  {
@@ -1385,7 +1385,7 @@
    "devil"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 9,
   "devilPrice": 1,
   "type": "active"
  },
@@ -1430,7 +1430,7 @@
    "treasure"
   ],
   "charge": 3,
-  "unlock": true,
+  "unlock": 13,
   "type": "active",
   "plus": {
    "quality": 0
@@ -1447,7 +1447,7 @@
    "demonBeggar",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 15,
   "type": "passive"
  },
  {
@@ -1462,7 +1462,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 14,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -1499,7 +1499,7 @@
   "pools": [
    "craneGame"
   ],
-  "unlock": true,
+  "unlock": 12,
   "type": "passive"
  },
  {
@@ -1530,7 +1530,7 @@
    "boss",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 19,
   "type": "passive"
  },
  {
@@ -1545,7 +1545,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 26,
   "type": "active"
  },
  {
@@ -1559,7 +1559,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 21,
   "type": "passive"
  },
  {
@@ -1593,7 +1593,7 @@
    "ultraSecret"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 25,
   "type": "passive"
  },
  {
@@ -1612,7 +1612,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 22,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -1631,7 +1631,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 20,
   "type": "passive"
  },
  {
@@ -1646,7 +1646,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 23,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -1667,7 +1667,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 24,
   "type": "passive"
  },
  {
@@ -1691,7 +1691,7 @@
    "angel",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 27,
   "type": "passive",
   "plus": {
    "quality": 3
@@ -1741,7 +1741,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 31,
   "type": "passive"
  },
  {
@@ -1757,7 +1757,7 @@
    "ultraSecret"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 29,
   "type": "active"
  },
  {
@@ -1774,7 +1774,7 @@
   "pickups": {
    "bombs": 5
   },
-  "unlock": true,
+  "unlock": 28,
   "type": "passive"
  },
  {
@@ -1837,7 +1837,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 35,
   "type": "passive"
  },
  {
@@ -1872,7 +1872,7 @@
    "babyShop"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 45,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -1894,7 +1894,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 47,
   "devilPrice": 1,
   "type": "passive",
   "plus": {
@@ -1917,7 +1917,7 @@
    "oldChest",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 43,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -1999,7 +1999,7 @@
   "pools": [
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 147,
   "type": "passive"
  },
  {
@@ -2129,7 +2129,7 @@
    "demonBeggar",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 44,
   "type": "active"
  },
  {
@@ -2145,7 +2145,7 @@
    "secret",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 48,
   "devilPrice": 1,
   "type": "active"
  },
@@ -2204,7 +2204,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 46,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -2512,7 +2512,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 140,
   "type": "passive"
  },
  {
@@ -2628,7 +2628,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 54,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -2705,7 +2705,7 @@
    "angel",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 50,
   "type": "passive"
  },
  {
@@ -2738,7 +2738,7 @@
    "shop"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 59,
   "type": "active"
  },
  {
@@ -2770,7 +2770,7 @@
    "ultraSecret"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 49,
   "type": "active"
  },
  {
@@ -2802,7 +2802,7 @@
    "secret",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 62,
   "type": "passive"
  },
  {
@@ -2868,7 +2868,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 53,
   "devilPrice": 1,
   "type": "passive",
   "plus": {
@@ -2923,7 +2923,7 @@
    "treasure"
   ],
   "charge": 2,
-  "unlock": true,
+  "unlock": 58,
   "type": "active"
  },
  {
@@ -2988,7 +2988,7 @@
   "pools": [
    "goldenChest"
   ],
-  "unlock": true,
+  "unlock": 113,
   "type": "passive"
  },
  {
@@ -3101,7 +3101,7 @@
    "devil",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 56,
   "devilPrice": 1,
   "type": "active"
  },
@@ -3119,7 +3119,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 65,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -3138,7 +3138,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 51,
   "type": "passive"
  },
  {
@@ -3159,7 +3159,7 @@
    "craneGame",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 63,
   "type": "passive"
  },
  {
@@ -3434,7 +3434,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 107,
   "type": "passive",
   "plus": {
    "quality": 0
@@ -3451,7 +3451,7 @@
    "babyShop"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 6,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -3681,7 +3681,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 150,
   "type": "passive"
  },
  {
@@ -3843,7 +3843,7 @@
    "devil",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 128,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -3873,7 +3873,7 @@
    "craneGame",
    "shop"
   ],
-  "unlock": true,
+  "unlock": 138,
   "type": "passive"
  },
  {
@@ -3936,7 +3936,7 @@
    "devil",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 103,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -3975,7 +3975,7 @@
    "demonBeggar",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 141,
   "type": "passive"
  },
  {
@@ -4032,7 +4032,7 @@
    "craneGame",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 104,
   "type": "passive"
  },
  {
@@ -4061,7 +4061,7 @@
    "beggar",
    "shop"
   ],
-  "unlock": true,
+  "unlock": 134,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -4106,7 +4106,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 135,
   "type": "passive"
  },
  {
@@ -4144,7 +4144,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 146,
   "type": "passive"
  },
  {
@@ -4236,7 +4236,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 105,
   "type": "passive"
  },
  {
@@ -4270,7 +4270,7 @@
    "curse",
    "shop"
   ],
-  "unlock": true,
+  "unlock": 136,
   "type": "passive"
  },
  {
@@ -4322,7 +4322,7 @@
    "secret"
   ],
   "charge": "varies",
-  "unlock": true,
+  "unlock": 233,
   "type": "active"
  },
  {
@@ -4402,7 +4402,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 102,
   "type": "passive"
  },
  {
@@ -4471,7 +4471,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 124,
   "type": "passive"
  },
  {
@@ -4569,7 +4569,7 @@
    "ultraSecret"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 129,
   "type": "passive"
  },
  {
@@ -4686,7 +4686,7 @@
    "treasure"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 133,
   "type": "active",
   "plus": {
    "quality": 1
@@ -4704,7 +4704,7 @@
    "treasure"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 148,
   "type": "active",
   "plus": {
    "quality": 1
@@ -4736,7 +4736,7 @@
    "shop"
   ],
   "charge": "varies",
-  "unlock": true,
+  "unlock": 121,
   "type": "active"
  },
  {
@@ -4755,7 +4755,7 @@
    "treasure"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 122,
   "type": "active",
   "plus": {
    "quality": 0
@@ -4789,7 +4789,7 @@
    "ultraSecret"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 137,
   "type": "active",
   "plus": {
    "quality": 1
@@ -4839,7 +4839,7 @@
    "treasure"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 126,
   "devilPrice": 2,
   "type": "active",
   "plus": {
@@ -4854,7 +4854,7 @@
   "effect": "Create 4 blood lasers (190 damage / laser)",
   "quality": 2,
   "charge": 3,
-  "unlock": true,
+  "unlock": 143,
   "type": "active",
   "plus": {
    "quality": 1
@@ -4872,7 +4872,7 @@
    "treasure"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 145,
   "type": "active",
   "plus": {
    "quality": 0
@@ -4921,7 +4921,7 @@
    "redChest",
    "shop"
   ],
-  "unlock": true,
+  "unlock": 119,
   "type": "active"
  },
  {
@@ -5119,7 +5119,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 112,
   "type": "passive"
  },
  {
@@ -5132,7 +5132,7 @@
   "pools": [
    "devil"
   ],
-  "unlock": true,
+  "unlock": 108,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -5149,7 +5149,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 109,
   "type": "passive"
  },
  {
@@ -5251,7 +5251,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 110,
   "type": "passive"
  },
  {
@@ -5270,7 +5270,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 114,
   "type": "passive"
  },
  {
@@ -5285,7 +5285,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 115,
   "type": "passive"
  },
  {
@@ -5316,7 +5316,7 @@
    "treasure"
   ],
   "charge": "special",
-  "unlock": true,
+  "unlock": 106,
   "type": "active"
  },
  {
@@ -5330,7 +5330,7 @@
    "treasure"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 125,
   "type": "active",
   "plus": {
    "quality": 1
@@ -5347,7 +5347,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 30,
   "type": "active",
   "plus": {
    "quality": 0
@@ -5373,7 +5373,7 @@
   "dlc": "Rebirth",
   "effect": "Temporary shield when hit at 1/2 heart, can enter The Chest",
   "quality": 2,
-  "unlock": true,
+  "unlock": 57,
   "type": "passive"
  },
  {
@@ -5386,7 +5386,7 @@
   "stats": {
    "damage": 1
   },
-  "unlock": true,
+  "unlock": 78,
   "type": "passive"
  },
  {
@@ -5442,7 +5442,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 156,
   "type": "passive"
  },
  {
@@ -5456,7 +5456,7 @@
    "angel",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 116,
   "type": "passive"
  },
  {
@@ -5470,7 +5470,7 @@
    "angel",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 130,
   "type": "passive"
  },
  {
@@ -5488,7 +5488,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 131,
   "type": "passive"
  },
  {
@@ -5505,7 +5505,7 @@
    "angel",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 132,
   "type": "passive"
  },
  {
@@ -5736,7 +5736,7 @@
    "woodenChest"
   ],
   "charge": 1,
-  "unlock": true,
+  "unlock": 244,
   "type": "active"
  },
  {
@@ -5858,7 +5858,7 @@
    "shop"
   ],
   "charge": 3,
-  "unlock": true,
+  "unlock": 203,
   "type": "active"
  },
  {
@@ -5903,7 +5903,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 190,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -5919,7 +5919,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 183,
   "type": "passive"
  },
  {
@@ -5936,7 +5936,7 @@
    "woodenChest"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 192,
   "type": "passive"
  },
  {
@@ -5954,7 +5954,7 @@
    "babyShop"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 189,
   "type": "passive",
   "plus": {
    "quality": 2
@@ -6239,7 +6239,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 188,
   "type": "passive"
  },
  {
@@ -6314,7 +6314,7 @@
    "treasure"
   ],
   "charge": 3,
-  "unlock": true,
+  "unlock": 181,
   "type": "active"
  },
  {
@@ -6328,7 +6328,7 @@
    "angel"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 193,
   "type": "passive",
   "plus": {
    "quality": 2
@@ -6351,7 +6351,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 200,
   "type": "passive"
  },
  {
@@ -6366,7 +6366,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 218,
   "type": "passive"
  },
  {
@@ -6401,7 +6401,7 @@
    "devil",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 182,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -6415,7 +6415,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 202,
   "type": "passive"
  },
  {
@@ -6428,7 +6428,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 220,
   "type": "passive"
  },
  {
@@ -6526,7 +6526,7 @@
    "devil",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 186,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -6603,7 +6603,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 179,
   "type": "passive"
  },
  {
@@ -6618,7 +6618,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 201,
   "type": "passive"
  },
  {
@@ -6633,7 +6633,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 231,
   "type": "active",
   "plus": {
    "quality": 1
@@ -6650,7 +6650,7 @@
    "angel",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 180,
   "type": "passive"
  },
  {
@@ -6664,7 +6664,7 @@
    "curse",
    "devil"
   ],
-  "unlock": true,
+  "unlock": 184,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -6682,7 +6682,7 @@
    "demonBeggar",
    "devil"
   ],
-  "unlock": true,
+  "unlock": 187,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -6696,7 +6696,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 194,
   "type": "passive"
  },
  {
@@ -6711,7 +6711,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 198,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -6726,7 +6726,7 @@
    "devil",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 219,
   "devilPrice": 1,
   "type": "passive",
   "plus": {
@@ -6743,7 +6743,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 222,
   "type": "passive"
  },
  {
@@ -6756,7 +6756,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 135,
   "type": "passive"
  },
  {
@@ -6784,7 +6784,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 238,
   "type": "passive"
  },
  {
@@ -6799,7 +6799,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 221,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -7042,7 +7042,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 195,
   "devilPrice": 1,
   "type": "passive",
   "plus": {
@@ -7160,7 +7160,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 232,
   "type": "passive"
  },
  {
@@ -7174,7 +7174,7 @@
    "devil"
   ],
   "charge": 12,
-  "unlock": true,
+  "unlock": 276,
   "devilPrice": 1,
   "type": "active"
  },
@@ -7189,7 +7189,7 @@
    "curse",
    "devil"
   ],
-  "unlock": true,
+  "unlock": 290,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -7301,7 +7301,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 308,
   "type": "passive"
  },
  {
@@ -7347,7 +7347,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 291,
   "type": "passive"
  },
  {
@@ -7378,7 +7378,7 @@
    "goldenChest",
    "oldChest"
   ],
-  "unlock": true,
+  "unlock": 307,
   "type": "passive"
  },
  {
@@ -7479,7 +7479,7 @@
    "devil",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 299,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -7511,7 +7511,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 297,
   "type": "passive"
  },
  {
@@ -7569,7 +7569,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 285,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -7598,7 +7598,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 315,
   "type": "passive"
  },
  {
@@ -7630,7 +7630,7 @@
    "shop"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 286,
   "type": "passive"
  },
  {
@@ -7672,7 +7672,7 @@
    "shop",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 305,
   "devilPrice": 1,
   "type": "active"
  },
@@ -7688,7 +7688,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 296,
   "type": "active"
  },
  {
@@ -7703,7 +7703,7 @@
    "devil"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 295,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -7739,7 +7739,7 @@
    "shop"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 318,
   "type": "active"
  },
  {
@@ -7822,7 +7822,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 294,
   "type": "active"
  },
  {
@@ -7836,7 +7836,7 @@
    "shop"
   ],
   "charge": 2,
-  "unlock": true,
+  "unlock": 288,
   "type": "active",
   "plus": {
    "quality": 0
@@ -7868,7 +7868,7 @@
    "woodenChest"
   ],
   "charge": 2,
-  "unlock": true,
+  "unlock": 303,
   "type": "active"
  },
  {
@@ -7882,7 +7882,7 @@
    "secret"
   ],
   "charge": "varies",
-  "unlock": true,
+  "unlock": 282,
   "type": "active"
  },
  {
@@ -7896,7 +7896,7 @@
    "angel"
   ],
   "charge": 12,
-  "unlock": true,
+  "unlock": 289,
   "type": "active",
   "plus": {
    "quality": 2
@@ -8000,7 +8000,7 @@
    "demonBeggar",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 292,
   "type": "passive"
  },
  {
@@ -8026,7 +8026,7 @@
    "angel",
    "devil"
   ],
-  "unlock": true,
+  "unlock": 306,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -8040,7 +8040,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 283,
   "type": "passive"
  },
  {
@@ -8054,7 +8054,7 @@
    "secret"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 298,
   "type": "passive",
   "plus": {
    "quality": 2
@@ -8070,7 +8070,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 335,
   "type": "passive"
  },
  {
@@ -8115,7 +8115,7 @@
    "treasure"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 316,
   "type": "active"
  },
  {
@@ -8205,7 +8205,7 @@
    "angel"
   ],
   "charge": 12,
-  "unlock": true,
+  "unlock": 338,
   "type": "active"
  },
  {
@@ -8224,7 +8224,7 @@
    "ultraSecret"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 352,
   "type": "passive",
   "plus": {
    "poolsAdded": [
@@ -8243,7 +8243,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 349,
   "type": "active"
  },
  {
@@ -8260,7 +8260,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 353,
   "type": "passive"
  },
  {
@@ -8273,7 +8273,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 354,
   "type": "passive"
  },
  {
@@ -8287,7 +8287,7 @@
    "craneGame",
    "shop"
   ],
-  "unlock": true,
+  "unlock": 350,
   "type": "active"
  },
  {
@@ -8302,7 +8302,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 351,
   "type": "active",
   "plus": {
    "quality": 1
@@ -8322,7 +8322,7 @@
   "pickups": {
    "bombs": 7
   },
-  "unlock": true,
+  "unlock": 356,
   "type": "passive"
  },
  {
@@ -8341,7 +8341,7 @@
    "shop"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 355,
   "type": "passive"
  },
  {
@@ -8360,7 +8360,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 357,
   "devilPrice": 1,
   "type": "passive",
   "plus": {
@@ -8378,7 +8378,7 @@
    "batteryBum",
    "shop"
   ],
-  "unlock": true,
+  "unlock": 367,
   "type": "passive",
   "plus": {
    "quality": 2
@@ -8395,7 +8395,7 @@
    "shop"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 364,
   "type": "active"
  },
  {
@@ -8409,7 +8409,7 @@
    "treasure"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 365,
   "type": "active"
  },
  {
@@ -8423,7 +8423,7 @@
    "shop"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 366,
   "type": "active"
  },
  {
@@ -8437,7 +8437,7 @@
    "craneGame",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 369,
   "type": "passive"
  },
  {
@@ -8451,7 +8451,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 368,
   "type": "passive",
   "plus": {
    "quality": 0
@@ -8469,7 +8469,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 372,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -8487,7 +8487,7 @@
    "woodenChest"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 371,
   "type": "active"
  },
  {
@@ -8501,7 +8501,7 @@
    "angel"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 373,
   "type": "passive"
  },
  {
@@ -8514,7 +8514,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 374,
   "type": "passive"
  },
  {
@@ -8527,7 +8527,7 @@
   "pools": [
    "devil"
   ],
-  "unlock": true,
+  "unlock": 376,
   "devilPrice": 1,
   "type": "passive",
   "plus": {
@@ -8552,7 +8552,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 377,
   "type": "passive"
  },
  {
@@ -8565,7 +8565,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 378,
   "type": "passive",
   "plus": {
    "quality": 3
@@ -8581,7 +8581,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 380,
   "type": "passive"
  },
  {
@@ -8595,7 +8595,7 @@
    "goldenChest",
    "shop"
   ],
-  "unlock": true,
+  "unlock": 379,
   "type": "passive"
  },
  {
@@ -8611,7 +8611,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 385,
   "type": "passive"
  },
  {
@@ -8625,7 +8625,7 @@
    "curse",
    "devil"
   ],
-  "unlock": true,
+  "unlock": 383,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -8644,7 +8644,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 384,
   "type": "passive"
  },
  {
@@ -8658,7 +8658,7 @@
    "boss",
    "craneGame"
   ],
-  "unlock": true,
+  "unlock": 386,
   "type": "passive"
  },
  {
@@ -8672,7 +8672,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 387,
   "type": "passive",
   "plus": {
    "quality": 0,
@@ -8691,7 +8691,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 382,
   "type": "passive"
  },
  {
@@ -8708,7 +8708,7 @@
    "boss",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 392,
   "type": "passive"
  },
  {
@@ -8722,7 +8722,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 393,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -8743,7 +8743,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 398,
   "type": "passive"
  },
  {
@@ -8757,7 +8757,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 394,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -8779,7 +8779,7 @@
    "treasure"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 401,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -8797,7 +8797,7 @@
    "oldChest",
    "secret"
   ],
-  "unlock": true,
+  "unlock": 400,
   "type": "passive",
   "plus": {
    "quality": 2
@@ -8818,7 +8818,7 @@
    "boss",
    "oldChest"
   ],
-  "unlock": true,
+  "unlock": 397,
   "type": "passive"
  },
  {
@@ -8832,7 +8832,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 395,
   "type": "passive"
  },
  {
@@ -8848,7 +8848,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 396,
   "type": "passive"
  },
  {
@@ -8929,7 +8929,7 @@
   "pickups": {
    "coins": 5
   },
-  "unlock": true,
+  "unlock": 583,
   "type": "active",
   "plus": {
    "quality": 0
@@ -9032,7 +9032,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 433,
   "type": "passive",
   "plus": {
    "quality": 4
@@ -9090,7 +9090,7 @@
    "ultraSecret"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 462,
   "type": "passive",
   "plus": {
    "poolsAdded": [
@@ -9136,7 +9136,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 423,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -9277,7 +9277,7 @@
    "shellGame",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 517,
   "type": "passive"
  },
  {
@@ -9290,7 +9290,7 @@
   "pools": [
    "devil"
   ],
-  "unlock": true,
+  "unlock": 432,
   "devilPrice": 2,
   "type": "active",
   "plus": {
@@ -9323,7 +9323,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 520,
   "type": "passive"
  },
  {
@@ -9342,7 +9342,7 @@
    "ultraSecret"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 415,
   "type": "active"
  },
  {
@@ -9415,7 +9415,7 @@
    "angel",
    "library"
   ],
-  "unlock": true,
+  "unlock": 417,
   "type": "passive"
  },
  {
@@ -9429,7 +9429,7 @@
    "shop"
   ],
   "charge": "special",
-  "unlock": true,
+  "unlock": 420,
   "type": "active",
   "plus": {
    "quality": 1
@@ -9445,7 +9445,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 429,
   "type": "passive"
  },
  {
@@ -9654,7 +9654,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 582,
   "type": "passive"
  },
  {
@@ -9770,7 +9770,7 @@
    "treasure"
   ],
   "charge": 2,
-  "unlock": true,
+  "unlock": 448,
   "type": "active"
  },
  {
@@ -9785,7 +9785,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 450,
   "type": "passive",
   "plus": {
    "quality": 0
@@ -9802,7 +9802,7 @@
    "treasure"
   ],
   "charge": 12,
-  "unlock": true,
+  "unlock": 497,
   "type": "active"
  },
  {
@@ -9818,7 +9818,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 460,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -9908,7 +9908,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 431,
   "type": "passive"
  },
  {
@@ -9922,7 +9922,7 @@
    "shop",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 430,
   "type": "passive"
  },
  {
@@ -9935,7 +9935,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 436,
   "type": "active",
   "plus": {
    "quality": 2
@@ -9990,7 +9990,7 @@
    "treasure"
   ],
   "charge": 12,
-  "unlock": true,
+  "unlock": 547,
   "type": "active"
  },
  {
@@ -10023,7 +10023,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 636,
   "type": "active"
  },
  {
@@ -10056,7 +10056,7 @@
    "treasure"
   ],
   "charge": 2,
-  "unlock": true,
+  "unlock": 440,
   "type": "active",
   "plus": {
    "quality": 0
@@ -10104,7 +10104,7 @@
    "angel",
    "devil"
   ],
-  "unlock": true,
+  "unlock": 519,
   "devilPrice": 1,
   "type": "passive",
   "plus": {
@@ -10182,7 +10182,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 442,
   "type": "active"
  },
  {
@@ -10195,7 +10195,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 418,
   "type": "active"
  },
  {
@@ -10208,7 +10208,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 446,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -10227,7 +10227,7 @@
    "shop"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 472,
   "type": "active"
  },
  {
@@ -10243,7 +10243,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 470,
   "type": "passive"
  },
  {
@@ -10272,7 +10272,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 456,
   "type": "passive"
  },
  {
@@ -10289,7 +10289,7 @@
   "pickups": {
    "bombs": 5
   },
-  "unlock": true,
+  "unlock": 546,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -10323,7 +10323,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 409,
   "type": "passive"
  },
  {
@@ -10341,7 +10341,7 @@
    "ultraSecret"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 410,
   "type": "active",
   "plus": {
    "quality": 0
@@ -10358,7 +10358,7 @@
    "angel"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 425,
   "type": "passive"
  },
  {
@@ -10392,7 +10392,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 424,
   "type": "active",
   "plus": {
    "quality": 1
@@ -10544,7 +10544,7 @@
    "devil",
    "redChest"
   ],
-  "unlock": true,
+  "unlock": 444,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -10562,7 +10562,7 @@
    "bombs": 1
   },
   "familiar": true,
-  "unlock": true,
+  "unlock": 503,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -10608,7 +10608,7 @@
   "pools": [
    "shop"
   ],
-  "unlock": true,
+  "unlock": 441,
   "type": "passive"
  },
  {
@@ -10622,7 +10622,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 443,
   "type": "passive"
  },
  {
@@ -10636,7 +10636,7 @@
    "demonBeggar",
    "devil"
   ],
-  "unlock": true,
+  "unlock": 445,
   "devilPrice": 1,
   "type": "passive",
   "plus": {
@@ -10650,7 +10650,7 @@
   "dlc": "Repentance",
   "effect": "Damage up + half soul heart at the start of next floor if you took nothing in the devil deal",
   "quality": 2,
-  "unlock": true,
+  "unlock": 447,
   "type": "passive"
  },
  {
@@ -10663,7 +10663,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 469,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -10680,7 +10680,7 @@
    "secret",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 451,
   "type": "passive"
  },
  {
@@ -10694,7 +10694,7 @@
    "demonBeggar",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 453,
   "type": "passive"
  },
  {
@@ -10708,7 +10708,7 @@
    "secret",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 457,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -10725,7 +10725,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 463,
   "type": "passive"
  },
  {
@@ -10743,7 +10743,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 455,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -10760,7 +10760,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 449,
   "type": "passive"
  },
  {
@@ -10774,7 +10774,7 @@
    "treasure"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 466,
   "type": "passive",
   "plus": {
    "quality": 0
@@ -10793,7 +10793,7 @@
    "ultraSecret"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 467,
   "type": "passive"
  },
  {
@@ -10806,7 +10806,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 468,
   "type": "passive"
  },
  {
@@ -10820,7 +10820,7 @@
    "devil",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 461,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -10835,7 +10835,7 @@
    "angel"
   ],
   "charge": 12,
-  "unlock": true,
+  "unlock": 471,
   "type": "active",
   "plus": {
    "quality": 1
@@ -10854,7 +10854,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 422,
   "type": "passive"
  },
  {
@@ -10869,7 +10869,7 @@
    "treasure"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 473,
   "type": "active",
   "plus": {
    "quality": 2
@@ -10885,7 +10885,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 434,
   "type": "passive"
  },
  {
@@ -10898,7 +10898,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 491,
   "type": "passive"
  },
  {
@@ -10911,7 +10911,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 492,
   "type": "passive"
  },
  {
@@ -10928,7 +10928,7 @@
    "angel",
    "secret"
   ],
-  "unlock": true,
+  "unlock": 501,
   "type": "passive"
  },
  {
@@ -10943,7 +10943,7 @@
    "devil",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 494,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -10961,7 +10961,7 @@
    "keyMaster",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 495,
   "type": "passive"
  },
  {
@@ -10979,7 +10979,7 @@
    "devil",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 496,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -10995,7 +10995,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 452,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -11012,7 +11012,7 @@
   "pools": [
    "angel"
   ],
-  "unlock": true,
+  "unlock": 499,
   "type": "passive"
  },
  {
@@ -11027,7 +11027,7 @@
    "secret"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 435,
   "type": "passive",
   "plus": {
    "quality": 1,
@@ -11051,7 +11051,7 @@
    "devil"
   ],
   "familiar": true,
-  "unlock": true,
+  "unlock": 502,
   "devilPrice": 2,
   "type": "passive"
  },
@@ -11065,7 +11065,7 @@
   "pools": [
    "devil"
   ],
-  "unlock": true,
+  "unlock": 498,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -11080,7 +11080,7 @@
    "secret",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 504,
   "type": "passive"
  },
  {
@@ -11093,7 +11093,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 505,
   "type": "passive",
   "plus": {
    "quality": 2
@@ -11111,7 +11111,7 @@
    "devil",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 506,
   "devilPrice": 1,
   "type": "passive"
  },
@@ -11128,7 +11128,7 @@
    "ultraSecret"
   ],
   "charge": 1,
-  "unlock": true,
+  "unlock": 507,
   "type": "active",
   "plus": {
    "quality": 1
@@ -11146,7 +11146,7 @@
    "ultraSecret"
   ],
   "charge": "special",
-  "unlock": true,
+  "unlock": 590,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -11165,7 +11165,7 @@
    "ultraSecret"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 587,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -11184,7 +11184,7 @@
    "ultraSecret"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 597,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -11235,7 +11235,7 @@
    "treasure"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 437,
   "type": "active",
   "plus": {
    "quality": 1
@@ -11251,7 +11251,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 586,
   "type": "active"
  },
  {
@@ -11267,7 +11267,7 @@
    "ultraSecret"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 592,
   "type": "active"
  },
  {
@@ -11285,7 +11285,7 @@
    "library"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 599,
   "devilPrice": 1,
   "type": "active"
  },
@@ -11300,7 +11300,7 @@
    "treasure"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 589,
   "type": "active"
  },
  {
@@ -11333,7 +11333,7 @@
    "secret",
    "shop"
   ],
-  "unlock": true,
+  "unlock": 464,
   "type": "passive"
  },
  {
@@ -11350,7 +11350,7 @@
    "secret",
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 596,
   "type": "passive"
  },
  {
@@ -11366,7 +11366,7 @@
    "woodenChest"
   ],
   "charge": 4,
-  "unlock": true,
+  "unlock": 465,
   "type": "active",
   "plus": {
    "quality": 1
@@ -11384,7 +11384,7 @@
    "treasure"
   ],
   "charge": 12,
-  "unlock": true,
+  "unlock": 459,
   "type": "active",
   "plus": {
    "quality": 2
@@ -11400,7 +11400,7 @@
   "pools": [
    "secret"
   ],
-  "unlock": true,
+  "unlock": 500,
   "type": "passive"
  },
  {
@@ -11414,7 +11414,7 @@
    "treasure"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 600,
   "type": "active",
   "plus": {
    "quality": 2
@@ -11433,7 +11433,7 @@
    "treasure"
   ],
   "charge": 6,
-  "unlock": true,
+  "unlock": 584,
   "type": "active"
  },
  {
@@ -11447,7 +11447,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 585,
   "type": "passive"
  },
  {
@@ -11463,7 +11463,7 @@
   "pools": [
    "treasure"
   ],
-  "unlock": true,
+  "unlock": 588,
   "type": "passive"
  },
  {
@@ -11477,7 +11477,7 @@
    "treasure",
    "ultraSecret"
   ],
-  "unlock": true,
+  "unlock": 591,
   "type": "passive"
  },
  {
@@ -11494,7 +11494,7 @@
   "pickups": {
    "bombs": 5
   },
-  "unlock": true,
+  "unlock": 594,
   "type": "passive",
   "plus": {
    "quality": 1
@@ -11513,7 +11513,7 @@
    "ultraSecret"
   ],
   "charge": 2,
-  "unlock": true,
+  "unlock": 595,
   "devilPrice": 1,
   "type": "active",
   "plus": {
@@ -11533,7 +11533,7 @@
    "treasure"
   ],
   "charge": "timed",
-  "unlock": true,
+  "unlock": 598,
   "type": "active",
   "plus": {
    "quality": 1

@@ -125,6 +125,26 @@ def _segments(segments: list[Any], values: dict[str, Any]) -> str:
     return "".join(out)
 
 
+def _achievement_row(data: GameData, a: dict[str, Any]) -> str:
+    """One checklist row: "6. A Cube of Meat: unlocks Cube of Meat, Ball of Bandages. Beat Mom for the 1st
+    time." Its anchor is what item, trinket and character pages link to."""
+    copy = data.content["pages"]["copy"]
+    items = [data.item_by_id[i] for i in a.get("items", [])]
+    trinkets = [data.trinket_by_id[t] for t in a.get("trinkets", [])]
+    links = (
+        [_a(f"/items/{r['slug']}", r["name"]) for r in items]
+        + [_a(f"/trinkets/{r['slug']}", r["name"]) for r in trinkets]
+        + [_a(f"/characters/{c}", data.character_by_slug[c]["name"]) for c in a.get("characters", [])]
+    )
+    text = f"{a['id']}. {escape(a['name'])}"
+    if a.get("plus"):
+        text += f" ({escape(copy['plusOnlyTag'])})"
+    if links:
+        text += f": {escape(copy['unlocksWord'])} " + ", ".join(links)
+    text += f". {escape(a.get('how') or copy['unlockHowUnknown'])}."
+    return f'<li id="achievement-{a["id"]}">{text}</li>'
+
+
 def render_copy(page: Page, data: GameData, domain: str) -> str:
     """The page's own words as plain semantic HTML. Everything from the data is escaped."""
     values = site_values(data, domain)
@@ -152,6 +172,7 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             ("/synergies", fill(copy["browseAll"], values)),
             ("/pools", copy["poolsLink"]),
             ("/transformations", copy["transformationsLink"]),
+            ("/unlocks", copy["unlocksLink"]),
             ("/about", "About, sources and credits"),
         ):
             out.append(f"<li>{_a(href, text)}</li>")
@@ -214,6 +235,9 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         else:
             out.append(f"<p>{escape(pages['copy']['noStartingItems'])}</p>")
         out.append(f"<p>{escape(pages['copy']['startingItemsNote'])}</p>")
+        if record.get("unlock") is not None:
+            label, value = data.unlock_line(record["unlock"])
+            out.append(f"<p>{escape(label)}: {escape(value)}.</p>")
         synergies = data.synergies_for("character", record["slug"])
         heading = _count_heading(
             len(synergies), f"only {record['name']} gets", "No character-only synergies written down yet"
@@ -255,6 +279,15 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         source = fill(pages["copy"]["transformationSource"], {"name": t["name"], "revision": t["revision"]})
         out.append(f"<p>{_a(wiki_page_url(data, t['page']), source)}</p>")
 
+    elif page.kind == "unlocks":
+        copy = pages["copy"]
+        out.append(f"<p>{escape(fill(copy['unlocksSource'], values))}</p>")
+        for group in data.unlock_groups():
+            if group["achievements"]:
+                heading = f"{copy['unlockGroups'][group['id']]} ({len(group['achievements'])})"
+                listed = "".join(_achievement_row(data, a) for a in group["achievements"])
+                out.append(f"<h2>{escape(heading)}</h2><ul>{listed}</ul>")
+
     elif page.kind == "synergies":
         ordered = sorted(data.synergies, key=lambda s: "SABCD".index(s.rating))
         out.append(f"<p>{len(ordered)} synergies</p>")
@@ -292,6 +325,7 @@ def _breadcrumbs(page: Page, data: GameData, site_url: str) -> dict[str, Any] | 
         "synergies": "Synergies",
         "pools": data_labels["poolsLink"],
         "transformations": data_labels["transformationsLink"],
+        "unlocks": data_labels["unlocksLink"],
         "about": "About",
     }
     parts = page.path.strip("/").split("/")
@@ -417,6 +451,7 @@ def llms_txt(data: GameData, site_url: str, domain: str) -> str:
         f"- [All characters]({site_url}/characters): starting items and character-only synergies",
         f"- [Item pools]({site_url}/pools): every item each pool holds, at /pools/<slug>",
         f"- [Transformations]({site_url}/transformations): what counts toward each, at /transformations/<slug>",
+        f"- [Unlocks checklist]({site_url}/unlocks): every achievement, what it unlocks and how to earn it",
         f"- [About]({site_url}/about): data sources, how ratings and the AI analysis work",
         "",
         "## Strongest synergies",

@@ -13,6 +13,7 @@ import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
 import { usePage } from "../hooks/usePage";
 import { pageContent } from "../seo";
+import { UnlockToggle } from "../components/Unlocks";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function TrinketsPage() {
@@ -93,7 +94,7 @@ export function TrinketPage() {
           </p>
           <StatChips lines={statLines(trinket.stats)} />
           <dl className="facts">
-            {factLines(trinket, pageContent.facts).map(({ label, value }) => (
+            {factLines(trinket, pageContent.facts, gameData.achievementById).map(({ label, value }) => (
               <FactRow key={label} label={label}>
                 {value}
               </FactRow>
@@ -104,6 +105,7 @@ export function TrinketPage() {
               </FactRow>
             )}
           </dl>
+          <UnlockToggle unlock={trinket.unlock} />
           <div className="entity__actions">
             {inBuild ? (
               <Link className="button" data-variant="primary" to="/">

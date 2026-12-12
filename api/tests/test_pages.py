@@ -131,7 +131,7 @@ def test_sitemap_lists_every_public_page(client: TestClient, data: GameData) -> 
     root = ET.fromstring(r.text)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    pages = 8 + len(data.items) + len(data.trinkets) + len(data.characters)
+    pages = 9 + len(data.items) + len(data.trinkets) + len(data.characters)
     assert len(locs) == pages + 24 + 15 == len(all_paths(data))  # 24 item pools, 15 transformations
     assert "https://isaac.toys/items/brimstone" in locs and "https://isaac.toys/" in locs
     assert all(e.text == data.meta["updated"] for e in root.findall("s:url/s:lastmod", ns))
@@ -141,6 +141,7 @@ def test_sitemap_lists_every_public_page(client: TestClient, data: GameData) -> 
         "https://isaac.toys/characters/tainted-jacob",
         "https://isaac.toys/pools/moms-chest",
         "https://isaac.toys/transformations/yes-mother",
+        "https://isaac.toys/unlocks",
     ):
         assert client.get(loc.removeprefix("https://isaac.toys")).status_code == 200
 
@@ -246,9 +247,13 @@ def test_the_game_files_facts_are_in_the_copy_crawlers_read(client: TestClient) 
     assert "<p>Devil deal price: 2 heart containers.</p>" in client.get("/items/brimstone").text
     d6 = client.get("/items/the-d6").text
     assert "<p>Charge: 6 charges.</p>" in d6
-    assert "<p>Unlock: Locked until you earn its achievement.</p>" in d6
+    assert "<p>Unlock: Kill Isaac with Blue Baby (achievement 29).</p>" in d6
     assert "Passive item. Familiar. " in client.get("/items/brother-bobby").text
-    assert "<p>Unlock: Locked until you earn its achievement.</p>" in client.get("/trinkets/swallowed-penny").text
+    assert "<p>Unlock: Beat Challenge #15 (achievement 101).</p>" in client.get("/trinkets/swallowed-penny").text
+    # contracts/unlock-checklist.md: where the game's files say nothing checked, the number alone.
+    q = "\N{RIGHT SINGLE QUOTATION MARK}"
+    unknown = f"<p>Unlock: Achievement 282 (the game{q}s files don{q}t say how to earn it).</p>"
+    assert unknown in client.get("/items/d-infinity").text
     # Control: an item with nothing in the files says nothing.
     onion = client.get("/items/the-sad-onion").text
     assert "Charge:" not in onion and "Unlock:" not in onion and "Familiar" not in onion

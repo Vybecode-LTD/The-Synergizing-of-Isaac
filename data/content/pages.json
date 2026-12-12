@@ -90,6 +90,12 @@
     "h1": "{name}",
     "lede": "{versionLead}To transform, pick up {choose}."
   },
+  "unlocks": {
+    "titles": ["Binding of Isaac Unlocks Checklist: All {achievements} Achievements | {domain}", "Isaac Unlocks Checklist: {achievements} Achievements | {domain}", "Unlocks Checklist | {domain}"],
+    "description": "Tick off all {achievements} achievements in The Binding of Isaac: Repentance+ ({achievementsBase} in Repentance) and see what each unlocks and, for {achievementsHow}, how to earn it. Kept in your browser.",
+    "h1": "Unlocks checklist",
+    "lede": "Tick what you have unlocked. It stays in this browser, and the builder then marks what is still locked."
+  },
   "about": {
     "titles": ["About {domain}: Data Sources, Ratings and AI Analysis"],
     "description": "What {domain} is, where its Binding of Isaac item data comes from, how synergy ratings and the AI analysis work, and what happens to your data.",
@@ -129,7 +135,26 @@
     "transformationChoose": "any {needs} of these {n} items and trinkets",
     "transformationChooseMore": "{needs} in all: these {n} count, and so do the pickups noted below",
     "poolsLink": "Item pools",
-    "transformationsLink": "Transformations"
+    "transformationsLink": "Transformations",
+    "unlocksLink": "Unlocks checklist",
+    "unlockGroups": { "characters": "Characters", "items": "Items", "trinkets": "Trinkets", "other": "Everything else" },
+    "unlocksWord": "unlocks",
+    "unlockHowUnknown": "The game’s files don’t say how to earn it",
+    "unlocksSource": "Every achievement, its name and what it unlocks come from the game’s own files. How to earn one is shown where those files say and the wiki agrees: {achievementsHow} of {achievements}.",
+    "unlocksProgress": "{have} of {n} ticked",
+    "unlocksFilter": "Show",
+    "unlocksFilters": { "all": "All", "locked": "Still locked", "unlocked": "Unlocked" },
+    "unlocksTickAll": "Tick all",
+    "unlocksUntickAll": "Untick all",
+    "unlocksUntickAsk": "Untick all {have}? This clears the checklist in this browser.",
+    "unlocksNoneShown": "Nothing to show here.",
+    "worthUnlocking": "Worth unlocking next",
+    "worthUnlockingLede": "Still locked, and in the most synergies on this site.",
+    "worthUnlockingNone": "Nothing still locked has a synergy here.",
+    "worthUnlockingCount": ["{n} synergy", "{n} synergies"],
+    "unlockToggle": "I have this unlocked",
+    "unlockSeeAll": "Open the unlocks checklist",
+    "lockedTag": "Locked"
   },
   "facts": {
     "charge": "Charge",
@@ -144,7 +169,8 @@
     "keys": ["{n} key", "{n} keys"],
     "coins": ["{n} coin", "{n} coins"],
     "unlock": "Unlock",
-    "unlockNeeded": "Locked until you earn its achievement",
+    "unlockHow": "{how} (achievement {n})",
+    "unlockUnknown": "Achievement {n} (the game’s files don’t say how to earn it)",
     "familiar": "Familiar",
     "plus": "In Repentance+",
     "plusQuality": "quality {n}",

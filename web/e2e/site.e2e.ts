@@ -236,6 +236,34 @@ test.describe("desktop", () => {
     await expect(page.locator(".tile")).toHaveCount(inPool("angel"));
   });
 
+  // dev plans/contracts/unlock-checklist.md: the checklist lives in this browser and the whole site reads it.
+  test("a tick on the unlocks checklist shows on the item's page and clears its Locked mark in the builder", async ({ page }) => {
+    const d6InPicker = async () => {
+      await page.getByRole("combobox", { name: "Add an item or trinket" }).fill("the d6");
+      return page.getByRole("option").filter({ hasText: "The D6" }).first();
+    };
+    await page.goto("/unlocks");
+    await expect(h1(page)).toHaveText("Unlocks checklist");
+    await expect(page).toHaveTitle(/Unlocks Checklist/);
+    await page.getByRole("checkbox", { name: "Magdalene #1" }).check();
+    await expect(page.locator(".unlocks__progress")).toHaveText(/^1 of \d+ ticked$/);
+
+    await page.goto("/");
+    await expect((await d6InPicker()).getByText("Locked")).toBeVisible();
+
+    await page.goto("/unlocks#achievement-29");
+    const row = page.locator("#achievement-29");
+    await expect(row).toBeInViewport();
+    await row.getByRole("checkbox", { name: "The D6 #29" }).check();
+
+    await page.goto("/items/the-d6");
+    await expect(page.getByText("Kill Isaac with Blue Baby (achievement 29)")).toBeVisible();
+    await expect(page.getByRole("checkbox", { name: "I have this unlocked" })).toBeChecked();
+
+    await page.goto("/");
+    await expect((await d6InPicker()).getByText("Locked")).toHaveCount(0);
+  });
+
   test("the synergy list shows every synergy in data/ and every Community one the site has", async ({ page, request }) => {
     // A fresh image (CI) has no Community synergies; a deployed site has the ones published since the last
     // weekly fold (decision 0008), which the list counts with the curated ones.
@@ -308,7 +336,7 @@ test.describe("phone", () => {
     expect(width).toBeLessThanOrEqual(PHONE.width);
   });
 
-  for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/about", "/admin"]) {
+  for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/unlocks", "/about", "/admin"]) {
     test(`no sideways scroll at phone width on ${path}`, async ({ page }) => {
       await page.goto(path);
       await expect(h1(page)).toBeVisible();

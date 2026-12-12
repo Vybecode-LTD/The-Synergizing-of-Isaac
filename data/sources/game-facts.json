@@ -5934,185 +5934,225 @@
     "items": [
      45
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 1
    },
    "10": {
     "items": [
      609
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 82
    },
    "11": {
     "items": [
      214
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 80
    },
    "12": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 108
    },
    "13": {
     "items": [
      357,
      412
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 199
    },
    "14": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 251
    },
    "15": {
     "items": [
      477
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 340
    },
    "16": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 390
    },
    "17": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": -2
    },
    "18": {
     "items": [
      584
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 404
    },
    "19": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 405
    },
    "2": {
     "items": [
      46
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 2
    },
    "20": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": -2
    },
    "21": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 474
    },
    "22": {
     "items": [],
-    "pocketActive": 45
+    "pocketActive": 45,
+    "achievement": 475
    },
    "23": {
     "items": [],
-    "pocketActive": 710
+    "pocketActive": 710,
+    "achievement": 476
    },
    "24": {
     "items": [],
-    "pocketActive": 705
+    "pocketActive": 705,
+    "achievement": 477
    },
    "25": {
     "items": [],
-    "pocketActive": 715
+    "pocketActive": 715,
+    "achievement": 478
    },
    "26": {
     "items": [],
-    "pocketActive": 713
+    "pocketActive": 713,
+    "achievement": 479
    },
    "27": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 480
    },
    "28": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 481
    },
    "29": {
     "items": [],
-    "pocketActive": 711
+    "pocketActive": 711,
+    "achievement": 482
    },
    "3": {
     "items": [
      34
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 3
    },
    "30": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 483
    },
    "31": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 484
    },
    "32": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 485
    },
    "33": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 486
    },
    "34": {
     "items": [],
-    "pocketActive": 706
+    "pocketActive": 706,
+    "achievement": 487
    },
    "35": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 488
    },
    "36": {
     "items": [],
-    "pocketActive": 712
+    "pocketActive": 712,
+    "achievement": 489
    },
    "37": {
     "items": [],
-    "pocketActive": 722
+    "pocketActive": 722,
+    "achievement": 490
    },
    "38": {
     "items": [],
-    "pocketActive": 711
+    "pocketActive": 711,
+    "achievement": -2
    },
    "39": {
     "items": [],
-    "pocketActive": 722
+    "pocketActive": 722,
+    "achievement": -2
    },
    "4": {
     "items": [
      36
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 32
    },
    "40": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": -2
    },
    "5": {
     "items": [
      122,
      117
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 42
    },
    "6": {
     "items": [
      157
     ],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 67
    },
    "7": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 79
    },
    "8": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 80
    },
    "9": {
     "items": [],
-    "pocketActive": null
+    "pocketActive": null,
+    "achievement": 81
    }
   },
   "source": "Derugon/TBoIR-resources 1.7.9b.J835 resources-dlc3/players.xml"
@@ -9601,10 +9641,10 @@
     }
    },
    "20": {
-    "unlock": true
+    "unlock": 8
    },
    "32": {
-    "unlock": true
+    "unlock": 139
    },
    "33": {
     "charge": 4
@@ -9614,7 +9654,7 @@
    },
    "35": {
     "charge": 4,
-    "unlock": true
+    "unlock": 36
    },
    "36": {
     "charge": 1
@@ -9647,7 +9687,7 @@
     "charge": 2
    },
    "52": {
-    "unlock": true
+    "unlock": 11
    },
    "56": {
     "charge": 2
@@ -9669,20 +9709,20 @@
    },
    "73": {
     "familiar": true,
-    "unlock": true
+    "unlock": 6
    },
    "74": {
     "pickups": {
      "coins": 25
     },
-    "unlock": true
+    "unlock": 10
    },
    "77": {
     "charge": 4
    },
    "78": {
     "charge": 6,
-    "unlock": true
+    "unlock": 7
    },
    "79": {
     "devilPrice": 1
@@ -9699,7 +9739,7 @@
    },
    "83": {
     "charge": 6,
-    "unlock": true
+    "unlock": 9
    },
    "84": {
     "charge": 6
@@ -9709,71 +9749,71 @@
    },
    "86": {
     "charge": 3,
-    "unlock": true
+    "unlock": 13
    },
    "87": {
-    "unlock": true
+    "unlock": 15
    },
    "88": {
     "familiar": true,
-    "unlock": true
+    "unlock": 14
    },
    "90": {
-    "unlock": true
+    "unlock": 12
    },
    "92": {
-    "unlock": true
+    "unlock": 19
    },
    "93": {
     "charge": 4,
-    "unlock": true
+    "unlock": 26
    },
    "94": {
     "familiar": true,
-    "unlock": true
+    "unlock": 21
    },
    "95": {
     "familiar": true
    },
    "96": {
     "familiar": true,
-    "unlock": true
+    "unlock": 25
    },
    "97": {
     "charge": 4,
-    "unlock": true
+    "unlock": 22
    },
    "98": {
     "devilPrice": 2,
     "familiar": true,
-    "unlock": true
+    "unlock": 20
    },
    "99": {
     "familiar": true,
-    "unlock": true
+    "unlock": 23
    },
    "100": {
     "familiar": true,
-    "unlock": true
+    "unlock": 24
    },
    "101": {
-    "unlock": true
+    "unlock": 27
    },
    "102": {
     "charge": 6
    },
    "104": {
-    "unlock": true
+    "unlock": 31
    },
    "105": {
     "charge": 6,
-    "unlock": true
+    "unlock": 29
    },
    "106": {
     "pickups": {
      "bombs": 5
     },
-    "unlock": true
+    "unlock": 28
    },
    "107": {
     "charge": 4
@@ -9782,28 +9822,28 @@
     "devilPrice": 2
    },
    "110": {
-    "unlock": true
+    "unlock": 35
    },
    "111": {
     "charge": 1
    },
    "112": {
     "familiar": true,
-    "unlock": true
+    "unlock": 45
    },
    "113": {
     "familiar": true,
-    "unlock": true
+    "unlock": 47
    },
    "114": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 43
    },
    "118": {
     "devilPrice": 2
    },
    "119": {
-    "unlock": true
+    "unlock": 147
    },
    "123": {
     "charge": 6
@@ -9817,10 +9857,10 @@
     }
    },
    "126": {
-    "unlock": true
+    "unlock": 44
    },
    "127": {
-    "unlock": true
+    "unlock": 48
    },
    "128": {
     "familiar": true
@@ -9830,7 +9870,7 @@
    },
    "131": {
     "familiar": true,
-    "unlock": true
+    "unlock": 46
    },
    "136": {
     "charge": 3
@@ -9859,13 +9899,13 @@
     "charge": "special"
    },
    "149": {
-    "unlock": true
+    "unlock": 140
    },
    "155": {
     "familiar": true
    },
    "157": {
-    "unlock": true
+    "unlock": 54
    },
    "158": {
     "charge": 6
@@ -9877,24 +9917,24 @@
     "charge": 4
    },
    "162": {
-    "unlock": true
+    "unlock": 50
    },
    "163": {
     "familiar": true
    },
    "164": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 59
    },
    "166": {
     "charge": 6,
-    "unlock": true
+    "unlock": 49
    },
    "167": {
     "familiar": true
    },
    "168": {
-    "unlock": true
+    "unlock": 62
    },
    "170": {
     "familiar": true
@@ -9904,20 +9944,20 @@
    },
    "172": {
     "familiar": true,
-    "unlock": true
+    "unlock": 53
    },
    "174": {
     "familiar": true
    },
    "175": {
     "charge": 2,
-    "unlock": true
+    "unlock": 58
    },
    "178": {
     "familiar": true
    },
    "179": {
-    "unlock": true
+    "unlock": 113
    },
    "181": {
     "charge": 2
@@ -9932,18 +9972,18 @@
     "devilPrice": 2
    },
    "186": {
-    "unlock": true
+    "unlock": 56
    },
    "187": {
     "familiar": true,
-    "unlock": true
+    "unlock": 65
    },
    "188": {
     "familiar": true,
-    "unlock": true
+    "unlock": 51
    },
    "189": {
-    "unlock": true
+    "unlock": 63
    },
    "190": {
     "pickups": {
@@ -9960,11 +10000,11 @@
    },
    "206": {
     "familiar": true,
-    "unlock": true
+    "unlock": 107
    },
    "207": {
     "familiar": true,
-    "unlock": true
+    "unlock": 6
    },
    "209": {
     "pickups": {
@@ -9980,7 +10020,7 @@
     }
    },
    "221": {
-    "unlock": true
+    "unlock": 150
    },
    "223": {
     "pickups": {
@@ -9994,14 +10034,14 @@
    },
    "230": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 128
    },
    "232": {
-    "unlock": true
+    "unlock": 138
    },
    "237": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 103
    },
    "238": {
     "familiar": true
@@ -10010,22 +10050,22 @@
     "familiar": true
    },
    "240": {
-    "unlock": true
+    "unlock": 141
    },
    "243": {
     "devilPrice": 2
    },
    "244": {
-    "unlock": true
+    "unlock": 104
    },
    "246": {
-    "unlock": true
+    "unlock": 134
    },
    "249": {
-    "unlock": true
+    "unlock": 135
    },
    "252": {
-    "unlock": true
+    "unlock": 146
    },
    "256": {
     "pickups": {
@@ -10033,17 +10073,17 @@
     }
    },
    "258": {
-    "unlock": true
+    "unlock": 105
    },
    "259": {
     "devilPrice": 1
    },
    "260": {
-    "unlock": true
+    "unlock": 136
    },
    "263": {
     "charge": 4,
-    "unlock": true
+    "unlock": 233
    },
    "264": {
     "familiar": true
@@ -10056,7 +10096,7 @@
    },
    "267": {
     "familiar": true,
-    "unlock": true
+    "unlock": 102
    },
    "268": {
     "familiar": true
@@ -10069,7 +10109,7 @@
    },
    "271": {
     "familiar": true,
-    "unlock": true
+    "unlock": 124
    },
    "272": {
     "familiar": true
@@ -10086,7 +10126,7 @@
    },
    "276": {
     "familiar": true,
-    "unlock": true
+    "unlock": 129
    },
    "277": {
     "familiar": true
@@ -10105,29 +10145,29 @@
    },
    "283": {
     "charge": 6,
-    "unlock": true
+    "unlock": 133
    },
    "284": {
     "charge": 6,
-    "unlock": true
+    "unlock": 148
    },
    "285": {
     "charge": 2
    },
    "286": {
     "charge": 4,
-    "unlock": true
+    "unlock": 121
    },
    "287": {
     "charge": 6,
-    "unlock": true
+    "unlock": 122
    },
    "288": {
     "charge": 2
    },
    "289": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 137
    },
    "291": {
     "charge": 4
@@ -10135,21 +10175,21 @@
    "292": {
     "charge": 6,
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 126
    },
    "293": {
     "charge": 3,
-    "unlock": true
+    "unlock": 143
    },
    "294": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 145
    },
    "296": {
     "charge": 3
    },
    "297": {
-    "unlock": true
+    "unlock": 119
    },
    "298": {
     "charge": 1
@@ -10169,14 +10209,14 @@
     }
    },
    "310": {
-    "unlock": true
+    "unlock": 112
    },
    "311": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 108
    },
    "312": {
-    "unlock": true
+    "unlock": 109
    },
    "313": {
     "devilPrice": 2
@@ -10186,58 +10226,58 @@
    },
    "319": {
     "familiar": true,
-    "unlock": true
+    "unlock": 110
    },
    "320": {
     "familiar": true,
-    "unlock": true
+    "unlock": 114
    },
    "321": {
     "familiar": true,
-    "unlock": true
+    "unlock": 115
    },
    "322": {
     "familiar": true
    },
    "323": {
     "charge": "special",
-    "unlock": true
+    "unlock": 106
    },
    "324": {
     "charge": 6,
-    "unlock": true
+    "unlock": 125
    },
    "325": {
     "charge": 4,
-    "unlock": true
+    "unlock": 30
    },
    "326": {
     "charge": "timed"
    },
    "327": {
-    "unlock": true
+    "unlock": 57
    },
    "328": {
-    "unlock": true
+    "unlock": 78
    },
    "331": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 156
    },
    "332": {
-    "unlock": true
+    "unlock": 116
    },
    "333": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 130
    },
    "334": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 131
    },
    "335": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 132
    },
    "338": {
     "charge": "timed"
@@ -10247,7 +10287,7 @@
    },
    "349": {
     "charge": 1,
-    "unlock": true
+    "unlock": 244
    },
    "351": {
     "charge": 3
@@ -10262,24 +10302,24 @@
    },
    "357": {
     "charge": 3,
-    "unlock": true
+    "unlock": 203
    },
    "360": {
     "devilPrice": 2,
     "familiar": true,
-    "unlock": true
+    "unlock": 190
    },
    "361": {
     "familiar": true,
-    "unlock": true
+    "unlock": 183
    },
    "362": {
     "familiar": true,
-    "unlock": true
+    "unlock": 192
    },
    "363": {
     "familiar": true,
-    "unlock": true
+    "unlock": 189
    },
    "364": {
     "familiar": true
@@ -10306,7 +10346,7 @@
     }
    },
    "381": {
-    "unlock": true
+    "unlock": 188
    },
    "382": {
     "charge": 2
@@ -10322,86 +10362,86 @@
    },
    "386": {
     "charge": 3,
-    "unlock": true
+    "unlock": 181
    },
    "387": {
     "familiar": true,
-    "unlock": true
+    "unlock": 193
    },
    "388": {
     "familiar": true,
-    "unlock": true
+    "unlock": 200
    },
    "389": {
     "familiar": true,
-    "unlock": true
+    "unlock": 218
    },
    "390": {
     "familiar": true
    },
    "391": {
-    "unlock": true
+    "unlock": 182
    },
    "392": {
-    "unlock": true
+    "unlock": 202
    },
    "393": {
-    "unlock": true
+    "unlock": 220
    },
    "399": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 186
    },
    "403": {
     "familiar": true
    },
    "404": {
     "familiar": true,
-    "unlock": true
+    "unlock": 179
    },
    "405": {
     "familiar": true,
-    "unlock": true
+    "unlock": 201
    },
    "406": {
     "charge": 4,
-    "unlock": true
+    "unlock": 231
    },
    "407": {
-    "unlock": true
+    "unlock": 180
    },
    "408": {
-    "unlock": true
+    "unlock": 184
    },
    "409": {
-    "unlock": true
+    "unlock": 187
    },
    "410": {
-    "unlock": true
+    "unlock": 194
    },
    "411": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 198
    },
    "412": {
-    "unlock": true
+    "unlock": 219
    },
    "413": {
-    "unlock": true
+    "unlock": 222
    },
    "414": {
-    "unlock": true
+    "unlock": 135
    },
    "415": {
     "devilPrice": 2
    },
    "416": {
-    "unlock": true
+    "unlock": 238
    },
    "417": {
     "devilPrice": 2,
     "familiar": true,
-    "unlock": true
+    "unlock": 221
    },
    "419": {
     "charge": 4
@@ -10431,7 +10471,7 @@
    },
    "433": {
     "familiar": true,
-    "unlock": true
+    "unlock": 195
    },
    "435": {
     "familiar": true
@@ -10446,52 +10486,52 @@
     "charge": 4
    },
    "440": {
-    "unlock": true
+    "unlock": 232
    },
    "441": {
     "charge": 12,
-    "unlock": true
+    "unlock": 276
    },
    "442": {
     "devilPrice": 1,
-    "unlock": true
+    "unlock": 290
    },
    "450": {
-    "unlock": true
+    "unlock": 308
    },
    "453": {
-    "unlock": true
+    "unlock": 291
    },
    "455": {
-    "unlock": true
+    "unlock": 307
    },
    "462": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 299
    },
    "464": {
-    "unlock": true
+    "unlock": 297
    },
    "467": {
     "familiar": true
    },
    "468": {
     "familiar": true,
-    "unlock": true
+    "unlock": 285
    },
    "469": {
     "familiar": true
    },
    "470": {
     "familiar": true,
-    "unlock": true
+    "unlock": 315
    },
    "471": {
     "familiar": true
    },
    "472": {
     "familiar": true,
-    "unlock": true
+    "unlock": 286
    },
    "473": {
     "familiar": true
@@ -10500,22 +10540,22 @@
     "charge": 4
    },
    "475": {
-    "unlock": true
+    "unlock": 305
    },
    "476": {
     "charge": 4,
-    "unlock": true
+    "unlock": 296
    },
    "477": {
     "charge": 6,
-    "unlock": true
+    "unlock": 295
    },
    "478": {
     "charge": 2
    },
    "479": {
     "charge": 6,
-    "unlock": true
+    "unlock": 318
    },
    "480": {
     "charge": 2
@@ -10531,23 +10571,23 @@
    },
    "485": {
     "charge": 4,
-    "unlock": true
+    "unlock": 294
    },
    "486": {
     "charge": 2,
-    "unlock": true
+    "unlock": 288
    },
    "488": {
     "charge": 2,
-    "unlock": true
+    "unlock": 303
    },
    "489": {
     "charge": 2,
-    "unlock": true
+    "unlock": 282
    },
    "490": {
     "charge": 12,
-    "unlock": true
+    "unlock": 289
    },
    "491": {
     "familiar": true
@@ -10556,24 +10596,24 @@
     "familiar": true
    },
    "496": {
-    "unlock": true
+    "unlock": 292
    },
    "498": {
-    "unlock": true
+    "unlock": 306
    },
    "499": {
-    "unlock": true
+    "unlock": 283
    },
    "500": {
     "familiar": true,
-    "unlock": true
+    "unlock": 298
    },
    "501": {
-    "unlock": true
+    "unlock": 335
    },
    "504": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 316
    },
    "507": {
     "charge": "timed"
@@ -10586,147 +10626,147 @@
    },
    "510": {
     "charge": 12,
-    "unlock": true
+    "unlock": 338
    },
    "511": {
     "familiar": true,
-    "unlock": true
+    "unlock": 352
    },
    "512": {
     "charge": 4,
-    "unlock": true
+    "unlock": 349
    },
    "513": {
-    "unlock": true
+    "unlock": 353
    },
    "514": {
-    "unlock": true
+    "unlock": 354
    },
    "515": {
-    "unlock": true
+    "unlock": 350
    },
    "516": {
     "charge": 4,
-    "unlock": true
+    "unlock": 351
    },
    "517": {
     "pickups": {
      "bombs": 7
     },
-    "unlock": true
+    "unlock": 356
    },
    "518": {
     "familiar": true,
-    "unlock": true
+    "unlock": 355
    },
    "519": {
     "familiar": true,
-    "unlock": true
+    "unlock": 357
    },
    "520": {
-    "unlock": true
+    "unlock": 367
    },
    "521": {
     "charge": 6,
-    "unlock": true
+    "unlock": 364
    },
    "522": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 365
    },
    "523": {
     "charge": 4,
-    "unlock": true
+    "unlock": 366
    },
    "524": {
-    "unlock": true
+    "unlock": 369
    },
    "525": {
     "familiar": true,
-    "unlock": true
+    "unlock": 368
    },
    "526": {
     "devilPrice": 1,
     "familiar": true,
-    "unlock": true
+    "unlock": 372
    },
    "527": {
     "charge": 4,
-    "unlock": true
+    "unlock": 371
    },
    "528": {
     "familiar": true,
-    "unlock": true
+    "unlock": 373
    },
    "529": {
-    "unlock": true
+    "unlock": 374
    },
    "530": {
-    "unlock": true
+    "unlock": 376
    },
    "531": {
-    "unlock": true
+    "unlock": 377
    },
    "532": {
-    "unlock": true
+    "unlock": 378
    },
    "533": {
-    "unlock": true
+    "unlock": 380
    },
    "534": {
-    "unlock": true
+    "unlock": 379
    },
    "535": {
-    "unlock": true
+    "unlock": 385
    },
    "536": {
-    "unlock": true
+    "unlock": 383
    },
    "537": {
     "familiar": true,
-    "unlock": true
+    "unlock": 384
    },
    "538": {
-    "unlock": true
+    "unlock": 386
    },
    "539": {
     "familiar": true,
-    "unlock": true
+    "unlock": 387
    },
    "540": {
-    "unlock": true
+    "unlock": 382
    },
    "541": {
-    "unlock": true
+    "unlock": 392
    },
    "542": {
     "familiar": true,
-    "unlock": true
+    "unlock": 393
    },
    "543": {
     "familiar": true,
-    "unlock": true
+    "unlock": 398
    },
    "544": {
     "familiar": true,
-    "unlock": true
+    "unlock": 394
    },
    "545": {
     "charge": 6,
-    "unlock": true
+    "unlock": 401
    },
    "546": {
-    "unlock": true
+    "unlock": 400
    },
    "547": {
-    "unlock": true
+    "unlock": 397
    },
    "548": {
     "familiar": true,
-    "unlock": true
+    "unlock": 395
    },
    "549": {
-    "unlock": true
+    "unlock": 396
    },
    "550": {
     "charge": 4
@@ -10738,7 +10778,7 @@
     "pickups": {
      "coins": 5
     },
-    "unlock": true
+    "unlock": 583
    },
    "556": {
     "charge": 3
@@ -10747,7 +10787,7 @@
     "charge": 2
    },
    "562": {
-    "unlock": true
+    "unlock": 433
    },
    "563": {
     "pickups": {
@@ -10756,14 +10796,14 @@
    },
    "565": {
     "familiar": true,
-    "unlock": true
+    "unlock": 462
    },
    "567": {
     "devilPrice": 2,
     "familiar": true
    },
    "568": {
-    "unlock": true
+    "unlock": 423
    },
    "569": {
     "familiar": true
@@ -10778,22 +10818,22 @@
     "familiar": true
    },
    "576": {
-    "unlock": true
+    "unlock": 517
    },
    "577": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 432
    },
    "578": {
     "charge": 4
    },
    "579": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 520
    },
    "580": {
     "charge": 4,
-    "unlock": true
+    "unlock": 415
    },
    "581": {
     "familiar": true
@@ -10807,17 +10847,17 @@
     }
    },
    "584": {
-    "unlock": true
+    "unlock": 417
    },
    "585": {
     "charge": "special",
-    "unlock": true
+    "unlock": 420
    },
    "586": {
-    "unlock": true
+    "unlock": 429
    },
    "602": {
-    "unlock": true
+    "unlock": 582
    },
    "604": {
     "charge": "timed"
@@ -10836,31 +10876,31 @@
    },
    "609": {
     "charge": 2,
-    "unlock": true
+    "unlock": 448
    },
    "610": {
     "familiar": true,
-    "unlock": true
+    "unlock": 450
    },
    "611": {
     "charge": 12,
-    "unlock": true
+    "unlock": 497
    },
    "612": {
     "familiar": true,
-    "unlock": true
+    "unlock": 460
    },
    "615": {
     "familiar": true
    },
    "619": {
-    "unlock": true
+    "unlock": 431
    },
    "621": {
-    "unlock": true
+    "unlock": 430
    },
    "622": {
-    "unlock": true
+    "unlock": 436
    },
    "623": {
     "pickups": {
@@ -10869,7 +10909,7 @@
    },
    "625": {
     "charge": 12,
-    "unlock": true
+    "unlock": 547
    },
    "626": {
     "familiar": true
@@ -10878,17 +10918,17 @@
     "familiar": true
    },
    "628": {
-    "unlock": true
+    "unlock": 636
    },
    "629": {
     "familiar": true
    },
    "631": {
     "charge": 2,
-    "unlock": true
+    "unlock": 440
    },
    "634": {
-    "unlock": true
+    "unlock": 519
    },
    "635": {
     "charge": "timed"
@@ -10901,49 +10941,49 @@
    },
    "639": {
     "charge": 4,
-    "unlock": true
+    "unlock": 442
    },
    "640": {
-    "unlock": true
+    "unlock": 418
    },
    "641": {
-    "unlock": true
+    "unlock": 446
    },
    "642": {
     "charge": 6,
-    "unlock": true
+    "unlock": 472
    },
    "643": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 470
    },
    "645": {
     "familiar": true,
-    "unlock": true
+    "unlock": 456
    },
    "646": {
     "pickups": {
      "bombs": 5
     },
-    "unlock": true
+    "unlock": 546
    },
    "649": {
     "familiar": true,
-    "unlock": true
+    "unlock": 409
    },
    "650": {
     "charge": 4,
-    "unlock": true
+    "unlock": 410
    },
    "651": {
     "familiar": true,
-    "unlock": true
+    "unlock": 425
    },
    "652": {
     "familiar": true
    },
    "653": {
-    "unlock": true
+    "unlock": 424
    },
    "655": {
     "charge": "timed"
@@ -10951,502 +10991,502 @@
    "656": {
     "devilPrice": 2,
     "familiar": true,
-    "unlock": true
+    "unlock": 432
    },
    "665": {
-    "unlock": true
+    "unlock": 444
    },
    "667": {
     "pickups": {
      "bombs": 1
     },
     "familiar": true,
-    "unlock": true
+    "unlock": 503
    },
    "670": {
-    "unlock": true
+    "unlock": 441
    },
    "671": {
-    "unlock": true
+    "unlock": 443
    },
    "672": {
-    "unlock": true
+    "unlock": 445
    },
    "673": {
-    "unlock": true
+    "unlock": 447
    },
    "674": {
-    "unlock": true
+    "unlock": 469
    },
    "675": {
-    "unlock": true
+    "unlock": 451
    },
    "676": {
-    "unlock": true
+    "unlock": 453
    },
    "677": {
-    "unlock": true
+    "unlock": 457
    },
    "678": {
-    "unlock": true
+    "unlock": 463
    },
    "679": {
     "devilPrice": 1,
     "familiar": true,
-    "unlock": true
+    "unlock": 455
    },
    "680": {
-    "unlock": true
+    "unlock": 449
    },
    "681": {
     "familiar": true,
-    "unlock": true
+    "unlock": 466
    },
    "682": {
     "familiar": true,
-    "unlock": true
+    "unlock": 467
    },
    "683": {
-    "unlock": true
+    "unlock": 468
    },
    "684": {
-    "unlock": true
+    "unlock": 461
    },
    "685": {
     "charge": 12,
-    "unlock": true
+    "unlock": 471
    },
    "686": {
-    "unlock": true
+    "unlock": 422
    },
    "687": {
     "charge": 4,
-    "unlock": true
+    "unlock": 473
    },
    "688": {
-    "unlock": true
+    "unlock": 434
    },
    "689": {
-    "unlock": true
+    "unlock": 491
    },
    "690": {
-    "unlock": true
+    "unlock": 492
    },
    "691": {
     "devilPrice": 2,
-    "unlock": true
+    "unlock": 501
    },
    "692": {
-    "unlock": true
+    "unlock": 494
    },
    "693": {
-    "unlock": true
+    "unlock": 495
    },
    "694": {
-    "unlock": true
+    "unlock": 496
    },
    "695": {
-    "unlock": true
+    "unlock": 452
    },
    "696": {
-    "unlock": true
+    "unlock": 499
    },
    "697": {
     "familiar": true,
-    "unlock": true
+    "unlock": 435
    },
    "698": {
     "devilPrice": 2,
     "familiar": true,
-    "unlock": true
+    "unlock": 502
    },
    "699": {
-    "unlock": true
+    "unlock": 498
    },
    "700": {
-    "unlock": true
+    "unlock": 504
    },
    "701": {
-    "unlock": true
+    "unlock": 505
    },
    "702": {
-    "unlock": true
+    "unlock": 506
    },
    "703": {
     "charge": 1,
-    "unlock": true
+    "unlock": 507
    },
    "704": {
     "charge": "special",
-    "unlock": true
+    "unlock": 590
    },
    "705": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 587
    },
    "706": {
     "charge": 4,
-    "unlock": true
+    "unlock": 597
    },
    "709": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 437
    },
    "710": {
-    "unlock": true
+    "unlock": 586
    },
    "711": {
     "charge": 6,
-    "unlock": true
+    "unlock": 592
    },
    "712": {
     "charge": 6,
-    "unlock": true
+    "unlock": 599
    },
    "713": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 589
    },
    "714": {
     "charge": "timed"
    },
    "716": {
-    "unlock": true
+    "unlock": 464
    },
    "717": {
-    "unlock": true
+    "unlock": 596
    },
    "719": {
     "charge": 4,
-    "unlock": true
+    "unlock": 465
    },
    "720": {
     "charge": 12,
-    "unlock": true
+    "unlock": 459
    },
    "721": {
-    "unlock": true
+    "unlock": 500
    },
    "722": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 600
    },
    "723": {
     "charge": 6,
-    "unlock": true
+    "unlock": 584
    },
    "724": {
-    "unlock": true
+    "unlock": 585
    },
    "725": {
-    "unlock": true
+    "unlock": 588
    },
    "726": {
-    "unlock": true
+    "unlock": 591
    },
    "727": {
     "pickups": {
      "bombs": 5
     },
-    "unlock": true
+    "unlock": 594
    },
    "728": {
     "charge": 2,
-    "unlock": true
+    "unlock": 595
    },
    "729": {
     "charge": "timed",
-    "unlock": true
+    "unlock": 598
    }
   },
   "trinkets": {
    "1": {
-    "unlock": true
+    "unlock": 101
    },
    "13": {
-    "unlock": true
+    "unlock": 118
    },
    "15": {
-    "unlock": true
+    "unlock": 85
    },
    "17": {
-    "unlock": true
+    "unlock": 111
    },
    "21": {
-    "unlock": true
+    "unlock": 123
    },
    "22": {
-    "unlock": true
+    "unlock": 127
    },
    "23": {
-    "unlock": true
+    "unlock": 149
    },
    "28": {
-    "unlock": true
+    "unlock": 117
    },
    "35": {
-    "unlock": true
+    "unlock": 52
    },
    "42": {
-    "unlock": true
+    "unlock": 61
    },
    "49": {
-    "unlock": true
+    "unlock": 55
    },
    "50": {
-    "unlock": true
+    "unlock": 60
    },
    "52": {
-    "unlock": true
+    "unlock": 64
    },
    "54": {
-    "unlock": true
+    "unlock": 70
    },
    "55": {
-    "unlock": true
+    "unlock": 71
    },
    "56": {
-    "unlock": true
+    "unlock": 72
    },
    "57": {
-    "unlock": true
+    "unlock": 73
    },
    "58": {
-    "unlock": true
+    "unlock": 74
    },
    "59": {
-    "unlock": true
+    "unlock": 75
    },
    "60": {
-    "unlock": true
+    "unlock": 76
    },
    "61": {
-    "unlock": true
+    "unlock": 77
    },
    "67": {
-    "unlock": true
+    "unlock": 196
    },
    "74": {
-    "unlock": true
+    "unlock": 230
    },
    "76": {
-    "unlock": true
+    "unlock": 229
    },
    "80": {
-    "unlock": true
+    "unlock": 197
    },
    "81": {
-    "unlock": true
+    "unlock": 185
    },
    "83": {
-    "unlock": true
+    "unlock": 249
    },
    "84": {
-    "unlock": true
+    "unlock": 204
    },
    "85": {
-    "unlock": true
+    "unlock": 239
    },
    "91": {
-    "unlock": true
+    "unlock": 300
    },
    "92": {
-    "unlock": true
+    "unlock": 336
    },
    "107": {
-    "unlock": true
+    "unlock": 302
    },
    "110": {
-    "unlock": true
+    "unlock": 284
    },
    "111": {
-    "unlock": true
+    "unlock": 287
    },
    "113": {
-    "unlock": true
+    "unlock": 310
    },
    "114": {
-    "unlock": true
+    "unlock": 311
    },
    "115": {
-    "unlock": true
+    "unlock": 312
    },
    "116": {
-    "unlock": true
+    "unlock": 313
    },
    "117": {
-    "unlock": true
+    "unlock": 314
    },
    "118": {
-    "unlock": true
+    "unlock": 304
    },
    "119": {
-    "unlock": true
+    "unlock": 301
    },
    "120": {
-    "unlock": true
+    "unlock": 358
    },
    "121": {
-    "unlock": true
+    "unlock": 359
    },
    "122": {
-    "unlock": true
+    "unlock": 360
    },
    "123": {
-    "unlock": true
+    "unlock": 370
    },
    "124": {
-    "unlock": true
+    "unlock": 375
    },
    "125": {
-    "unlock": true
+    "unlock": 381
    },
    "126": {
-    "unlock": true
+    "unlock": 388
    },
    "127": {
-    "unlock": true
+    "unlock": 389
    },
    "128": {
-    "unlock": true
+    "unlock": 399
    },
    "131": {
-    "unlock": true
+    "unlock": 419
    },
    "138": {
-    "unlock": true
+    "unlock": 458
    },
    "141": {
-    "unlock": true
+    "unlock": 408
    },
    "142": {
-    "unlock": true
+    "unlock": 421
    },
    "143": {
-    "unlock": true
+    "unlock": 545
    },
    "146": {
-    "unlock": true
+    "unlock": 454
    },
    "147": {
-    "unlock": true
+    "unlock": 523
    },
    "150": {
-    "unlock": true
+    "unlock": 493
    },
    "152": {
-    "unlock": true
+    "unlock": 406
    },
    "153": {
-    "unlock": true
+    "unlock": 548
    },
    "154": {
-    "unlock": true
+    "unlock": 549
    },
    "155": {
-    "unlock": true
+    "unlock": 550
    },
    "156": {
-    "unlock": true
+    "unlock": 551
    },
    "157": {
-    "unlock": true
+    "unlock": 565
    },
    "158": {
-    "unlock": true
+    "unlock": 564
    },
    "159": {
-    "unlock": true
+    "unlock": 552
    },
    "160": {
-    "unlock": true
+    "unlock": 553
    },
    "161": {
-    "unlock": true
+    "unlock": 562
    },
    "162": {
-    "unlock": true
+    "unlock": 563
    },
    "163": {
-    "unlock": true
+    "unlock": 556
    },
    "164": {
-    "unlock": true
+    "unlock": 557
    },
    "165": {
-    "unlock": true
+    "unlock": 566
    },
    "166": {
-    "unlock": true
+    "unlock": 567
    },
    "167": {
-    "unlock": true
+    "unlock": 576
    },
    "168": {
-    "unlock": true
+    "unlock": 577
    },
    "169": {
-    "unlock": true
+    "unlock": 568
    },
    "170": {
-    "unlock": true
+    "unlock": 569
    },
    "171": {
-    "unlock": true
+    "unlock": 572
    },
    "172": {
-    "unlock": true
+    "unlock": 573
    },
    "173": {
-    "unlock": true
+    "unlock": 554
    },
    "174": {
-    "unlock": true
+    "unlock": 555
    },
    "175": {
-    "unlock": true
+    "unlock": 558
    },
    "176": {
-    "unlock": true
+    "unlock": 559
    },
    "177": {
-    "unlock": true
+    "unlock": 560
    },
    "178": {
-    "unlock": true
+    "unlock": 561
    },
    "179": {
-    "unlock": true
+    "unlock": 580
    },
    "180": {
-    "unlock": true
+    "unlock": 581
    },
    "181": {
-    "unlock": true
+    "unlock": 578
    },
    "182": {
-    "unlock": true
+    "unlock": 579
    },
    "183": {
-    "unlock": true
+    "unlock": 570
    },
    "184": {
-    "unlock": true
+    "unlock": 571
    },
    "185": {
-    "unlock": true
+    "unlock": 574
    },
    "186": {
-    "unlock": true
+    "unlock": 575
    },
    "187": {
-    "unlock": true
+    "unlock": 521
    },
    "188": {
-    "unlock": true
+    "unlock": 522
    },
    "189": {
-    "unlock": true
+    "unlock": 518
    }
   }
  },
@@ -21008,10 +21048,10 @@
      }
     },
     "20": {
-     "unlock": true
+     "unlock": 8
     },
     "32": {
-     "unlock": true
+     "unlock": 139
     },
     "33": {
      "charge": 4
@@ -21021,7 +21061,7 @@
     },
     "35": {
      "charge": 4,
-     "unlock": true
+     "unlock": 36
     },
     "36": {
      "charge": 1
@@ -21054,7 +21094,7 @@
      "charge": 2
     },
     "52": {
-     "unlock": true
+     "unlock": 11
     },
     "56": {
      "charge": 2
@@ -21076,13 +21116,13 @@
     },
     "73": {
      "familiar": true,
-     "unlock": true
+     "unlock": 6
     },
     "74": {
      "pickups": {
       "coins": 25
      },
-     "unlock": true
+     "unlock": 10
     },
     "77": {
      "charge": 4
@@ -21090,7 +21130,7 @@
     "78": {
      "charge": 6,
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 7
     },
     "79": {
      "devilPrice": 1
@@ -21107,7 +21147,7 @@
     },
     "83": {
      "charge": 6,
-     "unlock": true
+     "unlock": 9
     },
     "84": {
      "charge": 6
@@ -21117,71 +21157,71 @@
     },
     "86": {
      "charge": 3,
-     "unlock": true
+     "unlock": 13
     },
     "87": {
-     "unlock": true
+     "unlock": 15
     },
     "88": {
      "familiar": true,
-     "unlock": true
+     "unlock": 14
     },
     "90": {
-     "unlock": true
+     "unlock": 12
     },
     "92": {
-     "unlock": true
+     "unlock": 19
     },
     "93": {
      "charge": 4,
-     "unlock": true
+     "unlock": 26
     },
     "94": {
      "familiar": true,
-     "unlock": true
+     "unlock": 21
     },
     "95": {
      "familiar": true
     },
     "96": {
      "familiar": true,
-     "unlock": true
+     "unlock": 25
     },
     "97": {
      "charge": 4,
-     "unlock": true
+     "unlock": 22
     },
     "98": {
      "devilPrice": 2,
      "familiar": true,
-     "unlock": true
+     "unlock": 20
     },
     "99": {
      "familiar": true,
-     "unlock": true
+     "unlock": 23
     },
     "100": {
      "familiar": true,
-     "unlock": true
+     "unlock": 24
     },
     "101": {
-     "unlock": true
+     "unlock": 27
     },
     "102": {
      "charge": 6
     },
     "104": {
-     "unlock": true
+     "unlock": 31
     },
     "105": {
      "charge": 6,
-     "unlock": true
+     "unlock": 29
     },
     "106": {
      "pickups": {
       "bombs": 5
      },
-     "unlock": true
+     "unlock": 28
     },
     "107": {
      "charge": 4
@@ -21190,28 +21230,28 @@
      "devilPrice": 2
     },
     "110": {
-     "unlock": true
+     "unlock": 35
     },
     "111": {
      "charge": "timed"
     },
     "112": {
      "familiar": true,
-     "unlock": true
+     "unlock": 45
     },
     "113": {
      "familiar": true,
-     "unlock": true
+     "unlock": 47
     },
     "114": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 43
     },
     "118": {
      "devilPrice": 2
     },
     "119": {
-     "unlock": true
+     "unlock": 147
     },
     "123": {
      "charge": 6
@@ -21225,10 +21265,10 @@
      }
     },
     "126": {
-     "unlock": true
+     "unlock": 44
     },
     "127": {
-     "unlock": true
+     "unlock": 48
     },
     "128": {
      "familiar": true
@@ -21238,7 +21278,7 @@
     },
     "131": {
      "familiar": true,
-     "unlock": true
+     "unlock": 46
     },
     "136": {
      "charge": 3
@@ -21267,13 +21307,13 @@
      "charge": "special"
     },
     "149": {
-     "unlock": true
+     "unlock": 140
     },
     "155": {
      "familiar": true
     },
     "157": {
-     "unlock": true
+     "unlock": 54
     },
     "158": {
      "charge": 6
@@ -21285,24 +21325,24 @@
      "charge": 4
     },
     "162": {
-     "unlock": true
+     "unlock": 50
     },
     "163": {
      "familiar": true
     },
     "164": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 59
     },
     "166": {
      "charge": 6,
-     "unlock": true
+     "unlock": 49
     },
     "167": {
      "familiar": true
     },
     "168": {
-     "unlock": true
+     "unlock": 62
     },
     "170": {
      "familiar": true
@@ -21312,20 +21352,20 @@
     },
     "172": {
      "familiar": true,
-     "unlock": true
+     "unlock": 53
     },
     "174": {
      "familiar": true
     },
     "175": {
      "charge": 2,
-     "unlock": true
+     "unlock": 58
     },
     "178": {
      "familiar": true
     },
     "179": {
-     "unlock": true
+     "unlock": 113
     },
     "181": {
      "charge": 2
@@ -21340,18 +21380,18 @@
      "devilPrice": 2
     },
     "186": {
-     "unlock": true
+     "unlock": 56
     },
     "187": {
      "familiar": true,
-     "unlock": true
+     "unlock": 65
     },
     "188": {
      "familiar": true,
-     "unlock": true
+     "unlock": 51
     },
     "189": {
-     "unlock": true
+     "unlock": 63
     },
     "190": {
      "pickups": {
@@ -21368,11 +21408,11 @@
     },
     "206": {
      "familiar": true,
-     "unlock": true
+     "unlock": 107
     },
     "207": {
      "familiar": true,
-     "unlock": true
+     "unlock": 6
     },
     "209": {
      "pickups": {
@@ -21388,7 +21428,7 @@
      }
     },
     "221": {
-     "unlock": true
+     "unlock": 150
     },
     "223": {
      "pickups": {
@@ -21402,14 +21442,14 @@
     },
     "230": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 128
     },
     "232": {
-     "unlock": true
+     "unlock": 138
     },
     "237": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 103
     },
     "238": {
      "familiar": true
@@ -21418,19 +21458,19 @@
      "familiar": true
     },
     "240": {
-     "unlock": true
+     "unlock": 141
     },
     "244": {
-     "unlock": true
+     "unlock": 104
     },
     "246": {
-     "unlock": true
+     "unlock": 134
     },
     "249": {
-     "unlock": true
+     "unlock": 135
     },
     "252": {
-     "unlock": true
+     "unlock": 146
     },
     "256": {
      "pickups": {
@@ -21438,17 +21478,17 @@
      }
     },
     "258": {
-     "unlock": true
+     "unlock": 105
     },
     "259": {
      "devilPrice": 1
     },
     "260": {
-     "unlock": true
+     "unlock": 136
     },
     "263": {
      "charge": 4,
-     "unlock": true
+     "unlock": 233
     },
     "264": {
      "familiar": true
@@ -21461,7 +21501,7 @@
     },
     "267": {
      "familiar": true,
-     "unlock": true
+     "unlock": 102
     },
     "268": {
      "familiar": true
@@ -21474,7 +21514,7 @@
     },
     "271": {
      "familiar": true,
-     "unlock": true
+     "unlock": 124
     },
     "272": {
      "familiar": true
@@ -21491,7 +21531,7 @@
     },
     "276": {
      "familiar": true,
-     "unlock": true
+     "unlock": 129
     },
     "277": {
      "familiar": true
@@ -21510,29 +21550,29 @@
     },
     "283": {
      "charge": 6,
-     "unlock": true
+     "unlock": 133
     },
     "284": {
      "charge": 6,
-     "unlock": true
+     "unlock": 148
     },
     "285": {
      "charge": 2
     },
     "286": {
      "charge": 4,
-     "unlock": true
+     "unlock": 121
     },
     "287": {
      "charge": 6,
-     "unlock": true
+     "unlock": 122
     },
     "288": {
      "charge": 2
     },
     "289": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 137
     },
     "291": {
      "charge": 4
@@ -21540,21 +21580,21 @@
     "292": {
      "charge": 6,
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 126
     },
     "293": {
      "charge": 3,
-     "unlock": true
+     "unlock": 143
     },
     "294": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 145
     },
     "296": {
      "charge": 3
     },
     "297": {
-     "unlock": true
+     "unlock": 119
     },
     "298": {
      "charge": 1
@@ -21574,14 +21614,14 @@
      }
     },
     "310": {
-     "unlock": true
+     "unlock": 112
     },
     "311": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 108
     },
     "312": {
-     "unlock": true
+     "unlock": 109
     },
     "313": {
      "devilPrice": 2
@@ -21591,58 +21631,58 @@
     },
     "319": {
      "familiar": true,
-     "unlock": true
+     "unlock": 110
     },
     "320": {
      "familiar": true,
-     "unlock": true
+     "unlock": 114
     },
     "321": {
      "familiar": true,
-     "unlock": true
+     "unlock": 115
     },
     "322": {
      "familiar": true
     },
     "323": {
      "charge": "special",
-     "unlock": true
+     "unlock": 106
     },
     "324": {
      "charge": 6,
-     "unlock": true
+     "unlock": 125
     },
     "325": {
      "charge": 4,
-     "unlock": true
+     "unlock": 30
     },
     "326": {
      "charge": "timed"
     },
     "327": {
-     "unlock": true
+     "unlock": 57
     },
     "328": {
-     "unlock": true
+     "unlock": 78
     },
     "331": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 156
     },
     "332": {
-     "unlock": true
+     "unlock": 116
     },
     "333": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 130
     },
     "334": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 131
     },
     "335": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 132
     },
     "338": {
      "charge": "timed"
@@ -21652,7 +21692,7 @@
     },
     "349": {
      "charge": 1,
-     "unlock": true
+     "unlock": 244
     },
     "351": {
      "charge": 6
@@ -21667,24 +21707,24 @@
     },
     "357": {
      "charge": 3,
-     "unlock": true
+     "unlock": 203
     },
     "360": {
      "devilPrice": 2,
      "familiar": true,
-     "unlock": true
+     "unlock": 190
     },
     "361": {
      "familiar": true,
-     "unlock": true
+     "unlock": 183
     },
     "362": {
      "familiar": true,
-     "unlock": true
+     "unlock": 192
     },
     "363": {
      "familiar": true,
-     "unlock": true
+     "unlock": 189
     },
     "364": {
      "familiar": true
@@ -21714,7 +21754,7 @@
      }
     },
     "381": {
-     "unlock": true
+     "unlock": 188
     },
     "382": {
      "charge": 2
@@ -21730,86 +21770,86 @@
     },
     "386": {
      "charge": 3,
-     "unlock": true
+     "unlock": 181
     },
     "387": {
      "familiar": true,
-     "unlock": true
+     "unlock": 193
     },
     "388": {
      "familiar": true,
-     "unlock": true
+     "unlock": 200
     },
     "389": {
      "familiar": true,
-     "unlock": true
+     "unlock": 218
     },
     "390": {
      "familiar": true
     },
     "391": {
-     "unlock": true
+     "unlock": 182
     },
     "392": {
-     "unlock": true
+     "unlock": 202
     },
     "393": {
-     "unlock": true
+     "unlock": 220
     },
     "399": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 186
     },
     "403": {
      "familiar": true
     },
     "404": {
      "familiar": true,
-     "unlock": true
+     "unlock": 179
     },
     "405": {
      "familiar": true,
-     "unlock": true
+     "unlock": 201
     },
     "406": {
      "charge": 4,
-     "unlock": true
+     "unlock": 231
     },
     "407": {
-     "unlock": true
+     "unlock": 180
     },
     "408": {
-     "unlock": true
+     "unlock": 184
     },
     "409": {
-     "unlock": true
+     "unlock": 187
     },
     "410": {
-     "unlock": true
+     "unlock": 194
     },
     "411": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 198
     },
     "412": {
-     "unlock": true
+     "unlock": 219
     },
     "413": {
-     "unlock": true
+     "unlock": 222
     },
     "414": {
-     "unlock": true
+     "unlock": 135
     },
     "415": {
      "devilPrice": 2
     },
     "416": {
-     "unlock": true
+     "unlock": 238
     },
     "417": {
      "devilPrice": 2,
      "familiar": true,
-     "unlock": true
+     "unlock": 221
     },
     "419": {
      "charge": 4
@@ -21839,7 +21879,7 @@
     },
     "433": {
      "familiar": true,
-     "unlock": true
+     "unlock": 195
     },
     "435": {
      "familiar": true
@@ -21854,52 +21894,52 @@
      "charge": 4
     },
     "440": {
-     "unlock": true
+     "unlock": 232
     },
     "441": {
      "charge": 12,
-     "unlock": true
+     "unlock": 276
     },
     "442": {
      "devilPrice": 1,
-     "unlock": true
+     "unlock": 290
     },
     "450": {
-     "unlock": true
+     "unlock": 308
     },
     "453": {
-     "unlock": true
+     "unlock": 291
     },
     "455": {
-     "unlock": true
+     "unlock": 307
     },
     "462": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 299
     },
     "464": {
-     "unlock": true
+     "unlock": 297
     },
     "467": {
      "familiar": true
     },
     "468": {
      "familiar": true,
-     "unlock": true
+     "unlock": 285
     },
     "469": {
      "familiar": true
     },
     "470": {
      "familiar": true,
-     "unlock": true
+     "unlock": 315
     },
     "471": {
      "familiar": true
     },
     "472": {
      "familiar": true,
-     "unlock": true
+     "unlock": 286
     },
     "473": {
      "familiar": true
@@ -21908,22 +21948,22 @@
      "charge": 4
     },
     "475": {
-     "unlock": true
+     "unlock": 305
     },
     "476": {
      "charge": 4,
-     "unlock": true
+     "unlock": 296
     },
     "477": {
      "charge": 4,
-     "unlock": true
+     "unlock": 295
     },
     "478": {
      "charge": 2
     },
     "479": {
      "charge": 6,
-     "unlock": true
+     "unlock": 318
     },
     "480": {
      "charge": 2
@@ -21939,23 +21979,23 @@
     },
     "485": {
      "charge": 4,
-     "unlock": true
+     "unlock": 294
     },
     "486": {
      "charge": 2,
-     "unlock": true
+     "unlock": 288
     },
     "488": {
      "charge": 2,
-     "unlock": true
+     "unlock": 303
     },
     "489": {
      "charge": 4,
-     "unlock": true
+     "unlock": 282
     },
     "490": {
      "charge": 12,
-     "unlock": true
+     "unlock": 289
     },
     "491": {
      "familiar": true
@@ -21964,24 +22004,24 @@
      "familiar": true
     },
     "496": {
-     "unlock": true
+     "unlock": 292
     },
     "498": {
-     "unlock": true
+     "unlock": 306
     },
     "499": {
-     "unlock": true
+     "unlock": 283
     },
     "500": {
      "familiar": true,
-     "unlock": true
+     "unlock": 298
     },
     "501": {
-     "unlock": true
+     "unlock": 335
     },
     "504": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 316
     },
     "507": {
      "charge": "timed"
@@ -21994,148 +22034,148 @@
     },
     "510": {
      "charge": 12,
-     "unlock": true
+     "unlock": 338
     },
     "511": {
      "familiar": true,
-     "unlock": true
+     "unlock": 352
     },
     "512": {
      "charge": 4,
-     "unlock": true
+     "unlock": 349
     },
     "513": {
-     "unlock": true
+     "unlock": 353
     },
     "514": {
-     "unlock": true
+     "unlock": 354
     },
     "515": {
-     "unlock": true
+     "unlock": 350
     },
     "516": {
      "charge": 4,
-     "unlock": true
+     "unlock": 351
     },
     "517": {
      "pickups": {
       "bombs": 7
      },
-     "unlock": true
+     "unlock": 356
     },
     "518": {
      "familiar": true,
-     "unlock": true
+     "unlock": 355
     },
     "519": {
      "familiar": true,
-     "unlock": true
+     "unlock": 357
     },
     "520": {
-     "unlock": true
+     "unlock": 367
     },
     "521": {
      "charge": 6,
-     "unlock": true
+     "unlock": 364
     },
     "522": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 365
     },
     "523": {
      "charge": 4,
-     "unlock": true
+     "unlock": 366
     },
     "524": {
-     "unlock": true
+     "unlock": 369
     },
     "525": {
      "familiar": true,
-     "unlock": true
+     "unlock": 368
     },
     "526": {
      "devilPrice": 1,
      "familiar": true,
-     "unlock": true
+     "unlock": 372
     },
     "527": {
      "charge": 4,
-     "unlock": true
+     "unlock": 371
     },
     "528": {
      "familiar": true,
-     "unlock": true
+     "unlock": 373
     },
     "529": {
-     "unlock": true
+     "unlock": 374
     },
     "530": {
-     "unlock": true
+     "unlock": 376
     },
     "531": {
-     "unlock": true
+     "unlock": 377
     },
     "532": {
-     "unlock": true
+     "unlock": 378
     },
     "533": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 380
     },
     "534": {
-     "unlock": true
+     "unlock": 379
     },
     "535": {
-     "unlock": true
+     "unlock": 385
     },
     "536": {
-     "unlock": true
+     "unlock": 383
     },
     "537": {
      "familiar": true,
-     "unlock": true
+     "unlock": 384
     },
     "538": {
-     "unlock": true
+     "unlock": 386
     },
     "539": {
      "familiar": true,
-     "unlock": true
+     "unlock": 387
     },
     "540": {
-     "unlock": true
+     "unlock": 382
     },
     "541": {
-     "unlock": true
+     "unlock": 392
     },
     "542": {
      "familiar": true,
-     "unlock": true
+     "unlock": 393
     },
     "543": {
      "familiar": true,
-     "unlock": true
+     "unlock": 398
     },
     "544": {
      "familiar": true,
-     "unlock": true
+     "unlock": 394
     },
     "545": {
      "charge": 6,
-     "unlock": true
+     "unlock": 401
     },
     "546": {
-     "unlock": true
+     "unlock": 400
     },
     "547": {
-     "unlock": true
+     "unlock": 397
     },
     "548": {
      "familiar": true,
-     "unlock": true
+     "unlock": 395
     },
     "549": {
-     "unlock": true
+     "unlock": 396
     },
     "550": {
      "charge": 4
@@ -22147,7 +22187,7 @@
      "pickups": {
       "coins": 5
      },
-     "unlock": true
+     "unlock": 583
     },
     "556": {
      "charge": 3
@@ -22156,7 +22196,7 @@
      "charge": 2
     },
     "562": {
-     "unlock": true
+     "unlock": 433
     },
     "563": {
      "pickups": {
@@ -22165,14 +22205,14 @@
     },
     "565": {
      "familiar": true,
-     "unlock": true
+     "unlock": 462
     },
     "567": {
      "devilPrice": 2,
      "familiar": true
     },
     "568": {
-     "unlock": true
+     "unlock": 423
     },
     "569": {
      "familiar": true
@@ -22187,22 +22227,22 @@
      "familiar": true
     },
     "576": {
-     "unlock": true
+     "unlock": 517
     },
     "577": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 432
     },
     "578": {
      "charge": 4
     },
     "579": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 520
     },
     "580": {
      "charge": 4,
-     "unlock": true
+     "unlock": 415
     },
     "581": {
      "familiar": true
@@ -22216,17 +22256,17 @@
      }
     },
     "584": {
-     "unlock": true
+     "unlock": 417
     },
     "585": {
      "charge": "special",
-     "unlock": true
+     "unlock": 420
     },
     "586": {
-     "unlock": true
+     "unlock": 429
     },
     "602": {
-     "unlock": true
+     "unlock": 582
     },
     "604": {
      "charge": "timed"
@@ -22242,31 +22282,31 @@
     },
     "609": {
      "charge": 2,
-     "unlock": true
+     "unlock": 448
     },
     "610": {
      "familiar": true,
-     "unlock": true
+     "unlock": 450
     },
     "611": {
      "charge": 12,
-     "unlock": true
+     "unlock": 497
     },
     "612": {
      "familiar": true,
-     "unlock": true
+     "unlock": 460
     },
     "615": {
      "familiar": true
     },
     "619": {
-     "unlock": true
+     "unlock": 431
     },
     "621": {
-     "unlock": true
+     "unlock": 430
     },
     "622": {
-     "unlock": true
+     "unlock": 436
     },
     "623": {
      "pickups": {
@@ -22275,7 +22315,7 @@
     },
     "625": {
      "charge": 12,
-     "unlock": true
+     "unlock": 547
     },
     "626": {
      "familiar": true
@@ -22284,17 +22324,17 @@
      "familiar": true
     },
     "628": {
-     "unlock": true
+     "unlock": 636
     },
     "629": {
      "familiar": true
     },
     "631": {
      "charge": 2,
-     "unlock": true
+     "unlock": 440
     },
     "634": {
-     "unlock": true
+     "unlock": 519
     },
     "635": {
      "charge": "timed"
@@ -22307,50 +22347,50 @@
     },
     "639": {
      "charge": 4,
-     "unlock": true
+     "unlock": 442
     },
     "640": {
-     "unlock": true
+     "unlock": 418
     },
     "641": {
-     "unlock": true
+     "unlock": 446
     },
     "642": {
      "charge": 6,
-     "unlock": true
+     "unlock": 472
     },
     "643": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 470
     },
     "645": {
      "familiar": true,
-     "unlock": true
+     "unlock": 456
     },
     "646": {
      "pickups": {
       "bombs": 5
      },
-     "unlock": true
+     "unlock": 546
     },
     "649": {
      "familiar": true,
-     "unlock": true
+     "unlock": 409
     },
     "650": {
      "charge": 4,
-     "unlock": true
+     "unlock": 410
     },
     "651": {
      "devilPrice": 2,
      "familiar": true,
-     "unlock": true
+     "unlock": 425
     },
     "652": {
      "familiar": true
     },
     "653": {
-     "unlock": true
+     "unlock": 424
     },
     "655": {
      "charge": "timed"
@@ -22358,503 +22398,2708 @@
     "656": {
      "devilPrice": 2,
      "familiar": true,
-     "unlock": true
+     "unlock": 432
     },
     "665": {
-     "unlock": true
+     "unlock": 444
     },
     "667": {
      "pickups": {
       "bombs": 1
      },
      "familiar": true,
-     "unlock": true
+     "unlock": 503
     },
     "670": {
-     "unlock": true
+     "unlock": 441
     },
     "671": {
-     "unlock": true
+     "unlock": 443
     },
     "672": {
-     "unlock": true
+     "unlock": 445
     },
     "673": {
-     "unlock": true
+     "unlock": 447
     },
     "674": {
-     "unlock": true
+     "unlock": 469
     },
     "675": {
-     "unlock": true
+     "unlock": 451
     },
     "676": {
-     "unlock": true
+     "unlock": 453
     },
     "677": {
-     "unlock": true
+     "unlock": 457
     },
     "678": {
-     "unlock": true
+     "unlock": 463
     },
     "679": {
      "devilPrice": 1,
      "familiar": true,
-     "unlock": true
+     "unlock": 455
     },
     "680": {
-     "unlock": true
+     "unlock": 449
     },
     "681": {
      "familiar": true,
-     "unlock": true
+     "unlock": 466
     },
     "682": {
      "familiar": true,
-     "unlock": true
+     "unlock": 467
     },
     "683": {
-     "unlock": true
+     "unlock": 468
     },
     "684": {
-     "unlock": true
+     "unlock": 461
     },
     "685": {
      "charge": 12,
-     "unlock": true
+     "unlock": 471
     },
     "686": {
-     "unlock": true
+     "unlock": 422
     },
     "687": {
      "charge": 4,
-     "unlock": true
+     "unlock": 473
     },
     "688": {
-     "unlock": true
+     "unlock": 434
     },
     "689": {
-     "unlock": true
+     "unlock": 491
     },
     "690": {
-     "unlock": true
+     "unlock": 492
     },
     "691": {
      "devilPrice": 2,
-     "unlock": true
+     "unlock": 501
     },
     "692": {
-     "unlock": true
+     "unlock": 494
     },
     "693": {
-     "unlock": true
+     "unlock": 495
     },
     "694": {
-     "unlock": true
+     "unlock": 496
     },
     "695": {
-     "unlock": true
+     "unlock": 452
     },
     "696": {
-     "unlock": true
+     "unlock": 499
     },
     "697": {
      "familiar": true,
-     "unlock": true
+     "unlock": 435
     },
     "698": {
      "devilPrice": 2,
      "familiar": true,
-     "unlock": true
+     "unlock": 502
     },
     "699": {
-     "unlock": true
+     "unlock": 498
     },
     "700": {
-     "unlock": true
+     "unlock": 504
     },
     "701": {
-     "unlock": true
+     "unlock": 505
     },
     "702": {
-     "unlock": true
+     "unlock": 506
     },
     "703": {
      "charge": 1,
-     "unlock": true
+     "unlock": 507
     },
     "704": {
      "charge": "special",
-     "unlock": true
+     "unlock": 590
     },
     "705": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 587
     },
     "706": {
      "charge": 4,
-     "unlock": true
+     "unlock": 597
     },
     "709": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 437
     },
     "710": {
-     "unlock": true
+     "unlock": 586
     },
     "711": {
      "charge": 6,
-     "unlock": true
+     "unlock": 592
     },
     "712": {
      "charge": 6,
-     "unlock": true
+     "unlock": 599
     },
     "713": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 589
     },
     "714": {
      "charge": "timed"
     },
     "716": {
-     "unlock": true
+     "unlock": 464
     },
     "717": {
-     "unlock": true
+     "unlock": 596
     },
     "719": {
      "charge": 4,
-     "unlock": true
+     "unlock": 465
     },
     "720": {
      "charge": 12,
-     "unlock": true
+     "unlock": 459
     },
     "721": {
-     "unlock": true
+     "unlock": 500
     },
     "722": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 600
     },
     "723": {
      "charge": 6,
-     "unlock": true
+     "unlock": 584
     },
     "724": {
-     "unlock": true
+     "unlock": 585
     },
     "725": {
-     "unlock": true
+     "unlock": 588
     },
     "726": {
-     "unlock": true
+     "unlock": 591
     },
     "727": {
      "pickups": {
       "bombs": 5
      },
-     "unlock": true
+     "unlock": 594
     },
     "728": {
      "charge": 2,
-     "unlock": true
+     "unlock": 595
     },
     "729": {
      "charge": "timed",
-     "unlock": true
+     "unlock": 598
     }
    },
    "trinkets": {
     "1": {
-     "unlock": true
+     "unlock": 101
     },
     "13": {
-     "unlock": true
+     "unlock": 118
     },
     "15": {
-     "unlock": true
+     "unlock": 85
     },
     "17": {
-     "unlock": true
+     "unlock": 111
     },
     "21": {
-     "unlock": true
+     "unlock": 123
     },
     "22": {
-     "unlock": true
+     "unlock": 127
     },
     "23": {
-     "unlock": true
+     "unlock": 149
     },
     "28": {
-     "unlock": true
+     "unlock": 117
     },
     "35": {
-     "unlock": true
+     "unlock": 52
     },
     "42": {
-     "unlock": true
+     "unlock": 61
     },
     "49": {
-     "unlock": true
+     "unlock": 55
     },
     "50": {
-     "unlock": true
+     "unlock": 60
     },
     "52": {
-     "unlock": true
+     "unlock": 64
     },
     "54": {
-     "unlock": true
+     "unlock": 70
     },
     "55": {
-     "unlock": true
+     "unlock": 71
     },
     "56": {
-     "unlock": true
+     "unlock": 72
     },
     "57": {
-     "unlock": true
+     "unlock": 73
     },
     "58": {
-     "unlock": true
+     "unlock": 74
     },
     "59": {
-     "unlock": true
+     "unlock": 75
     },
     "60": {
-     "unlock": true
+     "unlock": 76
     },
     "61": {
-     "unlock": true
+     "unlock": 77
     },
     "67": {
-     "unlock": true
+     "unlock": 196
     },
     "74": {
-     "unlock": true
+     "unlock": 230
     },
     "76": {
-     "unlock": true
+     "unlock": 229
     },
     "80": {
-     "unlock": true
+     "unlock": 197
     },
     "81": {
-     "unlock": true
+     "unlock": 185
     },
     "83": {
-     "unlock": true
+     "unlock": 249
     },
     "84": {
-     "unlock": true
+     "unlock": 204
     },
     "85": {
-     "unlock": true
+     "unlock": 239
     },
     "91": {
-     "unlock": true
+     "unlock": 300
     },
     "92": {
-     "unlock": true
+     "unlock": 336
     },
     "107": {
-     "unlock": true
+     "unlock": 302
     },
     "110": {
-     "unlock": true
+     "unlock": 284
     },
     "111": {
-     "unlock": true
+     "unlock": 287
     },
     "113": {
-     "unlock": true
+     "unlock": 310
     },
     "114": {
-     "unlock": true
+     "unlock": 311
     },
     "115": {
-     "unlock": true
+     "unlock": 312
     },
     "116": {
-     "unlock": true
+     "unlock": 313
     },
     "117": {
-     "unlock": true
+     "unlock": 314
     },
     "118": {
-     "unlock": true
+     "unlock": 304
     },
     "119": {
-     "unlock": true
+     "unlock": 301
     },
     "120": {
-     "unlock": true
+     "unlock": 358
     },
     "121": {
-     "unlock": true
+     "unlock": 359
     },
     "122": {
-     "unlock": true
+     "unlock": 360
     },
     "123": {
-     "unlock": true
+     "unlock": 370
     },
     "124": {
-     "unlock": true
+     "unlock": 375
     },
     "125": {
-     "unlock": true
+     "unlock": 381
     },
     "126": {
-     "unlock": true
+     "unlock": 388
     },
     "127": {
-     "unlock": true
+     "unlock": 389
     },
     "128": {
-     "unlock": true
+     "unlock": 399
     },
     "131": {
-     "unlock": true
+     "unlock": 419
     },
     "138": {
-     "unlock": true
+     "unlock": 458
     },
     "141": {
-     "unlock": true
+     "unlock": 408
     },
     "142": {
-     "unlock": true
+     "unlock": 421
     },
     "143": {
-     "unlock": true
+     "unlock": 545
     },
     "146": {
-     "unlock": true
+     "unlock": 454
     },
     "147": {
-     "unlock": true
+     "unlock": 523
     },
     "150": {
-     "unlock": true
+     "unlock": 493
     },
     "152": {
-     "unlock": true
+     "unlock": 406
     },
     "153": {
-     "unlock": true
+     "unlock": 548
     },
     "154": {
-     "unlock": true
+     "unlock": 549
     },
     "155": {
-     "unlock": true
+     "unlock": 550
     },
     "156": {
-     "unlock": true
+     "unlock": 551
     },
     "157": {
-     "unlock": true
+     "unlock": 565
     },
     "158": {
-     "unlock": true
+     "unlock": 564
     },
     "159": {
-     "unlock": true
+     "unlock": 552
     },
     "160": {
-     "unlock": true
+     "unlock": 553
     },
     "161": {
-     "unlock": true
+     "unlock": 562
     },
     "162": {
-     "unlock": true
+     "unlock": 563
     },
     "163": {
-     "unlock": true
+     "unlock": 556
     },
     "164": {
-     "unlock": true
+     "unlock": 557
     },
     "165": {
-     "unlock": true
+     "unlock": 566
     },
     "166": {
-     "unlock": true
+     "unlock": 567
     },
     "167": {
-     "unlock": true
+     "unlock": 576
     },
     "168": {
-     "unlock": true
+     "unlock": 577
     },
     "169": {
-     "unlock": true
+     "unlock": 568
     },
     "170": {
-     "unlock": true
+     "unlock": 569
     },
     "171": {
-     "unlock": true
+     "unlock": 572
     },
     "172": {
-     "unlock": true
+     "unlock": 573
     },
     "173": {
-     "unlock": true
+     "unlock": 554
     },
     "174": {
-     "unlock": true
+     "unlock": 555
     },
     "175": {
-     "unlock": true
+     "unlock": 558
     },
     "176": {
-     "unlock": true
+     "unlock": 559
     },
     "177": {
-     "unlock": true
+     "unlock": 560
     },
     "178": {
-     "unlock": true
+     "unlock": 561
     },
     "179": {
-     "unlock": true
+     "unlock": 580
     },
     "180": {
-     "unlock": true
+     "unlock": 581
     },
     "181": {
-     "unlock": true
+     "unlock": 578
     },
     "182": {
-     "unlock": true
+     "unlock": 579
     },
     "183": {
-     "unlock": true
+     "unlock": 570
     },
     "184": {
-     "unlock": true
+     "unlock": 571
     },
     "185": {
-     "unlock": true
+     "unlock": 574
     },
     "186": {
-     "unlock": true
+     "unlock": 575
     },
     "187": {
-     "unlock": true
+     "unlock": 521
     },
     "188": {
-     "unlock": true
+     "unlock": 522
     },
     "189": {
-     "unlock": true
+     "unlock": 518
     }
+   }
+  },
+  "achievements": {
+   "638": {
+    "name": "Play Online"
+   },
+   "639": {
+    "name": "Win Online"
+   },
+   "640": {
+    "name": "Win Online Daily"
+   },
+   "641": {
+    "name": "Item Info"
+   }
+  }
+ },
+ "achievements": {
+  "source": "Derugon/TBoIR-resources 1.7.9b.J835 resources-dlc3/achievements.xml",
+  "achievements": {
+   "1": {
+    "name": "Magdalene",
+    "how": "have 7 or more max red hearts at one time"
+   },
+   "2": {
+    "name": "Cain",
+    "how": "hold 55 pennies at one time"
+   },
+   "3": {
+    "name": "Judas",
+    "how": "kill Satan for the 1st time"
+   },
+   "4": {
+    "name": "The Womb",
+    "how": "beat Mom for the 1st time"
+   },
+   "5": {
+    "name": "The Harbingers",
+    "how": "beat Mom for the 1st time"
+   },
+   "6": {
+    "name": "A Cube of Meat",
+    "how": "beat Mom for the 1st time"
+   },
+   "7": {
+    "name": "The Book of Revelations",
+    "how": "beat a horseman for the 1st time"
+   },
+   "8": {
+    "name": "A Noose",
+    "how": "beat Mom's Heart 3 times (A Noose = Transcendence)"
+   },
+   "9": {
+    "name": "The Nail",
+    "how": "beat Boss Rush with Demon Isaac"
+   },
+   "10": {
+    "name": "A Quarter",
+    "how": "beat Mom's Heart 8 times"
+   },
+   "11": {
+    "name": "A Fetus in a Jar",
+    "how": "beat Mom's Heart 9 times (A Fetus in a Jar = Dr. Fetus)"
+   },
+   "12": {
+    "name": "A Small Rock",
+    "how": "Destroy 100 tinted rocks"
+   },
+   "13": {
+    "name": "Monstro's Tooth",
+    "how": "beat Basement II for the 1st time"
+   },
+   "14": {
+    "name": "Lil Chubby",
+    "how": "beat Caves II for the 1st time"
+   },
+   "15": {
+    "name": "Loki's Horns",
+    "how": "beat Lokii for the 1st time"
+   },
+   "16": {
+    "name": "Something From The Future!",
+    "how": "beat the basement 40 times (Steven)"
+   },
+   "17": {
+    "name": "Something Cute",
+    "how": "beat the caves 30 times (C.H.A.D.)"
+   },
+   "18": {
+    "name": "Something Sticky",
+    "how": "beat the depths 20 times (Gish)"
+   },
+   "19": {
+    "name": "A Bandage",
+    "how": "make a super bandage girl (A Bandage = Super Bandage)"
+   },
+   "20": {
+    "name": "A Cross",
+    "how": "kill Isaac with Maggy (A Cross = Relic)"
+   },
+   "21": {
+    "name": "A Bag of Pennies",
+    "how": "kill Isaac with Cain"
+   },
+   "22": {
+    "name": "The Book of Sin",
+    "how": "kill all 7 sins"
+   },
+   "23": {
+    "name": "Little Gish",
+    "how": "kill Gish"
+   },
+   "24": {
+    "name": "Little Steven",
+    "how": "kill Steven"
+   },
+   "25": {
+    "name": "Little C.H.A.D.",
+    "how": "kill C.H.A.D."
+   },
+   "26": {
+    "name": "A Gamekid",
+    "how": "visit 10 arcades"
+   },
+   "27": {
+    "name": "A Halo",
+    "how": "kill Mom using the bible"
+   },
+   "28": {
+    "name": "Mr. Mega!",
+    "how": "destroy 10 tinted rocks"
+   },
+   "29": {
+    "name": "The D6",
+    "how": "Kill Isaac with ???"
+   },
+   "30": {
+    "name": "The Scissors",
+    "how": "die 100 times"
+   },
+   "31": {
+    "name": "The Parasite",
+    "how": "collect 2 of Bob's Rotten Head, Dead Cat, Max's Head, Tammy's Head"
+   },
+   "32": {
+    "name": "???",
+    "how": "beat Mom's Heart 10 times"
+   },
+   "33": {
+    "name": "Everything is Terrible!!! The game just got harder!",
+    "how": "beat Mom's Heart 5 times"
+   },
+   "34": {
+    "name": "It Lives!",
+    "how": "beat Mom's Heart 11 times"
+   },
+   "35": {
+    "name": "Mom's Contact",
+    "how": "become mom (collect 3 mom items in one playthrough)"
+   },
+   "36": {
+    "name": "The Necronomicon",
+    "how": "use the Death Card 4 times"
+   },
+   "37": {
+    "name": "Basement Boy",
+    "how": "beat the Basement/Cellar without taking damage"
+   },
+   "38": {
+    "name": "Spelunker Boy",
+    "how": "beat the Caves/Catacombs without taking damage"
+   },
+   "39": {
+    "name": "Dark Boy",
+    "how": "beat the Depths/Necropolis without taking damage"
+   },
+   "40": {
+    "name": "Mamas Boy",
+    "how": "beat the Womb/Utero without taking damage"
+   },
+   "41": {
+    "name": "Golden God!",
+    "how": "beat ??? and Lamb"
+   },
+   "42": {
+    "name": "Eve",
+    "how": "don't pick up any hearts for 2 levels in a row"
+   },
+   "43": {
+    "name": "Mom's Knife",
+    "how": "kill Satan with Isaac"
+   },
+   "44": {
+    "name": "The Razor",
+    "how": "kill Satan with Eve"
+   },
+   "45": {
+    "name": "Guardian Angel",
+    "how": "kill Satan with Maggy"
+   },
+   "46": {
+    "name": "A Bag of Bombs",
+    "how": "kill Satan with Cain"
+   },
+   "47": {
+    "name": "A Demon Baby!",
+    "how": "beat Dark Room with Demon Isaac"
+   },
+   "48": {
+    "name": "A Forget Me Now",
+    "how": "kill Satan with ???"
+   },
+   "49": {
+    "name": "The D20",
+    "how": "beat The Chest with Isaac"
+   },
+   "50": {
+    "name": "The Crucifix",
+    "how": "beat The Chest with Maggy (Crucifix = Celtic Cross)"
+   },
+   "51": {
+    "name": "Abel",
+    "how": "beat Dark Room with Cain"
+   },
+   "52": {
+    "name": "Curved Horn",
+    "how": "beat Dark Room with Judas"
+   },
+   "53": {
+    "name": "Sacrificial Dagger",
+    "how": "beat Chest with Eve"
+   },
+   "54": {
+    "name": "Blood Lust",
+    "how": "kill Isaac with Samson"
+   },
+   "55": {
+    "name": "Blood Penny",
+    "how": "beat Chest with Samson"
+   },
+   "56": {
+    "name": "Blood Rights",
+    "how": "kill Satan with Samson"
+   },
+   "57": {
+    "name": "The Polaroid",
+    "how": "beat the cathedral 5 times"
+   },
+   "58": {
+    "name": "Dad's Key",
+    "how": "collect a golden key"
+   },
+   "59": {
+    "name": "The Blue Candle",
+    "how": "donate 900 pennies to the store (blue candle)"
+   },
+   "60": {
+    "name": "Burnt Penny",
+    "how": "beat Challenge #13"
+   },
+   "61": {
+    "name": "Lucky Toe!",
+    "how": "Blow up 20 shop keepers"
+   },
+   "62": {
+    "name": "Epic Fetus",
+    "how": "Beat Challenge #19"
+   },
+   "63": {
+    "name": "SMB Super Fan",
+    "how": "Beat Challenge #14"
+   },
+   "64": {
+    "name": "Counterfeit Coin",
+    "how": "Play the shell game 100 times"
+   },
+   "65": {
+    "name": "Guppy's Hairball",
+    "how": "Become Guppy"
+   },
+   "66": {
+    "name": "A Forgotten Horsemen",
+    "how": "take 10 items from Angel rooms"
+   },
+   "67": {
+    "name": "Samson",
+    "how": "beat 2 levels in a row without taking damage"
+   },
+   "68": {
+    "name": "Something Icky!",
+    "how": "beat Cathedral 10 times"
+   },
+   "69": {
+    "name": "!Platinum God! OMG!",
+    "how": "collect all items in the game and unlock all secrets and endings minus \"the soul\" and its 5 unlockable items"
+   },
+   "70": {
+    "name": "Isaac's Head",
+    "how": "beat Boss Rush with Isaac"
+   },
+   "71": {
+    "name": "Maggy's Faith",
+    "how": "beat Dark Room with Maggy"
+   },
+   "72": {
+    "name": "Judas' Tongue",
+    "how": "kill Satan with Judas"
+   },
+   "73": {
+    "name": "???'s Soul",
+    "how": "beat Dark Room with ???"
+   },
+   "74": {
+    "name": "Samson's Lock",
+    "how": "beat Dark Room with Samson"
+   },
+   "75": {
+    "name": "Cain's Eye",
+    "how": "beat Chest with Cain"
+   },
+   "76": {
+    "name": "Eve's Bird Foot",
+    "how": "kill Isaac with Eve"
+   },
+   "77": {
+    "name": "The Left Hand",
+    "how": "beat Chest with Judas"
+   },
+   "78": {
+    "name": "The Negative",
+    "how": "beat Sheol 5 times"
+   },
+   "79": {
+    "name": "Demon Isaac",
+    "how": "make 3 deals with the devil in one run"
+   },
+   "80": {
+    "name": "Lazarus",
+    "how": "have 4 or more soul hearts at one time"
+   },
+   "81": {
+    "name": "Eden",
+    "how": "beat the womb for the 1st time"
+   },
+   "82": {
+    "name": "The Soul",
+    "how": "finish the game's final secret"
+   },
+   "83": {
+    "name": "Dead Boy",
+    "how": "beat the Chest or Dark Room without taking damage"
+   },
+   "84": {
+    "name": "The Real Platinum God",
+    "how": "100% of the game (unlock every item)"
+   },
+   "85": {
+    "name": "Lucky Rock",
+    "how": "destroy 100 rocks"
+   },
+   "86": {
+    "name": "The Cellar",
+    "how": "Beat all possible bosses in the basement"
+   },
+   "87": {
+    "name": "The Catacombs",
+    "how": "Beat all possible bosses in the caves"
+   },
+   "88": {
+    "name": "The Necropolis",
+    "how": "Beat all possible bosses in the depths"
+   },
+   "89": {
+    "name": "Rune of Hagalaz",
+    "how": "Beat Challenge #1"
+   },
+   "90": {
+    "name": "Rune of Jera",
+    "how": "Beat Challenge #2"
+   },
+   "91": {
+    "name": "Rune of Ehwaz",
+    "how": "Beat Challenge #3"
+   },
+   "92": {
+    "name": "Rune of Dagaz",
+    "how": "Beat Challenge #4"
+   },
+   "93": {
+    "name": "Rune of Ansuz",
+    "how": "Beat Challenge #5"
+   },
+   "94": {
+    "name": "Rune of Perthro",
+    "how": "Beat Challenge #6"
+   },
+   "95": {
+    "name": "Rune of Berkano",
+    "how": "Beat Challenge #7"
+   },
+   "96": {
+    "name": "Rune of Algiz",
+    "how": "Beat Challenge #8"
+   },
+   "97": {
+    "name": "Chaos Card",
+    "how": "Beat Challenge #9"
+   },
+   "98": {
+    "name": "Credit Card",
+    "how": "Beat Challenge #10"
+   },
+   "99": {
+    "name": "Rules Card",
+    "how": "Beat Challenge #11"
+   },
+   "100": {
+    "name": "Card Against Humanity",
+    "how": "Beat Challenge #12"
+   },
+   "101": {
+    "name": "Swallowed Penny",
+    "how": "Beat Challenge #15"
+   },
+   "102": {
+    "name": "Robo Baby 2.0",
+    "how": "Beat Challenge #16"
+   },
+   "103": {
+    "name": "Death's Touch",
+    "how": "Beat Challenge #17"
+   },
+   "104": {
+    "name": "Technology .5",
+    "how": "Beat Challenge #18"
+   },
+   "105": {
+    "name": "Missing No.",
+    "how": "Beat Challenge #20"
+   },
+   "106": {
+    "name": "Isaac's Tears",
+    "how": "Kill Isaac with Isaac"
+   },
+   "107": {
+    "name": "Guillotine",
+    "how": "Kill Isaac with Judas"
+   },
+   "108": {
+    "name": "Judas' Shadow",
+    "how": "beat Boss Rush with Judas"
+   },
+   "109": {
+    "name": "Maggy's Bow",
+    "how": "beat Boss Rush with Maggy"
+   },
+   "110": {
+    "name": "Cain's Other Eye",
+    "how": "beat Boss Rush with Cain"
+   },
+   "111": {
+    "name": "Black Lipstick",
+    "how": "beat Dark Room with Eve"
+   },
+   "112": {
+    "name": "Eve's Mascara",
+    "how": "beat Boss Rush with Eve"
+   },
+   "113": {
+    "name": "Fate",
+    "how": "beat Chest with ???"
+   },
+   "114": {
+    "name": "???'s Only Friend",
+    "how": "beat Boss Rush with ???"
+   },
+   "115": {
+    "name": "Samson's Chains",
+    "how": "beat Boss Rush with Samson"
+   },
+   "116": {
+    "name": "Lazarus' Rags",
+    "how": "kill Isaac with Lazarus"
+   },
+   "117": {
+    "name": "Broken Ankh",
+    "how": "kill Satan with Lazarus"
+   },
+   "118": {
+    "name": "Store Credit",
+    "how": "beat Chest with Lazarus"
+   },
+   "119": {
+    "name": "Pandora's Box",
+    "how": "beat Dark Room with Lazarus"
+   },
+   "120": {
+    "name": "Suicide King",
+    "how": "beat Boss Rush with Lazarus"
+   },
+   "121": {
+    "name": "Blank Card",
+    "how": "kill Isaac with Eden"
+   },
+   "122": {
+    "name": "Book of Secrets",
+    "how": "kill Satan with Eden"
+   },
+   "123": {
+    "name": "Mysterious Paper",
+    "how": "beat Chest with Eden"
+   },
+   "124": {
+    "name": "Mystery Sack",
+    "how": "beat Dark Room with Eden"
+   },
+   "125": {
+    "name": "Undefined",
+    "how": "beat Boss Rush with Eden"
+   },
+   "126": {
+    "name": "Satanic Bible",
+    "how": "kill Isaac with Demon Isaac"
+   },
+   "127": {
+    "name": "Daemon's Tail",
+    "how": "kill Satan with Demon Isaac"
+   },
+   "128": {
+    "name": "Abaddon",
+    "how": "beat Chest with Demon Isaac"
+   },
+   "129": {
+    "name": "Isaac's Heart",
+    "how": "kill Isaac with The Lost"
+   },
+   "130": {
+    "name": "The Mind",
+    "how": "kill Satan with The Lost"
+   },
+   "131": {
+    "name": "The Body",
+    "how": "beat Chest with The Lost"
+   },
+   "132": {
+    "name": "The Soul",
+    "how": "beat Dark Room with The Lost"
+   },
+   "133": {
+    "name": "A D100",
+    "how": "beat Boss Rush with The Lost"
+   },
+   "134": {
+    "name": "Blue Map",
+    "how": "donate 10 pennies to the shop"
+   },
+   "135": {
+    "name": "There's Options",
+    "how": "donate 50 pennies to the shop"
+   },
+   "136": {
+    "name": "Black Candle",
+    "how": "donate 150 pennies to the shop"
+   },
+   "137": {
+    "name": "Red Candle",
+    "how": "donate 400 pennies to the shop"
+   },
+   "138": {
+    "name": "Stop Watch",
+    "how": "donate 999 pennies to the shop"
+   },
+   "139": {
+    "name": "Wire Coat Hanger",
+    "how": "beat Mom's Heart 4 times"
+   },
+   "140": {
+    "name": "Ipecac",
+    "how": "beat Mom's Heart 6 times"
+   },
+   "141": {
+    "name": "Experimental Treatment",
+    "how": "beat Mom's Heart 7 times"
+   },
+   "142": {
+    "name": "Krampus unlocked",
+    "how": "take 20 items from devil rooms"
+   },
+   "143": {
+    "name": "Head of Krampus",
+    "how": "kill Krampus"
+   },
+   "144": {
+    "name": "You made a Super Meat Boy",
+    "how": "make a super meat boy"
+   },
+   "145": {
+    "name": "Butter Bean",
+    "how": "destroy 100 poops"
+   },
+   "146": {
+    "name": "Little Baggy",
+    "how": "collect 2 of either Roid Rage, The Virus, Growth Hormones, Experimental Treatment or Speed Ball"
+   },
+   "147": {
+    "name": "Blood Bag",
+    "how": "use the blood donation machine 30 times"
+   },
+   "148": {
+    "name": "A D4",
+    "how": "blow up 30 arcade machines"
+   },
+   "149": {
+    "name": "The Lost Poster",
+    "how": "beat Dark Room with Isaac"
+   },
+   "150": {
+    "name": "Rubber Cement",
+    "how": "beat Mom's Heart 2 times"
+   },
+   "151": {
+    "name": "Store Upgrade lv.1",
+    "how": "donate 20 pennies to the shop"
+   },
+   "152": {
+    "name": "Store Upgrade lv.2",
+    "how": "donate 100 pennies to the shop"
+   },
+   "153": {
+    "name": "Store Upgrade lv.3",
+    "how": "donate 200 pennies to the shop"
+   },
+   "154": {
+    "name": "Store Upgrade lv.4",
+    "how": "donate 600 pennies to the shop"
+   },
+   "155": {
+    "name": "You unlocked the Angel bosses",
+    "how": "beat Chest or Dark Room"
+   },
+   "156": {
+    "name": "Godhead",
+    "how": "beat Satan, Isaac, Mom's Heart, ???, Lamb, and Boss Rush on hard mode with The Lost"
+   },
+   "157": {
+    "name": "You unlocked Challenge #4 Darkness Falls"
+   },
+   "158": {
+    "name": "You unlocked Challenge #5 The Tank"
+   },
+   "159": {
+    "name": "You unlocked Challenge #6 Solar System"
+   },
+   "160": {
+    "name": "You unlocked Challenge #7 Suicide King"
+   },
+   "161": {
+    "name": "You unlocked Challenge #8 Cat got your Tongue"
+   },
+   "162": {
+    "name": "You unlocked Challenge #9 Demo Man"
+   },
+   "163": {
+    "name": "You unlocked Challenge #10 Cursed!"
+   },
+   "164": {
+    "name": "You unlocked Challenge #11 Glass Cannon"
+   },
+   "165": {
+    "name": "You unlocked Challenge #19 The Family Man"
+   },
+   "166": {
+    "name": "You unlocked Challenge #20 Purist"
+   },
+   "167": {
+    "name": "Lost Baby",
+    "how": "beat Mom's Heart on hard mode with Isaac"
+   },
+   "168": {
+    "name": "Cute Baby",
+    "how": "beat Mom's Heart on hard mode with Maggy"
+   },
+   "169": {
+    "name": "Crow Baby",
+    "how": "beat Mom's Heart on hard mode with Eve"
+   },
+   "170": {
+    "name": "Shadow Baby",
+    "how": "beat Mom's Heart on hard mode with Judas"
+   },
+   "171": {
+    "name": "Glass Baby",
+    "how": "beat Mom's Heart on hard mode with Cain"
+   },
+   "172": {
+    "name": "Wrapped Baby",
+    "how": "beat Mom's Heart on hard mode with Lazarus"
+   },
+   "173": {
+    "name": "Begotten Baby",
+    "how": "beat Mom's Heart on hard mode with Azazel"
+   },
+   "174": {
+    "name": "Dead Baby",
+    "how": "beat Mom's Heart on hard mode with ???"
+   },
+   "175": {
+    "name": "-0- Baby",
+    "how": "beat Mom's Heart on hard mode with The Lost"
+   },
+   "176": {
+    "name": "Glitch Baby",
+    "how": "beat Mom's Heart on hard mode with Eden"
+   },
+   "177": {
+    "name": "Fighting Baby",
+    "how": "beat Mom's Heart on hard mode with Samson"
+   },
+   "178": {
+    "name": "You became Lord of the Flies",
+    "how": "become Lord of the Flies"
+   },
+   "179": {
+    "name": "Fart Baby",
+    "how": "beat Blue Womb with Isaac"
+   },
+   "180": {
+    "name": "Purity",
+    "how": "beat Blue Womb with Maggy"
+   },
+   "181": {
+    "name": "D12",
+    "how": "beat Blue Womb with Cain"
+   },
+   "182": {
+    "name": "Betrayal",
+    "how": "beat Blue Womb with Judas"
+   },
+   "183": {
+    "name": "Fate's Reward",
+    "how": "beat Blue Womb with ???"
+   },
+   "184": {
+    "name": "Athame",
+    "how": "beat Blue Womb with Eve"
+   },
+   "185": {
+    "name": "Blind Rage",
+    "how": "beat Blue Womb with Samson"
+   },
+   "186": {
+    "name": "Maw of the Void",
+    "how": "beat Blue Womb with Azazel"
+   },
+   "187": {
+    "name": "Empty Vessel",
+    "how": "beat Blue Womb with Lazarus"
+   },
+   "188": {
+    "name": "Eden's Blessing",
+    "how": "beat Blue Womb with Eden"
+   },
+   "189": {
+    "name": "Sworn Protector",
+    "how": "beat Blue Womb with The Lost"
+   },
+   "190": {
+    "name": "Incubus",
+    "how": "beat Blue Womb with Lilith"
+   },
+   "191": {
+    "name": "Keeper's Penny",
+    "how": "beat Blue Womb with Keeper"
+   },
+   "192": {
+    "name": "Lil' Chest",
+    "how": "beat Greed Mode with Isaac"
+   },
+   "193": {
+    "name": "Censer",
+    "how": "beat Greed Mode with Maggy"
+   },
+   "194": {
+    "name": "Evil Eye",
+    "how": "beat Greed Mode with Cain"
+   },
+   "195": {
+    "name": "My Shadow",
+    "how": "beat Greed Mode with Judas"
+   },
+   "196": {
+    "name": "Cracked Dice",
+    "how": "beat Greed Mode with ???"
+   },
+   "197": {
+    "name": "Black Feather",
+    "how": "beat Greed Mode with Eve"
+   },
+   "198": {
+    "name": "Lusty Blood",
+    "how": "beat Greed Mode with Samson"
+   },
+   "199": {
+    "name": "Lilith",
+    "how": "beat Greed Mode with Azazel"
+   },
+   "200": {
+    "name": "Key Bum",
+    "how": "beat Greed Mode with Lazarus"
+   },
+   "201": {
+    "name": "GB Bug",
+    "how": "beat Greed Mode with Eden"
+   },
+   "202": {
+    "name": "Zodiac",
+    "how": "beat Greed Mode with The Lost"
+   },
+   "203": {
+    "name": "Box of Friends",
+    "how": "beat Greed Mode with Lilith"
+   },
+   "204": {
+    "name": "Rib of Greed",
+    "how": "beat Greed Mode with Keeper"
+   },
+   "205": {
+    "name": "Cry Baby",
+    "how": "beat Mega Satan with Isaac"
+   },
+   "206": {
+    "name": "Red Baby",
+    "how": "beat Mega Satan with Maggy"
+   },
+   "207": {
+    "name": "Green Baby",
+    "how": "beat Mega Satan with Cain"
+   },
+   "208": {
+    "name": "Brown Baby",
+    "how": "beat Mega Satan with Judas"
+   },
+   "209": {
+    "name": "Blue Baby",
+    "how": "beat Mega Satan with ???"
+   },
+   "210": {
+    "name": "Lil' Baby",
+    "how": "beat Mega Satan with Eve"
+   },
+   "211": {
+    "name": "Rage Baby",
+    "how": "beat Mega Satan with Samson"
+   },
+   "212": {
+    "name": "Black Baby",
+    "how": "beat Mega Satan with Azazel"
+   },
+   "213": {
+    "name": "Long Baby",
+    "how": "beat Mega Satan with Lazarus"
+   },
+   "214": {
+    "name": "Yellow Baby",
+    "how": "beat Mega Satan with Eden"
+   },
+   "215": {
+    "name": "White Baby",
+    "how": "beat Mega Satan with The Lost"
+   },
+   "216": {
+    "name": "Big Baby",
+    "how": "beat Mega Satan with Lilith"
+   },
+   "217": {
+    "name": "Noose Baby",
+    "how": "beat Mega Satan with Keeper"
+   },
+   "218": {
+    "name": "Rune Bag",
+    "how": "beat Isaac with Lilith"
+   },
+   "219": {
+    "name": "Cambion Conception",
+    "how": "beat ??? with Lilith"
+   },
+   "220": {
+    "name": "Serpent's Kiss",
+    "how": "beat Satan with Lilith"
+   },
+   "221": {
+    "name": "Succubus",
+    "how": "beat The Lamb with Lilith"
+   },
+   "222": {
+    "name": "Immaculate Conception",
+    "how": "beat Boss Rush with lilith"
+   },
+   "223": {
+    "name": "Goat Head Baby",
+    "how": "beat Mom's Heart with Lilith on hard mode"
+   },
+   "224": {
+    "name": "Gold Heart",
+    "how": "beat Challenge 21 (XXXXXXXXL)"
+   },
+   "225": {
+    "name": "Get out of Jail Free Card",
+    "how": "beat Challenge 22 (Speed)"
+   },
+   "226": {
+    "name": "Gold Bomb",
+    "how": "beat Challenge 23 (Blue Bomber)"
+   },
+   "227": {
+    "name": "2 new pills",
+    "how": "beat Challenge 24 (Pay to Play) unlocks Percs/Overdose"
+   },
+   "228": {
+    "name": "2 new pills",
+    "how": "beat Challenge 25 (Have a Heart) unlocks Re-Lax/???"
+   },
+   "229": {
+    "name": "Poker Chip",
+    "how": "beat Challenge 26 (I Rule)"
+   },
+   "230": {
+    "name": "Stud Finder",
+    "how": "beat Challenge 27 (Brains)"
+   },
+   "231": {
+    "name": "D8",
+    "how": "beat Challenge 28 (Pride Day)"
+   },
+   "232": {
+    "name": "Kidney Stone",
+    "how": "beat Challenge 29 (Onan's Streak)"
+   },
+   "233": {
+    "name": "Blank Rune",
+    "how": "beat Challenge 30 (Guardian Angel)"
+   },
+   "234": {
+    "name": "Blue Womb",
+    "how": "beat Mom's Heart 10 times"
+   },
+   "235": {
+    "name": "1001%",
+    "how": "unlock everything"
+   },
+   "236": {
+    "name": "Keeper's Wooden Nickel",
+    "how": "beat Isaac with Keeper"
+   },
+   "237": {
+    "name": "Keeper's Store Key",
+    "how": "beat Satan with Keeper"
+   },
+   "238": {
+    "name": "Deep Pockets",
+    "how": "beat ??? with Keeper"
+   },
+   "239": {
+    "name": "Karma",
+    "how": "beat The Lamb with Keeper"
+   },
+   "240": {
+    "name": "Sticky Nickels",
+    "how": "beat Boss Rush with Keeper"
+   },
+   "241": {
+    "name": "Super Greed Baby",
+    "how": "beat Mom's Heart with Keeper on hard mode"
+   },
+   "242": {
+    "name": "Lucky Pennies",
+    "how": "2 coins in Greed Donation Machine"
+   },
+   "243": {
+    "name": "Special Hanging Shopkeepers",
+    "how": "14 coins in Greed Donation Machine"
+   },
+   "244": {
+    "name": "Wooden Nickel",
+    "how": "33 coins in Greed Donation Machine"
+   },
+   "245": {
+    "name": "Paperclip",
+    "how": "68 coins in Greed Donation Machine"
+   },
+   "246": {
+    "name": "Everything is terrible 2",
+    "how": "111 coins in Greed Donation Machine"
+   },
+   "247": {
+    "name": "Special Shopkeepers",
+    "how": "234 coins in Greed Donation Machine"
+   },
+   "248": {
+    "name": "Razor Blade",
+    "how": "439 coins in Greed Donation Machine"
+   },
+   "249": {
+    "name": "Store Key",
+    "how": "666 coins in Greed Donation Machine"
+   },
+   "250": {
+    "name": "Holy Mantle",
+    "how": "879 coins in Greed Donation Machine"
+   },
+   "251": {
+    "name": "Keeper",
+    "how": "1000 coins in Greed Donation Machine"
+   },
+   "252": {
+    "name": "Hive Baby",
+    "how": "reach all endings with ???"
+   },
+   "253": {
+    "name": "Buddy Baby",
+    "how": "reach all endings with Isaac"
+   },
+   "254": {
+    "name": "Colorful Baby",
+    "how": "reach all endings with Maggy"
+   },
+   "255": {
+    "name": "Whore Baby",
+    "how": "reach all endings with Eve"
+   },
+   "256": {
+    "name": "Cracked Baby",
+    "how": "reach all endings with Eden"
+   },
+   "257": {
+    "name": "Dripping Baby",
+    "how": "reach all endings with Lazarus"
+   },
+   "258": {
+    "name": "Blinding Baby",
+    "how": "reach all endings with The Lost"
+   },
+   "259": {
+    "name": "Sucky Baby",
+    "how": "reach all endings with Azazel"
+   },
+   "260": {
+    "name": "Dark Baby",
+    "how": "reach all endings with Lilith"
+   },
+   "261": {
+    "name": "Picky Baby",
+    "how": "reach all endings with Cain"
+   },
+   "262": {
+    "name": "Revenge Baby",
+    "how": "reach all endings with Samson"
+   },
+   "263": {
+    "name": "Belial Baby",
+    "how": "reach all endings with Judas"
+   },
+   "264": {
+    "name": "Sale Baby",
+    "how": "reach all endings with Keeper"
+   },
+   "265": {
+    "name": "XXXXXXXXL"
+   },
+   "266": {
+    "name": "SPEED!"
+   },
+   "267": {
+    "name": "Blue Bomber"
+   },
+   "268": {
+    "name": "PAY TO PLAY"
+   },
+   "269": {
+    "name": "Have a heart"
+   },
+   "270": {
+    "name": "I RULE!"
+   },
+   "271": {
+    "name": "BRAINS!"
+   },
+   "272": {
+    "name": "PRIDE DAY!"
+   },
+   "273": {
+    "name": "Onan's Streak"
+   },
+   "274": {
+    "name": "The Guardian"
+   },
+   "275": {
+    "name": "Generosity"
+   },
+   "276": {
+    "name": "Mega Blast"
+   },
+   "277": {
+    "name": "Backasswards"
+   },
+   "278": {
+    "name": "Aprils fool"
+   },
+   "279": {
+    "name": "Pokey mans"
+   },
+   "280": {
+    "name": "Ultra hard"
+   },
+   "281": {
+    "name": "PONG"
+   },
+   "282": {
+    "name": "D infinity"
+   },
+   "283": {
+    "name": "Eucharist"
+   },
+   "284": {
+    "name": "Silver Dollar"
+   },
+   "285": {
+    "name": "Shade"
+   },
+   "286": {
+    "name": "King Baby"
+   },
+   "287": {
+    "name": "Bloody Crown"
+   },
+   "288": {
+    "name": "Dull Razor"
+   },
+   "289": {
+    "name": "Eden's Soul"
+   },
+   "290": {
+    "name": "Dark Prince's Crown"
+   },
+   "291": {
+    "name": "Compound Fracture"
+   },
+   "292": {
+    "name": "Euthanasia"
+   },
+   "293": {
+    "name": "Holy Card"
+   },
+   "294": {
+    "name": "Crooked Penny"
+   },
+   "295": {
+    "name": "Void"
+   },
+   "296": {
+    "name": "D1"
+   },
+   "297": {
+    "name": "Glyph of Balance"
+   },
+   "298": {
+    "name": "Sack of Sacks"
+   },
+   "299": {
+    "name": "Eye of Belial"
+   },
+   "300": {
+    "name": "Meconium"
+   },
+   "301": {
+    "name": "Stem Cell"
+   },
+   "302": {
+    "name": "Crow Heart"
+   },
+   "303": {
+    "name": "Metronome"
+   },
+   "304": {
+    "name": "Bat Wing"
+   },
+   "305": {
+    "name": "Plan C"
+   },
+   "306": {
+    "name": "Duality"
+   },
+   "307": {
+    "name": "Dad's Lost Coin"
+   },
+   "308": {
+    "name": "Eye of Greed"
+   },
+   "309": {
+    "name": "Black Rune"
+   },
+   "310": {
+    "name": "Locust of Wrath"
+   },
+   "311": {
+    "name": "Locust of Pestilence"
+   },
+   "312": {
+    "name": "Locust of Famine"
+   },
+   "313": {
+    "name": "Locust of Death"
+   },
+   "314": {
+    "name": "Locust of Conquest"
+   },
+   "315": {
+    "name": "Hushy"
+   },
+   "316": {
+    "name": "Brown Nugget"
+   },
+   "317": {
+    "name": "Mort Baby"
+   },
+   "318": {
+    "name": "Smelter"
+   },
+   "319": {
+    "name": "Apollyon Baby"
+   },
+   "320": {
+    "name": "New Area"
+   },
+   "321": {
+    "name": "Once more with feeling!"
+   },
+   "322": {
+    "name": "Hat trick!"
+   },
+   "323": {
+    "name": "5 nights at moms"
+   },
+   "324": {
+    "name": "Sin collector"
+   },
+   "325": {
+    "name": "Dedication"
+   },
+   "326": {
+    "name": "ZIP!"
+   },
+   "327": {
+    "name": "It's the key"
+   },
+   "328": {
+    "name": "Mr. Resetter!"
+   },
+   "329": {
+    "name": "Living on the edge"
+   },
+   "330": {
+    "name": "U broke it!"
+   },
+   "331": {
+    "name": "Laz Bleeds More!"
+   },
+   "332": {
+    "name": "Maggy now hold a pill!"
+   },
+   "333": {
+    "name": "Charged Key"
+   },
+   "334": {
+    "name": "Samson feels healthy!"
+   },
+   "335": {
+    "name": "Greed's Gullet"
+   },
+   "336": {
+    "name": "The Marathon"
+   },
+   "337": {
+    "name": "RERUN"
+   },
+   "338": {
+    "name": "Delirious"
+   },
+   "339": {
+    "name": "1000000%"
+   },
+   "340": {
+    "name": "Apollyon",
+    "how": "kill Mega Satan"
+   },
+   "341": {
+    "name": "Greedier!",
+    "how": "500 coins in Greed Donation Machine"
+   },
+   "342": {
+    "name": "Burning Basement",
+    "how": "beat Mom's Heart 11 times"
+   },
+   "343": {
+    "name": "Flooded Caves",
+    "how": "beat Mom's Heart 16 times"
+   },
+   "344": {
+    "name": "Dank Depths",
+    "how": "beat Mom's Heart 21 times"
+   },
+   "345": {
+    "name": "Scarred Womb",
+    "how": "beat Mom's Heart 30 times"
+   },
+   "346": {
+    "name": "Something wicked this way comes!",
+    "how": "beat Chest as 3 different characters"
+   },
+   "347": {
+    "name": "Something wicked this way comes+!",
+    "how": "beat Chest as 6 different characters"
+   },
+   "348": {
+    "name": "The gate is open!",
+    "how": "kill the Lamb"
+   },
+   "349": {
+    "name": "Black Hole"
+   },
+   "350": {
+    "name": "Mystery Gift"
+   },
+   "351": {
+    "name": "Sprinkler"
+   },
+   "352": {
+    "name": "Angry Fly"
+   },
+   "353": {
+    "name": "Bozo"
+   },
+   "354": {
+    "name": "Broken Modem"
+   },
+   "355": {
+    "name": "Buddy in a Box"
+   },
+   "356": {
+    "name": "Fast Bombs"
+   },
+   "357": {
+    "name": "Lil Delirium"
+   },
+   "358": {
+    "name": "Hairpin"
+   },
+   "359": {
+    "name": "Wooden Cross"
+   },
+   "360": {
+    "name": "Butter"
+   },
+   "361": {
+    "name": "Huge Growth"
+   },
+   "362": {
+    "name": "Ancient Recall"
+   },
+   "363": {
+    "name": "Era Walk"
+   },
+   "364": {
+    "name": "Coupon"
+   },
+   "365": {
+    "name": "Telekinesis"
+   },
+   "366": {
+    "name": "Moving Box"
+   },
+   "367": {
+    "name": "Jumper Cables"
+   },
+   "368": {
+    "name": "Leprosy"
+   },
+   "369": {
+    "name": "Technology Zero"
+   },
+   "370": {
+    "name": "Filigree Feather"
+   },
+   "371": {
+    "name": "Mr. Me"
+   },
+   "372": {
+    "name": "7 Seals"
+   },
+   "373": {
+    "name": "Angelic Prism"
+   },
+   "374": {
+    "name": "Pop!"
+   },
+   "375": {
+    "name": "Door Stop"
+   },
+   "376": {
+    "name": "Death's List"
+   },
+   "377": {
+    "name": "Haemolacria"
+   },
+   "378": {
+    "name": "Lachryphagy"
+   },
+   "379": {
+    "name": "Schoolbag"
+   },
+   "380": {
+    "name": "Trisagion"
+   },
+   "381": {
+    "name": "Extension Cord"
+   },
+   "382": {
+    "name": "Flat Stone"
+   },
+   "383": {
+    "name": "Sacrificial Altar"
+   },
+   "384": {
+    "name": "Lil Spewer"
+   },
+   "385": {
+    "name": "Blanket"
+   },
+   "386": {
+    "name": "Marbles"
+   },
+   "387": {
+    "name": "Mystery Egg"
+   },
+   "388": {
+    "name": "Rotten Penny"
+   },
+   "389": {
+    "name": "Baby-Bender"
+   },
+   "390": {
+    "name": "The Forgotten"
+   },
+   "391": {
+    "name": "Bone Heart"
+   },
+   "392": {
+    "name": "Marrow",
+    "how": "beat Mom's Heart on hard mode with The Forgotten"
+   },
+   "393": {
+    "name": "Slipped Rib",
+    "how": "kill Isaac with The Forgotten"
+   },
+   "394": {
+    "name": "Pointy Rib",
+    "how": "kill Satan with The Forgotten"
+   },
+   "395": {
+    "name": "Jaw Bone",
+    "how": "beat The Chest with The Forgotten"
+   },
+   "396": {
+    "name": "Brittle Bones",
+    "how": "beat Dark Room with The Forgotten"
+   },
+   "397": {
+    "name": "Divorce Papers",
+    "how": "beat Boss Rush with The Forgotten"
+   },
+   "398": {
+    "name": "Hallowed Ground",
+    "how": "beat Blue Womb with The Forgotten"
+   },
+   "399": {
+    "name": "Finger Bone",
+    "how": "beat Greed Mode with The Forgotten"
+   },
+   "400": {
+    "name": "Dad's Ring",
+    "how": "beat Greedier Mode with The Forgotten"
+   },
+   "401": {
+    "name": "Book of the Dead",
+    "how": "beat The Void with The Forgotten"
+   },
+   "402": {
+    "name": "Bone Baby",
+    "how": "reach all endings with The Forgotten"
+   },
+   "403": {
+    "name": "Bound Baby",
+    "how": "beat Mega Satan with The Forgotten"
+   },
+   "404": {
+    "name": "Bethany"
+   },
+   "405": {
+    "name": "Jacob and Esau"
+   },
+   "406": {
+    "name": "The Planetarium"
+   },
+   "407": {
+    "name": "A Secret Exit"
+   },
+   "408": {
+    "name": "Forgotten Lullaby"
+   },
+   "409": {
+    "name": "Fruity Plum"
+   },
+   "410": {
+    "name": "Plum Flute"
+   },
+   "411": {
+    "name": "Rotten Heart"
+   },
+   "412": {
+    "name": "Dross"
+   },
+   "413": {
+    "name": "Ashpit"
+   },
+   "414": {
+    "name": "Gehenna"
+   },
+   "415": {
+    "name": "Red Key"
+   },
+   "416": {
+    "name": "Wisp Baby"
+   },
+   "417": {
+    "name": "Book of Virtues"
+   },
+   "418": {
+    "name": "Urn of Souls"
+   },
+   "419": {
+    "name": "Blessed Penny"
+   },
+   "420": {
+    "name": "Alabaster Box"
+   },
+   "421": {
+    "name": "Beth's Faith"
+   },
+   "422": {
+    "name": "Soul Locket"
+   },
+   "423": {
+    "name": "Divine Intervention"
+   },
+   "424": {
+    "name": "Vade Retro"
+   },
+   "425": {
+    "name": "Star of Bethlehem"
+   },
+   "426": {
+    "name": "Hope Baby"
+   },
+   "427": {
+    "name": "Glowing Baby"
+   },
+   "428": {
+    "name": "Double Baby"
+   },
+   "429": {
+    "name": "The Stairway"
+   },
+   "430": {
+    "name": "Red Stew"
+   },
+   "431": {
+    "name": "Birthright"
+   },
+   "432": {
+    "name": "Damocles"
+   },
+   "433": {
+    "name": "Rock Bottom"
+   },
+   "434": {
+    "name": "Inner Child"
+   },
+   "435": {
+    "name": "Vanishing Twin"
+   },
+   "436": {
+    "name": "Genesis"
+   },
+   "437": {
+    "name": "Suplex!"
+   },
+   "438": {
+    "name": "Solomon's Baby"
+   },
+   "439": {
+    "name": "Illusion Baby"
+   },
+   "440": {
+    "name": "Meat Cleaver"
+   },
+   "441": {
+    "name": "Options?"
+   },
+   "442": {
+    "name": "Yuck Heart"
+   },
+   "443": {
+    "name": "Candy Heart"
+   },
+   "444": {
+    "name": "Guppy's Eye"
+   },
+   "445": {
+    "name": "A Pound of Flesh"
+   },
+   "446": {
+    "name": "Akeldama"
+   },
+   "447": {
+    "name": "Redemption"
+   },
+   "448": {
+    "name": "Eternal D6"
+   },
+   "449": {
+    "name": "Montezuma's Revenge"
+   },
+   "450": {
+    "name": "Bird Cage"
+   },
+   "451": {
+    "name": "Cracked Orb"
+   },
+   "452": {
+    "name": "Bloody Gust"
+   },
+   "453": {
+    "name": "Empty Heart"
+   },
+   "454": {
+    "name": "Devil's Crown"
+   },
+   "455": {
+    "name": "Lil Abaddon"
+   },
+   "456": {
+    "name": "Tinytoma"
+   },
+   "457": {
+    "name": "Astral Projection"
+   },
+   "458": {
+    "name": "'M"
+   },
+   "459": {
+    "name": "Everything Jar"
+   },
+   "460": {
+    "name": "Lost Soul"
+   },
+   "461": {
+    "name": "Hungry Soul"
+   },
+   "462": {
+    "name": "Blood Puppy"
+   },
+   "463": {
+    "name": "C Section"
+   },
+   "464": {
+    "name": "Keeper's Sack"
+   },
+   "465": {
+    "name": "Keeper's Box"
+   },
+   "466": {
+    "name": "Lil Portal"
+   },
+   "467": {
+    "name": "Worm Friend"
+   },
+   "468": {
+    "name": "Bone Spurs"
+   },
+   "469": {
+    "name": "Spirit Shackles"
+   },
+   "470": {
+    "name": "Revelation"
+   },
+   "471": {
+    "name": "Jar of Wisps"
+   },
+   "472": {
+    "name": "Magic Skin"
+   },
+   "473": {
+    "name": "Friend Finder"
+   },
+   "474": {
+    "name": "The Broken"
+   },
+   "475": {
+    "name": "The Dauntless"
+   },
+   "476": {
+    "name": "The Hoarder"
+   },
+   "477": {
+    "name": "The Deceiver"
+   },
+   "478": {
+    "name": "The Soiled"
+   },
+   "479": {
+    "name": "The Curdled"
+   },
+   "480": {
+    "name": "The Savage"
+   },
+   "481": {
+    "name": "The Benighted"
+   },
+   "482": {
+    "name": "The Enigma"
+   },
+   "483": {
+    "name": "The Capricious"
+   },
+   "484": {
+    "name": "The Baleful"
+   },
+   "485": {
+    "name": "The Harlot"
+   },
+   "486": {
+    "name": "The Miser"
+   },
+   "487": {
+    "name": "The Empty"
+   },
+   "488": {
+    "name": "The Fettered"
+   },
+   "489": {
+    "name": "The Zealot"
+   },
+   "490": {
+    "name": "The Deserter"
+   },
+   "491": {
+    "name": "Glitched Crown"
+   },
+   "492": {
+    "name": "Belly Jelly"
+   },
+   "493": {
+    "name": "Blue Key"
+   },
+   "494": {
+    "name": "Sanguine Bond"
+   },
+   "495": {
+    "name": "The Swarm"
+   },
+   "496": {
+    "name": "Heartbreak"
+   },
+   "497": {
+    "name": "Larynx"
+   },
+   "498": {
+    "name": "Azazel's Rage"
+   },
+   "499": {
+    "name": "Salvation"
+   },
+   "500": {
+    "name": "TMTRAINER"
+   },
+   "501": {
+    "name": "Sacred Orb"
+   },
+   "502": {
+    "name": "Twisted Pair"
+   },
+   "503": {
+    "name": "Strawman"
+   },
+   "504": {
+    "name": "Echo Chamber"
+   },
+   "505": {
+    "name": "Isaac's Tomb"
+   },
+   "506": {
+    "name": "Vengeful Spirit"
+   },
+   "507": {
+    "name": "Esau Jr."
+   },
+   "508": {
+    "name": "Bloody Mary"
+   },
+   "509": {
+    "name": "Baptism by Fire"
+   },
+   "510": {
+    "name": "Isaac's Awakening"
+   },
+   "511": {
+    "name": "Seeing Double"
+   },
+   "512": {
+    "name": "Pica Run"
+   },
+   "513": {
+    "name": "Hot Potato"
+   },
+   "514": {
+    "name": "Cantripped!"
+   },
+   "515": {
+    "name": "Red Redemption"
+   },
+   "516": {
+    "name": "DELETE THIS"
+   },
+   "517": {
+    "name": "Dirty Mind"
+   },
+   "518": {
+    "name": "Sigil of Baphomet"
+   },
+   "519": {
+    "name": "Purgatory"
+   },
+   "520": {
+    "name": "Spirit Sword"
+   },
+   "521": {
+    "name": "Broken Glasses"
+   },
+   "522": {
+    "name": "Ice Cube"
+   },
+   "523": {
+    "name": "Charged Penny"
+   },
+   "524": {
+    "name": "The Fool"
+   },
+   "525": {
+    "name": "The Magician"
+   },
+   "526": {
+    "name": "The High Priestess"
+   },
+   "527": {
+    "name": "The Empress"
+   },
+   "528": {
+    "name": "The Emperor"
+   },
+   "529": {
+    "name": "The Hierophant"
+   },
+   "530": {
+    "name": "The Lovers"
+   },
+   "531": {
+    "name": "The Chariot"
+   },
+   "532": {
+    "name": "Justice"
+   },
+   "533": {
+    "name": "The Hermit"
+   },
+   "534": {
+    "name": "Wheel of Fortune"
+   },
+   "535": {
+    "name": "Strength"
+   },
+   "536": {
+    "name": "The Hanged Man"
+   },
+   "537": {
+    "name": "Death"
+   },
+   "538": {
+    "name": "Temperance"
+   },
+   "539": {
+    "name": "The Devil"
+   },
+   "540": {
+    "name": "The Tower"
+   },
+   "541": {
+    "name": "The Stars"
+   },
+   "542": {
+    "name": "The Sun and the Moon"
+   },
+   "543": {
+    "name": "Judgement"
+   },
+   "544": {
+    "name": "The World"
+   },
+   "545": {
+    "name": "Old Capacitor"
+   },
+   "546": {
+    "name": "Brimstone Bombs"
+   },
+   "547": {
+    "name": "Mega Mush"
+   },
+   "548": {
+    "name": "Mom's Lock"
+   },
+   "549": {
+    "name": "Dice Bag"
+   },
+   "550": {
+    "name": "Holy Crown"
+   },
+   "551": {
+    "name": "Mother's Kiss"
+   },
+   "552": {
+    "name": "Gilded Key"
+   },
+   "553": {
+    "name": "Lucky Sack"
+   },
+   "554": {
+    "name": "Your Soul"
+   },
+   "555": {
+    "name": "Number Magnet"
+   },
+   "556": {
+    "name": "Dingle Berry"
+   },
+   "557": {
+    "name": "Ring Cap"
+   },
+   "558": {
+    "name": "Strange Key"
+   },
+   "559": {
+    "name": "Lil Clot"
+   },
+   "560": {
+    "name": "Temporary Tattoo"
+   },
+   "561": {
+    "name": "Swallowed M80"
+   },
+   "562": {
+    "name": "Wicked Crown"
+   },
+   "563": {
+    "name": "Azazel's Stump"
+   },
+   "564": {
+    "name": "Torn Pocket"
+   },
+   "565": {
+    "name": "Torn Card"
+   },
+   "566": {
+    "name": "Nuh Uh!"
+   },
+   "567": {
+    "name": "Modeling Clay"
+   },
+   "568": {
+    "name": "Kid's Drawing"
+   },
+   "569": {
+    "name": "Crystal Key"
+   },
+   "570": {
+    "name": "The Twins"
+   },
+   "571": {
+    "name": "Adoption Papers"
+   },
+   "572": {
+    "name": "Keeper's Bargain"
+   },
+   "573": {
+    "name": "Cursed Penny"
+   },
+   "574": {
+    "name": "Cricket Leg"
+   },
+   "575": {
+    "name": "Apollyon's Best Friend"
+   },
+   "576": {
+    "name": "Polished Bone"
+   },
+   "577": {
+    "name": "Hollow Heart"
+   },
+   "578": {
+    "name": "Expansion Pack"
+   },
+   "579": {
+    "name": "Beth's Essence"
+   },
+   "580": {
+    "name": "RC Remote"
+   },
+   "581": {
+    "name": "Found Soul"
+   },
+   "582": {
+    "name": "Member Card"
+   },
+   "583": {
+    "name": "Golden Razor"
+   },
+   "584": {
+    "name": "Spindown Dice"
+   },
+   "585": {
+    "name": "Hypercoagulation"
+   },
+   "586": {
+    "name": "Bag of Crafting"
+   },
+   "587": {
+    "name": "Dark Arts"
+   },
+   "588": {
+    "name": "IBS"
+   },
+   "589": {
+    "name": "Sumptorium"
+   },
+   "590": {
+    "name": "Berserk!"
+   },
+   "591": {
+    "name": "Hemoptysis"
+   },
+   "592": {
+    "name": "Flip"
+   },
+   "593": {
+    "name": "Corrupted Data"
+   },
+   "594": {
+    "name": "Ghost Bombs"
+   },
+   "595": {
+    "name": "Gello"
+   },
+   "596": {
+    "name": "Keeper's Kin"
+   },
+   "597": {
+    "name": "Abyss"
+   },
+   "598": {
+    "name": "Decap Attack"
+   },
+   "599": {
+    "name": "Lemegeton"
+   },
+   "600": {
+    "name": "Anima Sola"
+   },
+   "601": {
+    "name": "Mega Chest"
+   },
+   "602": {
+    "name": "Queen of Hearts"
+   },
+   "603": {
+    "name": "Gold Pill"
+   },
+   "604": {
+    "name": "Black Sack"
+   },
+   "605": {
+    "name": "Charming Poop"
+   },
+   "606": {
+    "name": "Horse Pill"
+   },
+   "607": {
+    "name": "Crane Game"
+   },
+   "608": {
+    "name": "Hell Game"
+   },
+   "609": {
+    "name": "Wooden Chest"
+   },
+   "610": {
+    "name": "Wild Card"
+   },
+   "611": {
+    "name": "Haunted Chest"
+   },
+   "612": {
+    "name": "Fool's Gold"
+   },
+   "613": {
+    "name": "Golden Penny"
+   },
+   "614": {
+    "name": "Rotten Beggar"
+   },
+   "615": {
+    "name": "Golden Battery"
+   },
+   "616": {
+    "name": "Confessional"
+   },
+   "617": {
+    "name": "Golden Trinket"
+   },
+   "618": {
+    "name": "Soul of Isaac"
+   },
+   "619": {
+    "name": "Soul of Magdalene"
+   },
+   "620": {
+    "name": "Soul of Cain"
+   },
+   "621": {
+    "name": "Soul of Judas"
+   },
+   "622": {
+    "name": "Soul of ???"
+   },
+   "623": {
+    "name": "Soul of Eve"
+   },
+   "624": {
+    "name": "Soul of Samson"
+   },
+   "625": {
+    "name": "Soul of Azazel"
+   },
+   "626": {
+    "name": "Soul of Lazarus"
+   },
+   "627": {
+    "name": "Soul of Eden"
+   },
+   "628": {
+    "name": "Soul of the Lost"
+   },
+   "629": {
+    "name": "Soul of Lilith"
+   },
+   "630": {
+    "name": "Soul of the Keeper"
+   },
+   "631": {
+    "name": "Soul of Apollyon"
+   },
+   "632": {
+    "name": "Soul of the Forgotten"
+   },
+   "633": {
+    "name": "Soul of Bethany"
+   },
+   "634": {
+    "name": "Soul of Jacob"
+   },
+   "635": {
+    "name": "A Strange Door"
+   },
+   "636": {
+    "name": "Death Certificate"
+   },
+   "637": {
+    "name": "Dead God"
    }
   }
  }

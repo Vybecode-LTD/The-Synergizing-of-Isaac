@@ -42,7 +42,7 @@ def facts(script: Any, tmp_path: Path) -> dict[str, Any]:
 
 def test_extraction_reads_each_kind_of_charge_and_leaves_charge_zero_out(facts: dict[str, Any]) -> None:
     items = facts["items"]
-    assert items["105"] == {"charge": 6, "unlock": True}
+    assert items["105"] == {"charge": 6, "unlock": 29}
     assert items["164"] == {"charge": "timed"}
     assert items["323"] == {"charge": "special"}
     # Razor Blade: 0 is used for single-use items and items usable at will alike, so it says nothing.
@@ -52,11 +52,11 @@ def test_extraction_reads_each_kind_of_charge_and_leaves_charge_zero_out(facts: 
 
 def test_extraction_reads_devil_prices_pickups_familiars_and_unlocks(facts: dict[str, Any]) -> None:
     items = facts["items"]
-    assert items["106"] == {"pickups": {"bombs": 5}, "unlock": True}
+    assert items["106"] == {"pickups": {"bombs": 5}, "unlock": 28}
     assert items["118"] == {"devilPrice": 2}
     assert items["175"] == {"pickups": {"keys": 99}}  # coins="0" gives nothing
     assert items["8"] == {"familiar": True}
-    assert facts["trinkets"] == {"1": {"unlock": True}}
+    assert facts["trinkets"] == {"1": {"unlock": 101}}
     assert list(items) == sorted(items, key=int)
 
 
@@ -77,7 +77,7 @@ def test_import_writes_item_facts_and_keeps_the_rest(script: Any, tmp_path: Path
     script.import_item_facts(xml)
     written = json.loads((sources / "game-facts.json").read_text(encoding="utf-8"))
     assert written["quality"] == {"q": 1}
-    assert written["itemFacts"]["items"]["105"] == {"charge": 6, "unlock": True}
+    assert written["itemFacts"]["items"]["105"] == {"charge": 6, "unlock": 29}
 
 
 def test_import_sources_keeps_the_item_facts(script: Any, tmp_path: Path, monkeypatch: Any) -> None:
@@ -191,8 +191,8 @@ def test_validate_names_each_bad_shape(script: Any, record: dict[str, Any], prob
 
 
 def test_validate_passes_good_facts_and_keeps_trinkets_to_their_own(script: Any) -> None:
-    good = item(charge="timed", pools=["devil"], devilPrice=2, pickups={"keys": 99}, familiar=True, unlock=True)
+    good = item(charge="timed", pools=["devil"], devilPrice=2, pickups={"keys": 99}, familiar=True, unlock=29)
     assert script.validate_game_facts("item", good) == []
     assert script.validate_game_facts("item", {**item(charge="varies"), "id": 489}) == []
-    assert script.validate_game_facts("trinket", {"name": "Penny", "effect": "x", "unlock": True}) == []
+    assert script.validate_game_facts("trinket", {"name": "Penny", "effect": "x", "unlock": 101}) == []
     assert "only apply to items" in script.validate_game_facts("trinket", {"name": "P", "effect": "x", "charge": 2})[0]

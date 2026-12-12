@@ -2,9 +2,10 @@ import parityJson from "@data/tests/parity.json";
 import { describe, expect, it } from "vitest";
 import { poolList, transformationMembers } from "./engine/browse";
 import { gameData } from "./engine/data";
-import { factLines, transformationNames } from "./engine/summary";
+import { factLines, transformationNames, unlockLine } from "./engine/summary";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
 import type { Build } from "./engine/types";
+import { unlockGroups } from "./engine/unlocks";
 import { clamp, describePage, fitTitle, joinNames, longDate, pageContent } from "./seo";
 
 /**
@@ -19,6 +20,22 @@ describe("the browser agrees with the server", () => {
     expect(parityJson.countsToward.length).toBeGreaterThanOrEqual(9);
     expect(parityJson.pools).toHaveLength(24);
     expect(parityJson.transformationMembers).toHaveLength(15);
+    expect(parityJson.unlockGroups).toHaveLength(4);
+    expect(parityJson.characterUnlocks.some((c) => c.line === null)).toBe(true);
+    expect(parityJson.characterUnlocks.some((c) => c.line?.[1]?.startsWith("Achievement"))).toBe(true);
+  });
+
+  // dev plans/contracts/unlock-checklist.md
+  it("puts every achievement in the same group of the unlocks checklist", () => {
+    expect(unlockGroups(gameData.achievements).map((g) => ({ id: g.id, achievements: g.achievements.map((a) => a.id) }))).toEqual(
+      parityJson.unlockGroups,
+    );
+  });
+
+  it.each(parityJson.characterUnlocks.map((c) => [c.slug, c] as const))("writes %s's Unlock line the same way", (slug, expected) => {
+    const unlock = gameData.characterBySlug.get(slug)?.unlock;
+    const line = unlock === undefined ? null : unlockLine(unlock, gameData.achievementById, pageContent.facts);
+    expect(line && [line.label, line.value]).toEqual(expected.line);
   });
 
   it("gives every pool the same address and the same lists", () => {
@@ -68,7 +85,7 @@ describe("the browser agrees with the server", () => {
     (_, expected) => {
       const record =
         expected.kind === "item" ? gameData.itemById.get(expected.id) : gameData.trinketById.get(expected.id);
-      expect(factLines(record!, pageContent.facts).map(({ label, value }) => [label, value])).toEqual(expected.lines);
+      expect(factLines(record!, pageContent.facts, gameData.achievementById).map(({ label, value }) => [label, value])).toEqual(expected.lines);
     },
   );
 
@@ -113,6 +130,7 @@ describe("page text rules", () => {
       "/synergies",
       "/pools",
       "/transformations",
+      "/unlocks",
       "/about",
       ...poolList(gameData).map((p) => `/pools/${p.slug}`),
       ...gameData.transformations.map((t) => `/transformations/${t.id}`),

@@ -20,16 +20,16 @@ app, PR #28); the browser checks again against live after it merged. Each row be
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 365 passed (2026-12-11, PR #28). Fails under 85% lines |
-| `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
+| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 403 passed (2026-12-12, PR #31; 365 at PR #28). Fails under 85% lines |
+| `npm run bundle:check` | `web/`, after `npm run build` | passes, all nine data modules (`achievements.json` since PR #31) in the data chunk: entry 94.8 kB, `vendor` 256.7 kB, `data` 389.4 kB, the inbox's own `AdminPage` chunk 20.2 kB, runtime 0.6 kB (2026-12-11, PR #31); the single 630.8 kB bundle before the split fails it |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 21 of 21 on 8001 (2026-12-11, PR #31: a tick on `/unlocks` shows on The D6's page and clears its Locked mark in the builder; `/unlocks` at phone width); 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
-| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 85 files (2026-12-11, PR #28) |
+| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 93 files (2026-12-11, PR #31) |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
-| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1. PR #27: the builder with four choices seeded (`/?i=118.145.212`: best fit, a finished transformation, a trinket, no synergy), 4 states with `--hover-every-state`, 0 failing, 2026-12-11. The gate has no way to set page state, so a temporary copy added `--init-script` (Playwright's `addInitScript`) to fill the tab's stored choices; a screenshot run with the same script counted the four cards and the best fit, the positive control |
+| `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1. PR #27: the builder with four choices seeded (`/?i=118.145.212`: best fit, a finished transformation, a trinket, no synergy), 4 states with `--hover-every-state`, 0 failing, 2026-12-11. The gate has no way to set page state, so a temporary copy added `--init-script` (Playwright's `addInitScript`) to fill the tab's stored choices; a screenshot run with the same script counted the four cards and the best fit, the positive control. PR #31: `/unlocks` with `--click-each ".segmented__option, .unlocks__actions button"` (24 states) and again with `--click-each "#achievement-1 input"` (8 states, a ticked row and "Worth unlocking next"); `/items/the-d6` and `/characters/magdalene` with `--click-each ".unlock-box"`, 8 states each (twice the 4 of no click, so the box was found and ticked); 0 failing in all, self-test ok, 2026-12-11 |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 445 passed, 99% of `app/` (2026-12-11, PR #28) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 478 passed, 99% of `app/` (2026-12-11, PR #31; 445 at PR #28) |
 | `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 13 of 13 checks pass |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
@@ -116,6 +116,21 @@ app, PR #28); the browser checks again against live after it merged. Each row be
   killed on the first run; after the fix, 34 of 34 (three survived the first try, all gaps in the fake
   world: instant cache writes and no non-plain answer, both fixed). Live after the merge: `/sw.js` and
   the manifest answer `no-cache` (both answered 404 before it), and this check passes against isaac.toys.
+- **Unlock checklist** (`web/src/engine/unlocks.test.ts`, `src/hooks/useUnlocks.test.tsx`,
+  `src/pages/UnlocksPage.test.tsx`, `api/tests/test_achievements.py`, `e2e/site.e2e.ts`;
+  `dev plans/contracts/unlock-checklist.md`): the four groups take each achievement once, in order
+  (characters, items, trinkets, everything else); nothing reads as Locked until the first tick; "Worth
+  unlocking next" lists only locked pickups with a synergy, most first. The stored ticks drop unknown ids and
+  junk, survive a reload and follow another tab; with storage full or blocked, ticks still work for the
+  visit (Codex on PR #31, red first). The page ticks, filters, ticks all, and unticks all only
+  after the dialog; a link to `#achievement-N` scrolls to its row, and a suggestion followed under the
+  Unlocked filter switches to All so its row is there (Codex on PR #31, red first). Item, trinket and character pages tick the
+  same box, and the builder's picker, suggestions and character picker mark locked pickups. The server writes
+  all 641 rows for crawlers, under the same four headings with the same counts, and a character page names
+  its achievement. In real Chrome, a tick on `/unlocks` shows on The D6's page and clears its Locked mark in
+  the builder. Mutations: 7 of 7 killed (the lock ignoring "started", the filter inverted, unknown ids kept,
+  ticked pickups left in "Worth unlocking", the groups' order changed, Untick all skipping the dialog, a
+  detail page's box ticking nothing).
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,

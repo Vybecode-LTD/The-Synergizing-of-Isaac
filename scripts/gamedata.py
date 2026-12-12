@@ -245,11 +245,16 @@ CHARGE_WORDS = ("timed", "special", "varies")
 VARIABLE_CHARGE = {489: "D infinity", 286: "Blank Card", 348: "Placebo", 263: "Clear Rune"}
 
 
-def read_game_xml(path: Path) -> ElementTree.Element:
-    """One of the game's XML files, as UTF-8 or as the UTF-16 PowerShell writes. Parsed, never executed."""
+def read_game_xml(path: Path, comments: bool = False) -> ElementTree.Element:
+    """One of the game's XML files, as UTF-8 or as the UTF-16 PowerShell writes. Parsed, never executed.
+    With `comments`, its comments are kept as elements (achievements.xml writes each condition as one)."""
     raw = path.read_bytes()
     text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
-    return ElementTree.fromstring(text)
+    if not comments:
+        return ElementTree.fromstring(text)
+    parser = ElementTree.XMLParser(target=ElementTree.TreeBuilder(insert_comments=True))
+    parser.feed(text)
+    return parser.close()
 
 
 def by_game_id(found: dict) -> dict:
@@ -261,7 +266,7 @@ def extract_item_facts(items_xml: Path) -> dict:
 
     Items: an active's charge (maxcharges when 1 or more, or its chargetype when timed or special; charge 0
     is left out, since the file uses it for single-use items and items usable at will alike), devilprice as
-    written, the bombs, keys and coins it gives, whether it is a familiar, whether an achievement unlocks it.
+    written, the bombs, keys and coins it gives, whether it is a familiar, the achievement that unlocks it.
     Trinkets: the achievement. The file is the game's data: it is parsed, never executed.
     """
     items: dict[str, dict] = {}
@@ -270,7 +275,7 @@ def extract_item_facts(items_xml: Path) -> dict:
         game_id = el.get("id")
         if el.tag == "trinket":
             if el.get("achievement"):
-                trinkets[game_id] = {"unlock": True}
+                trinkets[game_id] = {"unlock": int(el.get("achievement"))}
             continue
         if el.tag not in ("active", "passive", "familiar"):
             continue
@@ -290,7 +295,7 @@ def extract_item_facts(items_xml: Path) -> dict:
         if el.tag == "familiar":
             facts["familiar"] = True
         if el.get("achievement"):
-            facts["unlock"] = True
+            facts["unlock"] = int(el.get("achievement"))
         if facts:
             items[game_id] = facts
     return {"items": by_game_id(items), "trinkets": by_game_id(trinkets)}
@@ -334,15 +339,51 @@ def extract_pools(itempools_xml: Path) -> dict[str, list[str]]:
 
 
 def extract_players(players_xml: Path) -> dict[str, dict]:
-    """players.xml: the items each character starts with and its pocket active, as written in the file."""
+    """players.xml: the items each character starts with, its pocket active and the achievement that unlocks
+    it, as written in the file."""
     players: dict[str, dict] = {}
     for el in read_game_xml(players_xml):
         if el.tag != "player":
             continue
         items = [int(n) for n in (el.get("items") or "").split(",") if n.strip()]
         pocket = el.get("pocketActive")
-        players[el.get("id")] = {"items": items, "pocketActive": int(pocket) if pocket else None}
+        record: dict = {"items": items, "pocketActive": int(pocket) if pocket else None}
+        if el.get("achievement"):
+            record["achievement"] = int(el.get("achievement"))
+        players[el.get("id")] = record
     return dict(sorted(players.items()))
+
+
+# Comments in achievements.xml that open a section rather than say how to earn the entry under them.
+SECTION_NOTE = re.compile(r"Afterbirth\+( Booster #\d+)?|Repentance|it's a secret\.\.\.")
+QUOTED_NAME = re.compile(r'"([^"]+)"')
+
+
+def extract_achievements(achievements_xml: Path) -> dict[str, dict]:
+    """achievements.xml (dev plans/contracts/unlock-checklist.md): each achievement's name and, where the
+    comment just above it says, how to earn it, in the file's own words. The name is `steam_name`, else the
+    name quoted in the unlock message, else the message."""
+    found: dict[str, dict] = {}
+    comment: str | None = None
+    for el in read_game_xml(achievements_xml, comments=True):
+        if el.tag is ElementTree.Comment:
+            comment = (el.text or "").strip()
+            continue
+        if el.tag != "achievement":
+            comment = None
+            continue
+        key = el.get("id")
+        text = (el.get("text") or "").strip()
+        quoted = QUOTED_NAME.search(text)
+        name = (el.get("steam_name") or "").strip() or (quoted.group(1) if quoted else text)
+        if not name:
+            raise SystemExit(f"achievement {key}: the file gives it no name")
+        record = {"name": name}
+        if comment and not SECTION_NOTE.fullmatch(comment):
+            record["how"] = comment
+        found[key] = record
+        comment = None
+    return by_game_id(found)
 
 
 def import_game_files(repentance: Path, repentance_label: str, plus: Path, plus_label: str) -> None:
@@ -365,11 +406,20 @@ def import_game_files(repentance: Path, repentance_label: str, plus: Path, plus_
     facts["players"] = {"players": extract_players(repentance / "players.xml"),
                         "source": f"{repentance_label}/players.xml"}
     facts["itemFacts"] = extract_item_facts(repentance / "items.xml")
+    achievements = extract_achievements(repentance / "achievements.xml")
+    facts["achievements"] = {"source": f"{repentance_label}/achievements.xml", "achievements": achievements}
+    plus_achievements = extract_achievements(plus / "achievements.xml")
+    for key, record in achievements.items():
+        # Repentance+ keeps Repentance's achievements; only its own new ones are stored. A renamed or dropped
+        # one would mean the checklist's numbers no longer match the game, so the import stops.
+        if plus_achievements.get(key, {}).get("name") != record["name"]:
+            raise SystemExit(f"achievement {key}: Repentance+ renames or drops it, which the checklist has no words for")
     facts["plus"] = {
         "source": plus_label,
         "quality": extract_quality(plus / "items_metadata.xml"),
         "pools": extract_pools(plus / "itempools.xml"),
         "itemFacts": extract_item_facts(plus / "items.xml"),
+        "achievements": {k: {"name": v["name"]} for k, v in plus_achievements.items() if k not in achievements},
     }
     write_json(path, facts)
     print(f"imported: Repentance from {repentance_label}, Repentance+ from {plus_label}")
@@ -464,6 +514,102 @@ def plus_differences(base: dict, key: str, raw: dict, plus: dict, tags: dict) ->
     return diff
 
 
+# ---------------------------------------------------------------- achievements (contracts/unlock-checklist.md)
+
+# Names in achievements.xml's comments that the game has since changed, each as the wiki's Achievements page
+# (rev 276012, read 2026-12-11) words the same condition today. "with ???" is the character, whom the site
+# calls Blue Baby; a ??? fought ("beat ??? with Lilith") keeps the boss's name.
+HOW_RENAMES = (
+    ("Demon Isaac", "Azazel"),
+    ("Maggy", "Magdalene"),
+    ("with ???", "with Blue Baby"),
+    ("Max's Head", "Cricket's Head"),
+    ("Lord of the Flies", "Beelzebub"),
+    ("with lilith", "with Lilith"),
+)
+# achievements.xml gives no steam_name before 179, so a name there is read out of the unlock message. For these
+# 34 that is a sentence ("You unlocked Challenge #4 Darkness Falls") or an old name ("Demon Isaac"): the wiki's
+# Achievements page (rev 276012, read 2026-12-11) names them. The other 607 match it, or are Steam's own names.
+NAME_FROM_WIKI: dict[int, str] = {
+    14: "Lil' Chubby", 16: "Something From The Future", 28: "Mr. Mega", 33: "Everything Is Terrible!!!",
+    40: "Mama's Boy", 47: "Demon Baby", 48: "Forget Me Now", 50: "Celtic Cross", 54: "Bloody Lust",
+    59: "Blue Candle", 61: "Lucky Toe", 66: "A Forgotten Horseman", 68: "Something Icky", 69: "!Platinum God!",
+    79: "Azazel", 82: "The Lost", 102: "Robo-Baby 2.0", 133: "The D100", 142: "Krampus", 144: "Super Meat Boy",
+    148: "The D4", 149: "Missing Poster", 155: "Angels", 157: "Darkness Falls", 158: "The Tank",
+    159: "Solar System", 160: "Suicide King", 161: "Cat Got Your Tongue", 162: "Demo Man", 163: "Cursed!",
+    164: "Glass Cannon", 165: "The Family Man", 166: "Purist", 178: "Lord of the Flies",
+}
+OLD_NAME_NOTE = re.compile(r"\s*\([^()]*=[^()]*\)")
+UNLOCKS_NOTE = re.compile(r"\s+unlocks\s.*$")
+# Notes in brackets that only name what the achievement unlocks, which its row shows anyway. Notes that
+# explain the condition ("(collect 3 mom items in one playthrough)") or name a challenge stay.
+UNLOCK_NAME_NOTES = ("(Steven)", "(C.H.A.D.)", "(Gish)", "(blue candle)")
+
+# Conditions in achievements.xml that the wiki's Achievements page (rev 276012, read in Chrome 2026-12-11)
+# contradicts, or that are too vague or stale to stand: left out, not guessed. Of the file's 275 conditions
+# the other 245 match it, or state a narrower way that still earns the achievement.
+HOW_UNCONFIRMED: dict[int, str] = {
+    58: "the wiki: both Key Pieces from the Angels in one run, not a golden key",
+    69: "the wiki: minus The Lost and his 6 items, not 'the soul' and 5",
+    82: "the file says only 'finish the game's final secret'",
+    84: "the wiki: every non-DLC item, secret and ending",
+    86: "the wiki: all but Repentance's new Basement boss",
+    87: "the wiki: all but Repentance's new Caves boss",
+    88: "the wiki: all but Repentance's new Depths boss",
+    95: "the file's comment is another achievement's: the wiki says Purist (challenge #20)",
+    105: "the file's comment is another achievement's: the wiki says the Boss Rush as Lazarus",
+    120: "the file's comment is another achievement's: the wiki says Suicide King (challenge #7)",
+    156: "the wiki: all Hard mode completion marks (12 in Repentance), not Rebirth's 6",
+    172: "the wiki gives both Lazarus and Azazel for Wrapped Baby",
+    173: "the wiki gives both Lazarus and Azazel for Begotten Baby",
+    232: "the wiki gives both challenges #29 and #30 for Kidney Stone",
+    233: "the wiki gives both challenges #29 and #30 for Blank Rune",
+    235: "the wiki: Afterbirth's items, secrets and endings, or 275 achievements and 510 items",
+    **{n: "the wiki: all Hard mode completion marks, not 'all endings'" for n in (*range(252, 265), 402)},
+}
+
+
+def how_words(raw: str) -> str:
+    """A condition as the pages say it: the file's words, without its "(old = new)", "unlocks …" and
+    unlock-name notes, with today's names, starting with a capital."""
+    text = UNLOCKS_NOTE.sub("", OLD_NAME_NOTE.sub("", raw))
+    for note in UNLOCK_NAME_NOTES:
+        text = text.replace(f" {note}", "")
+    for old, new in HOW_RENAMES:
+        text = text.replace(old, new)
+    text = text.strip()
+    return text[:1].upper() + text[1:]
+
+
+def build_achievements(facts: dict, items: list[dict], trinkets: list[dict], characters: list[dict]) -> list[dict]:
+    """data/achievements.json: every achievement by id, with how to earn it where checked, and the items,
+    trinkets and characters it unlocks (from their own `unlock`). Repentance+'s own are marked `plus`."""
+    records: dict[int, dict] = {}
+    for key, found in facts["achievements"]["achievements"].items():
+        n = int(key)
+        record = {"id": n, "name": NAME_FROM_WIKI.get(n, found["name"])}
+        if "how" in found and n not in HOW_UNCONFIRMED:
+            record["how"] = how_words(found["how"])
+        records[n] = record
+    for key, found in facts.get("plus", {}).get("achievements", {}).items():
+        records[int(key)] = {"id": int(key), "name": found["name"], "plus": True}
+    for field, label, recs, key in (
+        ("items", "item", items, "id"),
+        ("trinkets", "trinket", trinkets, "id"),
+        ("characters", "character", characters, "slug"),
+    ):
+        for r in recs:
+            if "unlock" not in r:
+                continue
+            if r["unlock"] not in records:
+                raise SystemExit(
+                    f"{label} {r[key]} {r.get('name', '')!r}: achievement {r['unlock']} unlocks it, "
+                    "but achievements.xml has no such achievement"
+                )
+            records[r["unlock"]].setdefault(field, []).append(r[key])
+    return [records[n] for n in sorted(records)]
+
+
 def assign_slugs(records: list[dict], overrides: dict[int, str]) -> None:
     seen: dict[str, int] = {}
     for rec in records:
@@ -527,13 +673,21 @@ def build() -> None:
             rec["startingItems"] = start
         if p["pocketActive"] in item_ids:
             rec["pocketActive"] = p["pocketActive"]
+        if "achievement" in p:
+            rec["unlock"] = p["achievement"]
         characters.append(rec)
+
+    achievements = build_achievements(facts, items, trinkets, characters)
 
     write_json(DATA / "items.json", items)
     write_json(DATA / "trinkets.json", trinkets)
     write_json(DATA / "characters.json", characters)
+    write_json(DATA / "achievements.json", achievements)
     write_meta()
-    print(f"built: {len(items)} items, {len(trinkets)} trinkets, {len(characters)} characters")
+    print(
+        f"built: {len(items)} items, {len(trinkets)} trinkets, {len(characters)} characters, "
+        f"{len(achievements)} achievements ({sum(1 for a in achievements if 'how' in a)} with how)"
+    )
 
 
 def write_meta() -> None:
@@ -679,6 +833,50 @@ def validate(data_dir: Path = DATA) -> list[str]:
         seen_keys[key] = s.get("id", "?")
 
     problems += validate_transformations(read_json(data_dir / "transformations.json"), items, trinkets)
+    for c in characters:
+        if "unlock" in c and not is_achievement_number(c["unlock"]):
+            problems.append(f"character {c['name']!r}: unlock must be an achievement number")
+    problems += validate_unlocks(read_json(data_dir / "achievements.json"), items, trinkets, characters)
+    return problems
+
+
+def is_achievement_number(value: object) -> bool:
+    # `type is int`: True is an int to isinstance, and would pass as achievement 1.
+    return type(value) is int and value >= 1
+
+
+def validate_unlocks(achievements: list[dict], items: list[dict], trinkets: list[dict], characters: list[dict]) -> list[str]:
+    """Each achievement lists exactly what names it as its `unlock`, and each `unlock` is an achievement
+    (dev plans/contracts/unlock-checklist.md)."""
+    problems: list[str] = []
+    ids = [a.get("id") for a in achievements]
+    if len(set(ids)) != len(ids) or ids != sorted(ids):
+        problems.append("achievements: ids must be unique and in order")
+    for a in achievements:
+        if not is_achievement_number(a.get("id")) or not (a.get("name") or "").strip():
+            problems.append(f"achievement {a.get('id')!r}: needs a number and a name")
+    by_id = {a["id"]: a for a in achievements}
+    for field, label, recs, key in (
+        ("items", "item", items, "id"),
+        ("trinkets", "trinket", trinkets, "id"),
+        ("characters", "character", characters, "slug"),
+    ):
+        unlocked: dict[int, set] = {}
+        for r in recs:
+            if "unlock" not in r:
+                continue
+            n = r["unlock"]
+            if not is_achievement_number(n):
+                continue  # its shape is reported where the record is checked
+            unlocked.setdefault(n, set()).add(r[key])
+            if n not in by_id:
+                problems.append(f"{label} {r['name']!r}: unlock {n} is not an achievement")
+            elif r[key] not in by_id[n].get(field, []):
+                problems.append(f"{label} {r['name']!r}: achievement {n} does not list it")
+        for a in achievements:
+            for listed in a.get(field, []):
+                if listed not in unlocked.get(a["id"], set()):
+                    problems.append(f"achievement {a['id']}: lists {label} {listed}, which it does not unlock")
     return problems
 
 
@@ -688,8 +886,8 @@ def validate_game_facts(kind: str, r: dict) -> list[str]:
     where = f"{kind} {r.get('name')!r}"
     if re.search(r"\b[Dd]mg\b", r.get("effect", "")):
         problems.append(f"{where}: effect still says 'dmg'")
-    if r.get("unlock", True) is not True:
-        problems.append(f"{where}: unlock must be true or left out")
+    if "unlock" in r and not is_achievement_number(r["unlock"]):
+        problems.append(f"{where}: unlock must be an achievement number")
     if kind == "trinket":
         extra = sorted(f for f in ("charge", "devilPrice", "pickups", "familiar") if f in r)
         if extra:

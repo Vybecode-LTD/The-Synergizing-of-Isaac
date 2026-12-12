@@ -12,7 +12,8 @@
   "gameId": 1,
   "startingItems": [
    45
-  ]
+  ],
+  "unlock": 1
  },
  {
   "slug": "cain",
@@ -21,7 +22,8 @@
   "gameId": 2,
   "startingItems": [
    46
-  ]
+  ],
+  "unlock": 2
  },
  {
   "slug": "judas",
@@ -30,7 +32,8 @@
   "gameId": 3,
   "startingItems": [
    34
-  ]
+  ],
+  "unlock": 3
  },
  {
   "slug": "blue-baby",
@@ -40,7 +43,8 @@
   "gameName": "???",
   "startingItems": [
    36
-  ]
+  ],
+  "unlock": 32
  },
  {
   "slug": "eve",
@@ -50,7 +54,8 @@
   "startingItems": [
    122,
    117
-  ]
+  ],
+  "unlock": 42
  },
  {
   "slug": "samson",
@@ -59,25 +64,29 @@
   "gameId": 6,
   "startingItems": [
    157
-  ]
+  ],
+  "unlock": 67
  },
  {
   "slug": "azazel",
   "name": "Azazel",
   "tainted": false,
-  "gameId": 7
+  "gameId": 7,
+  "unlock": 79
  },
  {
   "slug": "lazarus",
   "name": "Lazarus",
   "tainted": false,
-  "gameId": 8
+  "gameId": 8,
+  "unlock": 80
  },
  {
   "slug": "eden",
   "name": "Eden",
   "tainted": false,
-  "gameId": 9
+  "gameId": 9,
+  "unlock": 81
  },
  {
   "slug": "the-lost",
@@ -86,7 +95,8 @@
   "gameId": 10,
   "startingItems": [
    609
-  ]
+  ],
+  "unlock": 82
  },
  {
   "slug": "lilith",
@@ -96,13 +106,15 @@
   "startingItems": [
    357,
    412
-  ]
+  ],
+  "unlock": 199
  },
  {
   "slug": "keeper",
   "name": "Keeper",
   "tainted": false,
-  "gameId": 14
+  "gameId": 14,
+  "unlock": 251
  },
  {
   "slug": "apollyon",
@@ -111,13 +123,15 @@
   "gameId": 15,
   "startingItems": [
    477
-  ]
+  ],
+  "unlock": 340
  },
  {
   "slug": "the-forgotten",
   "name": "The Forgotten",
   "tainted": false,
-  "gameId": 16
+  "gameId": 16,
+  "unlock": 390
  },
  {
   "slug": "bethany",
@@ -126,40 +140,46 @@
   "gameId": 18,
   "startingItems": [
    584
-  ]
+  ],
+  "unlock": 404
  },
  {
   "slug": "jacob-and-esau",
   "name": "Jacob and Esau",
   "tainted": false,
-  "gameId": 19
+  "gameId": 19,
+  "unlock": 405
  },
  {
   "slug": "tainted-isaac",
   "name": "Tainted Isaac",
   "tainted": true,
-  "gameId": 21
+  "gameId": 21,
+  "unlock": 474
  },
  {
   "slug": "tainted-magdalene",
   "name": "Tainted Magdalene",
   "tainted": true,
   "gameId": 22,
-  "pocketActive": 45
+  "pocketActive": 45,
+  "unlock": 475
  },
  {
   "slug": "tainted-cain",
   "name": "Tainted Cain",
   "tainted": true,
   "gameId": 23,
-  "pocketActive": 710
+  "pocketActive": 710,
+  "unlock": 476
  },
  {
   "slug": "tainted-judas",
   "name": "Tainted Judas",
   "tainted": true,
   "gameId": 24,
-  "pocketActive": 705
+  "pocketActive": 705,
+  "unlock": 477
  },
  {
   "slug": "tainted-blue-baby",
@@ -167,83 +187,96 @@
   "tainted": true,
   "gameId": 25,
   "gameName": "Tainted ???",
-  "pocketActive": 715
+  "pocketActive": 715,
+  "unlock": 478
  },
  {
   "slug": "tainted-eve",
   "name": "Tainted Eve",
   "tainted": true,
   "gameId": 26,
-  "pocketActive": 713
+  "pocketActive": 713,
+  "unlock": 479
  },
  {
   "slug": "tainted-samson",
   "name": "Tainted Samson",
   "tainted": true,
-  "gameId": 27
+  "gameId": 27,
+  "unlock": 480
  },
  {
   "slug": "tainted-azazel",
   "name": "Tainted Azazel",
   "tainted": true,
-  "gameId": 28
+  "gameId": 28,
+  "unlock": 481
  },
  {
   "slug": "tainted-lazarus",
   "name": "Tainted Lazarus",
   "tainted": true,
   "gameId": 29,
-  "pocketActive": 711
+  "pocketActive": 711,
+  "unlock": 482
  },
  {
   "slug": "tainted-eden",
   "name": "Tainted Eden",
   "tainted": true,
-  "gameId": 30
+  "gameId": 30,
+  "unlock": 483
  },
  {
   "slug": "tainted-lost",
   "name": "Tainted Lost",
   "tainted": true,
-  "gameId": 31
+  "gameId": 31,
+  "unlock": 484
  },
  {
   "slug": "tainted-lilith",
   "name": "Tainted Lilith",
   "tainted": true,
-  "gameId": 32
+  "gameId": 32,
+  "unlock": 485
  },
  {
   "slug": "tainted-keeper",
   "name": "Tainted Keeper",
   "tainted": true,
-  "gameId": 33
+  "gameId": 33,
+  "unlock": 486
  },
  {
   "slug": "tainted-apollyon",
   "name": "Tainted Apollyon",
   "tainted": true,
   "gameId": 34,
-  "pocketActive": 706
+  "pocketActive": 706,
+  "unlock": 487
  },
  {
   "slug": "tainted-forgotten",
   "name": "Tainted Forgotten",
   "tainted": true,
-  "gameId": 35
+  "gameId": 35,
+  "unlock": 488
  },
  {
   "slug": "tainted-bethany",
   "name": "Tainted Bethany",
   "tainted": true,
   "gameId": 36,
-  "pocketActive": 712
+  "pocketActive": 712,
+  "unlock": 489
  },
  {
   "slug": "tainted-jacob",
   "name": "Tainted Jacob",
   "tainted": true,
   "gameId": 37,
-  "pocketActive": 722
+  "pocketActive": 722,
+  "unlock": 490
  }
 ]

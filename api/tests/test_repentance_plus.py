@@ -83,7 +83,7 @@ def test_players_read_starting_items_and_pocket_actives(script: Any, tmp_path: P
     players = script.extract_players(write(tmp_path / "pl.xml", PLAYERS))
     assert players == {
         "0": {"items": [], "pocketActive": None},
-        "2": {"items": [46], "pocketActive": None},
+        "2": {"items": [46], "pocketActive": None, "achievement": 2},
         "22": {"items": [], "pocketActive": 45},
         "5": {"items": [122, 117], "pocketActive": None},
     }
@@ -98,6 +98,8 @@ def test_import_reads_both_games_and_not_repentance_plus_players(script: Any, tm
         write(folder / "itempools.xml", POOLS)
         write(folder / "items.xml", ITEMS)
     write(rep / "players.xml", PLAYERS)
+    for folder in (rep, plus):
+        write(folder / "achievements.xml", "<achievements><achievement id='2' text='Cain' /></achievements>")
     # Repentance+'s players.xml drops starting items the game still gives: it must not be read at all.
     write(plus / "players.xml", "not xml at all")
     write(sources / "game-facts.json", json.dumps({"keep": 1}))
@@ -108,9 +110,9 @@ def test_import_reads_both_games_and_not_repentance_plus_players(script: Any, tm
     assert written["keep"] == 1
     assert list(written["quality"]) == ["items", "source", "trinkets"]
     assert written["quality"]["source"] == "mirror 1.7.9b resources-dlc3/items_metadata.xml"
-    assert written["players"]["players"]["2"] == {"items": [46], "pocketActive": None}
-    assert written["itemFacts"]["items"]["105"] == {"charge": 6, "unlock": True}
-    assert set(written["plus"]) == {"source", "quality", "pools", "itemFacts"}
+    assert written["players"]["players"]["2"] == {"items": [46], "pocketActive": None, "achievement": 2}
+    assert written["itemFacts"]["items"]["105"] == {"charge": 6, "unlock": 29}
+    assert set(written["plus"]) == {"source", "quality", "pools", "itemFacts", "achievements"}
     assert written["plus"]["source"] == "mirror 1.9.7.15 resources"
     assert written["plus"]["pools"]["10"] == ["treasure", "devil"]
 

@@ -11,6 +11,7 @@ import {
   totalStats,
   transformationNames,
   transformationProgress,
+  unlockLine,
 } from "./summary";
 import type { Item, Trinket } from "./types";
 
@@ -133,7 +134,9 @@ describe("transformationProgress", () => {
 describe("factLines", () => {
   const base = ITEMS[0]!;
   const lines = (fields: Partial<Item>) =>
-    factLines({ ...base, ...fields }, pageContent.facts).map(({ label, value }) => `${label}: ${value}`);
+    factLines({ ...base, ...fields }, pageContent.facts, gameData.achievementById).map(
+      ({ label, value }) => `${label}: ${value}`,
+    );
 
   it("writes one charge and one heart in the singular", () => {
     expect(lines({ charge: 1, devilPrice: 1 })).toEqual(["Charge: 1 charge", "Devil deal price: 1 heart container"]);
@@ -148,18 +151,20 @@ describe("factLines", () => {
   });
 
   it("keeps Charge, Devil deal price, Gives, Unlock in that order", () => {
-    expect(lines({ unlock: true, pickups: { keys: 2 }, devilPrice: 2, charge: "timed" })).toEqual([
+    expect(lines({ unlock: 29, pickups: { keys: 2 }, devilPrice: 2, charge: "timed" })).toEqual([
       "Charge: Recharges over time",
       "Devil deal price: 2 heart containers",
       "Gives: 2 keys",
-      "Unlock: Locked until you earn its achievement",
+      "Unlock: Kill Isaac with Blue Baby (achievement 29)",
     ]);
   });
 
   it("says nothing for a pickup the files say nothing about, and reads a trinket's unlock", () => {
     expect(lines({})).toEqual([]);
-    const trinket: Trinket = { ...TRINKETS[0]!, unlock: true };
-    expect(factLines(trinket, pageContent.facts).map((l) => l.label)).toEqual(["Unlock"]);
+    const trinket: Trinket = { ...TRINKETS[0]!, unlock: 101 };
+    expect(factLines(trinket, pageContent.facts, gameData.achievementById)).toEqual([
+      { label: "Unlock", value: "Beat Challenge #15 (achievement 101)" },
+    ]);
   });
 
   // dev plans/contracts/repentance-plus-facts.md
@@ -171,8 +176,8 @@ describe("factLines", () => {
       charge: 4,
       quality: 3 as const,
     };
-    expect(lines({ unlock: true, plus })).toEqual([
-      "Unlock: Locked until you earn its achievement",
+    expect(lines({ unlock: 404, plus })).toEqual([
+      "Unlock: Achievement 404 (the game’s files don’t say how to earn it)",
       "In Repentance+: Quality 3; 4 charges; devil deal price 1 heart container; also found in Devil Room; " +
         "no longer found in Beggar, Shop",
     ]);
@@ -187,6 +192,24 @@ describe("factLines", () => {
 
   it("names a pool it has no name for by its id rather than dropping it", () => {
     expect(lines({ plus: { poolsAdded: ["attic"] } })).toEqual(["In Repentance+: Also found in attic"]);
+  });
+});
+
+// dev plans/contracts/unlock-checklist.md
+describe("unlockLine", () => {
+  const line = (n: number) => unlockLine(n, gameData.achievementById, pageContent.facts);
+
+  it("says how to earn the achievement where the game's files say and the wiki agrees", () => {
+    expect(line(1)).toEqual({ label: "Unlock", value: "Have 7 or more max red hearts at one time (achievement 1)" });
+  });
+
+  it("says so where they don't, rather than guessing", () => {
+    // Rune of Berkano: the file's comment is another achievement's, so it is left out.
+    expect(line(95).value).toBe("Achievement 95 (the game’s files don’t say how to earn it)");
+  });
+
+  it("still names an achievement the data has no record of, rather than dropping the line", () => {
+    expect(line(9999).value).toBe("Achievement 9999 (the game’s files don’t say how to earn it)");
   });
 });
 

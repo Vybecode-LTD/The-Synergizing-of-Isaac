@@ -374,7 +374,12 @@
     min-inline-size: 0;
   }
 
+  /* A row, so a Locked mark (the unlock checklist) sits beside the name. */
   .suggestion__name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight);
+    align-items: center;
     overflow-wrap: anywhere;
     font: var(--type-tile);
     color: var(--fg-strong);

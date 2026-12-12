@@ -1,7 +1,10 @@
 import { gameData } from "../../engine/data";
 import type { Character } from "../../engine/types";
+import { pageContent } from "../../seo";
+import { LockedTag } from "../Badges";
 import { Dialog } from "../Dialog";
 import { Portrait } from "../Sprite";
+import { useIsLocked } from "../Unlocks";
 
 interface CharacterPickerProps {
   open: boolean;
@@ -14,6 +17,7 @@ interface CharacterPickerProps {
 export function CharacterPicker({ open, selected, onSelect, onClose }: CharacterPickerProps) {
   const regular = gameData.characters.filter((c) => !c.tainted);
   const tainted = gameData.characters.filter((c) => c.tainted);
+  const locked = useIsLocked();
 
   const group = (title: string, list: Character[]) => (
     <section className="character-grid__group" aria-label={title}>
@@ -29,6 +33,7 @@ export function CharacterPicker({ open, selected, onSelect, onClose }: Character
             >
               <Portrait slug={c.slug} />
               <span className="character-option__name">{c.name}</span>
+              {locked(c.unlock) && <LockedTag>{pageContent.copy.lockedTag}</LockedTag>}
             </button>
           </li>
         ))}

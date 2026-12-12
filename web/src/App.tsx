@@ -16,6 +16,7 @@ import { PoolPage, PoolsPage } from "./pages/PoolPages";
 import { SynergiesPage } from "./pages/SynergiesPage";
 import { TransformationPage, TransformationsPage } from "./pages/TransformationPages";
 import { TrinketPage, TrinketsPage } from "./pages/TrinketPages";
+import { UnlocksPage } from "./pages/UnlocksPage";
 import { pageContent } from "./seo";
 import { SITE, wordmarkParts } from "./site";
 
@@ -55,12 +56,15 @@ function ThemeToggle() {
 }
 
 function Shell() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   usePageHead(usePage());
-  // A new page starts at the top; changing the build on the same page does not move you.
+  // A new page starts at the top, or at the row its address names (/unlocks#achievement-29); changing the build
+  // on the same page does not move you.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (target) target.scrollIntoView?.();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return (
     <>
@@ -116,6 +120,10 @@ function Shell() {
                 {pageContent.copy.transformationsLink}
               </Link>
               {" · "}
+              <Link className="site-footer__link" to="/unlocks">
+                {pageContent.copy.unlocksLink}
+              </Link>
+              {" · "}
               <Link className="site-footer__link" to="/about">
                 About, sources and credits
               </Link>
@@ -145,6 +153,7 @@ export function App() {
           <Route path="pools/:slug" caseSensitive element={<PoolPage />} />
           <Route path="transformations" caseSensitive element={<TransformationsPage />} />
           <Route path="transformations/:slug" caseSensitive element={<TransformationPage />} />
+          <Route path="unlocks" caseSensitive element={<UnlocksPage />} />
           <Route path="about" caseSensitive element={<AboutPage />} />
           <Route
             path="admin"

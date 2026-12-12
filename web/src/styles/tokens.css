@@ -429,6 +429,7 @@
     /* ---- 11. SIZES, TIER 2: how big a thing is, not how far apart ------- */
     --size-icon:         var(--space-4);    /* line icon                      */
     --size-pip:          var(--space-3);    /* quality pip                    */
+    --size-check:        var(--space-5);    /* tick box, 20px                 */
     --size-seal:         calc(var(--space-10) + var(--space-1));  /* rating sticker, 44px */
     --size-seal-sm:      calc(var(--space-6) + var(--space-1));   /* small sticker, 28px  */
     --size-seal-lg:      calc(var(--space-16) + var(--space-2));  /* the AI's verdict, 72px */

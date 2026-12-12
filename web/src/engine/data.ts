@@ -1,9 +1,10 @@
+import achievementsJson from "@data/achievements.json";
 import charactersJson from "@data/characters.json";
 import itemsJson from "@data/items.json";
 import synergiesJson from "@data/synergies.json";
 import transformationsJson from "@data/transformations.json";
 import trinketsJson from "@data/trinkets.json";
-import type { Character, Item, Synergy, SynergyRecord, Transformation, Trinket } from "./types";
+import type { Achievement, Character, Item, Synergy, SynergyRecord, Transformation, Trinket } from "./types";
 
 export interface GameData {
   items: Item[];
@@ -11,6 +12,8 @@ export interface GameData {
   characters: Character[];
   synergies: Synergy[];
   transformations: Transformation[];
+  achievements: Achievement[];
+  achievementById: Map<number, Achievement>;
   itemById: Map<number, Item>;
   itemBySlug: Map<string, Item>;
   itemIndex: Map<number, number>;
@@ -69,6 +72,7 @@ export function createGameData(
   characters: Character[],
   records: SynergyRecord[],
   transformations: Transformation[] = [],
+  achievements: Achievement[] = [],
 ): GameData {
   const { synergies } = resolveSynergies(records, items, trinkets, characters);
   return {
@@ -77,6 +81,8 @@ export function createGameData(
     characters,
     synergies,
     transformations,
+    achievements,
+    achievementById: new Map(achievements.map((a) => [a.id, a])),
     itemById: new Map(items.map((i) => [i.id, i])),
     itemBySlug: new Map(items.map((i) => [i.slug, i])),
     itemIndex: new Map(items.map((i, index) => [i.id, index])),
@@ -140,6 +146,7 @@ const curated = createGameData(
   charactersJson as Character[],
   synergiesJson as SynergyRecord[],
   transformationsJson.transformations as Transformation[],
+  achievementsJson as Achievement[],
 );
 
 /** The curated list, then the community synergies the owner approved: the same list the server rendered from. */
