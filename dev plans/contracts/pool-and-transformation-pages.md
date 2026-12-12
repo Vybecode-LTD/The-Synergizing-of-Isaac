@@ -1,6 +1,6 @@
 ---
 feature: Item-pool and transformation pages
-status: approved     # draft → approved → done, or superseded (link the replacement)
+status: done         # built in PR #25; merged and live 2026-12-11 (`51551ac`), checked live
 approved: 2026-12-10 # the owner said "Yes, start there" to the small fixes, Repentance+ facts and category pages
 plan: dev plans/assessment-2026-12-10-whats-next.md (#3)
 pr: 25

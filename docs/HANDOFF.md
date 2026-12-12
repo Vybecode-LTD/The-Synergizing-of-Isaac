@@ -2,50 +2,45 @@
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (verified 2026-12-11, 3:45 pm EST / 20:45 UTC)
+## State (verified 2026-12-11, 8:30 pm EST / 2026-12-12 01:30 UTC)
 
-- **isaac.toys is live from `main` `b004563`**. With the owner's OK each time, PRs #24, #25 and #27 were
-  merged with merge commits, each pinned to the head its CI passed on, and each checked live after Railway
-  deployed it. CI on `main` is green. Their branches are deleted. PR #26 (docs) merged at `56a34f7`.
+- **isaac.toys is live from `main` `60dc259`**. With the owner's OK each time, PRs #24, #25, #27 and #28
+  were merged with merge commits, each pinned to the head its CI passed on, and each checked live after
+  Railway deployed it. CI on `main` is green. PR #26 (docs) merged at `56a34f7`.
 - Live health: AI on, 719 items, **478 synergies**, 0 Community.
-- **PR #28** `feat/offline-app` → `main`: the installable offline app, the assessment's #8
-  (`dev plans/contracts/offline-app.md`). Not merged.
-- Done from the assessment: its small fixes, #2 (Repentance+ facts), #3 (pool and transformation pages)
-  and #7 ("Which should I take?"). `dev plans/assessment-2026-12-10-whats-next.md` has the order for the rest.
+- Done from the assessment: its small fixes, #2 (Repentance+ facts), #3 (pool and transformation pages),
+  #7 ("Which should I take?") and #8 (the installable offline app). The order for the rest is in
+  `dev plans/assessment-2026-12-10-whats-next.md`.
+- This session's docs PR (#29, `docs/merged-28`) records #28's merge. Not merged.
 
-## Verified on live, after the deploy
+## Verified on live, after #28's deploy
 
-- `/pools`, `/pools/devil-room`, `/transformations` and `/transformations/stompy` answer 200.
-  `/pools/not-a-pool` and `/transformations/Guppy` answer 404. `/favicon.ico` answers 301 to `/favicon.svg`.
-- Stompy's page says "3 in all, from 2 and more". Dry Baby says "In Repentance+: Devil deal price 1 heart
-  container…". Brimstone links to `/pools/devil-room`. The sitemap has 988 entries.
-- `SITE=https://isaac.toys npm run e2e`: 16 of 16 passed, none skipped.
-- After #27: the live bundle went from 0 to 1 match for "Which should I take?", and the live browser
-  checks passed 18 of 18.
+- Before the merge, `/sw.js`, `/manifest.webmanifest` and `/icons/icon-192.png` answered 404. After it,
+  all three answer 200: the worker and the manifest `no-cache`, the manifest as `application/manifest+json`,
+  and the icons and `theme.js` `max-age=3600`.
+- `SITE=https://isaac.toys npm run e2e`: 19 of 19 passed, none skipped. That includes "installs as an app,
+  and with the network cut still opens a build, an item and a pool".
+- Earlier the same day: #25's pages and the 988-entry sitemap, and #27's chooser (18 of 18 browser checks).
 
-## PR #28, verified locally (2026-12-11)
+## How #28 was proven before the merge
 
-- Web 365 passed, lint, types, design audit, bundle check; the API suite (`docs/TESTING.md`).
-- Browser checks 19 of 19 on the built site (8001), and again on a production-mode copy with Google's tag
-  (8002). With service workers blocked, the offline check fails. Mutations: 24 of 24 killed.
-- Codex's P2 fixed: an online visit refreshes the stored copy of `/`, so offline Community synergies
-  are as fresh as the last visit. Red first; mutations 34 of 34; real Chrome sees the refresh.
-- The maskable icon was looked at: the mascot sits inside the safe zone, on the light canvas colour.
+Red first, mutations 34 of 34, real Chrome on 8001 and on a production-mode copy with Google's tag (8002),
+and Codex's P2 fixed (an online visit refreshes the stored `/`). Details: `docs/TESTING.md`, "Offline app".
 
 ## Next steps
 
-1. Merge PR #28 with the owner's OK. Then, live: `/sw.js` and `/manifest.webmanifest` answer `no-cache`,
-   and `SITE=https://isaac.toys npm run e2e` passes 19 of 19, the offline check included.
-2. From the assessment, with no decision needed: **#6's checklist** (unlocks kept in the browser), a
-   contract first. Its Steam import waits for the owner's answer on the key.
-3. Left out of #3: tag pages beyond transformations (food, batteries…). Books are covered by Bookworm.
+1. From the assessment, with no decision needed: **#6's checklist** (unlocks kept in the browser). Write
+   a contract first. Its Steam import waits for the owner's answer on the key.
+2. Left out of #3: tag pages beyond transformations (food, batteries…). Books are covered by Bookworm.
 
 ## Waiting on the owner
 
-The assessment's six questions: the text source for descriptions and character pages, a wiki-check budget,
-a Steam key or keyless import, Pillow for share pictures, a Bag of Crafting spike, and Search Console. Should
-the site's base switch from Repentance to Repentance+? Older ones: Railway's "Wait for CI", renaming "1UP" and
-"Number two", check 3's other-network half (paid), and Google signals in GA4.
+- The assessment's six questions: the text source for descriptions and character pages, a wiki-check
+  budget, a Steam key or keyless import, Pillow for share pictures, a Bag of Crafting spike, and Search
+  Console.
+- Should the site's base switch from Repentance to Repentance+?
+- Older ones: Railway's "Wait for CI", renaming "1UP" and "Number two", check 3's other-network half (paid),
+  and Google signals in GA4.
 
 ## Warnings
 
@@ -57,5 +52,7 @@ the site's base switch from Repentance to Repentance+? Older ones: Railway's "Wa
 - The wiki answers 403 to scripted requests from this PC, so read it in Chrome. Never list Railway variables.
 - Text written through tool calls turns `\uXXXX` into the character. Build escapes with `chr(92)`.
 - Restart the 8001 server after every `npm run build`. `tokens.css` writes the dark roles twice.
-- A production build registers a service worker: a browser that visited a built site answers from its
-  store until the next build's worker replaces it. Wait for 200 from 8001 before `npm run e2e`.
+- The site now registers a service worker. A browser that visited a built site, live included, answers
+  from its store until the next build's worker replaces it. Wait for 200 from 8001 before `npm run e2e`.
+- A change to the worker's code changes its version (`web/scripts/offline.ts`). A new kind of built file
+  needs a row in `BUILT_TYPES` and a decision on whether the worker stores it (`precacheList`).

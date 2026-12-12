@@ -15,18 +15,18 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
   never try other user agents. `@coderabbitai review` posts as the owner, so ask each time.
 
 ## 3. State when written (verify before trusting)
-- `main` `b004563`: PRs #24, #25 and #27 ("Which should I take?") merged 2026-12-11 and live. CI on
-  `main` green. Live: 719 items, 478 synergies, 0 Community, AI on; 18 of 18 browser checks passed live.
-- **PR #28** `feat/offline-app` → `main`: the installable offline app (assessment #8), not merged.
-  Keep `backup/community`.
+- `main` `60dc259`: PRs #24, #25, #27 and #28 (the installable offline app) merged 2026-12-11 and live.
+  CI on `main` green. Live: 719 items, 478 synergies, 0 Community, AI on; `/sw.js` and the manifest
+  answer `no-cache`; 19 of 19 browser checks passed live, the offline one included.
+- **PR #29** `docs/merged-28` → `main`: docs only (handoff, this file, state, contracts marked done).
+  Not merged. Keep `backup/community`.
 
 ## 4. First job, then the order
-1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 28`, and
-   `/api/health`. If #28 is open, ask the owner to merge it; after the deploy, check `/sw.js` answers
-   `no-cache` and run `SITE=https://isaac.toys npm run e2e` (19 checks, one offline).
+1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 29`, and
+   `/api/health`. If #29 is open and green, ask the owner to merge it.
 2. From the assessment (`dev plans/assessment-2026-12-10-whats-next.md`), with no decision needed:
-   **#6's checklist** (unlocks kept in the browser): a contract first, then its own PR. The Steam
-   import waits for the owner's answer on the key.
+   **#6's checklist** (unlocks kept in the browser): a contract first (`C:\DEV\_templates\feature-CONTRACT.md`),
+   then its own PR. The Steam import waits for the owner's answer on the key.
 3. Later: tag pages beyond transformations (food, batteries…), which #3 left out.
 
 ## 5. Waiting on the owner (ask, do not decide)
@@ -39,17 +39,19 @@ Rename "1UP" and "Number two"? Check 3's paid half? Google signals in GA4?
   summary line here: read the exit code.
 - Write commit messages and PR bodies to a file, then `-F` / `--body-file`. Write patch scripts with the
   Write tool, or as Python with `chr(92)` for backslashes: tool calls turn `\uXXXX` into the character.
-- A hidden browser pane refuses navigation; the contrast gate runs its own Chrome. Restart 8001 after
-  every `npm run build`. `SITE=https://isaac.toys npm run e2e` checks live at no cost.
+- The site has a service worker: a browser that visited a built site answers from its store until the next
+  build's worker replaces it. Restart 8001 after every `npm run build` and wait for 200 before `npm run e2e`.
+  `SITE=https://isaac.toys npm run e2e` checks live at no cost.
 - Merge with `gh pr merge N --merge --match-head-commit <sha>` (merge commits, as before).
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0009` (next `0010`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 29.
+`dev plans/contracts/`. Memory: `eleventh-session-promotion-candidates`. Next PR: 30.
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
-1. A mirror's folder name can lie: its README says which folder the game reads.
-2. A refresh must keep what it doesn't import: run it over the full file in a test.
+1. A fake service-worker world must make cache writes take time and accept URL strings, or it can't
+   see a write left outside `waitUntil`; three mutants survived until it did.
+2. A worker's version must hash its own code, not just the files it stores.
 3. A stacked PR's retarget reruns no CI: prove the merged result yourself.
 4. A pipeline can land on `main` mid-session: merge it onto open branches before trusting them.
 5. Tool-call text turns `\uXXXX` and `\\u` into characters: build backslashes with `chr(92)`.

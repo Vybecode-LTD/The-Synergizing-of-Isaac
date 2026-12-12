@@ -6,6 +6,10 @@ the latest session.
 
 ## As of 2026-12-11
 
+- PR #28 (merged and live 2026-12-11, `60dc259`): the site installs as an app (a manifest and home-screen
+  icons drawn from the favicon), and a service worker versioned by the build keeps the built files, so it
+  opens with no signal (checked live: a build, an item and a pool). Pages still come from the network when
+  there is one, and each online visit refreshes the stored `/` (`dev plans/contracts/offline-app.md`).
 - PR #27 (merged and live 2026-12-11, `b004563`): "Which should I take?" in the builder: up to four pickups
   compared against the build, with the synergies and transformation progress each would add, a Best fit and
   Take it (`dev plans/contracts/which-should-i-take.md`). Browser only. PR #26 was the session's docs.
