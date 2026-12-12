@@ -643,3 +643,19 @@ model wrote from those pages, not from the submitted words, and the owner accept
 | `monstros-lung+proptosis` | Monstro's Lung, Proptosis | C | On the wiki | Proptosis's Interactions section names Monstro's Lung directly, and the Lung page notes a three-way case with Technology. (Monstro's Lung 264611, Proptosis 268995) |
 | `camo-undies+neptunus` | Camo Undies, Neptunus | B | On the wiki | Both pages' synergy sections name the pair and describe the enhanced opening burst. (Camo Undies 268181, Neptunus 267280) |
 | `brimstone-bombs+pyro` | Pyro, Brimstone bombs | A | From each page's effects | No line names the pair and the Brimstone Bombs page could not be read, so this rests on Pyro's bomb grant together with the item's name. (Pyro 266131) |
+
+## 2026-12-12: 6 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `deep-pockets+money-power` | Money = Power, Deep Pockets | A | On the wiki | Money = Power's synergy section names Deep Pockets for Repentance and raises the damage cap. (Money = Power 267043, Deep Pockets 262691) |
+| `head-of-the-keeper+money-power` | Money = Power, Head of the Keeper | B | From each page's effects | Neither page names the other, but pennies from Head of the Keeper directly feed Money = Power's coin-based damage. (Money = Power 267043, Head of the Keeper 261870) |
+| `head-of-the-keeper+keepers-sack` | Head of the Keeper, Keeper's Sack | C | From each page's effects | No line names the pair, but the penny drops from one item supply the coins the other rewards spending. (Head of the Keeper 261870, Keeper's Sack 252863) |
+| `keepers-sack+money-power` | Money = Power, Keeper's Sack | D | From each page's effects; words edited by the owner | No line names the pair, but both effects involve coins, giving a minor interaction. (Money = Power 267043, Keeper's Sack 252863) |
+| `car-battery+keepers-box` | Car Battery, Keeper's Box | C | From each page's effects | No line names the pair; Car Battery's general effect on eligible actives is the only support, and the excerpts don't confirm Keeper's Box is eligible. (Car Battery 274460, Keeper's Box 274033) |
+| `t-rotten-penny+c-tainted-keeper` | Rotten Penny, Tainted Keeper | B | On the wiki; words edited by the owner | Tainted Keeper's wiki page names Rotten Penny directly as letting him amass a large number of blue flies. (Rotten Penny 262706, Tainted Keeper 274865) |
