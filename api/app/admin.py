@@ -25,7 +25,7 @@ from .analysis import MAX_DESCRIPTION, AnalysisFailed, Analyzer
 from .community import slug_id
 from .gamedata import GameData, combo_key
 from .settings import Settings
-from .store import SESSION_LIFETIME, Store
+from .store import SESSION_LIFETIME, AlreadyWaiting, Store
 from .submissions import plain_text
 from .web import problem, same_site
 
@@ -41,9 +41,11 @@ CHECKS = "check"  # the usage key the owner's wiki checks count under
 # another behind it (dev plans/contracts/manual-fold.md).
 FOLD_GAP = datetime.timedelta(seconds=60)
 FOLD_OFF = "The fold button isn't set up: add GITHUB_FOLD_TOKEN on Railway (docs/DEPLOY.md)."
+NO_REPORT = "No such report."
 
 Status = Literal["new", "approved", "rejected", "added"]
 Rating = Literal["S", "A", "B", "C", "D"]
+ReportStatus = Literal["new", "fixed", "kept"]
 
 
 class LoginRequest(BaseModel):
@@ -58,9 +60,14 @@ class ReviewRequest(BaseModel):
     note: str | None = Field(default=None, max_length=4 * MAX_NOTE)
 
 
+class CloseRequest(BaseModel):
+    status: ReportStatus
+
+
 def routes(
     settings: Settings,
     data: GameData,
+    view: Callable[[], GameData],
     store: Store,
     visitor_of: Callable[[Request], str],
     analyzer: Analyzer | None = None,
@@ -68,6 +75,7 @@ def routes(
     runs: fold.Runs | None = None,
     checked: Callable[[], int] = lambda: 0,
 ) -> APIRouter:
+    """`data` is the curated list; `view()` is what the site shows now, Community synergies included."""
     router = APIRouter(prefix="/api/admin")
     reader: wiki.Wiki = pages or wiki.WikiClient()
     username = settings.admin_username or ""
@@ -141,7 +149,11 @@ def routes(
     @router.get("/submissions", dependencies=[Depends(signed_in)])
     def submissions(status: Status | Literal["all"] = "new") -> dict[str, object]:
         rows = store.submissions(None if status == "all" else status)
-        return {"submissions": [on_list(r) for r in rows], "counts": store.counts()}
+        return {
+            "submissions": [on_list(r) for r in rows],
+            "counts": store.counts(),
+            "reports": store.report_counts()["new"],  # for the Reports tab's count
+        }
 
     @router.patch("/submissions/{submission_id}", dependencies=[Depends(signed_in)])
     def review(submission_id: int, body: ReviewRequest, request: Request) -> dict[str, object]:
@@ -215,6 +227,41 @@ def routes(
         if not store.delete_submission(submission_id):
             raise problem(404, "not_found")
         return {"deleted": submission_id}
+
+    # ------------------------------------------------------------ reports ("This looks wrong", decision 0008, point 11)
+
+    def beside_now(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Each report with what the site says now. Found by combination, so a Community synergy is still found
+        after it moves into the curated list under another id; None once it has left the list."""
+        live = {s.combo: {"id": s.id, "rating": s.rating, "description": s.description} for s in view().synergies}
+        return [
+            {**row, "now": live.get(combo_key(row["itemIds"], row["trinketIds"], row["characterSlugs"]))}
+            for row in rows
+        ]
+
+    @router.get("/reports", dependencies=[Depends(signed_in)])
+    def reports(status: ReportStatus | Literal["all"] = "new") -> dict[str, object]:
+        rows = store.reports(None if status == "all" else status)
+        return {"reports": beside_now(rows), "counts": store.report_counts()}
+
+    @router.patch("/reports/{report_id}", dependencies=[Depends(signed_in)])
+    def close_report(report_id: int, body: CloseRequest, request: Request) -> dict[str, object]:
+        same_site(request)
+        try:
+            found = store.close_report(report_id, body.status)
+        except AlreadyWaiting as error:
+            raise problem(409, "already_waiting") from error
+        row = next((r for r in store.reports() if r["id"] == report_id), None) if found else None
+        if row is None:
+            raise problem(404, "not_found", NO_REPORT)
+        return beside_now([row])[0]
+
+    @router.delete("/reports/{report_id}", dependencies=[Depends(signed_in)])
+    def delete_report(report_id: int, request: Request) -> dict[str, object]:
+        same_site(request)
+        if not store.delete_report(report_id):
+            raise problem(404, "not_found", NO_REPORT)
+        return {"deleted": report_id}
 
     @router.get("/export", dependencies=[Depends(signed_in)])
     def export() -> dict[str, object]:
