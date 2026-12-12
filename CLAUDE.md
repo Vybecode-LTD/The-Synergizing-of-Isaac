@@ -15,15 +15,15 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-12-12)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `05a0047`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `7db8823`: 719
   items, 484 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
   fold card) moves the checked ones into `data/synergies.json` after the full CI (decision 0008).
-- PRs #24, #25, #27, #28 (2026-12-11) and #31 (2026-12-12), all from the 2026-12-10 assessment, merged and
-  live: #27 is "Which should I take?" in the builder, #28 the installable offline app, #31 the unlock
-  checklist. PR #30 is another session's draft. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
+- **PR #33 waits for the owner's merge:** "This looks wrong" on every curated and Community synergy, and a
+  Reports tab at `/admin` (decision 0008, point 11). PR #30 is another session's draft. What each merged PR
+  added (#24 to #31 are from the 2026-12-10 assessment): `docs/archive/STATE-HISTORY.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -33,7 +33,7 @@ it reads its own old data and gets no new work unless the owner asks.
 | `data/` | The one copy of the game data (JSON, sprites, shared page text). Rules: `data/README.md` |
 | `scripts/gamedata.py` | Builds and validates `data/`. `scripts/design/` holds the design-system audit |
 | `web/` | React 19 + TypeScript + Vite single-page app. `src/engine/` is the pure logic |
-| `api/` | FastAPI: `/api/analyze`, `/api/submissions`, `/api/admin/*`, `/api/community`, crawler-ready HTML for every page (with the live Community list inline), sitemap, robots, serves `web/dist` |
+| `api/` | FastAPI: `/api/analyze`, `/api/submissions`, `/api/reports`, `/api/admin/*`, `/api/community`, crawler-ready HTML for every page (with the live Community list inline), sitemap, robots, serves `web/dist` |
 | `Dockerfile`, `railway.toml` | One image for Railway: builds `web/`, runs `api/` |
 | `.github/workflows/` | `ci.yml` (every PR and push to `main`, and called by the fold); `community-backup.yml` (weekly: backup to `backup/community`, then the fold) |
 | `docs/HANDOFF.md` | The last session: state, next steps, warnings. Read when starting a session |
@@ -96,9 +96,9 @@ the machine's global Python 3.14 lacks wheels for some packages).
    Tier-2 roles. `npm run design:audit` and `scripts/design/check_roles.py` must stay clean, and visual
    changes pass the rendered-contrast gate (`verify-real-pass` skill) before they are shown.
 5. **The AI endpoint takes ids only.** `/api/analyze` builds its prompt from the curated data. Never let
-   text from the browser reach the model, submitted and Community synergies included (the wiki check sends
-   wiki text and the members' names only); that is what keeps
-   the paid key from being used as a free proxy.
+   text from the browser reach the model, submitted and Community synergies and reports included (the wiki
+   check sends wiki text and the members' names only); that is what keeps the paid key from being used as a
+   free proxy. A report's words go to the signed-in owner only (decision 0008, point 11).
 6. **The site's name is one setting per side:** `web/src/site.ts` (`SITE.domain`) and the API's `SITE_URL`.
    `web/public/og.png` is drawn with the name and `data/`'s counts in it: rerun `npm run og -- <domain>`
    when either changes.

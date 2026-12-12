@@ -26,11 +26,11 @@ import {
 import { ApiError, errorMessage } from "../api/http";
 import { RatingBadge, Tag, ratingMeaning } from "../components/Badges";
 import { Icon } from "../components/Icon";
-import { Portrait, Sprite } from "../components/Sprite";
-import { gameData } from "../engine/data";
 import { RATINGS, type Rating } from "../engine/types";
 import { MAX_DESCRIPTION } from "../hooks/useCustomSynergies";
 import { usePage } from "../hooks/usePage";
+import { AdminRecipe } from "./AdminRecipe";
+import { AdminReports } from "./AdminReports";
 
 const TAB_LABEL: Record<Status | "all", string> = {
   new: "New",
@@ -207,6 +207,13 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
   const shown = useRef(tab);
   shown.current = tab;
   const [inbox, setInbox] = useState<Inbox | null>(null);
+  // Which tab the rows on screen were loaded for: while another loads, the last one's stay up.
+  const [loaded, setLoaded] = useState<Status | "all" | null>(null);
+  // The Reports tab sits beside the status tabs but is a list of its own (AdminReports).
+  const [onReports, setOnReports] = useState(false);
+  const reportsShown = useRef(onReports);
+  reportsShown.current = onReports;
+  const [waitingReports, setWaitingReports] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const expired = useCallback(
@@ -224,7 +231,10 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
         const fresh = await getInbox(which);
         if (ticket !== latest.current) return;
         setInbox(fresh);
+        setLoaded(which);
         setError(null);
+        // With the Reports tab open its own count is the newer one.
+        if (!reportsShown.current) setWaitingReports(fresh.reports);
       } catch (cause) {
         if (ticket !== latest.current) return;
         if (signedOut(cause)) expired();
@@ -237,6 +247,19 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
   useEffect(() => {
     void load(tab);
   }, [load, tab]);
+
+  // From a report to its synergy's card: open the Live tab and, once its rows are here, go to that card.
+  const [target, setTarget] = useState<number | null>(null);
+  const showLive = useCallback((submissionId: number) => {
+    setOnReports(false);
+    setTab("approved");
+    setTarget(submissionId);
+  }, []);
+  useEffect(() => {
+    if (target === null || loaded !== "approved") return;
+    document.getElementById(`submission-${target}`)?.focus();
+    setTarget(null);
+  }, [target, loaded]);
 
   // One change at a time: while one is on its way, every card's controls wait, so two changes to the same
   // submission can never race and leave the slower one standing (CodeRabbit, PR #12).
@@ -282,19 +305,31 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
 
       <FoldPanel onSignedOut={expired} changes={changes} />
 
-      <nav className="admin-tabs" aria-label="Submissions by status">
+      <nav className="admin-tabs" aria-label="Inbox">
         {[...STATUSES, "all" as const].map((which) => (
           <button
             key={which}
             type="button"
             className="admin-tabs__tab"
-            aria-pressed={tab === which}
-            onClick={() => setTab(which)}
+            aria-pressed={!onReports && tab === which}
+            onClick={() => {
+              setOnReports(false);
+              setTab(which);
+            }}
           >
             {TAB_LABEL[which]}
             {which !== "all" && inbox && <span className="admin-tabs__count">{inbox.counts[which]}</span>}
           </button>
         ))}
+        <button
+          type="button"
+          className="admin-tabs__tab"
+          aria-pressed={onReports}
+          onClick={() => setOnReports(true)}
+        >
+          Reports
+          {waitingReports !== null && <span className="admin-tabs__count">{waitingReports}</span>}
+        </button>
       </nav>
 
       {error && (
@@ -303,9 +338,11 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
         </p>
       )}
 
-      {inbox && inbox.counts.approved > 0 && <ExportPanel count={inbox.counts.approved} />}
+      {!onReports && inbox && inbox.counts.approved > 0 && <ExportPanel count={inbox.counts.approved} />}
 
-      {inbox === null ? (
+      {onReports ? (
+        <AdminReports onSignedOut={expired} onCount={setWaitingReports} onShowLive={showLive} />
+      ) : inbox === null ? (
         <p className="admin__loading" role="status">
           Loading…
         </p>
@@ -316,7 +353,7 @@ function InboxView({ username, onSignedOut }: { username: string; onSignedOut: (
       ) : (
         <ul className="admin-list" role="list">
           {inbox.submissions.map((s) => (
-            <li key={s.id}>
+            <li key={s.id} id={`submission-${s.id}`} className="admin-list__row" tabIndex={-1}>
               <SubmissionCard
                 submission={s}
                 busy={busy}
@@ -627,14 +664,6 @@ function SubmissionCard({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [checking, setChecking] = useState(false);
 
-  const pieces = [
-    ...s.itemIds.map((pid) => ({ kind: "item" as const, id: pid, name: gameData.itemById.get(pid)?.name ?? `Item ${pid}` })),
-    ...s.trinketIds.map((pid) => ({
-      kind: "trinket" as const,
-      id: pid,
-      name: gameData.trinketById.get(pid)?.name ?? `Trinket ${pid}`,
-    })),
-  ];
   const when = new Date(s.createdAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 
   const startEditing = (on: boolean) => {
@@ -668,26 +697,7 @@ function SubmissionCard({
     <article className="admin-sub" data-rating={s.rating} aria-labelledby={`${id}-title`}>
       <RatingBadge rating={s.rating} />
       <div className="admin-sub__body">
-        <h3 id={`${id}-title`} className="admin-sub__recipe">
-          {pieces.map((p, n) => (
-            <span key={`${p.kind}${p.id}`} className="admin-sub__piece">
-              {n > 0 && (
-                <span className="admin-sub__plus" aria-hidden="true">
-                  +
-                </span>
-              )}
-              <Sprite kind={p.kind} id={p.id} />
-              {p.name}
-            </span>
-          ))}
-          {s.characterSlugs.map((slug) => (
-            <span key={slug} className="admin-sub__piece">
-              <span className="admin-sub__as">as</span>
-              <Portrait slug={slug} size="sm" />
-              {gameData.characterBySlug.get(slug)?.name ?? slug}
-            </span>
-          ))}
-        </h3>
+        <AdminRecipe id={`${id}-title`} members={s} />
 
         <div className="admin-sub__meta">
           <Tag tone={s.origin === "ai" ? "accent" : "neutral"}>{s.origin === "ai" ? "Found by the AI" : "From a visitor"}</Tag>

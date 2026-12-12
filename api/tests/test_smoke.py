@@ -71,7 +71,7 @@ def failures(results: list[tuple[str, str | None]]) -> set[str]:
 def test_every_check_passes_against_the_image_as_ci_runs_it(ci_site: Fetch) -> None:
     results = smoke.run(ci_site, CI)
     assert results == [(name, None) for name, _, _ in smoke.CHECKS]
-    assert len(results) == 13
+    assert len(results) == 14
 
 
 def test_every_check_but_the_paid_one_passes_against_production(
@@ -121,6 +121,8 @@ BREAKS: list[tuple[set[str], str, Callable[[Reply], Reply]]] = [
     ({"health", "analyze is off"}, "/api/health", lambda r: replace(r, body=b"<html>not json</html>")),
     ({"home"}, "/", lambda r: replace(r, body=r.body.replace(b"</h1>", b"</h1><h1>again</h1>", 1))),
     ({"built app"}, "/assets/app.js", lambda r: replace(r, status=404)),
+    ({"reports"}, "/api/reports", lambda r: replace(r, status=200, body=b'{"received": true}')),
+    ({"reports"}, "/api/reports", lambda r: replace(r, body=b'{"detail": {"code": "not_found"}}')),
     ({"built app"}, "/assets/app.js", lambda r: typed(r, "application/octet-stream")),
     ({"built app"}, "/assets/app.css", lambda r: replace(r, headers={**r.headers, "cache-control": "no-cache"})),
     ({"fonts"}, "/assets/font.woff2", lambda r: typed(r, "application/octet-stream")),
@@ -216,7 +218,7 @@ def test_analyze_is_never_asked_of_a_site_whose_health_says_ai_is_on(
         return site(method, path, body)
 
     results = dict(smoke.run(fetch, CI))
-    assert posts == []
+    assert posts == ["/api/reports"]  # an id no list has, which stores nothing; never /api/analyze
     assert results["health"] is not None
     assert results["analyze is off"] == "not sent: /api/health does not say AI is off (ai is True)"
 
@@ -226,7 +228,7 @@ def test_a_site_that_does_not_answer_fails_every_check_without_crashing() -> Non
         raise ConnectionRefusedError("nothing is listening")
 
     results = smoke.run(down, CI)
-    assert len(results) == 13
+    assert len(results) == 14
     assert all(error is not None and "ConnectionRefusedError" in error for _, error in results)
 
 
@@ -240,7 +242,7 @@ def test_the_command_reports_each_check_and_exits_by_the_result(
     monkeypatch.setattr(smoke, "http_fetch", lambda base, timeout=20.0: ci_site)
     assert smoke.main(["http://site", "--ai", "off"]) == 0
     out = capsys.readouterr().out
-    assert "ok    sprite sheets" in out and out.rstrip().endswith("13 of 13 checks passed against http://site")
+    assert "ok    sprite sheets" in out and out.rstrip().endswith("14 of 14 checks passed against http://site")
 
     def broken(method: str, path: str, body: bytes | None) -> Reply:
         reply = ci_site(method, path, body)
@@ -250,7 +252,7 @@ def test_the_command_reports_each_check_and_exits_by_the_result(
     assert smoke.main(["http://site", "--ai", "off"]) == 1
     out = capsys.readouterr().out
     # The headers check reads /api/health too, and the analyze check will not ask without it.
-    assert "FAIL  health: /api/health answered 500, expected 200" in out and "10 of 13 checks passed" in out
+    assert "FAIL  health: /api/health answered 500, expected 200" in out and "11 of 14 checks passed" in out
 
 
 def test_the_command_refuses_an_address_that_is_not_http() -> None:

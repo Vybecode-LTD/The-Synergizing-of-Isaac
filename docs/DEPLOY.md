@@ -70,6 +70,8 @@ synergies to the `backup/community` branch.
 | `ADMIN_PASSWORD_HASH` | the line `python -m app.admin_password` prints (see below) | The admin password's scrypt hash, never the password. Changing it signs out every session |
 | `SUBMISSIONS_PER_VISITOR_PER_DAY` | optional, default `20` | Synergies one visitor can send a day |
 | `SUBMISSIONS_SITE_PER_DAY` | optional, default `500` | Synergies the whole site takes a day |
+| `REPORTS_PER_VISITOR_PER_DAY` | optional, default `20` | "This looks wrong" reports one visitor can send a day |
+| `REPORTS_SITE_PER_DAY` | optional, default `200` | Reports the whole site takes a day |
 | `ADMIN_CHECKS_PER_DAY` | optional, default `40` | Wiki checks the owner can run a day in `/admin` (each is one paid model call) |
 | `GITHUB_FOLD_TOKEN` | a fine-grained GitHub token, made as in step 5 below | Turns on **Run it now** on `/admin`'s Weekly fold card. Unset, the card says it isn't set up. Never paste it anywhere else |
 | `GITHUB_REPO` | leave unset (default `Vybecode-LTD/The-Synergizing-of-Isaac`) | The repository whose weekly workflow the button starts |
@@ -89,6 +91,11 @@ Railway injects `PORT`; the container binds to it.
    **Save and publish**. **Publish** puts a submission on the site at once, marked Community; **Unpublish**
    or **Reject** takes it off. Ten wrong sign-ins from one connection lock it out until midnight UTC
    (7 pm EST); a session ends after 2 idle hours or 12 hours. Checks stop at `ADMIN_CHECKS_PER_DAY`.
+   The **Reports** tab lists what visitors said looks wrong, each beside what the site says now, with the
+   members' wiki pages linked. A report changes nothing by itself: correct a curated synergy in
+   `data/synergies.json` by a pull request, or a Community one from its card (the report links to it), then
+   press **Fixed**; press **Right as it is** when the site was right. Nothing tells you one has arrived,
+   so look at the tab's count.
 4. Nothing else to do: the weekly Action (`.github/workflows/community-backup.yml`, Mondays 4:17 am EST)
    first saves `community.json` to the `backup/community` branch when the list changed, then folds the
    **checked** live ones into `data/synergies.json` (with their checks in `data/synergy-checks.md`, the

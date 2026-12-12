@@ -11,7 +11,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 
-from . import admin, fold, server_copy, submissions
+from . import admin, fold, reports, server_copy, submissions
 from .analysis import (
     SCHEMA,
     SYSTEM,
@@ -150,12 +150,13 @@ def create_app(
         return store.visitor(client_ip(request, settings.client_ip_header))
 
     app.include_router(submissions.routes(settings, data, store, visitor_of))
+    app.include_router(reports.routes(settings, community.view, store, visitor_of))
 
     def checked() -> int:
         """What the weekly fold would take: the live Community synergies with a wiki check."""
         return sum(1 for entry in community.entries() if entry["check"])
 
-    app.include_router(admin.routes(settings, data, store, visitor_of, analyzer, wiki, runs, checked))
+    app.include_router(admin.routes(settings, data, community.view, store, visitor_of, analyzer, wiki, runs, checked))
 
     @app.post("/api/analyze")
     async def analyze(body: AnalyzeRequest, request: Request) -> dict[str, object]:

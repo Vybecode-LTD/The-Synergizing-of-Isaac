@@ -275,6 +275,32 @@ test.describe("desktop", () => {
     await expect(page.getByText(`${SYNERGIES + community} synergies`, { exact: true })).toBeVisible();
   });
 
+  // dev plans/contracts/this-looks-wrong.md. This never sends a report: the same test runs against live.
+  test("a synergy can be reported: the dialog asks for what it needs, and Escape gives the focus back", async ({ page }) => {
+    const sent: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/api/reports")) sent.push(request.method());
+    });
+    await page.goto("/items/brimstone");
+    const button = page.getByRole("button", { name: "This looks wrong: Brimstone + Tammy's Head" });
+    await button.click();
+    const dialog = page.getByRole("dialog", { name: "This looks wrong" });
+    await expect(dialog.getByRole("radio")).toHaveCount(5);
+
+    const send = dialog.getByRole("button", { name: "Send report" });
+    await send.click();
+    await expect(dialog.getByText("Pick the closest one.")).toBeVisible();
+    await dialog.getByRole("radio", { name: "Something else" }).check();
+    await send.click();
+    await expect(dialog.getByText("Say what looks wrong, in a sentence or two.")).toBeVisible();
+    await expect(dialog.getByRole("textbox", { name: "What should it say?" })).toBeFocused();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(button).toBeFocused();
+    expect(sent).toEqual([]);
+  });
+
   test("the owner's inbox loads on its own, is never indexed, and asks for a sign-in or the set-up", async ({ page }) => {
     const response = await page.goto("/admin");
     expect(response?.status()).toBe(200);
@@ -334,6 +360,20 @@ test.describe("phone", () => {
     await expect(page.locator(".choice")).toHaveCount(4);
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width).toBeLessThanOrEqual(PHONE.width);
+  });
+
+  test("the report dialog fits a phone, and every reason is a full-size target", async ({ page }) => {
+    await page.goto("/?i=118.38");
+    await page.getByRole("button", { name: /^This looks wrong/ }).click();
+    const dialog = page.getByRole("dialog", { name: "This looks wrong" });
+    await expect(dialog).toBeVisible();
+    const box = (await dialog.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(PHONE.width);
+    expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+    for (const reason of await dialog.locator("label:has(input[type=radio])").all()) {
+      expect((await reason.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
   });
 
   for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/unlocks", "/about", "/admin"]) {

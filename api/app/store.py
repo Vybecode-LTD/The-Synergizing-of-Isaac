@@ -45,6 +45,25 @@ CREATE TABLE IF NOT EXISTS submissions (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS submissions_once ON submissions (visitor, origin, combo);
 CREATE INDEX IF NOT EXISTS submissions_by_status ON submissions (status, id);
+CREATE TABLE IF NOT EXISTS reports (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL,
+    synergy_id TEXT NOT NULL,
+    combo TEXT NOT NULL,
+    item_ids TEXT NOT NULL,
+    trinket_ids TEXT NOT NULL,
+    characters TEXT NOT NULL,
+    rating TEXT NOT NULL,
+    description TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    details TEXT,
+    source_url TEXT,
+    visitor TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'new',
+    closed_at TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS reports_once ON reports (visitor, combo) WHERE status = 'new';
+CREATE INDEX IF NOT EXISTS reports_by_status ON reports (status, id);
 CREATE TABLE IF NOT EXISTS admin_sessions (
     token_hash TEXT PRIMARY KEY,
     username TEXT NOT NULL,
@@ -55,6 +74,7 @@ CREATE TABLE IF NOT EXISTS admin_sessions (
 """
 
 STATUSES = ("new", "approved", "rejected", "added")
+REPORT_STATUSES = ("new", "fixed", "kept")
 SESSION_LIFETIME = datetime.timedelta(hours=12)
 SESSION_IDLE = datetime.timedelta(hours=2)
 
@@ -65,6 +85,10 @@ class LimitReached(Exception):
     def __init__(self, code: str) -> None:
         super().__init__(code)
         self.code = code
+
+
+class AlreadyWaiting(Exception):
+    """A closed report can't go back to new: its visitor has sent another for the combination since."""
 
 
 @dataclass(frozen=True)
@@ -391,6 +415,110 @@ class Store:
             self._revision += 1
             return deleted
 
+    # ------------------------------------------------------------ reports ("This looks wrong")
+
+    def report(self, entry: Report, visitor: str, *, counter: str, per_visitor: int, site_key: str, site: int) -> bool:
+        """Store a visitor's report on a live synergy: True for a repeat, or LimitReached and nothing stored.
+
+        A repeat of one still new replaces it and is free, even when the day's allowance is used up. Finding
+        it, charging and storing are one transaction, as in submit_all.
+        """
+        day = self._day()
+        words = (entry.synergy_id, entry.rating, entry.description, entry.reason, entry.details, entry.source_url)
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                waiting = self._db.execute(
+                    "SELECT id FROM reports WHERE visitor = ? AND combo = ? AND status = 'new'", (visitor, entry.combo)
+                ).fetchone()
+                if waiting is not None:
+                    # What the list says is taken again too: a repeat is about the words the visitor sees now.
+                    self._db.execute(
+                        "UPDATE reports SET synergy_id = ?, rating = ?, description = ?, reason = ?, details = ?, "
+                        "source_url = ? WHERE id = ?",
+                        (*words, waiting[0]),
+                    )
+                else:
+                    if self._count(day, site_key) >= site:
+                        raise LimitReached("budget_exhausted")
+                    if self._count(day, counter) >= per_visitor:
+                        raise LimitReached("rate_limited")
+                    for who in (site_key, counter):
+                        self._db.execute(
+                            "INSERT INTO usage (day, visitor, count) VALUES (?, ?, 1) "
+                            "ON CONFLICT (day, visitor) DO UPDATE SET count = count + 1",
+                            (day, who),
+                        )
+                    self._db.execute(
+                        "INSERT INTO reports (synergy_id, rating, description, reason, details, source_url, "
+                        "created_at, combo, item_ids, trinket_ids, characters, visitor) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        (
+                            *words,
+                            self._clock().isoformat(),
+                            entry.combo,
+                            json.dumps(list(entry.item_ids)),
+                            json.dumps(list(entry.trinket_ids)),
+                            json.dumps(list(entry.characters)),
+                            visitor,
+                        ),
+                    )
+            except BaseException:
+                self._db.execute("ROLLBACK")
+                raise
+            self._db.execute("COMMIT")
+            return waiting is not None
+
+    def reports(self, status: str | None = None) -> list[dict[str, Any]]:
+        """Reports as the Reports tab shows them, newest first. The visitor hash never leaves this module."""
+        where, args = ("WHERE status = ?", (status,)) if status else ("", ())
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT id, created_at, synergy_id, combo, item_ids, trinket_ids, characters, rating, description, "
+                f"reason, details, source_url, status, closed_at FROM reports {where} ORDER BY id DESC",
+                args,
+            ).fetchall()
+            combos = dict(self._db.execute("SELECT combo, COUNT(*) FROM reports GROUP BY combo").fetchall())
+        return [
+            {
+                "id": r[0],
+                "createdAt": r[1],
+                "synergyId": r[2],
+                "itemIds": json.loads(r[4]),
+                "trinketIds": json.loads(r[5]),
+                "characterSlugs": json.loads(r[6]),
+                "reported": {"rating": r[7], "description": r[8]},
+                "reason": r[9],
+                "details": r[10],
+                "sourceUrl": r[11],
+                "status": r[12],
+                "closedAt": r[13],
+                "alsoReported": int(combos.get(r[3], 1)) - 1,
+            }
+            for r in rows
+        ]
+
+    def report_counts(self) -> dict[str, int]:
+        with self._lock:
+            found = dict(self._db.execute("SELECT status, COUNT(*) FROM reports GROUP BY status").fetchall())
+        return {status: int(found.get(status, 0)) for status in REPORT_STATUSES}
+
+    def close_report(self, report_id: int, status: str) -> bool:
+        """Close a report as fixed or kept, or put it back to new. False when there is no such row."""
+        closed_at = None if status == "new" else self._clock().isoformat()
+        with self._lock:
+            try:
+                done = self._db.execute(
+                    "UPDATE reports SET status = ?, closed_at = ? WHERE id = ?", (status, closed_at, report_id)
+                ).rowcount
+            except sqlite3.IntegrityError as error:  # reports_once: one waiting report a visitor and combination
+                raise AlreadyWaiting from error
+            return bool(done)
+
+    def delete_report(self, report_id: int) -> bool:
+        with self._lock:
+            return self._db.execute("DELETE FROM reports WHERE id = ?", (report_id,)).rowcount > 0
+
     # ------------------------------------------------------------ admin sessions
 
     @staticmethod
@@ -457,6 +585,25 @@ class Submission:
     characters: tuple[str, ...]
     rating: str
     description: str
+    source_url: str | None = None
+
+    @property
+    def combo(self) -> str:
+        return combo_key(self.item_ids, self.trinket_ids, self.characters)
+
+
+@dataclass(frozen=True)
+class Report:
+    """A checked report on a live synergy. Its pieces, rating and words come from the server's own list."""
+
+    synergy_id: str
+    item_ids: tuple[int, ...]
+    trinket_ids: tuple[int, ...]
+    characters: tuple[str, ...]
+    rating: str
+    description: str
+    reason: str
+    details: str | None = None
     source_url: str | None = None
 
     @property

@@ -216,6 +216,13 @@ def check_analyze_is_off(fetch: Fetch, options: Options) -> None:
     expect(json.loads(reply.body)["detail"]["code"] == "not_configured", "/api/analyze has the wrong error code")
 
 
+def check_reports_refuse_an_unknown_synergy(fetch: Fetch, options: Options) -> None:
+    # An id no list has stores nothing, so this is safe to ask of the live site.
+    reply = fetch("POST", "/api/reports", b'{"synergyId": "smoke: no such synergy", "reason": "no_effect"}')
+    expect(reply.status == 404, f"/api/reports answered {reply.status} for an unknown synergy, expected 404")
+    expect(json.loads(reply.body)["detail"]["code"] == "not_listed", "/api/reports has the wrong error code")
+
+
 Check = Callable[[Fetch, Options], None]
 CHECKS: list[tuple[str, Check, Callable[[Options], bool]]] = [
     ("health", check_health, lambda o: True),
@@ -230,6 +237,7 @@ CHECKS: list[tuple[str, Check, Callable[[Options], bool]]] = [
     ("robots", check_robots, lambda o: True),
     ("sitemap", check_sitemap, lambda o: True),
     ("headers", check_headers, lambda o: True),
+    ("reports", check_reports_refuse_an_unknown_synergy, lambda o: True),
     # Only with AI known to be off: with it on, this would spend a real analysis.
     ("analyze is off", check_analyze_is_off, lambda o: o.ai is False),
 ]

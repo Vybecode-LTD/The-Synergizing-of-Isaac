@@ -36,6 +36,13 @@
     gap: var(--gap-grouped);
   }
 
+  /* ---- Reports: "This looks wrong" ------------------------------------------------------- */
+  .admin-reports {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-grouped);
+  }
+
   .admin__bar {
     display: flex;
     flex-wrap: wrap;
@@ -163,6 +170,14 @@
     gap: var(--gap-grouped);
     padding: var(--space-0);
     list-style: none;
+  }
+
+  /* Where a report's "Open its card" lands: the row takes the focus, and shows it. */
+  .admin-list__row { border-radius: var(--radius-2xl); }
+
+  .admin-list__row:focus-visible {
+    outline: var(--stroke-focus) solid var(--border-focus);
+    outline-offset: var(--stroke-focus);
   }
 
   .admin-sub {

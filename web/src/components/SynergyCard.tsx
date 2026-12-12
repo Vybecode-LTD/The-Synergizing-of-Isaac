@@ -1,10 +1,11 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { builderPath } from "../engine/buildCodec";
 import { gameData } from "../engine/data";
 import { buildFor } from "../engine/synergy";
 import type { Synergy } from "../engine/types";
 import { RatingBadge, Tag } from "./Badges";
+import { ReportDialog } from "./ReportDialog";
 import { Portrait, Sprite } from "./Sprite";
 
 interface SynergyCardProps {
@@ -15,8 +16,14 @@ interface SynergyCardProps {
   actions?: ReactNode;
 }
 
-/** One known interaction: its rating, what it takes, and what happens. */
+/**
+ * One known interaction: its rating, what it takes, and what happens. Anything on the site's list can be
+ * reported to its owner; a visitor's own synergy is theirs to edit, so it has no report button.
+ */
 export function SynergyCard({ synergy, openable = true, actions }: SynergyCardProps) {
+  // The dialog joins the page on the first press and stays, so a page of cards holds no idle dialogs and
+  // closing it can hand focus back to the button.
+  const [report, setReport] = useState<"unasked" | "open" | "closed">("unasked");
   const items = synergy.itemIds.map((id) => gameData.itemById.get(id)!);
   const trinkets = synergy.trinketIds.map((id) => gameData.trinketById.get(id)!);
   const characters = synergy.characterSlugs.map((slug) => gameData.characterBySlug.get(slug)!);
@@ -24,6 +31,10 @@ export function SynergyCard({ synergy, openable = true, actions }: SynergyCardPr
     ...items.map((item) => ({ key: `i${item.id}`, to: `/items/${item.slug}`, name: item.name, kind: "item" as const, id: item.id })),
     ...trinkets.map((t) => ({ key: `t${t.id}`, to: `/trinkets/${t.slug}`, name: t.name, kind: "trinket" as const, id: t.id })),
   ];
+
+  const name =
+    pieces.map((piece) => piece.name).join(" + ") +
+    (characters.length > 0 ? ` as ${characters.map((c) => c.name).join(" or ")}` : "");
 
   return (
     <article className="synergy-card" data-rating={synergy.rating}>
@@ -56,19 +67,30 @@ export function SynergyCard({ synergy, openable = true, actions }: SynergyCardPr
           </p>
         )}
         <p className="synergy-card__text">{synergy.description}</p>
-        {(openable || actions || synergy.custom || synergy.community) && (
-          <div className="synergy-card__footer">
-            {synergy.custom && <Tag tone="accent">Yours</Tag>}
-            {synergy.community && <Tag>Community</Tag>}
-            {openable && (
-              <Link className="text-link" to={builderPath(buildFor(synergy))}>
-                Open in builder
-              </Link>
-            )}
-            {actions}
-          </div>
-        )}
+        <div className="synergy-card__footer">
+          {synergy.custom && <Tag tone="accent">Yours</Tag>}
+          {synergy.community && <Tag>Community</Tag>}
+          {openable && (
+            <Link className="text-link" to={builderPath(buildFor(synergy))}>
+              Open in builder
+            </Link>
+          )}
+          {actions}
+          {!synergy.custom && (
+            <button
+              type="button"
+              className="synergy-card__report"
+              aria-label={`This looks wrong: ${name}`}
+              onClick={() => setReport("open")}
+            >
+              This looks wrong
+            </button>
+          )}
+        </div>
       </div>
+      {report !== "unasked" && (
+        <ReportDialog synergy={synergy} open={report === "open"} onClose={() => setReport("closed")} />
+      )}
     </article>
   );
 }
