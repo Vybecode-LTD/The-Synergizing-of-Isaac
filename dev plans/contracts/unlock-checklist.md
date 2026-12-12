@@ -1,9 +1,9 @@
 ---
 feature: Unlock checklist
-status: approved     # draft → approved → done, or superseded (link the replacement)
+status: done         # built in PR #31; merged and live 2026-12-12 (`05a0047`), checked live
 approved: 2026-12-11 # the assessment's #6, checklist half, which needs no owner decision; the owner said "Go ahead and start number 6"
 plan: this file (one PR); dev plans/assessment-2026-12-10-whats-next.md (#6)
-pr: 30
+pr: 31
 ---
 
 # Contract: the unlock checklist

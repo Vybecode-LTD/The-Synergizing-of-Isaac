@@ -1,49 +1,62 @@
-# Handoff — 2026-12-11 (eleventh session)
+# Handoff — 2026-12-12 (eleventh session, second part)
 
-Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
+Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md` (this session's first part, 2026-12-11, is the newest
+there). What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (verified 2026-12-11, 8:30 pm EST / 2026-12-12 01:30 UTC)
+## State (verified 2026-12-12, about 8:30 am EST / 13:30 UTC)
 
-- **isaac.toys is live from `main` `60dc259`**. With the owner's OK each time, PRs #24, #25, #27 and #28
-  were merged with merge commits, each pinned to the head its CI passed on, and each checked live after
-  Railway deployed it. CI on `main` is green. PR #26 (docs) merged at `56a34f7`.
-- Live health: AI on, 719 items, **478 synergies**, 0 Community.
-- Done from the assessment: its small fixes, #2 (Repentance+ facts), #3 (pool and transformation pages),
-  #7 ("Which should I take?") and #8 (the installable offline app). The order for the rest is in
-  `dev plans/assessment-2026-12-10-whats-next.md`.
-- This session's docs PR (#29, `docs/merged-28`) records #28's merge. Not merged.
+- **isaac.toys is live from `main` `05a0047`**: PR #31, the unlock checklist (the assessment's #6,
+  checklist half), merged with the owner's OK at 8:09 am EST, pinned to the head its CI passed on
+  (`36c1972`). Railway deployed it, and CI on `main` for `05a0047` is green.
+- Earlier the same session: PR #29 (docs) merged, and the weekly fold landed mid-session (`7648bc6`); the
+  unpushed branch was rebased onto it. Live health: AI on, 719 items, **484 synergies**, 0 Community.
+- Done from the assessment: its small fixes, #2, #3, #7, #8 and #6's checklist. #6's Steam import waits
+  for the owner.
+- Open: this docs PR (#32, `docs/merged-31`), not merged; and **PR #30** (`test/choices-card-gaps`), a
+  draft from another session with tests for the "Which should I take?" card. Neither is merged.
 
-## Verified on live, after #28's deploy
+## Verified on live, after #31's deploy
 
-- Before the merge, `/sw.js`, `/manifest.webmanifest` and `/icons/icon-192.png` answered 404. After it,
-  all three answer 200: the worker and the manifest `no-cache`, the manifest as `application/manifest+json`,
-  and the icons and `theme.js` `max-age=3600`.
-- `SITE=https://isaac.toys npm run e2e`: 19 of 19 passed, none skipped. That includes "installs as an app,
-  and with the network cut still opens a build, an item and a pool".
-- Earlier the same day: #25's pages and the 988-entry sitemap, and #27's chooser (18 of 18 browser checks).
+- Before the merge `/unlocks` was a real 404. At 13:09:47 UTC it answered 200 with all 641
+  `achievement-<id>` rows in its HTML. The sitemap lists it (989 pages, from 988).
+- `SITE=https://isaac.toys npm run e2e`: 21 of 21 passed, none skipped. That includes "a tick on the
+  unlocks checklist shows on the item's page and clears its Locked mark in the builder", and no sideways
+  scroll on `/unlocks` at phone width.
 
-## How #28 was proven before the merge
+## How #31 was proven before the merge
 
-Red first, mutations 34 of 34, real Chrome on 8001 and on a production-mode copy with Google's tag (8002),
-and Codex's P2 fixed (an online visit refreshes the stored `/`). Details: `docs/TESTING.md`, "Offline app".
+Contract `dev plans/contracts/unlock-checklist.md` (done). The API test and both Codex fixes were red
+first (ticks kept when storage refuses a write; a "Worth unlocking next" link under the Unlocked filter
+switches to All). Also: mutations 7 of 7; rendered contrast 0 failing on `/unlocks`, The D6 and Magdalene;
+e2e 21 of 21 locally; parity current; `validate` 0 problems. Details: `docs/TESTING.md`, "Unlock
+checklist". CI's first run failed `ruff format --check`, which I hadn't run locally.
 
 ## Next steps
 
-1. From the assessment, with no decision needed: **#6's checklist** (unlocks kept in the browser). Write
-   a contract first. Its Steam import waits for the owner's answer on the key.
-2. Left out of #3: tag pages beyond transformations (food, batteries…). Books are covered by Bookworm.
+1. **#10, "This looks wrong" on every synergy**, into the `/admin` inbox. It's the next item that needs
+   no owner decision. Write a contract first. No free text reaches the AI (rule 5).
+2. Tag pages beyond transformations (food, batteries…), left out of #3.
+3. Once the owner answers: the Steam import (#6), the text source (then #4 and #5), a wiki-check budget (#1).
 
 ## Waiting on the owner
 
-- The assessment's six questions: the text source for descriptions and character pages, a wiki-check
-  budget, a Steam key or keyless import, Pillow for share pictures, a Bag of Crafting spike, and Search
-  Console.
+- The assessment's six questions: the text source, a wiki-check budget, a Steam key or keyless import,
+  Pillow for share pictures, a Bag of Crafting spike, and Search Console. The text source also decides
+  the 396 achievements shown without a condition: the game's files don't describe 366, and the wiki
+  contradicts 30.
+- PR #30 (another session's draft): finish, merge or close it?
 - Should the site's base switch from Repentance to Repentance+?
-- Older ones: Railway's "Wait for CI", renaming "1UP" and "Number two", check 3's other-network half (paid),
-  and Google signals in GA4.
+- Older: Railway's "Wait for CI", renaming "1UP" and "Number two", check 3's other-network half (paid),
+  Google signals in GA4.
 
 ## Warnings
 
+- CI's API job runs `ruff format --check` as well as `ruff check`. Run both locally.
+- Ticks live only in the visitor's browser, under `isaac-toys:unlocks:v1`. Renaming the key loses everyone's.
+  Conditions come from the game's comments and are kept only where the wiki agrees (`HOW_UNCONFIRMED`,
+  `NAME_FROM_WIKI`, wiki rev 276012, in `scripts/gamedata.py`).
+- Other sessions open PRs too: #30 was taken while #31 was built. Check `gh pr list --state all` before
+  writing a PR number into docs, and grep for the old one afterwards.
 - The fold copies descriptions exactly, so read every checked synergy against its wiki pages first.
   "Run it now" merges into `main` and deploys, and it can land in the middle of a session.
 - Railway deploys a merge before CI on `main` finishes ("Wait for CI" is off). Prove a merge's result first.
@@ -51,8 +64,9 @@ and Codex's P2 fixed (an online visit refreshes the stored `/`). Details: `docs/
   a stale copy. Never read Repentance+'s `players.xml`: it drops items the game now grants in code.
 - The wiki answers 403 to scripted requests from this PC, so read it in Chrome. Never list Railway variables.
 - Text written through tool calls turns `\uXXXX` into the character. Build escapes with `chr(92)`.
+  `dev plans/` has no line-ending rule, so its working copies are CRLF: patch scripts must normalise.
 - Restart the 8001 server after every `npm run build`. `tokens.css` writes the dark roles twice.
-- The site now registers a service worker. A browser that visited a built site, live included, answers
-  from its store until the next build's worker replaces it. Wait for 200 from 8001 before `npm run e2e`.
+- The site registers a service worker. A browser that visited a built site, live included, answers from
+  its store until the next build's worker replaces it. Wait for 200 from 8001 before `npm run e2e`.
 - A change to the worker's code changes its version (`web/scripts/offline.ts`). A new kind of built file
   needs a row in `BUILT_TYPES` and a decision on whether the worker stores it (`precacheList`).
