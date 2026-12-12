@@ -82,6 +82,9 @@ def site_values(data: GameData, domain: str) -> dict[str, Any]:
         "synergies": len(data.synergies),
         "pools": len(data.content["pages"]["poolNames"]),
         "transformations": len(data.transformations),
+        "achievements": len(data.achievements),
+        "achievementsBase": sum(1 for a in data.achievements if not a.get("plus")),
+        "achievementsHow": sum(1 for a in data.achievements if a.get("how")),
         "updated": long_date(data.meta["updated"]),
     }
 
@@ -172,6 +175,7 @@ LISTS = {
     "/synergies": "synergies",
     "/pools": "pools",
     "/transformations": "transformations",
+    "/unlocks": "unlocks",
     "/about": "about",
     # The owner's inbox. A page like the others, but never indexed and never in the sitemap.
     "/admin": "admin",
@@ -205,7 +209,7 @@ def describe(path: str, data: GameData, domain: str) -> Page:
 def all_paths(data: GameData) -> list[str]:
     """Every public URL, for the sitemap."""
     return (
-        ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations", "/about"]
+        ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations", "/unlocks", "/about"]
         + [f"/items/{i['slug']}" for i in data.items]
         + [f"/trinkets/{t['slug']}" for t in data.trinkets]
         + [f"/characters/{c['slug']}" for c in data.characters]

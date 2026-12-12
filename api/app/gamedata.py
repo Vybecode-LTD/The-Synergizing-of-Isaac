@@ -80,6 +80,9 @@ class GameData:
     trinket_by_slug: dict[str, dict[str, Any]] = field(default_factory=dict)
     character_by_slug: dict[str, dict[str, Any]] = field(default_factory=dict)
     transformations: list[dict[str, Any]] = field(default_factory=list)
+    # data/achievements.json, by id (dev plans/contracts/unlock-checklist.md).
+    achievements: list[dict[str, Any]] = field(default_factory=list)
+    achievement_by_id: dict[int, dict[str, Any]] = field(default_factory=dict)
     # Where transformations.json's lists were read: the wiki's address.
     transformations_source: str = ""
     # The curated entries by their pickups, sorted, whatever characters they need.
@@ -104,6 +107,7 @@ class GameData:
 
         items, trinkets, characters = read("items.json"), read("trinkets.json"), read("characters.json")
         transformations = read("transformations.json")
+        achievements = read("achievements.json")
         item_by_name = {i["name"]: i["id"] for i in items}
         trinket_by_name = {t["name"]: t["id"] for t in trinkets}
         character_by_name = {c["name"]: c["slug"] for c in characters}
@@ -132,6 +136,8 @@ class GameData:
             character_by_slug={c["slug"]: c for c in characters},
             transformations=transformations["transformations"],
             transformations_source=transformations["source"],
+            achievements=achievements,
+            achievement_by_id={a["id"]: a for a in achievements},
         )
 
     # ------------------------------------------------------------ pools and transformations
@@ -188,6 +194,24 @@ class GameData:
         parts += [plus_only.replace("{name}", names.get(t, t)) for t in record.get("transformationsPlus", [])]
         return ", ".join(parts)
 
+    def unlock_groups(self) -> list[dict[str, Any]]:
+        """The checklist's groups in order: an achievement sits in the first of characters, items and trinkets it
+        unlocks, else in everything else; each group by number. Mirrors `unlockGroups` in web/src/engine/unlocks.ts."""
+        order = ("characters", "items", "trinkets", "other")
+        groups: dict[str, list[dict[str, Any]]] = {g: [] for g in order}
+        for a in sorted(self.achievements, key=lambda a: a["id"]):
+            groups[next((g for g in order[:3] if a.get(g)), "other")].append(a)
+        return [{"id": g, "achievements": groups[g]} for g in order]
+
+    def unlock_line(self, n: int) -> tuple[str, str]:
+        """The Unlock line: how to earn achievement `n` and its number ("Beat Chest with Cain (achievement 75)"),
+        or its number alone where the game's files don't say how (dev plans/contracts/unlock-checklist.md).
+        Mirrors `unlockLine` in web/src/engine/summary.ts."""
+        words = self.content["pages"]["facts"]
+        how = self.achievement_by_id.get(n, {}).get("how")
+        template = words["unlockHow"] if how else words["unlockUnknown"]
+        return words["unlock"], template.replace("{how}", how or "").replace("{n}", str(n))
+
     def fact_lines(self, record: dict[str, Any]) -> list[tuple[str, str]]:
         """What the game's files say about a pickup beyond its effect (dev plans/contracts/item-facts.md):
         Charge, Devil deal price, Gives, Unlock, In Repentance+ (contracts/repentance-plus-facts.md), each
@@ -218,8 +242,8 @@ class GameData:
         given = [counted(words[kind], pickups[kind]) for kind in ("bombs", "keys", "coins") if pickups.get(kind)]
         if given:
             lines.append((words["gives"], ", ".join(given)))
-        if record.get("unlock"):
-            lines.append((words["unlock"], words["unlockNeeded"]))
+        if record.get("unlock") is not None:
+            lines.append(self.unlock_line(record["unlock"]))
         plus = record.get("plus")
         if plus:
             pool_names = self.content["pages"]["poolNames"]

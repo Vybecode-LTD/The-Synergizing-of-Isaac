@@ -1,17 +1,19 @@
 import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Tag } from "../components/Badges";
-import { Breadcrumb, PageHead } from "../components/Browse";
+import { Breadcrumb, FactRow, PageHead } from "../components/Browse";
 import { Icon } from "../components/Icon";
 import { Portrait, Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { gameData } from "../engine/data";
+import { unlockLine } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
 import type { Character } from "../engine/types";
 import { useBuildStore } from "../hooks/BuildStore";
 import { usePage } from "../hooks/usePage";
 import { pageContent } from "../seo";
 import { NotFoundPage } from "./NotFoundPage";
+import { UnlockToggle } from "../components/Unlocks";
 
 function CharacterGrid({ title, list }: { title: string; list: Character[] }) {
   return (
@@ -59,6 +61,8 @@ export function CharacterPage() {
     ...(character.pocketActive !== undefined ? [character.pocketActive] : []),
   ].map((id) => gameData.itemById.get(id)!);
   const playing = build.character === character.slug;
+  const unlock =
+    character.unlock === undefined ? null : unlockLine(character.unlock, gameData.achievementById, pageContent.facts);
 
   return (
     <div className="page">
@@ -93,8 +97,10 @@ export function CharacterPage() {
                 )}
               </dd>
             </div>
+            {unlock && <FactRow label={unlock.label}>{unlock.value}</FactRow>}
           </dl>
           <p className="entity__note">{pageContent.copy.startingItemsNote}</p>
+          <UnlockToggle unlock={character.unlock} />
           <div className="entity__actions">
             {playing ? (
               <Link className="button" data-variant="primary" to="/">

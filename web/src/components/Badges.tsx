@@ -64,3 +64,12 @@ export function Tag({ children, tone: tagTone = "neutral" }: { children: string;
     </span>
   );
 }
+
+/** "Locked": the visitor's unlock checklist says they haven't earned it yet (dev plans/contracts/unlock-checklist.md). */
+export function LockedTag({ children }: { children: string }) {
+  return (
+    <span className="tag" data-tone="locked">
+      {children}
+    </span>
+  );
+}

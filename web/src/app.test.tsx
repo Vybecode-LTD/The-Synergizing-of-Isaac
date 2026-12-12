@@ -696,7 +696,7 @@ describe("browse and detail pages", () => {
     const fact = (label: string) => screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
     open("/items/the-d6");
     expect(fact("Charge")).toBe("6 charges");
-    expect(fact("Unlock")).toBe("Locked until you earn its achievement");
+    expect(fact("Unlock")).toBe("Kill Isaac with Blue Baby (achievement 29)");
   });
 
   it("shows a devil price, a familiar's tag and a trinket's unlock", () => {
@@ -711,7 +711,7 @@ describe("browse and detail pages", () => {
     unmount();
 
     open("/trinkets/swallowed-penny");
-    expect(fact("Unlock")).toBe("Locked until you earn its achievement");
+    expect(fact("Unlock")).toBe("Beat Challenge #15 (achievement 101)");
     expect(screen.queryByText("Charge", { selector: "dt" })).not.toBeInTheDocument();
   });
 

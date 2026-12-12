@@ -3,9 +3,11 @@ import { useNavigate } from "react-router";
 import { gameData } from "../engine/data";
 import { find } from "../engine/search";
 import type { PickupKind } from "../engine/synergy";
-import { QualityPips, Tag } from "./Badges";
+import { pageContent } from "../seo";
+import { LockedTag, QualityPips, Tag } from "./Badges";
 import { Icon } from "./Icon";
 import { Sprite } from "./Sprite";
+import { useIsLocked } from "./Unlocks";
 
 interface Entry {
   kind: PickupKind;
@@ -15,6 +17,7 @@ interface Entry {
   quality?: number;
   type?: "active" | "passive";
   pools?: readonly string[];
+  unlock?: number;
   weight: number;
 }
 
@@ -27,9 +30,17 @@ const ENTRIES: Entry[] = [
     quality: i.quality,
     type: i.type,
     pools: i.pools,
+    unlock: i.unlock,
     weight: i.quality + 1,
   })),
-  ...gameData.trinkets.map((t) => ({ kind: "trinket" as const, id: t.id, name: t.name, effect: t.effect, weight: 0 })),
+  ...gameData.trinkets.map((t) => ({
+    kind: "trinket" as const,
+    id: t.id,
+    name: t.name,
+    effect: t.effect,
+    unlock: t.unlock,
+    weight: 0,
+  })),
 ];
 
 export interface EntityPickerHandle {
@@ -51,6 +62,7 @@ interface EntityPickerProps {
  */
 export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityPickerProps) {
   const [query, setQuery] = useState("");
+  const locked = useIsLocked();
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -168,6 +180,7 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
               <span className="picker__name">{entry.name}</span>
               {entry.effect && <span className="picker__effect">{entry.effect}</span>}
             </span>
+            {locked(entry.unlock) && <LockedTag>{pageContent.copy.lockedTag}</LockedTag>}
             {entry.kind === "item" ? <QualityPips quality={entry.quality ?? 0} /> : <Tag>Trinket</Tag>}
           </li>
         ))}

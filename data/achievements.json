@@ -1,0 +1,4017 @@
+[
+ {
+  "id": 1,
+  "name": "Magdalene",
+  "how": "Have 7 or more max red hearts at one time",
+  "characters": [
+   "magdalene"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Cain",
+  "how": "Hold 55 pennies at one time",
+  "characters": [
+   "cain"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Judas",
+  "how": "Kill Satan for the 1st time",
+  "characters": [
+   "judas"
+  ]
+ },
+ {
+  "id": 4,
+  "name": "The Womb",
+  "how": "Beat Mom for the 1st time"
+ },
+ {
+  "id": 5,
+  "name": "The Harbingers",
+  "how": "Beat Mom for the 1st time"
+ },
+ {
+  "id": 6,
+  "name": "A Cube of Meat",
+  "how": "Beat Mom for the 1st time",
+  "items": [
+   73,
+   207
+  ]
+ },
+ {
+  "id": 7,
+  "name": "The Book of Revelations",
+  "how": "Beat a horseman for the 1st time",
+  "items": [
+   78
+  ]
+ },
+ {
+  "id": 8,
+  "name": "A Noose",
+  "how": "Beat Mom's Heart 3 times",
+  "items": [
+   20
+  ]
+ },
+ {
+  "id": 9,
+  "name": "The Nail",
+  "how": "Beat Boss Rush with Azazel",
+  "items": [
+   83
+  ]
+ },
+ {
+  "id": 10,
+  "name": "A Quarter",
+  "how": "Beat Mom's Heart 8 times",
+  "items": [
+   74
+  ]
+ },
+ {
+  "id": 11,
+  "name": "A Fetus in a Jar",
+  "how": "Beat Mom's Heart 9 times",
+  "items": [
+   52
+  ]
+ },
+ {
+  "id": 12,
+  "name": "A Small Rock",
+  "how": "Destroy 100 tinted rocks",
+  "items": [
+   90
+  ]
+ },
+ {
+  "id": 13,
+  "name": "Monstro's Tooth",
+  "how": "Beat Basement II for the 1st time",
+  "items": [
+   86
+  ]
+ },
+ {
+  "id": 14,
+  "name": "Lil' Chubby",
+  "how": "Beat Caves II for the 1st time",
+  "items": [
+   88
+  ]
+ },
+ {
+  "id": 15,
+  "name": "Loki's Horns",
+  "how": "Beat Lokii for the 1st time",
+  "items": [
+   87
+  ]
+ },
+ {
+  "id": 16,
+  "name": "Something From The Future",
+  "how": "Beat the basement 40 times"
+ },
+ {
+  "id": 17,
+  "name": "Something Cute",
+  "how": "Beat the caves 30 times"
+ },
+ {
+  "id": 18,
+  "name": "Something Sticky",
+  "how": "Beat the depths 20 times"
+ },
+ {
+  "id": 19,
+  "name": "A Bandage",
+  "how": "Make a super bandage girl",
+  "items": [
+   92
+  ]
+ },
+ {
+  "id": 20,
+  "name": "A Cross",
+  "how": "Kill Isaac with Magdalene",
+  "items": [
+   98
+  ]
+ },
+ {
+  "id": 21,
+  "name": "A Bag of Pennies",
+  "how": "Kill Isaac with Cain",
+  "items": [
+   94
+  ]
+ },
+ {
+  "id": 22,
+  "name": "The Book of Sin",
+  "how": "Kill all 7 sins",
+  "items": [
+   97
+  ]
+ },
+ {
+  "id": 23,
+  "name": "Little Gish",
+  "how": "Kill Gish",
+  "items": [
+   99
+  ]
+ },
+ {
+  "id": 24,
+  "name": "Little Steven",
+  "how": "Kill Steven",
+  "items": [
+   100
+  ]
+ },
+ {
+  "id": 25,
+  "name": "Little C.H.A.D.",
+  "how": "Kill C.H.A.D.",
+  "items": [
+   96
+  ]
+ },
+ {
+  "id": 26,
+  "name": "A Gamekid",
+  "how": "Visit 10 arcades",
+  "items": [
+   93
+  ]
+ },
+ {
+  "id": 27,
+  "name": "A Halo",
+  "how": "Kill Mom using the bible",
+  "items": [
+   101
+  ]
+ },
+ {
+  "id": 28,
+  "name": "Mr. Mega",
+  "how": "Destroy 10 tinted rocks",
+  "items": [
+   106
+  ]
+ },
+ {
+  "id": 29,
+  "name": "The D6",
+  "how": "Kill Isaac with Blue Baby",
+  "items": [
+   105
+  ]
+ },
+ {
+  "id": 30,
+  "name": "The Scissors",
+  "how": "Die 100 times",
+  "items": [
+   325
+  ]
+ },
+ {
+  "id": 31,
+  "name": "The Parasite",
+  "how": "Collect 2 of Bob's Rotten Head, Dead Cat, Cricket's Head, Tammy's Head",
+  "items": [
+   104
+  ]
+ },
+ {
+  "id": 32,
+  "name": "???",
+  "how": "Beat Mom's Heart 10 times",
+  "characters": [
+   "blue-baby"
+  ]
+ },
+ {
+  "id": 33,
+  "name": "Everything Is Terrible!!!",
+  "how": "Beat Mom's Heart 5 times"
+ },
+ {
+  "id": 34,
+  "name": "It Lives!",
+  "how": "Beat Mom's Heart 11 times"
+ },
+ {
+  "id": 35,
+  "name": "Mom's Contact",
+  "how": "Become mom (collect 3 mom items in one playthrough)",
+  "items": [
+   110
+  ]
+ },
+ {
+  "id": 36,
+  "name": "The Necronomicon",
+  "how": "Use the Death Card 4 times",
+  "items": [
+   35
+  ]
+ },
+ {
+  "id": 37,
+  "name": "Basement Boy",
+  "how": "Beat the Basement/Cellar without taking damage"
+ },
+ {
+  "id": 38,
+  "name": "Spelunker Boy",
+  "how": "Beat the Caves/Catacombs without taking damage"
+ },
+ {
+  "id": 39,
+  "name": "Dark Boy",
+  "how": "Beat the Depths/Necropolis without taking damage"
+ },
+ {
+  "id": 40,
+  "name": "Mama's Boy",
+  "how": "Beat the Womb/Utero without taking damage"
+ },
+ {
+  "id": 41,
+  "name": "Golden God!",
+  "how": "Beat ??? and Lamb"
+ },
+ {
+  "id": 42,
+  "name": "Eve",
+  "how": "Don't pick up any hearts for 2 levels in a row",
+  "characters": [
+   "eve"
+  ]
+ },
+ {
+  "id": 43,
+  "name": "Mom's Knife",
+  "how": "Kill Satan with Isaac",
+  "items": [
+   114
+  ]
+ },
+ {
+  "id": 44,
+  "name": "The Razor",
+  "how": "Kill Satan with Eve",
+  "items": [
+   126
+  ]
+ },
+ {
+  "id": 45,
+  "name": "Guardian Angel",
+  "how": "Kill Satan with Magdalene",
+  "items": [
+   112
+  ]
+ },
+ {
+  "id": 46,
+  "name": "A Bag of Bombs",
+  "how": "Kill Satan with Cain",
+  "items": [
+   131
+  ]
+ },
+ {
+  "id": 47,
+  "name": "Demon Baby",
+  "how": "Beat Dark Room with Azazel",
+  "items": [
+   113
+  ]
+ },
+ {
+  "id": 48,
+  "name": "Forget Me Now",
+  "how": "Kill Satan with Blue Baby",
+  "items": [
+   127
+  ]
+ },
+ {
+  "id": 49,
+  "name": "The D20",
+  "how": "Beat The Chest with Isaac",
+  "items": [
+   166
+  ]
+ },
+ {
+  "id": 50,
+  "name": "Celtic Cross",
+  "how": "Beat The Chest with Magdalene",
+  "items": [
+   162
+  ]
+ },
+ {
+  "id": 51,
+  "name": "Abel",
+  "how": "Beat Dark Room with Cain",
+  "items": [
+   188
+  ]
+ },
+ {
+  "id": 52,
+  "name": "Curved Horn",
+  "how": "Beat Dark Room with Judas",
+  "trinkets": [
+   35
+  ]
+ },
+ {
+  "id": 53,
+  "name": "Sacrificial Dagger",
+  "how": "Beat Chest with Eve",
+  "items": [
+   172
+  ]
+ },
+ {
+  "id": 54,
+  "name": "Bloody Lust",
+  "how": "Kill Isaac with Samson",
+  "items": [
+   157
+  ]
+ },
+ {
+  "id": 55,
+  "name": "Blood Penny",
+  "how": "Beat Chest with Samson",
+  "trinkets": [
+   49
+  ]
+ },
+ {
+  "id": 56,
+  "name": "Blood Rights",
+  "how": "Kill Satan with Samson",
+  "items": [
+   186
+  ]
+ },
+ {
+  "id": 57,
+  "name": "The Polaroid",
+  "how": "Beat the cathedral 5 times",
+  "items": [
+   327
+  ]
+ },
+ {
+  "id": 58,
+  "name": "Dad's Key",
+  "items": [
+   175
+  ]
+ },
+ {
+  "id": 59,
+  "name": "Blue Candle",
+  "how": "Donate 900 pennies to the store",
+  "items": [
+   164
+  ]
+ },
+ {
+  "id": 60,
+  "name": "Burnt Penny",
+  "how": "Beat Challenge #13",
+  "trinkets": [
+   50
+  ]
+ },
+ {
+  "id": 61,
+  "name": "Lucky Toe",
+  "how": "Blow up 20 shop keepers",
+  "trinkets": [
+   42
+  ]
+ },
+ {
+  "id": 62,
+  "name": "Epic Fetus",
+  "how": "Beat Challenge #19",
+  "items": [
+   168
+  ]
+ },
+ {
+  "id": 63,
+  "name": "SMB Super Fan",
+  "how": "Beat Challenge #14",
+  "items": [
+   189
+  ]
+ },
+ {
+  "id": 64,
+  "name": "Counterfeit Coin",
+  "how": "Play the shell game 100 times",
+  "trinkets": [
+   52
+  ]
+ },
+ {
+  "id": 65,
+  "name": "Guppy's Hairball",
+  "how": "Become Guppy",
+  "items": [
+   187
+  ]
+ },
+ {
+  "id": 66,
+  "name": "A Forgotten Horseman",
+  "how": "Take 10 items from Angel rooms"
+ },
+ {
+  "id": 67,
+  "name": "Samson",
+  "how": "Beat 2 levels in a row without taking damage",
+  "characters": [
+   "samson"
+  ]
+ },
+ {
+  "id": 68,
+  "name": "Something Icky",
+  "how": "Beat Cathedral 10 times"
+ },
+ {
+  "id": 69,
+  "name": "!Platinum God!"
+ },
+ {
+  "id": 70,
+  "name": "Isaac's Head",
+  "how": "Beat Boss Rush with Isaac",
+  "trinkets": [
+   54
+  ]
+ },
+ {
+  "id": 71,
+  "name": "Maggy's Faith",
+  "how": "Beat Dark Room with Magdalene",
+  "trinkets": [
+   55
+  ]
+ },
+ {
+  "id": 72,
+  "name": "Judas' Tongue",
+  "how": "Kill Satan with Judas",
+  "trinkets": [
+   56
+  ]
+ },
+ {
+  "id": 73,
+  "name": "???'s Soul",
+  "how": "Beat Dark Room with Blue Baby",
+  "trinkets": [
+   57
+  ]
+ },
+ {
+  "id": 74,
+  "name": "Samson's Lock",
+  "how": "Beat Dark Room with Samson",
+  "trinkets": [
+   58
+  ]
+ },
+ {
+  "id": 75,
+  "name": "Cain's Eye",
+  "how": "Beat Chest with Cain",
+  "trinkets": [
+   59
+  ]
+ },
+ {
+  "id": 76,
+  "name": "Eve's Bird Foot",
+  "how": "Kill Isaac with Eve",
+  "trinkets": [
+   60
+  ]
+ },
+ {
+  "id": 77,
+  "name": "The Left Hand",
+  "how": "Beat Chest with Judas",
+  "trinkets": [
+   61
+  ]
+ },
+ {
+  "id": 78,
+  "name": "The Negative",
+  "how": "Beat Sheol 5 times",
+  "items": [
+   328
+  ]
+ },
+ {
+  "id": 79,
+  "name": "Azazel",
+  "how": "Make 3 deals with the devil in one run",
+  "characters": [
+   "azazel"
+  ]
+ },
+ {
+  "id": 80,
+  "name": "Lazarus",
+  "how": "Have 4 or more soul hearts at one time",
+  "characters": [
+   "lazarus"
+  ]
+ },
+ {
+  "id": 81,
+  "name": "Eden",
+  "how": "Beat the womb for the 1st time",
+  "characters": [
+   "eden"
+  ]
+ },
+ {
+  "id": 82,
+  "name": "The Lost",
+  "characters": [
+   "the-lost"
+  ]
+ },
+ {
+  "id": 83,
+  "name": "Dead Boy",
+  "how": "Beat the Chest or Dark Room without taking damage"
+ },
+ {
+  "id": 84,
+  "name": "The Real Platinum God"
+ },
+ {
+  "id": 85,
+  "name": "Lucky Rock",
+  "how": "Destroy 100 rocks",
+  "trinkets": [
+   15
+  ]
+ },
+ {
+  "id": 86,
+  "name": "The Cellar"
+ },
+ {
+  "id": 87,
+  "name": "The Catacombs"
+ },
+ {
+  "id": 88,
+  "name": "The Necropolis"
+ },
+ {
+  "id": 89,
+  "name": "Rune of Hagalaz",
+  "how": "Beat Challenge #1"
+ },
+ {
+  "id": 90,
+  "name": "Rune of Jera",
+  "how": "Beat Challenge #2"
+ },
+ {
+  "id": 91,
+  "name": "Rune of Ehwaz",
+  "how": "Beat Challenge #3"
+ },
+ {
+  "id": 92,
+  "name": "Rune of Dagaz",
+  "how": "Beat Challenge #4"
+ },
+ {
+  "id": 93,
+  "name": "Rune of Ansuz",
+  "how": "Beat Challenge #5"
+ },
+ {
+  "id": 94,
+  "name": "Rune of Perthro",
+  "how": "Beat Challenge #6"
+ },
+ {
+  "id": 95,
+  "name": "Rune of Berkano"
+ },
+ {
+  "id": 96,
+  "name": "Rune of Algiz",
+  "how": "Beat Challenge #8"
+ },
+ {
+  "id": 97,
+  "name": "Chaos Card",
+  "how": "Beat Challenge #9"
+ },
+ {
+  "id": 98,
+  "name": "Credit Card",
+  "how": "Beat Challenge #10"
+ },
+ {
+  "id": 99,
+  "name": "Rules Card",
+  "how": "Beat Challenge #11"
+ },
+ {
+  "id": 100,
+  "name": "Card Against Humanity",
+  "how": "Beat Challenge #12"
+ },
+ {
+  "id": 101,
+  "name": "Swallowed Penny",
+  "how": "Beat Challenge #15",
+  "trinkets": [
+   1
+  ]
+ },
+ {
+  "id": 102,
+  "name": "Robo-Baby 2.0",
+  "how": "Beat Challenge #16",
+  "items": [
+   267
+  ]
+ },
+ {
+  "id": 103,
+  "name": "Death's Touch",
+  "how": "Beat Challenge #17",
+  "items": [
+   237
+  ]
+ },
+ {
+  "id": 104,
+  "name": "Technology .5",
+  "how": "Beat Challenge #18",
+  "items": [
+   244
+  ]
+ },
+ {
+  "id": 105,
+  "name": "Missing No.",
+  "items": [
+   258
+  ]
+ },
+ {
+  "id": 106,
+  "name": "Isaac's Tears",
+  "how": "Kill Isaac with Isaac",
+  "items": [
+   323
+  ]
+ },
+ {
+  "id": 107,
+  "name": "Guillotine",
+  "how": "Kill Isaac with Judas",
+  "items": [
+   206
+  ]
+ },
+ {
+  "id": 108,
+  "name": "Judas' Shadow",
+  "how": "Beat Boss Rush with Judas",
+  "items": [
+   311
+  ]
+ },
+ {
+  "id": 109,
+  "name": "Maggy's Bow",
+  "how": "Beat Boss Rush with Magdalene",
+  "items": [
+   312
+  ]
+ },
+ {
+  "id": 110,
+  "name": "Cain's Other Eye",
+  "how": "Beat Boss Rush with Cain",
+  "items": [
+   319
+  ]
+ },
+ {
+  "id": 111,
+  "name": "Black Lipstick",
+  "how": "Beat Dark Room with Eve",
+  "trinkets": [
+   17
+  ]
+ },
+ {
+  "id": 112,
+  "name": "Eve's Mascara",
+  "how": "Beat Boss Rush with Eve",
+  "items": [
+   310
+  ]
+ },
+ {
+  "id": 113,
+  "name": "Fate",
+  "how": "Beat Chest with Blue Baby",
+  "items": [
+   179
+  ]
+ },
+ {
+  "id": 114,
+  "name": "???'s Only Friend",
+  "how": "Beat Boss Rush with Blue Baby",
+  "items": [
+   320
+  ]
+ },
+ {
+  "id": 115,
+  "name": "Samson's Chains",
+  "how": "Beat Boss Rush with Samson",
+  "items": [
+   321
+  ]
+ },
+ {
+  "id": 116,
+  "name": "Lazarus' Rags",
+  "how": "Kill Isaac with Lazarus",
+  "items": [
+   332
+  ]
+ },
+ {
+  "id": 117,
+  "name": "Broken Ankh",
+  "how": "Kill Satan with Lazarus",
+  "trinkets": [
+   28
+  ]
+ },
+ {
+  "id": 118,
+  "name": "Store Credit",
+  "how": "Beat Chest with Lazarus",
+  "trinkets": [
+   13
+  ]
+ },
+ {
+  "id": 119,
+  "name": "Pandora's Box",
+  "how": "Beat Dark Room with Lazarus",
+  "items": [
+   297
+  ]
+ },
+ {
+  "id": 120,
+  "name": "Suicide King"
+ },
+ {
+  "id": 121,
+  "name": "Blank Card",
+  "how": "Kill Isaac with Eden",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 122,
+  "name": "Book of Secrets",
+  "how": "Kill Satan with Eden",
+  "items": [
+   287
+  ]
+ },
+ {
+  "id": 123,
+  "name": "Mysterious Paper",
+  "how": "Beat Chest with Eden",
+  "trinkets": [
+   21
+  ]
+ },
+ {
+  "id": 124,
+  "name": "Mystery Sack",
+  "how": "Beat Dark Room with Eden",
+  "items": [
+   271
+  ]
+ },
+ {
+  "id": 125,
+  "name": "Undefined",
+  "how": "Beat Boss Rush with Eden",
+  "items": [
+   324
+  ]
+ },
+ {
+  "id": 126,
+  "name": "Satanic Bible",
+  "how": "Kill Isaac with Azazel",
+  "items": [
+   292
+  ]
+ },
+ {
+  "id": 127,
+  "name": "Daemon's Tail",
+  "how": "Kill Satan with Azazel",
+  "trinkets": [
+   22
+  ]
+ },
+ {
+  "id": 128,
+  "name": "Abaddon",
+  "how": "Beat Chest with Azazel",
+  "items": [
+   230
+  ]
+ },
+ {
+  "id": 129,
+  "name": "Isaac's Heart",
+  "how": "Kill Isaac with The Lost",
+  "items": [
+   276
+  ]
+ },
+ {
+  "id": 130,
+  "name": "The Mind",
+  "how": "Kill Satan with The Lost",
+  "items": [
+   333
+  ]
+ },
+ {
+  "id": 131,
+  "name": "The Body",
+  "how": "Beat Chest with The Lost",
+  "items": [
+   334
+  ]
+ },
+ {
+  "id": 132,
+  "name": "The Soul",
+  "how": "Beat Dark Room with The Lost",
+  "items": [
+   335
+  ]
+ },
+ {
+  "id": 133,
+  "name": "The D100",
+  "how": "Beat Boss Rush with The Lost",
+  "items": [
+   283
+  ]
+ },
+ {
+  "id": 134,
+  "name": "Blue Map",
+  "how": "Donate 10 pennies to the shop",
+  "items": [
+   246
+  ]
+ },
+ {
+  "id": 135,
+  "name": "There's Options",
+  "how": "Donate 50 pennies to the shop",
+  "items": [
+   249,
+   414
+  ]
+ },
+ {
+  "id": 136,
+  "name": "Black Candle",
+  "how": "Donate 150 pennies to the shop",
+  "items": [
+   260
+  ]
+ },
+ {
+  "id": 137,
+  "name": "Red Candle",
+  "how": "Donate 400 pennies to the shop",
+  "items": [
+   289
+  ]
+ },
+ {
+  "id": 138,
+  "name": "Stop Watch",
+  "how": "Donate 999 pennies to the shop",
+  "items": [
+   232
+  ]
+ },
+ {
+  "id": 139,
+  "name": "Wire Coat Hanger",
+  "how": "Beat Mom's Heart 4 times",
+  "items": [
+   32
+  ]
+ },
+ {
+  "id": 140,
+  "name": "Ipecac",
+  "how": "Beat Mom's Heart 6 times",
+  "items": [
+   149
+  ]
+ },
+ {
+  "id": 141,
+  "name": "Experimental Treatment",
+  "how": "Beat Mom's Heart 7 times",
+  "items": [
+   240
+  ]
+ },
+ {
+  "id": 142,
+  "name": "Krampus",
+  "how": "Take 20 items from devil rooms"
+ },
+ {
+  "id": 143,
+  "name": "Head of Krampus",
+  "how": "Kill Krampus",
+  "items": [
+   293
+  ]
+ },
+ {
+  "id": 144,
+  "name": "Super Meat Boy",
+  "how": "Make a super meat boy"
+ },
+ {
+  "id": 145,
+  "name": "Butter Bean",
+  "how": "Destroy 100 poops",
+  "items": [
+   294
+  ]
+ },
+ {
+  "id": 146,
+  "name": "Little Baggy",
+  "how": "Collect 2 of either Roid Rage, The Virus, Growth Hormones, Experimental Treatment or Speed Ball",
+  "items": [
+   252
+  ]
+ },
+ {
+  "id": 147,
+  "name": "Blood Bag",
+  "how": "Use the blood donation machine 30 times",
+  "items": [
+   119
+  ]
+ },
+ {
+  "id": 148,
+  "name": "The D4",
+  "how": "Blow up 30 arcade machines",
+  "items": [
+   284
+  ]
+ },
+ {
+  "id": 149,
+  "name": "Missing Poster",
+  "how": "Beat Dark Room with Isaac",
+  "trinkets": [
+   23
+  ]
+ },
+ {
+  "id": 150,
+  "name": "Rubber Cement",
+  "how": "Beat Mom's Heart 2 times",
+  "items": [
+   221
+  ]
+ },
+ {
+  "id": 151,
+  "name": "Store Upgrade lv.1",
+  "how": "Donate 20 pennies to the shop"
+ },
+ {
+  "id": 152,
+  "name": "Store Upgrade lv.2",
+  "how": "Donate 100 pennies to the shop"
+ },
+ {
+  "id": 153,
+  "name": "Store Upgrade lv.3",
+  "how": "Donate 200 pennies to the shop"
+ },
+ {
+  "id": 154,
+  "name": "Store Upgrade lv.4",
+  "how": "Donate 600 pennies to the shop"
+ },
+ {
+  "id": 155,
+  "name": "Angels",
+  "how": "Beat Chest or Dark Room"
+ },
+ {
+  "id": 156,
+  "name": "Godhead",
+  "items": [
+   331
+  ]
+ },
+ {
+  "id": 157,
+  "name": "Darkness Falls"
+ },
+ {
+  "id": 158,
+  "name": "The Tank"
+ },
+ {
+  "id": 159,
+  "name": "Solar System"
+ },
+ {
+  "id": 160,
+  "name": "Suicide King"
+ },
+ {
+  "id": 161,
+  "name": "Cat Got Your Tongue"
+ },
+ {
+  "id": 162,
+  "name": "Demo Man"
+ },
+ {
+  "id": 163,
+  "name": "Cursed!"
+ },
+ {
+  "id": 164,
+  "name": "Glass Cannon"
+ },
+ {
+  "id": 165,
+  "name": "The Family Man"
+ },
+ {
+  "id": 166,
+  "name": "Purist"
+ },
+ {
+  "id": 167,
+  "name": "Lost Baby",
+  "how": "Beat Mom's Heart on hard mode with Isaac"
+ },
+ {
+  "id": 168,
+  "name": "Cute Baby",
+  "how": "Beat Mom's Heart on hard mode with Magdalene"
+ },
+ {
+  "id": 169,
+  "name": "Crow Baby",
+  "how": "Beat Mom's Heart on hard mode with Eve"
+ },
+ {
+  "id": 170,
+  "name": "Shadow Baby",
+  "how": "Beat Mom's Heart on hard mode with Judas"
+ },
+ {
+  "id": 171,
+  "name": "Glass Baby",
+  "how": "Beat Mom's Heart on hard mode with Cain"
+ },
+ {
+  "id": 172,
+  "name": "Wrapped Baby"
+ },
+ {
+  "id": 173,
+  "name": "Begotten Baby"
+ },
+ {
+  "id": 174,
+  "name": "Dead Baby",
+  "how": "Beat Mom's Heart on hard mode with Blue Baby"
+ },
+ {
+  "id": 175,
+  "name": "-0- Baby",
+  "how": "Beat Mom's Heart on hard mode with The Lost"
+ },
+ {
+  "id": 176,
+  "name": "Glitch Baby",
+  "how": "Beat Mom's Heart on hard mode with Eden"
+ },
+ {
+  "id": 177,
+  "name": "Fighting Baby",
+  "how": "Beat Mom's Heart on hard mode with Samson"
+ },
+ {
+  "id": 178,
+  "name": "Lord of the Flies",
+  "how": "Become Beelzebub"
+ },
+ {
+  "id": 179,
+  "name": "Fart Baby",
+  "how": "Beat Blue Womb with Isaac",
+  "items": [
+   404
+  ]
+ },
+ {
+  "id": 180,
+  "name": "Purity",
+  "how": "Beat Blue Womb with Magdalene",
+  "items": [
+   407
+  ]
+ },
+ {
+  "id": 181,
+  "name": "D12",
+  "how": "Beat Blue Womb with Cain",
+  "items": [
+   386
+  ]
+ },
+ {
+  "id": 182,
+  "name": "Betrayal",
+  "how": "Beat Blue Womb with Judas",
+  "items": [
+   391
+  ]
+ },
+ {
+  "id": 183,
+  "name": "Fate's Reward",
+  "how": "Beat Blue Womb with Blue Baby",
+  "items": [
+   361
+  ]
+ },
+ {
+  "id": 184,
+  "name": "Athame",
+  "how": "Beat Blue Womb with Eve",
+  "items": [
+   408
+  ]
+ },
+ {
+  "id": 185,
+  "name": "Blind Rage",
+  "how": "Beat Blue Womb with Samson",
+  "trinkets": [
+   81
+  ]
+ },
+ {
+  "id": 186,
+  "name": "Maw of the Void",
+  "how": "Beat Blue Womb with Azazel",
+  "items": [
+   399
+  ]
+ },
+ {
+  "id": 187,
+  "name": "Empty Vessel",
+  "how": "Beat Blue Womb with Lazarus",
+  "items": [
+   409
+  ]
+ },
+ {
+  "id": 188,
+  "name": "Eden's Blessing",
+  "how": "Beat Blue Womb with Eden",
+  "items": [
+   381
+  ]
+ },
+ {
+  "id": 189,
+  "name": "Sworn Protector",
+  "how": "Beat Blue Womb with The Lost",
+  "items": [
+   363
+  ]
+ },
+ {
+  "id": 190,
+  "name": "Incubus",
+  "how": "Beat Blue Womb with Lilith",
+  "items": [
+   360
+  ]
+ },
+ {
+  "id": 191,
+  "name": "Keeper's Penny",
+  "how": "Beat Blue Womb with Keeper"
+ },
+ {
+  "id": 192,
+  "name": "Lil' Chest",
+  "how": "Beat Greed Mode with Isaac",
+  "items": [
+   362
+  ]
+ },
+ {
+  "id": 193,
+  "name": "Censer",
+  "how": "Beat Greed Mode with Magdalene",
+  "items": [
+   387
+  ]
+ },
+ {
+  "id": 194,
+  "name": "Evil Eye",
+  "how": "Beat Greed Mode with Cain",
+  "items": [
+   410
+  ]
+ },
+ {
+  "id": 195,
+  "name": "My Shadow",
+  "how": "Beat Greed Mode with Judas",
+  "items": [
+   433
+  ]
+ },
+ {
+  "id": 196,
+  "name": "Cracked Dice",
+  "how": "Beat Greed Mode with Blue Baby",
+  "trinkets": [
+   67
+  ]
+ },
+ {
+  "id": 197,
+  "name": "Black Feather",
+  "how": "Beat Greed Mode with Eve",
+  "trinkets": [
+   80
+  ]
+ },
+ {
+  "id": 198,
+  "name": "Lusty Blood",
+  "how": "Beat Greed Mode with Samson",
+  "items": [
+   411
+  ]
+ },
+ {
+  "id": 199,
+  "name": "Lilith",
+  "how": "Beat Greed Mode with Azazel",
+  "characters": [
+   "lilith"
+  ]
+ },
+ {
+  "id": 200,
+  "name": "Key Bum",
+  "how": "Beat Greed Mode with Lazarus",
+  "items": [
+   388
+  ]
+ },
+ {
+  "id": 201,
+  "name": "GB Bug",
+  "how": "Beat Greed Mode with Eden",
+  "items": [
+   405
+  ]
+ },
+ {
+  "id": 202,
+  "name": "Zodiac",
+  "how": "Beat Greed Mode with The Lost",
+  "items": [
+   392
+  ]
+ },
+ {
+  "id": 203,
+  "name": "Box of Friends",
+  "how": "Beat Greed Mode with Lilith",
+  "items": [
+   357
+  ]
+ },
+ {
+  "id": 204,
+  "name": "Rib of Greed",
+  "how": "Beat Greed Mode with Keeper",
+  "trinkets": [
+   84
+  ]
+ },
+ {
+  "id": 205,
+  "name": "Cry Baby",
+  "how": "Beat Mega Satan with Isaac"
+ },
+ {
+  "id": 206,
+  "name": "Red Baby",
+  "how": "Beat Mega Satan with Magdalene"
+ },
+ {
+  "id": 207,
+  "name": "Green Baby",
+  "how": "Beat Mega Satan with Cain"
+ },
+ {
+  "id": 208,
+  "name": "Brown Baby",
+  "how": "Beat Mega Satan with Judas"
+ },
+ {
+  "id": 209,
+  "name": "Blue Baby",
+  "how": "Beat Mega Satan with Blue Baby"
+ },
+ {
+  "id": 210,
+  "name": "Lil' Baby",
+  "how": "Beat Mega Satan with Eve"
+ },
+ {
+  "id": 211,
+  "name": "Rage Baby",
+  "how": "Beat Mega Satan with Samson"
+ },
+ {
+  "id": 212,
+  "name": "Black Baby",
+  "how": "Beat Mega Satan with Azazel"
+ },
+ {
+  "id": 213,
+  "name": "Long Baby",
+  "how": "Beat Mega Satan with Lazarus"
+ },
+ {
+  "id": 214,
+  "name": "Yellow Baby",
+  "how": "Beat Mega Satan with Eden"
+ },
+ {
+  "id": 215,
+  "name": "White Baby",
+  "how": "Beat Mega Satan with The Lost"
+ },
+ {
+  "id": 216,
+  "name": "Big Baby",
+  "how": "Beat Mega Satan with Lilith"
+ },
+ {
+  "id": 217,
+  "name": "Noose Baby",
+  "how": "Beat Mega Satan with Keeper"
+ },
+ {
+  "id": 218,
+  "name": "Rune Bag",
+  "how": "Beat Isaac with Lilith",
+  "items": [
+   389
+  ]
+ },
+ {
+  "id": 219,
+  "name": "Cambion Conception",
+  "how": "Beat ??? with Lilith",
+  "items": [
+   412
+  ]
+ },
+ {
+  "id": 220,
+  "name": "Serpent's Kiss",
+  "how": "Beat Satan with Lilith",
+  "items": [
+   393
+  ]
+ },
+ {
+  "id": 221,
+  "name": "Succubus",
+  "how": "Beat The Lamb with Lilith",
+  "items": [
+   417
+  ]
+ },
+ {
+  "id": 222,
+  "name": "Immaculate Conception",
+  "how": "Beat Boss Rush with Lilith",
+  "items": [
+   413
+  ]
+ },
+ {
+  "id": 223,
+  "name": "Goat Head Baby",
+  "how": "Beat Mom's Heart with Lilith on hard mode"
+ },
+ {
+  "id": 224,
+  "name": "Gold Heart",
+  "how": "Beat Challenge 21 (XXXXXXXXL)"
+ },
+ {
+  "id": 225,
+  "name": "Get out of Jail Free Card",
+  "how": "Beat Challenge 22 (Speed)"
+ },
+ {
+  "id": 226,
+  "name": "Gold Bomb",
+  "how": "Beat Challenge 23 (Blue Bomber)"
+ },
+ {
+  "id": 227,
+  "name": "2 new pills",
+  "how": "Beat Challenge 24 (Pay to Play)"
+ },
+ {
+  "id": 228,
+  "name": "2 new pills",
+  "how": "Beat Challenge 25 (Have a Heart)"
+ },
+ {
+  "id": 229,
+  "name": "Poker Chip",
+  "how": "Beat Challenge 26 (I Rule)",
+  "trinkets": [
+   76
+  ]
+ },
+ {
+  "id": 230,
+  "name": "Stud Finder",
+  "how": "Beat Challenge 27 (Brains)",
+  "trinkets": [
+   74
+  ]
+ },
+ {
+  "id": 231,
+  "name": "D8",
+  "how": "Beat Challenge 28 (Pride Day)",
+  "items": [
+   406
+  ]
+ },
+ {
+  "id": 232,
+  "name": "Kidney Stone",
+  "items": [
+   440
+  ]
+ },
+ {
+  "id": 233,
+  "name": "Blank Rune",
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 234,
+  "name": "Blue Womb",
+  "how": "Beat Mom's Heart 10 times"
+ },
+ {
+  "id": 235,
+  "name": "1001%"
+ },
+ {
+  "id": 236,
+  "name": "Keeper's Wooden Nickel",
+  "how": "Beat Isaac with Keeper"
+ },
+ {
+  "id": 237,
+  "name": "Keeper's Store Key",
+  "how": "Beat Satan with Keeper"
+ },
+ {
+  "id": 238,
+  "name": "Deep Pockets",
+  "how": "Beat ??? with Keeper",
+  "items": [
+   416
+  ]
+ },
+ {
+  "id": 239,
+  "name": "Karma",
+  "how": "Beat The Lamb with Keeper",
+  "trinkets": [
+   85
+  ]
+ },
+ {
+  "id": 240,
+  "name": "Sticky Nickels",
+  "how": "Beat Boss Rush with Keeper"
+ },
+ {
+  "id": 241,
+  "name": "Super Greed Baby",
+  "how": "Beat Mom's Heart with Keeper on hard mode"
+ },
+ {
+  "id": 242,
+  "name": "Lucky Pennies",
+  "how": "2 coins in Greed Donation Machine"
+ },
+ {
+  "id": 243,
+  "name": "Special Hanging Shopkeepers",
+  "how": "14 coins in Greed Donation Machine"
+ },
+ {
+  "id": 244,
+  "name": "Wooden Nickel",
+  "how": "33 coins in Greed Donation Machine",
+  "items": [
+   349
+  ]
+ },
+ {
+  "id": 245,
+  "name": "Paperclip",
+  "how": "68 coins in Greed Donation Machine"
+ },
+ {
+  "id": 246,
+  "name": "Everything is terrible 2",
+  "how": "111 coins in Greed Donation Machine"
+ },
+ {
+  "id": 247,
+  "name": "Special Shopkeepers",
+  "how": "234 coins in Greed Donation Machine"
+ },
+ {
+  "id": 248,
+  "name": "Razor Blade",
+  "how": "439 coins in Greed Donation Machine"
+ },
+ {
+  "id": 249,
+  "name": "Store Key",
+  "how": "666 coins in Greed Donation Machine",
+  "trinkets": [
+   83
+  ]
+ },
+ {
+  "id": 250,
+  "name": "Holy Mantle",
+  "how": "879 coins in Greed Donation Machine"
+ },
+ {
+  "id": 251,
+  "name": "Keeper",
+  "how": "1000 coins in Greed Donation Machine",
+  "characters": [
+   "keeper"
+  ]
+ },
+ {
+  "id": 252,
+  "name": "Hive Baby"
+ },
+ {
+  "id": 253,
+  "name": "Buddy Baby"
+ },
+ {
+  "id": 254,
+  "name": "Colorful Baby"
+ },
+ {
+  "id": 255,
+  "name": "Whore Baby"
+ },
+ {
+  "id": 256,
+  "name": "Cracked Baby"
+ },
+ {
+  "id": 257,
+  "name": "Dripping Baby"
+ },
+ {
+  "id": 258,
+  "name": "Blinding Baby"
+ },
+ {
+  "id": 259,
+  "name": "Sucky Baby"
+ },
+ {
+  "id": 260,
+  "name": "Dark Baby"
+ },
+ {
+  "id": 261,
+  "name": "Picky Baby"
+ },
+ {
+  "id": 262,
+  "name": "Revenge Baby"
+ },
+ {
+  "id": 263,
+  "name": "Belial Baby"
+ },
+ {
+  "id": 264,
+  "name": "Sale Baby"
+ },
+ {
+  "id": 265,
+  "name": "XXXXXXXXL"
+ },
+ {
+  "id": 266,
+  "name": "SPEED!"
+ },
+ {
+  "id": 267,
+  "name": "Blue Bomber"
+ },
+ {
+  "id": 268,
+  "name": "PAY TO PLAY"
+ },
+ {
+  "id": 269,
+  "name": "Have a heart"
+ },
+ {
+  "id": 270,
+  "name": "I RULE!"
+ },
+ {
+  "id": 271,
+  "name": "BRAINS!"
+ },
+ {
+  "id": 272,
+  "name": "PRIDE DAY!"
+ },
+ {
+  "id": 273,
+  "name": "Onan's Streak"
+ },
+ {
+  "id": 274,
+  "name": "The Guardian"
+ },
+ {
+  "id": 275,
+  "name": "Generosity"
+ },
+ {
+  "id": 276,
+  "name": "Mega Blast",
+  "items": [
+   441
+  ]
+ },
+ {
+  "id": 277,
+  "name": "Backasswards"
+ },
+ {
+  "id": 278,
+  "name": "Aprils fool"
+ },
+ {
+  "id": 279,
+  "name": "Pokey mans"
+ },
+ {
+  "id": 280,
+  "name": "Ultra hard"
+ },
+ {
+  "id": 281,
+  "name": "PONG"
+ },
+ {
+  "id": 282,
+  "name": "D infinity",
+  "items": [
+   489
+  ]
+ },
+ {
+  "id": 283,
+  "name": "Eucharist",
+  "items": [
+   499
+  ]
+ },
+ {
+  "id": 284,
+  "name": "Silver Dollar",
+  "trinkets": [
+   110
+  ]
+ },
+ {
+  "id": 285,
+  "name": "Shade",
+  "items": [
+   468
+  ]
+ },
+ {
+  "id": 286,
+  "name": "King Baby",
+  "items": [
+   472
+  ]
+ },
+ {
+  "id": 287,
+  "name": "Bloody Crown",
+  "trinkets": [
+   111
+  ]
+ },
+ {
+  "id": 288,
+  "name": "Dull Razor",
+  "items": [
+   486
+  ]
+ },
+ {
+  "id": 289,
+  "name": "Eden's Soul",
+  "items": [
+   490
+  ]
+ },
+ {
+  "id": 290,
+  "name": "Dark Prince's Crown",
+  "items": [
+   442
+  ]
+ },
+ {
+  "id": 291,
+  "name": "Compound Fracture",
+  "items": [
+   453
+  ]
+ },
+ {
+  "id": 292,
+  "name": "Euthanasia",
+  "items": [
+   496
+  ]
+ },
+ {
+  "id": 293,
+  "name": "Holy Card"
+ },
+ {
+  "id": 294,
+  "name": "Crooked Penny",
+  "items": [
+   485
+  ]
+ },
+ {
+  "id": 295,
+  "name": "Void",
+  "items": [
+   477
+  ]
+ },
+ {
+  "id": 296,
+  "name": "D1",
+  "items": [
+   476
+  ]
+ },
+ {
+  "id": 297,
+  "name": "Glyph of Balance",
+  "items": [
+   464
+  ]
+ },
+ {
+  "id": 298,
+  "name": "Sack of Sacks",
+  "items": [
+   500
+  ]
+ },
+ {
+  "id": 299,
+  "name": "Eye of Belial",
+  "items": [
+   462
+  ]
+ },
+ {
+  "id": 300,
+  "name": "Meconium",
+  "trinkets": [
+   91
+  ]
+ },
+ {
+  "id": 301,
+  "name": "Stem Cell",
+  "trinkets": [
+   119
+  ]
+ },
+ {
+  "id": 302,
+  "name": "Crow Heart",
+  "trinkets": [
+   107
+  ]
+ },
+ {
+  "id": 303,
+  "name": "Metronome",
+  "items": [
+   488
+  ]
+ },
+ {
+  "id": 304,
+  "name": "Bat Wing",
+  "trinkets": [
+   118
+  ]
+ },
+ {
+  "id": 305,
+  "name": "Plan C",
+  "items": [
+   475
+  ]
+ },
+ {
+  "id": 306,
+  "name": "Duality",
+  "items": [
+   498
+  ]
+ },
+ {
+  "id": 307,
+  "name": "Dad's Lost Coin",
+  "items": [
+   455
+  ]
+ },
+ {
+  "id": 308,
+  "name": "Eye of Greed",
+  "items": [
+   450
+  ]
+ },
+ {
+  "id": 309,
+  "name": "Black Rune"
+ },
+ {
+  "id": 310,
+  "name": "Locust of Wrath",
+  "trinkets": [
+   113
+  ]
+ },
+ {
+  "id": 311,
+  "name": "Locust of Pestilence",
+  "trinkets": [
+   114
+  ]
+ },
+ {
+  "id": 312,
+  "name": "Locust of Famine",
+  "trinkets": [
+   115
+  ]
+ },
+ {
+  "id": 313,
+  "name": "Locust of Death",
+  "trinkets": [
+   116
+  ]
+ },
+ {
+  "id": 314,
+  "name": "Locust of Conquest",
+  "trinkets": [
+   117
+  ]
+ },
+ {
+  "id": 315,
+  "name": "Hushy",
+  "items": [
+   470
+  ]
+ },
+ {
+  "id": 316,
+  "name": "Brown Nugget",
+  "items": [
+   504
+  ]
+ },
+ {
+  "id": 317,
+  "name": "Mort Baby"
+ },
+ {
+  "id": 318,
+  "name": "Smelter",
+  "items": [
+   479
+  ]
+ },
+ {
+  "id": 319,
+  "name": "Apollyon Baby"
+ },
+ {
+  "id": 320,
+  "name": "New Area"
+ },
+ {
+  "id": 321,
+  "name": "Once more with feeling!"
+ },
+ {
+  "id": 322,
+  "name": "Hat trick!"
+ },
+ {
+  "id": 323,
+  "name": "5 nights at moms"
+ },
+ {
+  "id": 324,
+  "name": "Sin collector"
+ },
+ {
+  "id": 325,
+  "name": "Dedication"
+ },
+ {
+  "id": 326,
+  "name": "ZIP!"
+ },
+ {
+  "id": 327,
+  "name": "It's the key"
+ },
+ {
+  "id": 328,
+  "name": "Mr. Resetter!"
+ },
+ {
+  "id": 329,
+  "name": "Living on the edge"
+ },
+ {
+  "id": 330,
+  "name": "U broke it!"
+ },
+ {
+  "id": 331,
+  "name": "Laz Bleeds More!"
+ },
+ {
+  "id": 332,
+  "name": "Maggy now hold a pill!"
+ },
+ {
+  "id": 333,
+  "name": "Charged Key"
+ },
+ {
+  "id": 334,
+  "name": "Samson feels healthy!"
+ },
+ {
+  "id": 335,
+  "name": "Greed's Gullet",
+  "items": [
+   501
+  ]
+ },
+ {
+  "id": 336,
+  "name": "The Marathon",
+  "trinkets": [
+   92
+  ]
+ },
+ {
+  "id": 337,
+  "name": "RERUN"
+ },
+ {
+  "id": 338,
+  "name": "Delirious",
+  "items": [
+   510
+  ]
+ },
+ {
+  "id": 339,
+  "name": "1000000%"
+ },
+ {
+  "id": 340,
+  "name": "Apollyon",
+  "how": "Kill Mega Satan",
+  "characters": [
+   "apollyon"
+  ]
+ },
+ {
+  "id": 341,
+  "name": "Greedier!",
+  "how": "500 coins in Greed Donation Machine"
+ },
+ {
+  "id": 342,
+  "name": "Burning Basement",
+  "how": "Beat Mom's Heart 11 times"
+ },
+ {
+  "id": 343,
+  "name": "Flooded Caves",
+  "how": "Beat Mom's Heart 16 times"
+ },
+ {
+  "id": 344,
+  "name": "Dank Depths",
+  "how": "Beat Mom's Heart 21 times"
+ },
+ {
+  "id": 345,
+  "name": "Scarred Womb",
+  "how": "Beat Mom's Heart 30 times"
+ },
+ {
+  "id": 346,
+  "name": "Something wicked this way comes!",
+  "how": "Beat Chest as 3 different characters"
+ },
+ {
+  "id": 347,
+  "name": "Something wicked this way comes+!",
+  "how": "Beat Chest as 6 different characters"
+ },
+ {
+  "id": 348,
+  "name": "The gate is open!",
+  "how": "Kill the Lamb"
+ },
+ {
+  "id": 349,
+  "name": "Black Hole",
+  "items": [
+   512
+  ]
+ },
+ {
+  "id": 350,
+  "name": "Mystery Gift",
+  "items": [
+   515
+  ]
+ },
+ {
+  "id": 351,
+  "name": "Sprinkler",
+  "items": [
+   516
+  ]
+ },
+ {
+  "id": 352,
+  "name": "Angry Fly",
+  "items": [
+   511
+  ]
+ },
+ {
+  "id": 353,
+  "name": "Bozo",
+  "items": [
+   513
+  ]
+ },
+ {
+  "id": 354,
+  "name": "Broken Modem",
+  "items": [
+   514
+  ]
+ },
+ {
+  "id": 355,
+  "name": "Buddy in a Box",
+  "items": [
+   518
+  ]
+ },
+ {
+  "id": 356,
+  "name": "Fast Bombs",
+  "items": [
+   517
+  ]
+ },
+ {
+  "id": 357,
+  "name": "Lil Delirium",
+  "items": [
+   519
+  ]
+ },
+ {
+  "id": 358,
+  "name": "Hairpin",
+  "trinkets": [
+   120
+  ]
+ },
+ {
+  "id": 359,
+  "name": "Wooden Cross",
+  "trinkets": [
+   121
+  ]
+ },
+ {
+  "id": 360,
+  "name": "Butter",
+  "trinkets": [
+   122
+  ]
+ },
+ {
+  "id": 361,
+  "name": "Huge Growth"
+ },
+ {
+  "id": 362,
+  "name": "Ancient Recall"
+ },
+ {
+  "id": 363,
+  "name": "Era Walk"
+ },
+ {
+  "id": 364,
+  "name": "Coupon",
+  "items": [
+   521
+  ]
+ },
+ {
+  "id": 365,
+  "name": "Telekinesis",
+  "items": [
+   522
+  ]
+ },
+ {
+  "id": 366,
+  "name": "Moving Box",
+  "items": [
+   523
+  ]
+ },
+ {
+  "id": 367,
+  "name": "Jumper Cables",
+  "items": [
+   520
+  ]
+ },
+ {
+  "id": 368,
+  "name": "Leprosy",
+  "items": [
+   525
+  ]
+ },
+ {
+  "id": 369,
+  "name": "Technology Zero",
+  "items": [
+   524
+  ]
+ },
+ {
+  "id": 370,
+  "name": "Filigree Feather",
+  "trinkets": [
+   123
+  ]
+ },
+ {
+  "id": 371,
+  "name": "Mr. Me",
+  "items": [
+   527
+  ]
+ },
+ {
+  "id": 372,
+  "name": "7 Seals",
+  "items": [
+   526
+  ]
+ },
+ {
+  "id": 373,
+  "name": "Angelic Prism",
+  "items": [
+   528
+  ]
+ },
+ {
+  "id": 374,
+  "name": "Pop!",
+  "items": [
+   529
+  ]
+ },
+ {
+  "id": 375,
+  "name": "Door Stop",
+  "trinkets": [
+   124
+  ]
+ },
+ {
+  "id": 376,
+  "name": "Death's List",
+  "items": [
+   530
+  ]
+ },
+ {
+  "id": 377,
+  "name": "Haemolacria",
+  "items": [
+   531
+  ]
+ },
+ {
+  "id": 378,
+  "name": "Lachryphagy",
+  "items": [
+   532
+  ]
+ },
+ {
+  "id": 379,
+  "name": "Schoolbag",
+  "items": [
+   534
+  ]
+ },
+ {
+  "id": 380,
+  "name": "Trisagion",
+  "items": [
+   533
+  ]
+ },
+ {
+  "id": 381,
+  "name": "Extension Cord",
+  "trinkets": [
+   125
+  ]
+ },
+ {
+  "id": 382,
+  "name": "Flat Stone",
+  "items": [
+   540
+  ]
+ },
+ {
+  "id": 383,
+  "name": "Sacrificial Altar",
+  "items": [
+   536
+  ]
+ },
+ {
+  "id": 384,
+  "name": "Lil Spewer",
+  "items": [
+   537
+  ]
+ },
+ {
+  "id": 385,
+  "name": "Blanket",
+  "items": [
+   535
+  ]
+ },
+ {
+  "id": 386,
+  "name": "Marbles",
+  "items": [
+   538
+  ]
+ },
+ {
+  "id": 387,
+  "name": "Mystery Egg",
+  "items": [
+   539
+  ]
+ },
+ {
+  "id": 388,
+  "name": "Rotten Penny",
+  "trinkets": [
+   126
+  ]
+ },
+ {
+  "id": 389,
+  "name": "Baby-Bender",
+  "trinkets": [
+   127
+  ]
+ },
+ {
+  "id": 390,
+  "name": "The Forgotten",
+  "characters": [
+   "the-forgotten"
+  ]
+ },
+ {
+  "id": 391,
+  "name": "Bone Heart"
+ },
+ {
+  "id": 392,
+  "name": "Marrow",
+  "how": "Beat Mom's Heart on hard mode with The Forgotten",
+  "items": [
+   541
+  ]
+ },
+ {
+  "id": 393,
+  "name": "Slipped Rib",
+  "how": "Kill Isaac with The Forgotten",
+  "items": [
+   542
+  ]
+ },
+ {
+  "id": 394,
+  "name": "Pointy Rib",
+  "how": "Kill Satan with The Forgotten",
+  "items": [
+   544
+  ]
+ },
+ {
+  "id": 395,
+  "name": "Jaw Bone",
+  "how": "Beat The Chest with The Forgotten",
+  "items": [
+   548
+  ]
+ },
+ {
+  "id": 396,
+  "name": "Brittle Bones",
+  "how": "Beat Dark Room with The Forgotten",
+  "items": [
+   549
+  ]
+ },
+ {
+  "id": 397,
+  "name": "Divorce Papers",
+  "how": "Beat Boss Rush with The Forgotten",
+  "items": [
+   547
+  ]
+ },
+ {
+  "id": 398,
+  "name": "Hallowed Ground",
+  "how": "Beat Blue Womb with The Forgotten",
+  "items": [
+   543
+  ]
+ },
+ {
+  "id": 399,
+  "name": "Finger Bone",
+  "how": "Beat Greed Mode with The Forgotten",
+  "trinkets": [
+   128
+  ]
+ },
+ {
+  "id": 400,
+  "name": "Dad's Ring",
+  "how": "Beat Greedier Mode with The Forgotten",
+  "items": [
+   546
+  ]
+ },
+ {
+  "id": 401,
+  "name": "Book of the Dead",
+  "how": "Beat The Void with The Forgotten",
+  "items": [
+   545
+  ]
+ },
+ {
+  "id": 402,
+  "name": "Bone Baby"
+ },
+ {
+  "id": 403,
+  "name": "Bound Baby",
+  "how": "Beat Mega Satan with The Forgotten"
+ },
+ {
+  "id": 404,
+  "name": "Bethany",
+  "characters": [
+   "bethany"
+  ]
+ },
+ {
+  "id": 405,
+  "name": "Jacob and Esau",
+  "characters": [
+   "jacob-and-esau"
+  ]
+ },
+ {
+  "id": 406,
+  "name": "The Planetarium",
+  "trinkets": [
+   152
+  ]
+ },
+ {
+  "id": 407,
+  "name": "A Secret Exit"
+ },
+ {
+  "id": 408,
+  "name": "Forgotten Lullaby",
+  "trinkets": [
+   141
+  ]
+ },
+ {
+  "id": 409,
+  "name": "Fruity Plum",
+  "items": [
+   649
+  ]
+ },
+ {
+  "id": 410,
+  "name": "Plum Flute",
+  "items": [
+   650
+  ]
+ },
+ {
+  "id": 411,
+  "name": "Rotten Heart"
+ },
+ {
+  "id": 412,
+  "name": "Dross"
+ },
+ {
+  "id": 413,
+  "name": "Ashpit"
+ },
+ {
+  "id": 414,
+  "name": "Gehenna"
+ },
+ {
+  "id": 415,
+  "name": "Red Key",
+  "items": [
+   580
+  ]
+ },
+ {
+  "id": 416,
+  "name": "Wisp Baby"
+ },
+ {
+  "id": 417,
+  "name": "Book of Virtues",
+  "items": [
+   584
+  ]
+ },
+ {
+  "id": 418,
+  "name": "Urn of Souls",
+  "items": [
+   640
+  ]
+ },
+ {
+  "id": 419,
+  "name": "Blessed Penny",
+  "trinkets": [
+   131
+  ]
+ },
+ {
+  "id": 420,
+  "name": "Alabaster Box",
+  "items": [
+   585
+  ]
+ },
+ {
+  "id": 421,
+  "name": "Beth's Faith",
+  "trinkets": [
+   142
+  ]
+ },
+ {
+  "id": 422,
+  "name": "Soul Locket",
+  "items": [
+   686
+  ]
+ },
+ {
+  "id": 423,
+  "name": "Divine Intervention",
+  "items": [
+   568
+  ]
+ },
+ {
+  "id": 424,
+  "name": "Vade Retro",
+  "items": [
+   653
+  ]
+ },
+ {
+  "id": 425,
+  "name": "Star of Bethlehem",
+  "items": [
+   651
+  ]
+ },
+ {
+  "id": 426,
+  "name": "Hope Baby"
+ },
+ {
+  "id": 427,
+  "name": "Glowing Baby"
+ },
+ {
+  "id": 428,
+  "name": "Double Baby"
+ },
+ {
+  "id": 429,
+  "name": "The Stairway",
+  "items": [
+   586
+  ]
+ },
+ {
+  "id": 430,
+  "name": "Red Stew",
+  "items": [
+   621
+  ]
+ },
+ {
+  "id": 431,
+  "name": "Birthright",
+  "items": [
+   619
+  ]
+ },
+ {
+  "id": 432,
+  "name": "Damocles",
+  "items": [
+   577
+  ]
+ },
+ {
+  "id": 433,
+  "name": "Rock Bottom",
+  "items": [
+   562
+  ]
+ },
+ {
+  "id": 434,
+  "name": "Inner Child",
+  "items": [
+   688
+  ]
+ },
+ {
+  "id": 435,
+  "name": "Vanishing Twin",
+  "items": [
+   697
+  ]
+ },
+ {
+  "id": 436,
+  "name": "Genesis",
+  "items": [
+   622
+  ]
+ },
+ {
+  "id": 437,
+  "name": "Suplex!",
+  "items": [
+   709
+  ]
+ },
+ {
+  "id": 438,
+  "name": "Solomon's Baby"
+ },
+ {
+  "id": 439,
+  "name": "Illusion Baby"
+ },
+ {
+  "id": 440,
+  "name": "Meat Cleaver",
+  "items": [
+   631
+  ]
+ },
+ {
+  "id": 441,
+  "name": "Options?",
+  "items": [
+   670
+  ]
+ },
+ {
+  "id": 442,
+  "name": "Yuck Heart",
+  "items": [
+   639
+  ]
+ },
+ {
+  "id": 443,
+  "name": "Candy Heart",
+  "items": [
+   671
+  ]
+ },
+ {
+  "id": 444,
+  "name": "Guppy's Eye",
+  "items": [
+   665
+  ]
+ },
+ {
+  "id": 445,
+  "name": "A Pound of Flesh",
+  "items": [
+   672
+  ]
+ },
+ {
+  "id": 446,
+  "name": "Akeldama",
+  "items": [
+   641
+  ]
+ },
+ {
+  "id": 447,
+  "name": "Redemption",
+  "items": [
+   673
+  ]
+ },
+ {
+  "id": 448,
+  "name": "Eternal D6",
+  "items": [
+   609
+  ]
+ },
+ {
+  "id": 449,
+  "name": "Montezuma's Revenge",
+  "items": [
+   680
+  ]
+ },
+ {
+  "id": 450,
+  "name": "Bird Cage",
+  "items": [
+   610
+  ]
+ },
+ {
+  "id": 451,
+  "name": "Cracked Orb",
+  "items": [
+   675
+  ]
+ },
+ {
+  "id": 452,
+  "name": "Bloody Gust",
+  "items": [
+   695
+  ]
+ },
+ {
+  "id": 453,
+  "name": "Empty Heart",
+  "items": [
+   676
+  ]
+ },
+ {
+  "id": 454,
+  "name": "Devil's Crown",
+  "trinkets": [
+   146
+  ]
+ },
+ {
+  "id": 455,
+  "name": "Lil Abaddon",
+  "items": [
+   679
+  ]
+ },
+ {
+  "id": 456,
+  "name": "Tinytoma",
+  "items": [
+   645
+  ]
+ },
+ {
+  "id": 457,
+  "name": "Astral Projection",
+  "items": [
+   677
+  ]
+ },
+ {
+  "id": 458,
+  "name": "'M",
+  "trinkets": [
+   138
+  ]
+ },
+ {
+  "id": 459,
+  "name": "Everything Jar",
+  "items": [
+   720
+  ]
+ },
+ {
+  "id": 460,
+  "name": "Lost Soul",
+  "items": [
+   612
+  ]
+ },
+ {
+  "id": 461,
+  "name": "Hungry Soul",
+  "items": [
+   684
+  ]
+ },
+ {
+  "id": 462,
+  "name": "Blood Puppy",
+  "items": [
+   565
+  ]
+ },
+ {
+  "id": 463,
+  "name": "C Section",
+  "items": [
+   678
+  ]
+ },
+ {
+  "id": 464,
+  "name": "Keeper's Sack",
+  "items": [
+   716
+  ]
+ },
+ {
+  "id": 465,
+  "name": "Keeper's Box",
+  "items": [
+   719
+  ]
+ },
+ {
+  "id": 466,
+  "name": "Lil Portal",
+  "items": [
+   681
+  ]
+ },
+ {
+  "id": 467,
+  "name": "Worm Friend",
+  "items": [
+   682
+  ]
+ },
+ {
+  "id": 468,
+  "name": "Bone Spurs",
+  "items": [
+   683
+  ]
+ },
+ {
+  "id": 469,
+  "name": "Spirit Shackles",
+  "items": [
+   674
+  ]
+ },
+ {
+  "id": 470,
+  "name": "Revelation",
+  "items": [
+   643
+  ]
+ },
+ {
+  "id": 471,
+  "name": "Jar of Wisps",
+  "items": [
+   685
+  ]
+ },
+ {
+  "id": 472,
+  "name": "Magic Skin",
+  "items": [
+   642
+  ]
+ },
+ {
+  "id": 473,
+  "name": "Friend Finder",
+  "items": [
+   687
+  ]
+ },
+ {
+  "id": 474,
+  "name": "The Broken",
+  "characters": [
+   "tainted-isaac"
+  ]
+ },
+ {
+  "id": 475,
+  "name": "The Dauntless",
+  "characters": [
+   "tainted-magdalene"
+  ]
+ },
+ {
+  "id": 476,
+  "name": "The Hoarder",
+  "characters": [
+   "tainted-cain"
+  ]
+ },
+ {
+  "id": 477,
+  "name": "The Deceiver",
+  "characters": [
+   "tainted-judas"
+  ]
+ },
+ {
+  "id": 478,
+  "name": "The Soiled",
+  "characters": [
+   "tainted-blue-baby"
+  ]
+ },
+ {
+  "id": 479,
+  "name": "The Curdled",
+  "characters": [
+   "tainted-eve"
+  ]
+ },
+ {
+  "id": 480,
+  "name": "The Savage",
+  "characters": [
+   "tainted-samson"
+  ]
+ },
+ {
+  "id": 481,
+  "name": "The Benighted",
+  "characters": [
+   "tainted-azazel"
+  ]
+ },
+ {
+  "id": 482,
+  "name": "The Enigma",
+  "characters": [
+   "tainted-lazarus"
+  ]
+ },
+ {
+  "id": 483,
+  "name": "The Capricious",
+  "characters": [
+   "tainted-eden"
+  ]
+ },
+ {
+  "id": 484,
+  "name": "The Baleful",
+  "characters": [
+   "tainted-lost"
+  ]
+ },
+ {
+  "id": 485,
+  "name": "The Harlot",
+  "characters": [
+   "tainted-lilith"
+  ]
+ },
+ {
+  "id": 486,
+  "name": "The Miser",
+  "characters": [
+   "tainted-keeper"
+  ]
+ },
+ {
+  "id": 487,
+  "name": "The Empty",
+  "characters": [
+   "tainted-apollyon"
+  ]
+ },
+ {
+  "id": 488,
+  "name": "The Fettered",
+  "characters": [
+   "tainted-forgotten"
+  ]
+ },
+ {
+  "id": 489,
+  "name": "The Zealot",
+  "characters": [
+   "tainted-bethany"
+  ]
+ },
+ {
+  "id": 490,
+  "name": "The Deserter",
+  "characters": [
+   "tainted-jacob"
+  ]
+ },
+ {
+  "id": 491,
+  "name": "Glitched Crown",
+  "items": [
+   689
+  ]
+ },
+ {
+  "id": 492,
+  "name": "Belly Jelly",
+  "items": [
+   690
+  ]
+ },
+ {
+  "id": 493,
+  "name": "Blue Key",
+  "trinkets": [
+   150
+  ]
+ },
+ {
+  "id": 494,
+  "name": "Sanguine Bond",
+  "items": [
+   692
+  ]
+ },
+ {
+  "id": 495,
+  "name": "The Swarm",
+  "items": [
+   693
+  ]
+ },
+ {
+  "id": 496,
+  "name": "Heartbreak",
+  "items": [
+   694
+  ]
+ },
+ {
+  "id": 497,
+  "name": "Larynx",
+  "items": [
+   611
+  ]
+ },
+ {
+  "id": 498,
+  "name": "Azazel's Rage",
+  "items": [
+   699
+  ]
+ },
+ {
+  "id": 499,
+  "name": "Salvation",
+  "items": [
+   696
+  ]
+ },
+ {
+  "id": 500,
+  "name": "TMTRAINER",
+  "items": [
+   721
+  ]
+ },
+ {
+  "id": 501,
+  "name": "Sacred Orb",
+  "items": [
+   691
+  ]
+ },
+ {
+  "id": 502,
+  "name": "Twisted Pair",
+  "items": [
+   698
+  ]
+ },
+ {
+  "id": 503,
+  "name": "Strawman",
+  "items": [
+   667
+  ]
+ },
+ {
+  "id": 504,
+  "name": "Echo Chamber",
+  "items": [
+   700
+  ]
+ },
+ {
+  "id": 505,
+  "name": "Isaac's Tomb",
+  "items": [
+   701
+  ]
+ },
+ {
+  "id": 506,
+  "name": "Vengeful Spirit",
+  "items": [
+   702
+  ]
+ },
+ {
+  "id": 507,
+  "name": "Esau Jr.",
+  "items": [
+   703
+  ]
+ },
+ {
+  "id": 508,
+  "name": "Bloody Mary"
+ },
+ {
+  "id": 509,
+  "name": "Baptism by Fire"
+ },
+ {
+  "id": 510,
+  "name": "Isaac's Awakening"
+ },
+ {
+  "id": 511,
+  "name": "Seeing Double"
+ },
+ {
+  "id": 512,
+  "name": "Pica Run"
+ },
+ {
+  "id": 513,
+  "name": "Hot Potato"
+ },
+ {
+  "id": 514,
+  "name": "Cantripped!"
+ },
+ {
+  "id": 515,
+  "name": "Red Redemption"
+ },
+ {
+  "id": 516,
+  "name": "DELETE THIS"
+ },
+ {
+  "id": 517,
+  "name": "Dirty Mind",
+  "items": [
+   576
+  ]
+ },
+ {
+  "id": 518,
+  "name": "Sigil of Baphomet",
+  "trinkets": [
+   189
+  ]
+ },
+ {
+  "id": 519,
+  "name": "Purgatory",
+  "items": [
+   634
+  ]
+ },
+ {
+  "id": 520,
+  "name": "Spirit Sword",
+  "items": [
+   579
+  ]
+ },
+ {
+  "id": 521,
+  "name": "Broken Glasses",
+  "trinkets": [
+   187
+  ]
+ },
+ {
+  "id": 522,
+  "name": "Ice Cube",
+  "trinkets": [
+   188
+  ]
+ },
+ {
+  "id": 523,
+  "name": "Charged Penny",
+  "trinkets": [
+   147
+  ]
+ },
+ {
+  "id": 524,
+  "name": "The Fool"
+ },
+ {
+  "id": 525,
+  "name": "The Magician"
+ },
+ {
+  "id": 526,
+  "name": "The High Priestess"
+ },
+ {
+  "id": 527,
+  "name": "The Empress"
+ },
+ {
+  "id": 528,
+  "name": "The Emperor"
+ },
+ {
+  "id": 529,
+  "name": "The Hierophant"
+ },
+ {
+  "id": 530,
+  "name": "The Lovers"
+ },
+ {
+  "id": 531,
+  "name": "The Chariot"
+ },
+ {
+  "id": 532,
+  "name": "Justice"
+ },
+ {
+  "id": 533,
+  "name": "The Hermit"
+ },
+ {
+  "id": 534,
+  "name": "Wheel of Fortune"
+ },
+ {
+  "id": 535,
+  "name": "Strength"
+ },
+ {
+  "id": 536,
+  "name": "The Hanged Man"
+ },
+ {
+  "id": 537,
+  "name": "Death"
+ },
+ {
+  "id": 538,
+  "name": "Temperance"
+ },
+ {
+  "id": 539,
+  "name": "The Devil"
+ },
+ {
+  "id": 540,
+  "name": "The Tower"
+ },
+ {
+  "id": 541,
+  "name": "The Stars"
+ },
+ {
+  "id": 542,
+  "name": "The Sun and the Moon"
+ },
+ {
+  "id": 543,
+  "name": "Judgement"
+ },
+ {
+  "id": 544,
+  "name": "The World"
+ },
+ {
+  "id": 545,
+  "name": "Old Capacitor",
+  "trinkets": [
+   143
+  ]
+ },
+ {
+  "id": 546,
+  "name": "Brimstone Bombs",
+  "items": [
+   646
+  ]
+ },
+ {
+  "id": 547,
+  "name": "Mega Mush",
+  "items": [
+   625
+  ]
+ },
+ {
+  "id": 548,
+  "name": "Mom's Lock",
+  "trinkets": [
+   153
+  ]
+ },
+ {
+  "id": 549,
+  "name": "Dice Bag",
+  "trinkets": [
+   154
+  ]
+ },
+ {
+  "id": 550,
+  "name": "Holy Crown",
+  "trinkets": [
+   155
+  ]
+ },
+ {
+  "id": 551,
+  "name": "Mother's Kiss",
+  "trinkets": [
+   156
+  ]
+ },
+ {
+  "id": 552,
+  "name": "Gilded Key",
+  "trinkets": [
+   159
+  ]
+ },
+ {
+  "id": 553,
+  "name": "Lucky Sack",
+  "trinkets": [
+   160
+  ]
+ },
+ {
+  "id": 554,
+  "name": "Your Soul",
+  "trinkets": [
+   173
+  ]
+ },
+ {
+  "id": 555,
+  "name": "Number Magnet",
+  "trinkets": [
+   174
+  ]
+ },
+ {
+  "id": 556,
+  "name": "Dingle Berry",
+  "trinkets": [
+   163
+  ]
+ },
+ {
+  "id": 557,
+  "name": "Ring Cap",
+  "trinkets": [
+   164
+  ]
+ },
+ {
+  "id": 558,
+  "name": "Strange Key",
+  "trinkets": [
+   175
+  ]
+ },
+ {
+  "id": 559,
+  "name": "Lil Clot",
+  "trinkets": [
+   176
+  ]
+ },
+ {
+  "id": 560,
+  "name": "Temporary Tattoo",
+  "trinkets": [
+   177
+  ]
+ },
+ {
+  "id": 561,
+  "name": "Swallowed M80",
+  "trinkets": [
+   178
+  ]
+ },
+ {
+  "id": 562,
+  "name": "Wicked Crown",
+  "trinkets": [
+   161
+  ]
+ },
+ {
+  "id": 563,
+  "name": "Azazel's Stump",
+  "trinkets": [
+   162
+  ]
+ },
+ {
+  "id": 564,
+  "name": "Torn Pocket",
+  "trinkets": [
+   158
+  ]
+ },
+ {
+  "id": 565,
+  "name": "Torn Card",
+  "trinkets": [
+   157
+  ]
+ },
+ {
+  "id": 566,
+  "name": "Nuh Uh!",
+  "trinkets": [
+   165
+  ]
+ },
+ {
+  "id": 567,
+  "name": "Modeling Clay",
+  "trinkets": [
+   166
+  ]
+ },
+ {
+  "id": 568,
+  "name": "Kid's Drawing",
+  "trinkets": [
+   169
+  ]
+ },
+ {
+  "id": 569,
+  "name": "Crystal Key",
+  "trinkets": [
+   170
+  ]
+ },
+ {
+  "id": 570,
+  "name": "The Twins",
+  "trinkets": [
+   183
+  ]
+ },
+ {
+  "id": 571,
+  "name": "Adoption Papers",
+  "trinkets": [
+   184
+  ]
+ },
+ {
+  "id": 572,
+  "name": "Keeper's Bargain",
+  "trinkets": [
+   171
+  ]
+ },
+ {
+  "id": 573,
+  "name": "Cursed Penny",
+  "trinkets": [
+   172
+  ]
+ },
+ {
+  "id": 574,
+  "name": "Cricket Leg",
+  "trinkets": [
+   185
+  ]
+ },
+ {
+  "id": 575,
+  "name": "Apollyon's Best Friend",
+  "trinkets": [
+   186
+  ]
+ },
+ {
+  "id": 576,
+  "name": "Polished Bone",
+  "trinkets": [
+   167
+  ]
+ },
+ {
+  "id": 577,
+  "name": "Hollow Heart",
+  "trinkets": [
+   168
+  ]
+ },
+ {
+  "id": 578,
+  "name": "Expansion Pack",
+  "trinkets": [
+   181
+  ]
+ },
+ {
+  "id": 579,
+  "name": "Beth's Essence",
+  "trinkets": [
+   182
+  ]
+ },
+ {
+  "id": 580,
+  "name": "RC Remote",
+  "trinkets": [
+   179
+  ]
+ },
+ {
+  "id": 581,
+  "name": "Found Soul",
+  "trinkets": [
+   180
+  ]
+ },
+ {
+  "id": 582,
+  "name": "Member Card",
+  "items": [
+   602
+  ]
+ },
+ {
+  "id": 583,
+  "name": "Golden Razor",
+  "items": [
+   555
+  ]
+ },
+ {
+  "id": 584,
+  "name": "Spindown Dice",
+  "items": [
+   723
+  ]
+ },
+ {
+  "id": 585,
+  "name": "Hypercoagulation",
+  "items": [
+   724
+  ]
+ },
+ {
+  "id": 586,
+  "name": "Bag of Crafting",
+  "items": [
+   710
+  ]
+ },
+ {
+  "id": 587,
+  "name": "Dark Arts",
+  "items": [
+   705
+  ]
+ },
+ {
+  "id": 588,
+  "name": "IBS",
+  "items": [
+   725
+  ]
+ },
+ {
+  "id": 589,
+  "name": "Sumptorium",
+  "items": [
+   713
+  ]
+ },
+ {
+  "id": 590,
+  "name": "Berserk!",
+  "items": [
+   704
+  ]
+ },
+ {
+  "id": 591,
+  "name": "Hemoptysis",
+  "items": [
+   726
+  ]
+ },
+ {
+  "id": 592,
+  "name": "Flip",
+  "items": [
+   711
+  ]
+ },
+ {
+  "id": 593,
+  "name": "Corrupted Data"
+ },
+ {
+  "id": 594,
+  "name": "Ghost Bombs",
+  "items": [
+   727
+  ]
+ },
+ {
+  "id": 595,
+  "name": "Gello",
+  "items": [
+   728
+  ]
+ },
+ {
+  "id": 596,
+  "name": "Keeper's Kin",
+  "items": [
+   717
+  ]
+ },
+ {
+  "id": 597,
+  "name": "Abyss",
+  "items": [
+   706
+  ]
+ },
+ {
+  "id": 598,
+  "name": "Decap Attack",
+  "items": [
+   729
+  ]
+ },
+ {
+  "id": 599,
+  "name": "Lemegeton",
+  "items": [
+   712
+  ]
+ },
+ {
+  "id": 600,
+  "name": "Anima Sola",
+  "items": [
+   722
+  ]
+ },
+ {
+  "id": 601,
+  "name": "Mega Chest"
+ },
+ {
+  "id": 602,
+  "name": "Queen of Hearts"
+ },
+ {
+  "id": 603,
+  "name": "Gold Pill"
+ },
+ {
+  "id": 604,
+  "name": "Black Sack"
+ },
+ {
+  "id": 605,
+  "name": "Charming Poop"
+ },
+ {
+  "id": 606,
+  "name": "Horse Pill"
+ },
+ {
+  "id": 607,
+  "name": "Crane Game"
+ },
+ {
+  "id": 608,
+  "name": "Hell Game"
+ },
+ {
+  "id": 609,
+  "name": "Wooden Chest"
+ },
+ {
+  "id": 610,
+  "name": "Wild Card"
+ },
+ {
+  "id": 611,
+  "name": "Haunted Chest"
+ },
+ {
+  "id": 612,
+  "name": "Fool's Gold"
+ },
+ {
+  "id": 613,
+  "name": "Golden Penny"
+ },
+ {
+  "id": 614,
+  "name": "Rotten Beggar"
+ },
+ {
+  "id": 615,
+  "name": "Golden Battery"
+ },
+ {
+  "id": 616,
+  "name": "Confessional"
+ },
+ {
+  "id": 617,
+  "name": "Golden Trinket"
+ },
+ {
+  "id": 618,
+  "name": "Soul of Isaac"
+ },
+ {
+  "id": 619,
+  "name": "Soul of Magdalene"
+ },
+ {
+  "id": 620,
+  "name": "Soul of Cain"
+ },
+ {
+  "id": 621,
+  "name": "Soul of Judas"
+ },
+ {
+  "id": 622,
+  "name": "Soul of ???"
+ },
+ {
+  "id": 623,
+  "name": "Soul of Eve"
+ },
+ {
+  "id": 624,
+  "name": "Soul of Samson"
+ },
+ {
+  "id": 625,
+  "name": "Soul of Azazel"
+ },
+ {
+  "id": 626,
+  "name": "Soul of Lazarus"
+ },
+ {
+  "id": 627,
+  "name": "Soul of Eden"
+ },
+ {
+  "id": 628,
+  "name": "Soul of the Lost"
+ },
+ {
+  "id": 629,
+  "name": "Soul of Lilith"
+ },
+ {
+  "id": 630,
+  "name": "Soul of the Keeper"
+ },
+ {
+  "id": 631,
+  "name": "Soul of Apollyon"
+ },
+ {
+  "id": 632,
+  "name": "Soul of the Forgotten"
+ },
+ {
+  "id": 633,
+  "name": "Soul of Bethany"
+ },
+ {
+  "id": 634,
+  "name": "Soul of Jacob"
+ },
+ {
+  "id": 635,
+  "name": "A Strange Door"
+ },
+ {
+  "id": 636,
+  "name": "Death Certificate",
+  "items": [
+   628
+  ]
+ },
+ {
+  "id": 637,
+  "name": "Dead God"
+ },
+ {
+  "id": 638,
+  "name": "Play Online",
+  "plus": true
+ },
+ {
+  "id": 639,
+  "name": "Win Online",
+  "plus": true
+ },
+ {
+  "id": 640,
+  "name": "Win Online Daily",
+  "plus": true
+ },
+ {
+  "id": 641,
+  "name": "Item Info",
+  "plus": true
+ }
+]

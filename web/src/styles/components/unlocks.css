@@ -1,0 +1,116 @@
+/* The unlock checklist (dev plans/contracts/unlock-checklist.md): /unlocks, and the tick box on detail pages. */
+@layer components {
+  /* ---- Tick box on item, trinket and character pages ------------------------------------ */
+  .unlock-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight) var(--gap-related);
+    align-items: center;
+    font: var(--type-ui);
+  }
+
+  .unlock-toggle__check,
+  .unlock-row__check {
+    display: inline-flex;
+    gap: var(--gap-tight);
+    align-items: center;
+    min-block-size: var(--tap-min);
+    color: var(--fg-strong);
+    cursor: pointer;
+  }
+
+  /* The box itself, larger than the browser's default so it reads at a glance. */
+  .unlock-box {
+    flex: none;
+    inline-size: var(--size-check);
+    block-size: var(--size-check);
+    cursor: pointer;
+  }
+
+  /* ---- The bar: progress, filter, tick all ----------------------------------------------- */
+  .unlocks__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-related) var(--gap-separate);
+    align-items: center;
+  }
+
+  .unlocks__progress {
+    font: var(--type-subtitle);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-strong);
+  }
+
+  .unlocks__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight);
+  }
+
+  /* ---- Rows ------------------------------------------------------------------------------ */
+  .unlock-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--width-card-min), 100%), 1fr));
+    gap: var(--gap-related);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  .unlock-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-fused);
+    padding: var(--pad-block-md) var(--pad-inline-md);
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-xl);
+    /* Reached by its address (/unlocks#achievement-29): clear the sticky header. */
+    scroll-margin-block-start: calc(var(--header-block-size) + var(--space-block));
+  }
+
+  .unlock-row__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .unlock-row__check { font: var(--type-tile); }
+
+  .unlock-row__name { overflow-wrap: anywhere; }
+
+  .unlock-row__number {
+    font: var(--type-ui);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-muted);
+  }
+
+  .unlock-row__how {
+    font: var(--type-ui);
+    color: var(--fg-default);
+  }
+
+  .unlock-row__how[data-known="false"] { color: var(--fg-muted); }
+
+  .unlock-row__unlocks { font: var(--type-ui); }
+
+  /* ---- Worth unlocking next -------------------------------------------------------------- */
+  .worth-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-tight);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  .worth-list__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight) var(--gap-related);
+    align-items: center;
+    font: var(--type-ui);
+  }
+
+  .worth-list__how { color: var(--fg-link); }
+}

@@ -117,4 +117,7 @@
     color: var(--fg-on-accent);
     background: var(--bg-accent);
   }
+
+  /* Locked reads by its word; the dashed edge only repeats it. */
+  .tag[data-tone="locked"] { border-style: dashed; }
 }

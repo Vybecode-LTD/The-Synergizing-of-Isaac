@@ -1,5 +1,5 @@
 import pagesJson from "@data/content/pages.json";
-import type { Item, StatKey, Stats, Transformation, Trinket } from "./types";
+import type { Achievement, Item, StatKey, Stats, Transformation, Trinket } from "./types";
 
 export const STAT_LABELS: Record<StatKey, string> = {
   damage: "Damage",
@@ -165,7 +165,8 @@ export interface FactWords {
   keys: string[];
   coins: string[];
   unlock: string;
-  unlockNeeded: string;
+  unlockHow: string;
+  unlockUnknown: string;
   plus: string;
   plusQuality: string;
   plusCharge: string;
@@ -180,7 +181,7 @@ export interface FactLine {
 }
 
 /** "{n} charge" or "{n} charges", from a [one, many] pair. */
-function counted([one, many]: string[], n: number): string {
+export function counted([one, many]: string[], n: number): string {
   return ((n === 1 ? one : many) ?? "").replace("{n}", String(n));
 }
 
@@ -219,7 +220,22 @@ function plusValue(plus: NonNullable<Item["plus"]>, words: FactWords): string {
   return upperFirst(parts.join("; "));
 }
 
-export function factLines(record: Item | Trinket, words: FactWords): FactLine[] {
+/**
+ * "Unlock: Beat Chest with Cain (achievement 75)", or the achievement alone where the game's files don't say how
+ * (dev plans/contracts/unlock-checklist.md). Item, trinket and character pages all use it. Mirrors
+ * `GameData.unlock_line` in api/app/gamedata.py; checked through data/tests/parity.json.
+ */
+export function unlockLine(n: number, achievements: ReadonlyMap<number, Achievement>, words: FactWords): FactLine {
+  const how = achievements.get(n)?.how;
+  const template = how ? words.unlockHow : words.unlockUnknown;
+  return { label: words.unlock, value: template.replace("{how}", how ?? "").replace("{n}", String(n)) };
+}
+
+export function factLines(
+  record: Item | Trinket,
+  words: FactWords,
+  achievements: ReadonlyMap<number, Achievement>,
+): FactLine[] {
   const lines: FactLine[] = [];
   // A trinket has none of the item-only fields, so reading it as a partial item finds nothing there.
   const item: Partial<Item> = record;
@@ -234,7 +250,7 @@ export function factLines(record: Item | Trinket, words: FactWords): FactLine[] 
     return n ? [counted(words[kind], n)] : [];
   });
   if (pickups.length > 0) lines.push({ label: words.gives, value: pickups.join(", ") });
-  if (record.unlock) lines.push({ label: words.unlock, value: words.unlockNeeded });
+  if (record.unlock !== undefined) lines.push(unlockLine(record.unlock, achievements, words));
   if (item.plus) lines.push({ label: words.plus, value: plusValue(item.plus, words) });
   return lines;
 }

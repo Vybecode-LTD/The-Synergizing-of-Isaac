@@ -40,6 +40,7 @@ PATHS = [
     "/transformations/guppy",
     "/transformations/necromancer",
     "/transformations/stompy",
+    "/unlocks",
     "/about",
     "/admin",
     "/pools/devil",
@@ -97,6 +98,16 @@ FACTS: list[tuple[str, int]] = [
 ]
 
 
+# Characters whose Unlock line both sides must write the same way (contracts/unlock-checklist.md): none for
+# Isaac, a checked condition (Magdalene, Azazel), and the achievement alone (The Lost, Bethany, Tainted Lost).
+CHARACTER_UNLOCKS = ["isaac", "magdalene", "azazel", "the-lost", "bethany", "tainted-lost"]
+
+
+def character_unlock(data: GameData, slug: str) -> list[str] | None:
+    unlock = data.character_by_slug[slug].get("unlock")
+    return None if unlock is None else list(data.unlock_line(unlock))
+
+
 def snapshot(data: GameData) -> dict[str, Any]:
     pages = []
     for path in PATHS:
@@ -149,6 +160,10 @@ def snapshot(data: GameData) -> dict[str, Any]:
         "facts": facts,
         "pools": pools,
         "transformationMembers": members,
+        "unlockGroups": [
+            {"id": g["id"], "achievements": [a["id"] for a in g["achievements"]]} for g in data.unlock_groups()
+        ],
+        "characterUnlocks": [{"slug": slug, "line": character_unlock(data, slug)} for slug in CHARACTER_UNLOCKS],
     }
 
 

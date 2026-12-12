@@ -2,14 +2,16 @@ import { useState } from "react";
 import { partnersText } from "../../engine/choices";
 import { gameData } from "../../engine/data";
 import type { PickupKind, Suggestion } from "../../engine/synergy";
-import { RatingBadge } from "../Badges";
+import { pageContent } from "../../seo";
+import { LockedTag, RatingBadge } from "../Badges";
 import { Icon } from "../Icon";
 import { Sprite } from "../Sprite";
+import { useIsLocked } from "../Unlocks";
 
 const FIRST = 6;
 
-function nameOf(kind: PickupKind, id: number): string {
-  return (kind === "item" ? gameData.itemById.get(id)?.name : gameData.trinketById.get(id)?.name) ?? "";
+function recordOf(kind: PickupKind, id: number) {
+  return kind === "item" ? gameData.itemById.get(id) : gameData.trinketById.get(id);
 }
 
 interface SuggestionsProps {
@@ -20,6 +22,7 @@ interface SuggestionsProps {
 /** Pickups that would complete a known synergy, strongest first. */
 export function Suggestions({ suggestions, onAdd }: SuggestionsProps) {
   const [all, setAll] = useState(false);
+  const locked = useIsLocked();
   if (suggestions.length === 0) return null;
   const shown = all ? suggestions : suggestions.slice(0, FIRST);
 
@@ -33,7 +36,8 @@ export function Suggestions({ suggestions, onAdd }: SuggestionsProps) {
       </header>
       <ul className="suggestions" role="list">
         {shown.map((s) => {
-          const name = nameOf(s.kind, s.id);
+          const record = recordOf(s.kind, s.id);
+          const name = record?.name ?? "";
           const first = s.completes[0]!;
           const more = s.completes.length - 1;
           return (
@@ -41,7 +45,10 @@ export function Suggestions({ suggestions, onAdd }: SuggestionsProps) {
               <RatingBadge rating={s.best} size="sm" />
               <Sprite kind={s.kind} id={s.id} />
               <span className="suggestion__text">
-                <span className="suggestion__name">{name}</span>
+                <span className="suggestion__name">
+                  {name}
+                  {locked(record?.unlock) && <LockedTag>{pageContent.copy.lockedTag}</LockedTag>}
+                </span>
                 <span className="suggestion__why">
                   {partnersText(first, s.kind, s.id, gameData)}
                   {more > 0 ? `, and ${more} more` : ""}

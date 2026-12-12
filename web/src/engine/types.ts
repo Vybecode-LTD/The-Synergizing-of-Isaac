@@ -41,8 +41,8 @@ export interface Item {
   devilPrice?: 1 | 2;
   pickups?: Partial<Record<PickupKindName, number>>;
   familiar?: true;
-  /** An achievement unlocks it. */
-  unlock?: true;
+  /** The achievement that unlocks it (data/achievements.json). */
+  unlock?: number;
   /** What Repentance+ changes about it, where anything does (dev plans/contracts/repentance-plus-facts.md). */
   plus?: PlusDifferences;
 }
@@ -67,7 +67,8 @@ export interface Trinket {
   stats?: Stats;
   transformations?: string[];
   transformationsPlus?: string[];
-  unlock?: true;
+  /** The achievement that unlocks it. */
+  unlock?: number;
 }
 
 /** One entry of data/transformations.json: the wiki's Repentance list, with what counts only in Repentance+. */
@@ -93,6 +94,23 @@ export interface Character {
   gameName?: string;
   startingItems?: number[];
   pocketActive?: number;
+  /** The achievement that unlocks it; Isaac needs none. */
+  unlock?: number;
+}
+
+/**
+ * One of the game's achievements (data/achievements.json, dev plans/contracts/unlock-checklist.md): how to
+ * earn it where the game's files say and the wiki agrees, and the items, trinkets and characters it unlocks.
+ */
+export interface Achievement {
+  id: number;
+  name: string;
+  how?: string;
+  /** Only in Repentance+. */
+  plus?: true;
+  items?: number[];
+  trinkets?: number[];
+  characters?: string[];
 }
 
 /** A synergy as it is written in data/synergies.json: by name, for people. */

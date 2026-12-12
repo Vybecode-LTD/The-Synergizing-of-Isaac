@@ -24,6 +24,7 @@ import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
 import { usePage } from "../hooks/usePage";
 import { pageContent } from "../seo";
+import { UnlockToggle } from "../components/Unlocks";
 import { NotFoundPage } from "./NotFoundPage";
 
 const QUALITIES = [4, 3, 2, 1, 0].map((q) => ({ value: q, label: `Quality ${q}` }));
@@ -141,7 +142,7 @@ export function ItemPage() {
           </p>
           <StatChips lines={statLines(item.stats)} />
           <dl className="facts">
-            {factLines(item, pageContent.facts).map(({ label, value }) => (
+            {factLines(item, pageContent.facts, gameData.achievementById).map(({ label, value }) => (
               <FactRow key={label} label={label}>
                 {value}
               </FactRow>
@@ -164,6 +165,7 @@ export function ItemPage() {
               </FactRow>
             )}
           </dl>
+          <UnlockToggle unlock={item.unlock} />
           <div className="entity__actions">
             {inBuild ? (
               <Link className="button" data-variant="primary" to="/">

@@ -28,6 +28,7 @@ export type PageKind =
   | "pool"
   | "transformations"
   | "transformation"
+  | "unlocks"
   | "about"
   | "admin"
   | "notFound";
@@ -96,6 +97,9 @@ export function siteValues(data: GameData = gameData, domain: string = SITE.doma
     synergies: data.synergies.length,
     pools: Object.keys(pagesJson.poolNames).length,
     transformations: data.transformations.length,
+    achievements: data.achievements.length,
+    achievementsBase: data.achievements.filter((a) => !a.plus).length,
+    achievementsHow: data.achievements.filter((a) => a.how).length,
     updated: longDate(metaJson.updated),
   };
 }
@@ -175,6 +179,7 @@ const LISTS: Record<string, PageKind> = {
   "/synergies": "synergies",
   "/pools": "pools",
   "/transformations": "transformations",
+  "/unlocks": "unlocks",
   "/about": "about",
   // The owner's inbox. A page like the others, but never indexed and never in the sitemap.
   "/admin": "admin",
