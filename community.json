@@ -3,26 +3,80 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-12-08",
+    "date": "2026-12-12",
     "edited": false,
     "pages": [
      {
-      "revision": 265922,
-      "title": "Incubus"
+      "revision": 267043,
+      "title": "Money = Power"
      },
      {
-      "revision": 265934,
-      "title": "King Baby"
+      "revision": 262691,
+      "title": "Deep Pockets"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "Money = Power's synergy section names Deep Pockets for Repentance and raises the damage cap."
+   },
+   "description": "Deep Pockets raises the coin cap to 999, and Money = Power keeps adding damage for every coin up to that new cap, for a maximum of +39.96 damage. Deep Pockets also drops coins in rooms that would otherwise give no reward, which helps you build that coin stack. Spending money costs you damage, though, and reaching the higher bonuses means hoarding a lot of coins.",
+   "id": "deep-pockets+money-power",
+   "items": [
+    "Money = Power",
+    "Deep Pockets"
+   ],
+   "rating": "A",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-12",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 267043,
+      "title": "Money = Power"
+     },
+     {
+      "revision": 261870,
+      "title": "Head of the Keeper"
      }
     ],
     "verdict": "from_effects",
-    "why": "No line names the pair, but King Baby's Repentance effect on shooting familiars applies to Incubus as described on its page."
+    "why": "Neither page names the other, but pennies from Head of the Keeper directly feed Money = Power's coin-based damage."
    },
-   "description": "King Baby leads the familiar chain, and while it sits still glowing during firing, familiars that follow closely behind Isaac stop too and shooting familiars fire automatically at nearby enemies. Incubus is a shooting familiar that copies Isaac's tears, so it can end up parked with King Baby and auto-targeting instead of following Isaac. Both items also count toward the Conjoined transformation.",
-   "id": "incubus+king-baby",
+   "description": "Head of the Keeper gives each tear that hits an enemy a small chance to drop a penny, and Money = Power turns every coin you hold into extra damage. Together your attacks slowly fund their own damage boost, up to the cap at 99 coins.",
+   "id": "head-of-the-keeper+money-power",
    "items": [
-    "Incubus",
-    "King Baby"
+    "Money = Power",
+    "Head of the Keeper"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-12",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 261870,
+      "title": "Head of the Keeper"
+     },
+     {
+      "revision": 252863,
+      "title": "Keeper's Sack"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but the penny drops from one item supply the coins the other rewards spending."
+   },
+   "description": "Head of the Keeper gives your tear hits a small chance to drop pennies, and Keeper's Sack turns every 3 coins you spend into a cycle of damage, range and speed boosts. Together, the extra pennies from shooting enemies give you more money to spend and feed the Sack's stat growth. The coin drop chance is low and doesn't scale with Luck, so it's a minor boost.",
+   "id": "head-of-the-keeper+keepers-sack",
+   "items": [
+    "Head of the Keeper",
+    "Keeper's Sack"
    ],
    "rating": "C",
    "trinkets": []
@@ -30,139 +84,84 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-12-10",
-    "edited": false,
+    "date": "2026-12-12",
+    "edited": true,
     "pages": [
      {
-      "revision": 274870,
-      "title": "Tammy's Head"
+      "revision": 267043,
+      "title": "Money = Power"
      },
+     {
+      "revision": 252863,
+      "title": "Keeper's Sack"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but both effects involve coins, giving a minor interaction."
+   },
+   "description": "Keeper's Sack drops a few coins when picked up, which slightly raises Money = Power's damage bonus since it scales with coins held. The two pull in opposite directions afterward: Money = Power rewards hoarding coins, while Keeper's Sack only gives stats when you spend them, so spending trades Money = Power damage for Keeper's Sack stats. Neither page mentions the other, so this is just their separate effects side by side.",
+   "id": "keepers-sack+money-power",
+   "items": [
+    "Money = Power",
+    "Keeper's Sack"
+   ],
+   "rating": "D",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-12",
+    "edited": false,
+    "pages": [
      {
       "revision": 274460,
       "title": "Car Battery"
      },
      {
-      "revision": 269934,
-      "title": "4.5 Volt"
-     }
-    ],
-    "verdict": "on_wiki",
-    "why": "The wiki names Tammy's Head with Car Battery (20 tears), and the 4.5 Volt page notes that Tammy's Head can recharge itself through its own damage."
-   },
-   "description": "Car Battery doubles Tammy's Head, so each use fires 20 tears in a circle, each dealing your damage plus a flat 25. With 4.5 Volt, Tammy's Head recharges from the damage you deal instead of from clearing rooms, and the big burst of tears can feed back into its own charge, especially against high-health bosses.",
-   "id": "4-5-volt+car-battery+tammys-head",
-   "items": [
-    "Tammy's Head",
-    "Car Battery",
-    "4.5 Volt"
-   ],
-   "rating": "A",
-   "trinkets": []
-  },
-  {
-   "characters": [
-    "Tainted Magdalene"
-   ],
-   "check": {
-    "date": "2026-12-10",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 274717,
-      "title": "Maggy's Bow"
-     },
-     {
-      "revision": 265587,
-      "title": "Tainted Magdalene"
+      "revision": 274033,
+      "title": "Keeper's Box"
      }
     ],
     "verdict": "from_effects",
-    "why": "No line names the pair and Tainted Magdalene's page shows no effects, so the rating rests only on Maggy's Bow's general Red Heart doubling."
+    "why": "No line names the pair; Car Battery's general effect on eligible actives is the only support, and the excerpts don't confirm Keeper's Box is eligible."
    },
-   "description": "Maggy's Bow adds a Red Heart container and makes Red Hearts heal double their value, so each heart Tainted Magdalene picks up refills twice as much of her health. The excerpts give nothing about her own abilities, so this is just the general heart-doubling effect applied to her.",
-   "id": "maggys-bow+c-tainted-magdalene",
+   "description": "Car Battery upgrades eligible active items, so Keeper's Box may produce more for-sale pickups or items per use if it counts as eligible. Everything it spawns still has to be bought at shop prices, so the benefit depends on having coins.",
+   "id": "car-battery+keepers-box",
    "items": [
-    "Maggy's Bow"
-   ],
-   "rating": "B",
-   "trinkets": []
-  },
-  {
-   "characters": [],
-   "check": {
-    "date": "2026-12-10",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 264611,
-      "title": "Monstro's Lung"
-     },
-     {
-      "revision": 268995,
-      "title": "Proptosis"
-     }
-    ],
-    "verdict": "on_wiki",
-    "why": "Proptosis's Interactions section names Monstro's Lung directly, and the Lung page notes a three-way case with Technology."
-   },
-   "description": "Monstro's Lung's burst of tears all shrink and fade the longer they fly, and since each tear starts at a random size, they vanish at different distances. The burst hits hard up close but falls off quickly at range, on top of the Lung's big fire rate penalty. With Technology added as well, the lasers regain their boosted damage each time they arc, which mostly cancels the range penalty.",
-   "id": "monstros-lung+proptosis",
-   "items": [
-    "Monstro's Lung",
-    "Proptosis"
+    "Car Battery",
+    "Keeper's Box"
    ],
    "rating": "C",
    "trinkets": []
   },
   {
-   "characters": [],
+   "characters": [
+    "Tainted Keeper"
+   ],
    "check": {
-    "date": "2026-12-10",
-    "edited": false,
+    "date": "2026-12-12",
+    "edited": true,
     "pages": [
      {
-      "revision": 268181,
-      "title": "Camo Undies"
+      "revision": 262706,
+      "title": "Rotten Penny"
      },
      {
-      "revision": 267280,
-      "title": "Neptunus"
+      "revision": 274865,
+      "title": "Tainted Keeper"
      }
     ],
     "verdict": "on_wiki",
-    "why": "Both pages' synergy sections name the pair and describe the enhanced opening burst."
+    "why": "Tainted Keeper's wiki page names Rotten Penny directly as letting him amass a large number of blue flies."
    },
-   "description": "Neptunus builds its charge while you aren't firing, so you can walk into a room camouflaged and keep the camo up while the charge fills. When you finally fire, you break camouflage and release Neptunus's stored barrage at the same moment, so the burst lands with Camo Undies' temporary damage and tears boost behind it.",
-   "id": "camo-undies+neptunus",
-   "items": [
-    "Camo Undies",
-    "Neptunus"
-   ],
+   "description": "Rotten Penny spawns a blue fly every time you pick up a coin. Tainted Keeper earns coins constantly, so this builds up a large swarm of blue flies over a run.",
+   "id": "t-rotten-penny+c-tainted-keeper",
+   "items": [],
    "rating": "B",
-   "trinkets": []
-  },
-  {
-   "characters": [],
-   "check": {
-    "date": "2026-12-10",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 266131,
-      "title": "Pyro"
-     }
-    ],
-    "verdict": "from_effects",
-    "why": "No line names the pair and the Brimstone Bombs page could not be read, so this rests on Pyro's bomb grant together with the item's name."
-   },
-   "description": "Pyro hands you a huge stock of bombs at once. With Brimstone Bombs, every one of those bombs becomes a Brimstone bomb, so you get a large supply of them to use freely.",
-   "id": "brimstone-bombs+pyro",
-   "items": [
-    "Pyro",
-    "Brimstone bombs"
-   ],
-   "rating": "A",
-   "trinkets": []
+   "trinkets": [
+    "Rotten Penny"
+   ]
   }
  ]
 }
