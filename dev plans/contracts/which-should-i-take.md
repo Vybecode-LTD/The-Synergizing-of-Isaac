@@ -1,6 +1,6 @@
 ---
 feature: "Which should I take?" in the builder
-status: approved     # draft → approved → done, or superseded (link the replacement)
+status: done         # built in PR #27; merged and live 2026-12-11 (`b004563`), checked live
 approved: 2026-12-11 # the assessment's #7, which needs no owner decision; the owner said "keep working here" after #24 and #25
 plan: this file (one PR)
 pr: 27

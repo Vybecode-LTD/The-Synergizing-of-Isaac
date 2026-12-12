@@ -1,6 +1,6 @@
 ---
 feature: Installable offline app (PWA)
-status: approved     # draft → approved → done, or superseded (link the replacement)
+status: done         # built in PR #28; merged and live 2026-12-11 (`60dc259`), checked live
 approved: 2026-12-11 # the assessment's #8, which needs no owner decision; the owner said "you can start number 8 now"
 plan: this file (one PR)
 pr: 28

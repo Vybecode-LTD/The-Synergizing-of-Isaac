@@ -1,7 +1,7 @@
 # Testing
 
 Last run: 2026-12-11, on the owner's Windows machine, branch `feat/offline-app` (the installable offline
-app, PR #28). Each row below says when it last ran.
+app, PR #28); the browser checks again against live after it merged. Each row below says when it last ran.
 
 ## Frameworks
 
@@ -22,7 +22,7 @@ app, PR #28). Each row below says when it last ran.
 |---|---|---|
 | `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 365 passed (2026-12-11, PR #28). Fails under 85% lines |
 | `npm run bundle:check` | `web/`, after `npm run build` | passes, all eight data modules in the data chunk: entry 73.5 kB, `vendor` 256.7 kB, `data` 321.2 kB, the inbox's own `AdminPage` chunk 15.8 kB, runtime 0.6 kB; the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
 | `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 85 files (2026-12-11, PR #28) |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
@@ -114,7 +114,8 @@ app, PR #28). Each row below says when it last ran.
   the network cut, the builder (`/?i=118.38`, "1 synergy"), Brimstone and the Devil Room pool open and the sprite
   sheet comes from the store. With service workers blocked the same test fails. Mutations: 24 of 24
   killed on the first run; after the fix, 34 of 34 (three survived the first try, all gaps in the fake
-  world: instant cache writes and no non-plain answer, both fixed).
+  world: instant cache writes and no non-plain answer, both fixed). Live after the merge: `/sw.js` and
+  the manifest answer `no-cache` (both answered 404 before it), and this check passes against isaac.toys.
 - **Regressions from the old data** (`web/src/engine/data.test.ts`): the game's real IDs (Birthright is 619),
   and the synergies that never matched before (trinket `Cancer`, `Jacob and Esau`, `The Satanic Bible`).
 - **Interface** (`web/src/app.test.tsx`): adding by keyboard, suggestions, character picker, share link,

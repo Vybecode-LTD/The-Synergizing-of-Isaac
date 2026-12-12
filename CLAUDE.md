@@ -15,14 +15,13 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-12-11)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `b004563`: 719
-  items, 478 curated synergies, a page per item pool (24) and per transformation (15), and what Repentance+
-  changes on each item page. Visitors send synergies; the owner publishes them at `/admin` as Community,
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `60dc259`: 719
+  items, 478 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
+  changes on each item page, and it installs as an app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
   fold card) moves the checked ones into `data/synergies.json` after the full CI (decision 0008).
-- PRs #24, #25 and #27 (from the 2026-12-10 assessment) merged and live 2026-12-11; #27 is "Which should
-  I take?" in the builder. Open, not merged: PR #28, the installable offline app (the assessment's #8).
-  What each merged PR added: `docs/archive/STATE-HISTORY.md`.
+- PRs #24, #25, #27 and #28 (from the 2026-12-10 assessment) merged and live 2026-12-11: #27 is "Which
+  should I take?" in the builder, #28 the installable offline app. No PR is open. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
