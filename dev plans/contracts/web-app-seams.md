@@ -34,7 +34,7 @@ The server builds the prompt from its own data; no free text is accepted from th
 **Public pages** (each answers with real HTML for crawlers; anything else is a true 404):
 `/`, `/items`, `/items/<slug>`, `/trinkets`, `/trinkets/<slug>`, `/characters`, `/characters/<slug>`,
 `/synergies`, `/pools`, `/pools/<slug>`, `/transformations`, `/transformations/<slug>` (PR #25,
-`contracts/pool-and-transformation-pages.md`), `/unlocks` (PR #30, `contracts/unlock-checklist.md`; each row
+`contracts/pool-and-transformation-pages.md`), `/unlocks` (PR #31, `contracts/unlock-checklist.md`; each row
 has the anchor `#achievement-<id>`, and the visitor's ticks stay in the browser under `isaac-toys:unlocks:v1`,
 a JSON array of achievement ids), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
 `/favicon.ico` answers 301 to `/favicon.svg`. The installable app's files (PR #28,
