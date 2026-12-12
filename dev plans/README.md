@@ -21,7 +21,7 @@ Plans, contracts, design sources and starting prompts for this project.
 | `contracts/pool-and-transformation-pages.md` | Contract for a page per item pool and per transformation, linked from item pages, the footer and the sitemap. Approved 2026-12-10; PR #25, merged and live 2026-12-11 |
 | `contracts/which-should-i-take.md` | Contract for "Which should I take?" in the builder: compare up to four pickups against the build, the best fit by known synergies, Take it. Approved 2026-12-11; PR #27, merged and live 2026-12-11 |
 | `contracts/offline-app.md` | Contract for the installable offline app: manifest, home-screen icons, a service worker versioned by the build, pages from the network and the stored shell offline. Approved 2026-12-11 (the assessment's #8); PR #28, merged and live 2026-12-11 |
-| `contracts/unlock-checklist.md` | Contract for the unlock checklist: `/unlocks` kept in the browser, the Unlock line and tick box on item, trinket and character pages, Locked marks in the builder, "Worth unlocking next". Approved 2026-12-11 (the assessment's #6, checklist half); PR #31. The Steam import waits for the owner |
+| `contracts/unlock-checklist.md` | Contract for the unlock checklist: `/unlocks` kept in the browser, the Unlock line and tick box on item, trinket and character pages, Locked marks in the builder, "Worth unlocking next". Approved 2026-12-11 (the assessment's #6, checklist half); PR #31, merged and live 2026-12-12. The Steam import waits for the owner |
 | `contracts/web-app-seams.md` | Contract for the web app's seams: build-link format, `/api/analyze`, the SQLite tables, public URLs, environment variables. Status: draft, with open questions for the owner |
 
 Decisions are in `docs/decisions/`, the current state in `docs/HANDOFF.md`.

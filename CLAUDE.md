@@ -13,15 +13,17 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-12-11)
+## Current state (2026-12-12)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `60dc259`: 719
-  items, 478 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
-  changes on each item page, and it installs as an app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `05a0047`: 719
+  items, 484 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
+  changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
+  app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
   fold card) moves the checked ones into `data/synergies.json` after the full CI (decision 0008).
-- PRs #24, #25, #27 and #28 (from the 2026-12-10 assessment) merged and live 2026-12-11: #27 is "Which
-  should I take?" in the builder, #28 the installable offline app. No PR is open. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
+- PRs #24, #25, #27, #28 (2026-12-11) and #31 (2026-12-12), all from the 2026-12-10 assessment, merged and
+  live: #27 is "Which should I take?" in the builder, #28 the installable offline app, #31 the unlock
+  checklist. PR #30 is another session's draft. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map

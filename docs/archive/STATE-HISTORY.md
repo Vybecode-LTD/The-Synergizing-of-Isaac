@@ -4,6 +4,18 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
+## As of 2026-12-12
+
+- PR #31 (merged and live 2026-12-12, `05a0047`): an unlock checklist at `/unlocks`, kept in the browser:
+  641 achievements grouped as Characters, Items, Trinkets and Everything else, filters, Tick all, and
+  "Worth unlocking next" (the locked items and trinkets in the most curated synergies). Item, trinket and
+  character pages name the achievement that unlocks them, with the same tick box, and once anything is
+  ticked the builder marks what is still locked. Conditions come from the game's files, kept only where
+  the wiki agrees (245); the other 396 rows say the files don't. The Steam import waits for the owner
+  (`dev plans/contracts/unlock-checklist.md`).
+- The weekly fold of 2026-12-12 (run 48915211974, `7648bc6`) moved the checked Community synergies into
+  `data/synergies.json` (478 to 484). PR #29 was the 2026-12-11 docs.
+
 ## As of 2026-12-11
 
 - PR #28 (merged and live 2026-12-11, `60dc259`): the site installs as an app (a manifest and home-screen
