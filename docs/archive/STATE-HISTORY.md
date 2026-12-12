@@ -6,6 +6,11 @@ the latest session.
 
 ## As of 2026-12-12
 
+- PR #33 (merged and live 2026-12-12, `5003fac`): "This looks wrong" on every curated and Community
+  synergy: one of five reasons, a few words and a link if the visitor likes, no account. Reports have their
+  own table and their own tab at `/admin`, each beside what the site says now, closed as Fixed or Right as it
+  is. A report changes nothing by itself and only the signed-in owner sees its words
+  (`dev plans/contracts/this-looks-wrong.md`). PR #32 was the docs for #31.
 - PR #31 (merged and live 2026-12-12, `05a0047`): an unlock checklist at `/unlocks`, kept in the browser:
   641 achievements grouped as Characters, Items, Trinkets and Everything else, filters, Tick all, and
   "Worth unlocking next" (the locked items and trinkets in the most curated synergies). Item, trinket and

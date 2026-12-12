@@ -15,15 +15,15 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-12-12)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `7db8823`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `5003fac`: 719
   items, 484 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
   fold card) moves the checked ones into `data/synergies.json` after the full CI (decision 0008).
-- **PR #33 waits for the owner's merge:** "This looks wrong" on every curated and Community synergy, and a
-  Reports tab at `/admin` (decision 0008, point 11). PR #30 is another session's draft. What each merged PR
-  added (#24 to #31 are from the 2026-12-10 assessment): `docs/archive/STATE-HISTORY.md`.
+- Any curated or Community synergy can be reported ("This looks wrong", PR #33, 2026-12-12); the owner reads
+  reports at `/admin`'s Reports tab (decision 0008, point 11). PR #30 is another session's draft. What each
+  merged PR added: `docs/archive/STATE-HISTORY.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map

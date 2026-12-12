@@ -16,17 +16,16 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner.
 
 ## 3. State when written (verify before trusting)
-- `main` `7db8823`, live and green: 719 items, 484 synergies, 0 Community, AI on.
-- **PR #33** `feat/this-looks-wrong` → `main`: "This looks wrong" on every synergy and a Reports tab at
-  `/admin`. Not merged when this was written. **PR #30** `test/choices-card-gaps`: a draft from another
-  session. Keep `backup/community`.
+- `main` `5003fac`, live and green: PR #33 ("This looks wrong" on every synergy, a Reports tab at `/admin`)
+  merged 2026-12-12 and checked live. 719 items, 484 synergies, 0 Community, AI on.
+- **PR #34** `docs/merged-33` → `main`: docs only, not merged when this was written. **PR #30**
+  `test/choices-card-gaps`: a draft from another session. Keep `backup/community`.
 
 ## 4. First job, then the order
-1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 33`, and
-   `/api/health`. If #33 is open and green with its review comments answered, ask the owner to merge it.
-2. After the merge, prove it live (commands in `docs/HANDOFF.md`, "Next steps" 1), ask the owner to send and
-   close one real report, then mark `dev plans/contracts/this-looks-wrong.md` done and add #33 to
-   `docs/archive/STATE-HISTORY.md`.
+1. Check the state: `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 34`, and
+   `/api/health`. If #34 is open and green, ask the owner to merge it.
+2. Ask whether the owner has sent a real report on live and closed it at `/admin`. Once they have, mark
+   `dev plans/contracts/this-looks-wrong.md` done (in the next PR, not one of its own).
 3. Next from the assessment with no decision needed: tag pages beyond transformations (food, batteries…),
    which #3 left out. A contract first (`C:\DEV\_templates\feature-CONTRACT.md`), the owner's OK, then its PR.
 
@@ -46,7 +45,7 @@ Check 3's paid half? Google signals in GA4?
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0009` (next `0010`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `twelfth-session-promotion-candidates`. Next PR: 34 (check `gh pr list
+`dev plans/contracts/`. Memory: `twelfth-session-promotion-candidates`. Next PR: 35 (check `gh pr list
 --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
