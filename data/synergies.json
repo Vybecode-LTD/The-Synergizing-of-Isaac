@@ -5327,5 +5327,72 @@
   "characters": [],
   "rating": "A",
   "description": "Pyro hands you a huge stock of bombs at once. With Brimstone Bombs, every one of those bombs becomes a Brimstone bomb, so you get a large supply of them to use freely."
+ },
+ {
+  "id": "deep-pockets+money-power",
+  "items": [
+   "Money = Power",
+   "Deep Pockets"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Deep Pockets raises the coin cap to 999, and Money = Power keeps adding damage for every coin up to that new cap, for a maximum of +39.96 damage. Deep Pockets also drops coins in rooms that would otherwise give no reward, which helps you build that coin stack. Spending money costs you damage, though, and reaching the higher bonuses means hoarding a lot of coins."
+ },
+ {
+  "id": "head-of-the-keeper+money-power",
+  "items": [
+   "Money = Power",
+   "Head of the Keeper"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Head of the Keeper gives each tear that hits an enemy a small chance to drop a penny, and Money = Power turns every coin you hold into extra damage. Together your attacks slowly fund their own damage boost, up to the cap at 99 coins."
+ },
+ {
+  "id": "head-of-the-keeper+keepers-sack",
+  "items": [
+   "Head of the Keeper",
+   "Keeper's Sack"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "Head of the Keeper gives your tear hits a small chance to drop pennies, and Keeper's Sack turns every 3 coins you spend into a cycle of damage, range and speed boosts. Together, the extra pennies from shooting enemies give you more money to spend and feed the Sack's stat growth. The coin drop chance is low and doesn't scale with Luck, so it's a minor boost."
+ },
+ {
+  "id": "keepers-sack+money-power",
+  "items": [
+   "Money = Power",
+   "Keeper's Sack"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "D",
+  "description": "Keeper's Sack drops a few coins when picked up, which slightly raises Money = Power's damage bonus since it scales with coins held. The two pull in opposite directions afterward: Money = Power rewards hoarding coins, while Keeper's Sack only gives stats when you spend them, so spending trades Money = Power damage for Keeper's Sack stats. Neither page mentions the other, so this is just their separate effects side by side."
+ },
+ {
+  "id": "car-battery+keepers-box",
+  "items": [
+   "Car Battery",
+   "Keeper's Box"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "Car Battery upgrades eligible active items, so Keeper's Box may produce more for-sale pickups or items per use if it counts as eligible. Everything it spawns still has to be bought at shop prices, so the benefit depends on having coins."
+ },
+ {
+  "id": "t-rotten-penny+c-tainted-keeper",
+  "items": [],
+  "trinkets": [
+   "Rotten Penny"
+  ],
+  "characters": [
+   "Tainted Keeper"
+  ],
+  "rating": "B",
+  "description": "Rotten Penny spawns a blue fly every time you pick up a coin. Tainted Keeper earns coins constantly, so this builds up a large swarm of blue flies over a run."
  }
 ]
