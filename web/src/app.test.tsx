@@ -325,6 +325,32 @@ describe("which should I take", () => {
     expect(choice("Tammy's Head")).toBeInTheDocument();
   });
 
+  it("lists three gains and counts the rest, under the pickup's own effect line", async () => {
+    // 20/20, A Lump of Coal, 4.5 Volt and Almond Milk each have a synergy with Brimstone.
+    const user = open("/?i=245.132.647.561");
+    await addChoice(user, "brimstone");
+    const brimstone = choice("Brimstone");
+    expect(within(brimstone).getByText("Tears become blood laser, hits 9 times")).toBeInTheDocument();
+    const gains = within(brimstone).getByRole("list", { name: "Synergies Brimstone adds" });
+    const rows = within(gains).getAllByRole("listitem");
+    const more = rows.at(-1)!;
+    expect(more).toHaveTextContent(/^and \d+ more$/);
+    expect(rows).toHaveLength(4);
+  });
+
+  it("can't take an item into a full build, but a trinket still fits", async () => {
+    const user = open(`/?i=${Array.from({ length: 16 }, (_, n) => n + 1).join(".")}`);
+    await addChoice(user, "tammy");
+    await user.type(choicePicker(), "cancer");
+    await user.click(screen.getAllByRole("option").find((o) => within(o).queryByText("Trinket"))!);
+    const tammy = choice("Tammy's Head");
+    expect(within(tammy).getByRole("button", { name: "Take Tammy's Head" })).toBeDisabled();
+    expect(within(tammy).getByText("Your build is full")).toBeInTheDocument();
+    const cancer = choice("Cancer");
+    expect(within(cancer).getByRole("button", { name: "Take Cancer" })).toBeEnabled();
+    expect(within(cancer).queryByText("Your build is full")).toBeNull();
+  });
+
   it("brings the choices back after a reload of the tab", () => {
     sessionStorage.setItem("isaac-toys:choices:v1", JSON.stringify([{ kind: "item", id: 38 }]));
     open("/?i=118");
