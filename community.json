@@ -1,3 +1,167 @@
 {
- "entries": []
+ "entries": [
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-14",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 261189,
+      "title": "Pyromaniac"
+     },
+     {
+      "revision": 264728,
+      "title": "Hot Bombs"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but each item's own effects combine into safe, healing fire bombing."
+   },
+   "description": "Your own explosions heal you for half a red heart instead of hurting you, so Hot Bombs can be dropped freely and their lingering fires never hurt you either. Together you get 10 extra bombs and can bomb point-blank while the fire keeps damaging enemies. Both items also make you immune to fireplaces and enemy fires, so that protection overlaps rather than stacks.",
+   "id": "hot-bombs+pyromaniac",
+   "items": [
+    "Pyromaniac",
+    "Hot Bombs"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-14",
+    "edited": true,
+    "pages": [
+     {
+      "revision": 274297,
+      "title": "Dr. Fetus"
+     },
+     {
+      "revision": 262670,
+      "title": "Ghost Bombs"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "Both pages name the pair in Repentance-marked synergy lines."
+   },
+   "description": "Your Dr. Fetus bombs become spectral, passing through obstacles, and can spawn chasing ghosts when they explode. The chance of a ghost depends on your luck. With tear-shrinking items like Soy Milk or Almond Milk, the mini bombs make smaller ghosts that launch straight at enemies and explode, destroying nearby enemy shots.",
+   "id": "dr-fetus+ghost-bombs",
+   "items": [
+    "Dr. Fetus",
+    "Ghost Bombs"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [
+    "Tainted Keeper"
+   ],
+   "check": {
+    "date": "2026-12-14",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 261870,
+      "title": "Head of the Keeper"
+     },
+     {
+      "revision": 274865,
+      "title": "Tainted Keeper"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "Tainted Keeper's page names Head of the Keeper as a free penny source with no downside."
+   },
+   "description": "Head of the Keeper gives Tainted Keeper's tears a chance to drop a penny wherever they hit an enemy, with no downside. Since Tainted Keeper depends on coins, this is a steady extra source of money.",
+   "id": "head-of-the-keeper+c-tainted-keeper",
+   "items": [
+    "Head of the Keeper"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-14",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 267216,
+      "title": "Spoon Bender"
+     },
+     {
+      "revision": 251933,
+      "title": "The Wiz"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names the pair, but homing directly offsets The Wiz's diagonal firing according to each item's own effects."
+   },
+   "description": "The Wiz fires two spectral tears diagonally outward, which normally makes aiming awkward. Spoon Bender's homing lets those angled tears curve back toward enemies, so the spread actually lands hits.",
+   "id": "spoon-bender+the-wiz",
+   "items": [
+    "Spoon Bender",
+    "The Wiz"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-14",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 253134,
+      "title": "The Parasite"
+     },
+     {
+      "revision": 262070,
+      "title": "Soy Milk"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "The Parasite's page names Soy Milk and says its tears cannot split without damage increases."
+   },
+   "description": "Soy Milk cuts your damage so low that tears usually fall under the threshold The Parasite needs, so they simply vanish on impact instead of splitting. You only get splits back if other items push your damage high enough. On its own, the pair wastes The Parasite.",
+   "id": "soy-milk+the-parasite",
+   "items": [
+    "The Parasite",
+    "Soy Milk"
+   ],
+   "rating": "D",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-14",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 261189,
+      "title": "Pyromaniac"
+     },
+     {
+      "revision": 274293,
+      "title": "Explosivo"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but Pyromaniac's healing from all explosions directly covers Explosivo's tear explosions."
+   },
+   "description": "Explosivo makes some of your tears stick to enemies and explode a few seconds later, and Pyromaniac makes every explosion heal you instead of hurting you. Fighting up close becomes safe from your own sticky blasts, and in Repentance each blast that catches you heals half a Red Heart. The heal is small and depends on standing near the explosions, so it is a minor bonus.",
+   "id": "explosivo+pyromaniac",
+   "items": [
+    "Pyromaniac",
+    "Explosivo"
+   ],
+   "rating": "C",
+   "trinkets": []
+  }
+ ]
 }
