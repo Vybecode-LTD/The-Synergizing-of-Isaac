@@ -659,3 +659,19 @@ model wrote from those pages, not from the submitted words, and the owner accept
 | `keepers-sack+money-power` | Money = Power, Keeper's Sack | D | From each page's effects; words edited by the owner | No line names the pair, but both effects involve coins, giving a minor interaction. (Money = Power 267043, Keeper's Sack 252863) |
 | `car-battery+keepers-box` | Car Battery, Keeper's Box | C | From each page's effects | No line names the pair; Car Battery's general effect on eligible actives is the only support, and the excerpts don't confirm Keeper's Box is eligible. (Car Battery 274460, Keeper's Box 274033) |
 | `t-rotten-penny+c-tainted-keeper` | Rotten Penny, Tainted Keeper | B | On the wiki; words edited by the owner | Tainted Keeper's wiki page names Rotten Penny directly as letting him amass a large number of blue flies. (Rotten Penny 262706, Tainted Keeper 274865) |
+
+## 2026-12-14: 6 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `hot-bombs+pyromaniac` | Pyromaniac, Hot Bombs | B | From each page's effects | No line names the pair, but each item's own effects combine into safe, healing fire bombing. (Pyromaniac 261189, Hot Bombs 264728) |
+| `dr-fetus+ghost-bombs` | Dr. Fetus, Ghost Bombs | B | On the wiki; words edited by the owner | Both pages name the pair in Repentance-marked synergy lines. (Dr. Fetus 274297, Ghost Bombs 262670) |
+| `head-of-the-keeper+c-tainted-keeper` | Head of the Keeper, Tainted Keeper | B | On the wiki | Tainted Keeper's page names Head of the Keeper as a free penny source with no downside. (Head of the Keeper 261870, Tainted Keeper 274865) |
+| `spoon-bender+the-wiz` | Spoon Bender, The Wiz | B | From each page's effects | No line names the pair, but homing directly offsets The Wiz's diagonal firing according to each item's own effects. (Spoon Bender 267216, The Wiz 251933) |
+| `soy-milk+the-parasite` | The Parasite, Soy Milk | D | On the wiki | The Parasite's page names Soy Milk and says its tears cannot split without damage increases. (The Parasite 253134, Soy Milk 262070) |
+| `explosivo+pyromaniac` | Pyromaniac, Explosivo | C | From each page's effects | Neither page names the other, but Pyromaniac's healing from all explosions directly covers Explosivo's tear explosions. (Pyromaniac 261189, Explosivo 274293) |
