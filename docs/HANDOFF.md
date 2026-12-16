@@ -10,8 +10,11 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **Checked live after the deploy:** smoke 13 of 13, browser 23 of 23, crawl 989 of 989 at 200 with no page
   saying "0 known synergies", `HEAD` answers 200 (it was 405), the IndexNow key file is served. CI on `main`
   passed.
-- **Nothing has been sent to IndexNow.** The dry run lists 989 pages; sending waits for the owner's OK.
-- **PR #36** (`docs/merged-35`): these docs only. Waits for the owner's OK to merge.
+- **Sent to IndexNow with the owner's OK, 3:59 pm EST (20:59 UTC): all 989 pages, accepted (200).** A first
+  send at 3:57 was refused (403) though Bingbot read the right key file a second later. That read is the
+  first Bingbot request since 26 November. No page had been crawled yet a minute after the second send.
+- **PR #36** (`docs/merged-35`): these docs, and `app.indexnow` now prints the reason when it is refused.
+  Waits for the owner's OK to merge.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 
 ## What PR #35 changed
@@ -26,8 +29,9 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
 
 ## Next steps
 
-1. Once the owner says yes: `.venv\Scripts\python -m app.indexnow https://isaac.toys --send` (in `api/`), and
-   note the date in the SEO report. Bingbot has not come once since 26 November, so this comes first.
+1. See whether Bing crawls now: RailQL `http{service=web client_ua=~*bingbot*}`, a day at a time. It must find
+   the key-file request of 16 December, 20:57 UTC; if it does not, the query is wrong. Still no pages after a
+   few days: the owner looks in Bing Webmaster Tools.
 2. About the end of December: measure again, as the report's last section says.
 3. Once the owner has sent and closed a real report, mark `dev plans/contracts/this-looks-wrong.md` done.
 4. Tag pages beyond transformations (books, food, batteries…) and quality pages: the report says why. A
@@ -35,7 +39,7 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
 
 ## Waiting on the owner
 
-- From the SEO report: Bing Webmaster Tools (**Bingbot has never come since 26 November**), the `issac.toys`
+- From the SEO report: Bing Webmaster Tools (**no page crawled by Bingbot from 26 November to 16 December**), the `issac.toys`
   redirect (it shows a parking page), `www`, links from other sites, the GitHub repository's website,
   description and topics, and whether a session may read Search Console.
 - The assessment's questions: the text source (401 items are still under 100 words without it), a wiki-check
@@ -47,6 +51,8 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
 ## Warnings
 
 - The IndexNow key is in the repository on purpose: the protocol publishes it. It is not a secret.
+- `get-logs` with `@clientUa:bingbot` finds nothing even when Bingbot came: it does not match part of a name.
+  Use the RailQL query above.
 - Titles and descriptions have a second template for pages with no synergies (`titlesNone`, `descriptionNone` in
   `data/content/pages.json`), on both sides. A new page type with a count needs one too.
 - `TestClient` drops a `HEAD` answer's body, so a test through it cannot prove there is none.
