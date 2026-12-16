@@ -76,14 +76,15 @@ def test_an_item_page_carries_the_same_words_the_app_shows(client: TestClient, d
     for s in synergies:
         assert escape(s.description) in html
     assert html.count("<article>") == count
-    assert '<a href="/?i=118.38">Open in builder</a>' in html
+    # The link to the build is the app's alone: crawlers took each one for another page (test_seo.py).
+    assert "Open in builder" not in html
 
 
 def test_text_from_the_data_is_escaped(client: TestClient) -> None:
     html = client.get("/items/less-than-three").text
     assert "<h1>&lt;3</h1>" in html
     assert "<h1><3</h1>" not in html
-    assert "<title>&lt;3 Synergies" in html
+    assert "<title>&lt;3: Binding of Isaac Item Effect | isaac.toys</title>" in html
 
 
 def test_json_ld_cannot_close_its_script_tag(client: TestClient) -> None:

@@ -80,3 +80,5 @@ None.
   use" instead of the file's 2 or 4, since their recharge changes with what they last used (the wiki's
   infoboxes; a search of all item infoboxes found exactly these four). `validate` also rejects an explicit
   null and a devil price of `true` or `1.0`.
+- 2026-12-16 (PR #35): item and trinket pages also give their ID ("Item ID: 118."), on both sides, and a page
+  with no known synergies is titled and described by these facts (`dev plans/seo-2026-12-16.md`).

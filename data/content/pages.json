@@ -1,5 +1,5 @@
 {
-  "_": "Titles, descriptions and headings for every public page, written once. The web app (web/src/seo.ts) and the API (api/app/pages.py) both fill these in. `titles` are tried in order and the first that fits in 60 characters is used; descriptions are cut at 160.",
+  "_": "Titles, descriptions and headings for every public page, written once. An item, trinket or character with no synergies uses `titlesNone` and `descriptionNone`, so no page promises what it lacks. The web app (web/src/seo.ts) and the API (api/app/pages.py) both fill these in. `titles` are tried in order and the first that fits in 60 characters is used; descriptions are cut at 160.",
   "home": {
     "titles": ["Binding of Isaac Synergy Builder for Repentance | {domain}"],
     "description": "Pick your character, items and trinkets and see every known Binding of Isaac: Repentance synergy, what one more pickup unlocks, and an AI read. Free to use.",
@@ -19,6 +19,12 @@
       "{name} Synergies | {domain}"
     ],
     "description": "{name} in The Binding of Isaac: Repentance: {effect}. Quality {quality}, {n} known {synergyWord}. Add it to your build.",
+    "titlesNone": [
+      "{name}: Binding of Isaac Item Effect | {domain}",
+      "{name} | Binding of Isaac Item | {domain}",
+      "{name} Item | {domain}"
+    ],
+    "descriptionNone": "What does {name} do in The Binding of Isaac: Repentance? {effect}. Quality {quality} {itemKind}.{poolsText}",
     "h1": "{name}",
     "lede": "",
     "answer": "{name} has {n} known {synergyWord} in this list. The strongest {isAre} with {top}.",
@@ -37,6 +43,12 @@
       "{name} Trinket Synergies | {domain}"
     ],
     "description": "{name}, a Binding of Isaac: Repentance trinket: {effect}. {n} known {synergyWord}. Add it to your build.",
+    "titlesNone": [
+      "{name}: Binding of Isaac Trinket Effect | {domain}",
+      "{name} | Binding of Isaac Trinket | {domain}",
+      "{name} Trinket | {domain}"
+    ],
+    "descriptionNone": "What does {name}, a trinket, do in The Binding of Isaac: Repentance? {effect}.{unlockText}",
     "h1": "{name}",
     "lede": "",
     "answer": "{name} has {n} known {synergyWord} in this list. The strongest {isAre} with {top}.",
@@ -55,6 +67,11 @@
       "{name} Synergies | {domain}"
     ],
     "description": "{name} in The Binding of Isaac: Repentance: starting items and {n} character-only {synergyWord}. Start a build as {name} to see what your items do.",
+    "titlesNone": [
+      "{name} Starting Items | Binding of Isaac | {domain}",
+      "{name} Starting Items | {domain}"
+    ],
+    "descriptionNone": "{name} in The Binding of Isaac: Repentance.{startsWith}{unlockText} Start a build as {name} to see which synergies apply.",
     "h1": "{name}",
     "lede": "",
     "answer": "{name} has {n} character-only {synergyWord} in this list. The strongest {isAre} with {top}.",
@@ -154,7 +171,18 @@
     "worthUnlockingCount": ["{n} synergy", "{n} synergies"],
     "unlockToggle": "I have this unlocked",
     "unlockSeeAll": "Open the unlocks checklist",
-    "lockedTag": "Locked"
+    "lockedTag": "Locked",
+    "synergiesHeading": "Every synergy, strongest first",
+    "relatedPool": "More {pool} items",
+    "relatedItems": "More items",
+    "relatedTrinkets": "More trinkets",
+    "shareImage": "{domain}: synergy builder for {game}"
+  },
+  "meta": {
+    "itemKind": { "active": "active item", "passive": "passive item" },
+    "pools": [" Item pool: {pools}.", " Item pools: {pools}."],
+    "startsWith": " Starts with {items}.",
+    "unlock": " {label}: {value}."
   },
   "facts": {
     "charge": "Charge",
@@ -172,6 +200,8 @@
     "unlockHow": "{how} (achievement {n})",
     "unlockUnknown": "Achievement {n} (the game’s files don’t say how to earn it)",
     "familiar": "Familiar",
+    "itemId": "Item ID",
+    "trinketId": "Trinket ID",
     "plus": "In Repentance+",
     "plusQuality": "quality {n}",
     "plusCharge": "{charge}",

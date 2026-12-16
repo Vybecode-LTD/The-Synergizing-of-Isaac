@@ -55,6 +55,12 @@
       ]
     },
     {
+      "heading": "Who makes {domain}?",
+      "blocks": [
+        { "p": ["{domain} is built by ", { "text": "CarbonDSP", "href": "https://carbondsp.com/" }, " for the TBOI community. If a synergy looks wrong, press \"This looks wrong\" on its card and the report goes to the site's owner."] }
+      ]
+    },
+    {
       "heading": "Who made The Binding of Isaac?",
       "blocks": [
         { "p": ["The Binding of Isaac was created by Edmund McMillen and is published by Nicalis. All item, trinket and character artwork belongs to them. {domain} is an unofficial fan project and is not affiliated with or endorsed by either."] }

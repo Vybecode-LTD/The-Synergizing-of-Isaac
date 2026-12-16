@@ -30,7 +30,7 @@ python scripts/gamedata.py validate
 # The attempt too: "Re-run all jobs" keeps the run id, and its new commit could not go on the old branch.
 branch="community/fold-$(date -u +%F)-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
 git switch --quiet -c "$branch"
-git add data/synergies.json data/synergy-checks.md data/tests/parity.json web/public/og.png
+git add data/synergies.json data/synergy-checks.md data/meta.json data/tests/parity.json web/public/og.png
 git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
   commit --quiet -m "data: fold checked Community synergies into the curated list" -m "$(cat "$work/added.txt")"
 git push --quiet "$remote" "$branch"

@@ -53,6 +53,8 @@ synergies to the `backup/community` branch.
    2026-11-24). Re-adding a domain issues a new target.
    `issac.toys`, registered first, only redirects: set a permanent (301) redirect to `https://isaac.toys`
    at its registrar, keeping the path. It is not added to Railway, so the app has one canonical name.
+   **Not in place on 2026-12-16:** `http://issac.toys` shows Spaceship's parking page, a path under it is a
+   404, and https times out. `www.isaac.toys` has no DNS record either; it needs the same redirect.
 6. **Deploy.** Done signal: `https://<domain>/api/health` answers `{"status":"ok","ai":true,...}`.
 
 | Variable | Value | What it does |
@@ -157,7 +159,13 @@ secret header set by a Cloudflare rule, or Cloudflare's address ranges), and rem
    Railway's proxy on another project. The allowed answers (ten) are paid analyses.
 4. **The volume holds.** Redeploy, repeat an analysis already asked: it must come back `"cached": true`.
 5. Submit `https://isaac.toys/sitemap.xml` in Google Search Console and Bing Webmaster Tools. Done by the
-   owner, both, by 2026-11-26.
+   owner, both, by 2026-11-26. Google reads it; **no Bingbot request had reached the site by 2026-12-16**
+   (Railway's request log), so look at Bing's side first (`dev plans/seo-2026-12-16.md`).
+6. **Tell Bing about new or changed pages (IndexNow), with the owner's OK each time:** in `api/`,
+   `.venv\Scripts\python -m app.indexnow https://isaac.toys` reads the live key file and sitemap and says
+   what it would send; `--send` sends it. It posts public addresses only and costs nothing. The key is in
+   `api/app/indexnow.py` and at `/<key>.txt` on production: the protocol makes it public, so it is not a
+   secret. Useful after a deploy that adds or rewrites many pages, not after every one. Google ignores it.
 
 ## Never
 

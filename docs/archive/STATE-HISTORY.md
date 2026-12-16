@@ -4,6 +4,16 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
+## As of 2026-12-16
+
+- PR #35 (the SEO session): item, trinket and character pages with no known synergies get a title and
+  description of their own instead of "0 known synergies"; pages say in words more of what the data holds and
+  link six neighbours ("More Treasure Room items"); crawlers are no longer sent to `/?i=…` copies of the
+  builder; `HEAD` answers; the canonical follows the page inside the app; the fold stamps the data's date;
+  `python -m app.indexnow` can tell Bing (dry run unless `--send`). Evidence: `dev plans/seo-2026-12-16.md`.
+- The weekly fold of 2026-12-14 (run 49291876578, `6894062`) moved checked Community synergies into
+  `data/synergies.json`. PR #34 was the docs for #33.
+
 ## As of 2026-12-12
 
 - PR #33 (merged and live 2026-12-12, `5003fac`): "This looks wrong" on every curated and Community

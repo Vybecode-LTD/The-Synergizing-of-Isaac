@@ -13,6 +13,7 @@ import {
   useUrlSearch,
 } from "../components/Browse";
 import { Icon } from "../components/Icon";
+import { Related } from "../components/Related";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_ITEMS, addItem } from "../engine/buildCodec";
@@ -164,6 +165,7 @@ export function ItemPage() {
                 ))}
               </FactRow>
             )}
+            <FactRow label={pageContent.facts.itemId}>{item.id}</FactRow>
           </dl>
           <UnlockToggle unlock={item.unlock} />
           <div className="entity__actions">
@@ -204,6 +206,7 @@ export function ItemPage() {
           ))}
         </div>
       </section>
+      <Related kind="item" id={item.id} />
     </div>
   );
 }

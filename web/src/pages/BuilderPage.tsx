@@ -189,7 +189,7 @@ export function BuilderPage() {
               <ul className="examples" role="list">
                 {EXAMPLES.map((s) => (
                   <li key={s.id}>
-                    <Link className="example" to={builderPath(buildFor(s))}>
+                    <Link className="example" rel="nofollow" to={builderPath(buildFor(s))}>
                       <RatingBadge rating={s.rating} size="sm" />
                       <span className="example__sprites">
                         {s.itemIds.map((id) => (

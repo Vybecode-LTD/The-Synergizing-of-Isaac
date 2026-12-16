@@ -11,6 +11,7 @@ Plans, contracts, design sources and starting prompts for this project.
 | `NEXT_SESSION_PROMPT.md` | The starting prompt for the next agent. Overwritten at the end of every session |
 | `contracts/transformations-repentance.md` | Contract for counting transformations as Repentance does, Repentance+ marked (decision 0006). Approved 2026-11-25; PR #6 |
 | `tools/limit_check.py` | DEPLOY check 3 against `isaac.toys`. **Spends up to twelve paid analyses (the limit of 10, plus 2): the owner's OK first.** `--self-test` checks its verdicts on made-up runs and sends nothing |
+| `tools/seo_crawl.py` | Reads every page in a site's sitemap as a crawler without JavaScript does, and reports status, titles, descriptions, headings, words, links and speed. `python -I "dev plans/tools/seo_crawl.py" <site> <out.json>`; costs nothing |
 | `tools/favicon_draw.py` | The favicon's 32px grid and palette; rewrites `web/public/favicon.svg` byte for byte |
 | `contracts/synergy-submissions.md` | Contract for synergy submissions, live Community synergies, the admin inbox and the AI read in sections (decision 0008). Draft; PR #12 |
 | `contracts/item-facts.md` | Contract for the game's own facts on item and trinket pages (charge, devil deal price, pickups, familiar, unlock) and "dmg" written out. Approved 2026-11-29; PR #19 |
@@ -22,7 +23,8 @@ Plans, contracts, design sources and starting prompts for this project.
 | `contracts/which-should-i-take.md` | Contract for "Which should I take?" in the builder: compare up to four pickups against the build, the best fit by known synergies, Take it. Approved 2026-12-11; PR #27, merged and live 2026-12-11 |
 | `contracts/offline-app.md` | Contract for the installable offline app: manifest, home-screen icons, a service worker versioned by the build, pages from the network and the stored shell offline. Approved 2026-12-11 (the assessment's #8); PR #28, merged and live 2026-12-11 |
 | `contracts/unlock-checklist.md` | Contract for the unlock checklist: `/unlocks` kept in the browser, the Unlock line and tick box on item, trinket and character pages, Locked marks in the builder, "Worth unlocking next". Approved 2026-12-11 (the assessment's #6, checklist half); PR #31, merged and live 2026-12-12. The Steam import waits for the owner |
-| `contracts/this-looks-wrong.md` | Contract for "This looks wrong" on every synergy: a visitor's report with a reason, into a Reports tab at `/admin`, never to the AI (the assessment's #10). Draft 2026-12-12, waiting for the owner's yes to the goal and non-goals |
+| `contracts/this-looks-wrong.md` | Contract for "This looks wrong" on every synergy: a visitor's report with a reason, into a Reports tab at `/admin`, never to the AI (the assessment's #10). Approved 2026-12-12; PR #33, merged and live 2026-12-12. Done once the owner has sent and closed a real report |
+| `seo-2026-12-16.md` | The SEO and AI-search session: what the live crawl, Google and the request log showed, what PR #35 changed, the owner's steps (Bing, `issac.toys`, links) and how to measure it two weeks on |
 | `contracts/web-app-seams.md` | Contract for the web app's seams: build-link format, `/api/analyze`, the SQLite tables, public URLs, environment variables. Status: draft, with open questions for the owner |
 
 Decisions are in `docs/decisions/`, the current state in `docs/HANDOFF.md`.

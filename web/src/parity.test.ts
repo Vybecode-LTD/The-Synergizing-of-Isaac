@@ -1,6 +1,6 @@
 import parityJson from "@data/tests/parity.json";
 import { describe, expect, it } from "vitest";
-import { poolList, transformationMembers } from "./engine/browse";
+import { mainPools, poolList, related, transformationMembers } from "./engine/browse";
 import { gameData } from "./engine/data";
 import { factLines, transformationNames, unlockLine } from "./engine/summary";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
@@ -40,6 +40,21 @@ describe("the browser agrees with the server", () => {
 
   it("gives every pool the same address and the same lists", () => {
     expect(poolList(gameData)).toEqual(parityJson.pools);
+  });
+
+  it("offers the same pickups next on an item's and a trinket's page", () => {
+    const groups = mainPools(gameData);
+    expect(parityJson.related.some((r) => r.pool === null && r.kind === "item")).toBe(true);
+    expect(new Set(parityJson.related.map((r) => r.pool)).size).toBeGreaterThanOrEqual(3);
+    for (const { kind, id, pool, ids } of parityJson.related) {
+      expect(related(kind as "item" | "trinket", id, groups, gameData.trinkets)).toEqual({ pool, ids });
+    }
+  });
+
+  it("has pages with and without synergies, and one of each kind without", () => {
+    const without = parityJson.pages.filter((p) => p.answer && !/ has \d/.test(p.answer)).map((p) => p.kind);
+    expect(new Set(without)).toEqual(new Set(["item", "trinket", "character"]));
+    expect(parityJson.pages.some((p) => p.kind === "item" && p.title.includes("Synergies"))).toBe(true);
   });
 
   it("counts the same pickups toward each transformation", () => {

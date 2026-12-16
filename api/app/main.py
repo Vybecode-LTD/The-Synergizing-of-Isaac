@@ -10,8 +10,9 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from . import admin, fold, reports, server_copy, submissions
+from . import admin, fold, indexnow, reports, server_copy, submissions
 from .analysis import (
     SCHEMA,
     SYSTEM,
@@ -76,6 +77,24 @@ BUILT_TYPES = {
 ALWAYS_CHECKED = {"sw.js", "manifest.webmanifest"}
 
 
+class HeadAsGet:
+    """Answers HEAD as GET without the body. FastAPI's GET routes refuse it (405), and link checkers, uptime
+    monitors and some crawlers ask with it. The server's own scope keeps saying HEAD."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope["method"] != "HEAD":
+            await self.app(scope, receive, send)
+            return
+
+        async def without_body(message: Message) -> None:
+            await send({**message, "body": b""} if message["type"] == "http.response.body" else message)
+
+        await self.app({**scope, "method": "GET"}, receive, without_body)
+
+
 class AnalyzeRequest(BuildRequest):
     pass
 
@@ -121,6 +140,8 @@ def create_app(
             # The inbox is the owner's alone: no shared cache, and no back-button copy after signing out.
             response.headers["Cache-Control"] = "no-store"
         return response
+
+    app.add_middleware(HeadAsGet)
 
     @app.exception_handler(RequestValidationError)
     async def invalid(_: Request, error: RequestValidationError) -> JSONResponse:
@@ -243,6 +264,12 @@ def create_app(
     @app.get("/llms.txt", include_in_schema=False)
     async def llms() -> PlainTextResponse:
         return PlainTextResponse(server_copy.llms_txt(community.view(), settings.site_url, domain))
+
+    if settings.indexable:
+
+        @app.get(f"/{indexnow.KEY}.txt", include_in_schema=False)
+        async def indexnow_key() -> PlainTextResponse:
+            return PlainTextResponse(indexnow.KEY)
 
     # ------------------------------------------------------------ pages and files
 
