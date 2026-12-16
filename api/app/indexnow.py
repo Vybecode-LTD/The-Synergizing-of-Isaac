@@ -54,6 +54,8 @@ def main(argv: list[str] | None = None, transport: httpx.BaseTransport | None = 
         )
     accepted = answer.status_code in (200, 202)  # 202: taken, the key still to be checked
     print(f"{ENDPOINT} answered {answer.status_code}: {'accepted' if accepted else 'refused'}")
+    if not accepted and answer.text.strip():
+        print(f"It said: {answer.text.strip()[:500]}")
     return 0 if accepted else 1
 
 

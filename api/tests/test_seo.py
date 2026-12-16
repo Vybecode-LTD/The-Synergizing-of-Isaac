@@ -306,7 +306,9 @@ def test_the_indexnow_key_file_is_served_in_production_only(
     assert make_client(environment="staging").get(f"/{indexnow.KEY}.txt").status_code == 404
 
 
-def transport(sitemap: str, answer: int, key: str = indexnow.KEY) -> tuple[httpx.MockTransport, list[httpx.Request]]:
+def transport(
+    sitemap: str, answer: int, key: str = indexnow.KEY, words: str = ""
+) -> tuple[httpx.MockTransport, list[httpx.Request]]:
     sent: list[httpx.Request] = []
 
     def handle(request: httpx.Request) -> httpx.Response:
@@ -315,7 +317,7 @@ def transport(sitemap: str, answer: int, key: str = indexnow.KEY) -> tuple[httpx
             return httpx.Response(200, text=sitemap)
         if request.url.path == f"/{indexnow.KEY}.txt":
             return httpx.Response(200, text=key)
-        return httpx.Response(answer)
+        return httpx.Response(answer, text=words)
 
     return httpx.MockTransport(handle), sent
 
@@ -344,3 +346,12 @@ def test_indexnow_stops_when_the_key_is_not_live_or_the_engine_refuses(client: T
     assert indexnow.main(["https://isaac.toys", "--send"], transport=fake) == 1
     assert all(r.method == "GET" for r in sent)
     assert indexnow.main(["https://isaac.toys", "--send"], transport=transport(sitemap, 422)[0]) == 1
+
+
+def test_indexnow_repeats_the_reason_for_a_refusal(client: TestClient, capsys: pytest.CaptureFixture[str]) -> None:
+    """Bing refused the right key once (403, 2026-12-16), and the tool dropped the words that came with it."""
+    fake, _ = transport(client.get("/sitemap.xml").text, 403, words='{"message":"the reason"}' + "x" * 5000)
+    assert indexnow.main(["https://isaac.toys", "--send"], transport=fake) == 1
+    said = capsys.readouterr().out
+    assert "answered 403: refused" in said and "the reason" in said
+    assert len(said) < 1500

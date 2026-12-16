@@ -16,15 +16,17 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `6894062`, live: 719 items, 490 synergies, 0 Community, AI on.
-- **PR #35** `feat/seo-session` → `main`: the SEO session, open, not merged. The checkout is on its branch.
+- `main` `5239f7b`, live: 719 items, 490 synergies, 0 Community, AI on. It holds PR #35, the SEO session,
+  merged and checked live on 16 December.
+- **Sent to IndexNow (Bing) on 16 December**, 989 pages, accepted.
+- **PR #36** `docs/merged-35` → `main`: docs, and the IndexNow tool prints why it was refused. Open. The checkout is on its branch.
 - **PR #30** `test/choices-card-gaps`: the other session's draft.
 
 ## 4. First job, then the order
-1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 35`, `/api/health`. If #35 is open
-   and green, ask the owner to merge it.
-2. Once merged and deployed, do `docs/HANDOFF.md`'s next step 1 (live checks), then ask for the OK to send to
-   IndexNow. It comes first because Bing has never crawled the site.
+1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`. If #36 is open and green, ask the
+   owner to merge it.
+2. See whether Bingbot crawls pages now (`docs/HANDOFF.md`, next step 1). It comes first because it had not
+   come once from 26 November until the send.
 3. Ask what came of the owner's steps in `dev plans/seo-2026-12-16.md` (Bing, `issac.toys`, `www`, links).
 4. About the end of December, measure again: the report's last section.
 5. Next feature: tag pages (books, food, batteries…) or quality pages. A contract first
@@ -44,7 +46,7 @@ under 100 words without it.
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0009` (next `0010`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `thirteenth-session-promotion-candidates`. Next PR: 36 (check `gh pr list
+`dev plans/contracts/`. Memory: `thirteenth-session-promotion-candidates`. Next PR: 37 (check `gh pr list
 --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)

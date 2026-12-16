@@ -2,16 +2,22 @@
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (verified 2026-12-16, about 11 am EST / 16:00 UTC)
+## State (verified 2026-12-16, about 2:50 pm EST / 19:50 UTC)
 
-- **isaac.toys is live from `main` `6894062`**, the weekly fold of 14 December (484 to 490 synergies). Live
-  health: AI on, 719 items, 490 synergies, 0 Community.
-- **PR #35** (`feat/seo-session`): the owner asked for a complete SEO session. Open, **waits for the owner's OK
-  to merge**; nothing of it is live. Findings, evidence, changes and the owner's steps:
-  `dev plans/seo-2026-12-16.md`.
+- **isaac.toys is live from `main` `5239f7b`**: PR #35, the SEO session, merged with the owner's OK at 2:48 pm
+  EST and deployed within a minute. Live health: AI on, 719 items, 490 synergies, 0 Community. Findings,
+  evidence, changes and the owner's steps: `dev plans/seo-2026-12-16.md`.
+- **Checked live after the deploy:** smoke 13 of 13, browser 23 of 23, crawl 989 of 989 at 200 with no page
+  saying "0 known synergies", `HEAD` answers 200 (it was 405), the IndexNow key file is served. CI on `main`
+  passed.
+- **Sent to IndexNow with the owner's OK, 3:59 pm EST (20:59 UTC): all 989 pages, accepted (200).** A first
+  send at 3:57 was refused (403) though Bingbot read the right key file a second later. That read is the
+  first Bingbot request since 26 November. No page had been crawled yet a minute after the second send.
+- **PR #36** (`docs/merged-35`): these docs, and `app.indexnow` now prints the reason when it is refused.
+  Waits for the owner's OK to merge.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 
-## What PR #35 changes
+## What PR #35 changed
 
 Pages with no known synergies stop saying so in Google (701 of 941 did); pages say more of what the data holds
 and link six neighbours; crawlers are not sent to `/?i=…` copies of the builder; `HEAD` answers; the canonical
@@ -23,9 +29,9 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
 
 ## Next steps
 
-1. After the owner merges #35: wait for the deploy, then `app.smoke https://isaac.toys --ai skip --indexable`,
-   `SITE=https://isaac.toys npm run e2e`, `curl -I` on a page (200, it was 405), and the key file
-   (`/<KEY>.txt`, `api/app/indexnow.py`). Then ask for the OK to run `app.indexnow … --send`.
+1. See whether Bing crawls now: RailQL `http{service=web client_ua=~*bingbot*}`, a day at a time. It must find
+   the key-file request of 16 December, 20:57 UTC; if it does not, the query is wrong. Still no pages after a
+   few days: the owner looks in Bing Webmaster Tools.
 2. About the end of December: measure again, as the report's last section says.
 3. Once the owner has sent and closed a real report, mark `dev plans/contracts/this-looks-wrong.md` done.
 4. Tag pages beyond transformations (books, food, batteries…) and quality pages: the report says why. A
@@ -33,7 +39,7 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
 
 ## Waiting on the owner
 
-- From the SEO report: Bing Webmaster Tools (**Bingbot has never come since 26 November**), the `issac.toys`
+- From the SEO report: Bing Webmaster Tools (**no page crawled by Bingbot from 26 November to 16 December**), the `issac.toys`
   redirect (it shows a parking page), `www`, links from other sites, the GitHub repository's website,
   description and topics, and whether a session may read Search Console.
 - The assessment's questions: the text source (401 items are still under 100 words without it), a wiki-check
@@ -45,6 +51,8 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
 ## Warnings
 
 - The IndexNow key is in the repository on purpose: the protocol publishes it. It is not a secret.
+- `get-logs` with `@clientUa:bingbot` finds nothing even when Bingbot came: it does not match part of a name.
+  Use the RailQL query above.
 - Titles and descriptions have a second template for pages with no synergies (`titlesNone`, `descriptionNone` in
   `data/content/pages.json`), on both sides. A new page type with a count needs one too.
 - `TestClient` drops a `HEAD` answer's body, so a test through it cannot prove there is none.
