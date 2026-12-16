@@ -349,7 +349,7 @@ def test_indexnow_stops_when_the_key_is_not_live_or_the_engine_refuses(client: T
 
 
 def test_indexnow_repeats_the_reason_for_a_refusal(client: TestClient, capsys: pytest.CaptureFixture[str]) -> None:
-    """Bing answered 403 on 2026-12-16 after reading the right key; only the answer's words said why."""
+    """Bing refused the right key once (403, 2026-12-16), and the tool dropped the words that came with it."""
     fake, _ = transport(client.get("/sitemap.xml").text, 403, words='{"message":"the reason"}' + "x" * 5000)
     assert indexnow.main(["https://isaac.toys", "--send"], transport=fake) == 1
     said = capsys.readouterr().out
