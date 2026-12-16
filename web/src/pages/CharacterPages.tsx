@@ -11,7 +11,7 @@ import { synergiesFor } from "../engine/synergy";
 import type { Character } from "../engine/types";
 import { useBuildStore } from "../hooks/BuildStore";
 import { usePage } from "../hooks/usePage";
-import { pageContent } from "../seo";
+import { pageContent, startingItems } from "../seo";
 import { NotFoundPage } from "./NotFoundPage";
 import { UnlockToggle } from "../components/Unlocks";
 
@@ -56,10 +56,7 @@ export function CharacterPage() {
   const page = usePage();
   if (!character) return <NotFoundPage what="character" />;
 
-  const starting = [
-    ...(character.startingItems ?? []),
-    ...(character.pocketActive !== undefined ? [character.pocketActive] : []),
-  ].map((id) => gameData.itemById.get(id)!);
+  const starting = startingItems(character).map((id) => gameData.itemById.get(id)!);
   const playing = build.character === character.slug;
   const unlock =
     character.unlock === undefined ? null : unlockLine(character.unlock, gameData.achievementById, pageContent.facts);

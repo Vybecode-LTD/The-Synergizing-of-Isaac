@@ -3,6 +3,7 @@ import pagesJson from "@data/content/pages.json";
 import metaJson from "@data/meta.json";
 import { poolList, transformationCount, transformationNeeds, type Pool } from "./engine/browse";
 import { gameData, type GameData } from "./engine/data";
+import { poolNames, statTexts, unlockLine } from "./engine/summary";
 import { synergiesFor, topPartners, type SubjectKind } from "./engine/synergy";
 import type { Character, Item, Transformation, Trinket } from "./engine/types";
 import { SITE } from "./site";
@@ -13,7 +14,17 @@ import { SITE } from "./site";
  */
 
 type Values = Record<string, string | number>;
-type Template = { titles: string[]; description: string; h1: string; lede: string; answer?: string; answerNone?: string };
+type Template = {
+  titles: string[];
+  description: string;
+  h1: string;
+  lede: string;
+  answer?: string;
+  answerNone?: string;
+  /** For an item, trinket or character with no synergies, so no page promises what it lacks. */
+  titlesNone?: string[];
+  descriptionNone?: string;
+};
 
 export type PageKind =
   | "home"
@@ -109,16 +120,35 @@ function subjectValues(data: GameData, kind: SubjectKind, record: Item | Trinket
   const count = synergiesFor(kind, key, data.synergies).length;
   const top = topPartners(kind, key, data);
   const fallback = kind === "item" ? pagesJson.fallbacks.itemEffect : kind === "trinket" ? pagesJson.fallbacks.trinketEffect : "";
-  const effect = "effect" in record ? record.effect.replace(/\.+$/, "") : "";
+  const words = pagesJson.meta;
+  // An item with no words of its own is all numbers: "Tears +0.72" says what it does.
+  const effect =
+    "effect" in record ? record.effect.replace(/\.+$/, "") || statTexts(record.stats).join(", ") || fallback : fallback;
+  const pools = poolNames("pools" in record ? record.pools : undefined);
+  const start = kind === "character" ? startingItems(record as Character).map((id) => data.itemById.get(id)!.name) : [];
+  // Only an unlock the game's files explain: "Achievement 476" alone helps nobody in a search result.
+  const explained = record.unlock !== undefined && data.achievementById.get(record.unlock)?.how;
   return {
     name: record.name,
-    effect: effect || fallback,
+    effect,
     quality: "quality" in record ? record.quality : "",
     n: count,
     synergyWord: count === 1 ? "synergy" : "synergies",
     isAre: top.length === 1 ? "is" : "are",
     top: joinNames(top),
+    itemKind: "type" in record ? words.itemKind[record.type] : "",
+    poolsText: pools.length > 0 ? fill(words.pools[pools.length === 1 ? 0 : 1]!, { pools: joinNames(pools) }) : "",
+    startsWith: start.length > 0 ? fill(words.startsWith, { items: joinNames(start) }) : "",
+    unlockText: explained ? fill(words.unlock, { ...unlockLine(record.unlock!, data.achievementById, pagesJson.facts) }) : "",
   };
+}
+
+/** What a character's page lists under "Starts with": the table's items, then the pocket active. */
+export function startingItems(character: Character): number[] {
+  return [
+    ...(character.startingItems ?? []),
+    ...(character.pocketActive !== undefined ? [character.pocketActive] : []),
+  ];
 }
 
 function poolValues(pool: Pool): Values {
@@ -154,17 +184,22 @@ function page(
   const template = templates[kind];
   const values = siteValues(data, domain);
   let answer = "";
+  let { titles, description } = template;
   if (extra) {
     Object.assign(values, extra);
   } else if (record) {
     Object.assign(values, subjectValues(data, kind as SubjectKind, record));
     answer = fill((values.n ? template.answer : template.answerNone) ?? "", values);
+    if (!values.n) {
+      titles = template.titlesNone ?? titles;
+      description = template.descriptionNone ?? description;
+    }
   }
   return {
     kind,
     path,
-    title: fitTitle(template.titles, values),
-    description: clamp(fill(template.description, values)),
+    title: fitTitle(titles, values),
+    description: clamp(fill(description, values)),
     h1: fill(template.h1, values),
     lede: fill(template.lede, values),
     answer,

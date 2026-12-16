@@ -7,6 +7,7 @@ import { compareRating } from "../engine/synergy";
 import { RATINGS, type Rating, type Synergy } from "../engine/types";
 import { useCustomSynergies } from "../hooks/useCustomSynergies";
 import { usePage } from "../hooks/usePage";
+import { pageContent } from "../seo";
 
 const PAGE = 40;
 const RATING_OPTIONS = RATINGS.map((r) => ({ value: r, label: `${r} tier` }));
@@ -79,11 +80,14 @@ export function SynergiesPage() {
       {shown.length === 0 ? (
         <p className="empty-note">Nothing in the list matches. Try one item name on its own.</p>
       ) : (
-        <div className="results__cards">
-          {shown.slice(0, limit).map((s) => (
-            <SynergyCard key={s.id} synergy={s} />
-          ))}
-        </div>
+        <>
+          <h2 className="visually-hidden">{pageContent.copy.synergiesHeading}</h2>
+          <div className="results__cards">
+            {shown.slice(0, limit).map((s) => (
+              <SynergyCard key={s.id} synergy={s} />
+            ))}
+          </div>
+        </>
       )}
       {shown.length > limit && (
         <div>

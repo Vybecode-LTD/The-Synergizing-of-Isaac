@@ -31,8 +31,8 @@
   {
    "path": "/items/the-sad-onion",
    "kind": "item",
-   "title": "The Sad Onion Synergies in The Binding of Isaac | isaac.toys",
-   "description": "The Sad Onion in The Binding of Isaac: Repentance: A stat item that only changes your numbers. Quality 3, 0 known synergies. Add it to your build.",
+   "title": "The Sad Onion: Binding of Isaac Item Effect | isaac.toys",
+   "description": "What does The Sad Onion do in The Binding of Isaac: Repentance? Tears +0.72. Quality 3 passive item. Item pools: Crane Game and Treasure Room.",
    "h1": "The Sad Onion",
    "lede": "",
    "answer": "The list has nothing for The Sad Onion yet. That is a gap in the list, not proof it combines with nothing."
@@ -40,8 +40,8 @@
   {
    "path": "/items/odd-mushroom-thick",
    "kind": "item",
-   "title": "Odd Mushroom (Thick) Synergies | isaac.toys",
-   "description": "Odd Mushroom (Thick) in The Binding of Isaac: Repentance: A stat item that only changes your numbers. Quality 2, 0 known synergies. Add it to your build.",
+   "title": "Odd Mushroom (Thick) | Binding of Isaac Item | isaac.toys",
+   "description": "What does Odd Mushroom (Thick) do in The Binding of Isaac: Repentance? Damage +1, Range +1.5, Speed −0.2, Red hearts +1. Quality 2 passive item. Item pools…",
    "h1": "Odd Mushroom (Thick)",
    "lede": "",
    "answer": "The list has nothing for Odd Mushroom (Thick) yet. That is a gap in the list, not proof it combines with nothing."
@@ -49,8 +49,8 @@
   {
    "path": "/items/broken-shovel-second-piece",
    "kind": "item",
-   "title": "Broken Shovel (second piece) Synergies | isaac.toys",
-   "description": "Broken Shovel (second piece) in The Binding of Isaac: Repentance: Used in the Booster Pack #5 quest. Quality 4, 0 known synergies. Add it to your build.",
+   "title": "Broken Shovel (second piece) Item | isaac.toys",
+   "description": "What does Broken Shovel (second piece) do in The Binding of Isaac: Repentance? Used in the Booster Pack #5 quest. Quality 4 passive item.",
    "h1": "Broken Shovel (second piece)",
    "lede": "",
    "answer": "The list has nothing for Broken Shovel (second piece) yet. That is a gap in the list, not proof it combines with nothing."
@@ -68,7 +68,7 @@
    "path": "/trinkets/cancer",
    "kind": "trinket",
    "title": "Cancer Trinket Synergies | Binding of Isaac | isaac.toys",
-   "description": "Cancer, a Binding of Isaac: Repentance trinket: A stat trinket that only changes your numbers. 3 known synergies. Add it to your build.",
+   "description": "Cancer, a Binding of Isaac: Repentance trinket: Tears +1. 3 known synergies. Add it to your build.",
    "h1": "Cancer",
    "lede": "",
    "answer": "Cancer has 3 known synergies in this list. The strongest are with Mom's Purse, Curved Horn and Mom's Box."
@@ -81,6 +81,60 @@
    "h1": "Swallowed Penny",
    "lede": "",
    "answer": "Swallowed Penny has 1 known synergy in this list. The strongest is with Keeper."
+  },
+  {
+   "path": "/trinkets/petrified-poop",
+   "kind": "trinket",
+   "title": "Petrified Poop: Binding of Isaac Trinket Effect | isaac.toys",
+   "description": "What does Petrified Poop, a trinket, do in The Binding of Isaac: Repentance? 50% chance for poops to drop rewards.",
+   "h1": "Petrified Poop",
+   "lede": "",
+   "answer": "The list has nothing for Petrified Poop yet. That is a gap in the list, not proof it combines with nothing."
+  },
+  {
+   "path": "/trinkets/store-credit",
+   "kind": "trinket",
+   "title": "Store Credit: Binding of Isaac Trinket Effect | isaac.toys",
+   "description": "What does Store Credit, a trinket, do in The Binding of Isaac: Repentance? First shop item you will take while holding the trinket will be free. Unlock: Beat…",
+   "h1": "Store Credit",
+   "lede": "",
+   "answer": "The list has nothing for Store Credit yet. That is a gap in the list, not proof it combines with nothing."
+  },
+  {
+   "path": "/items/pyro",
+   "kind": "item",
+   "title": "Pyro Synergies in The Binding of Isaac | isaac.toys",
+   "description": "Pyro in The Binding of Isaac: Repentance: +99 bombs. Quality 3, 1 known synergy. Add it to your build.",
+   "h1": "Pyro",
+   "lede": "",
+   "answer": "Pyro has 1 known synergy in this list. The strongest is with Brimstone bombs."
+  },
+  {
+   "path": "/items/the-battery",
+   "kind": "item",
+   "title": "The Battery Synergies in The Binding of Isaac | isaac.toys",
+   "description": "The Battery in The Binding of Isaac: Repentance: Can double charge active items. Quality 2, 4 known synergies. Add it to your build.",
+   "h1": "The Battery",
+   "lede": "",
+   "answer": "The Battery has 4 known synergies in this list. The strongest are with Blank Card, 4.5 Volt and Car Battery."
+  },
+  {
+   "path": "/items/1up",
+   "kind": "item",
+   "title": "1UP: Binding of Isaac Item Effect | isaac.toys",
+   "description": "What does 1UP do in The Binding of Isaac: Repentance? +1 life. Quality 2 passive item. Item pool: Secret Room.",
+   "h1": "1UP",
+   "lede": "",
+   "answer": "The list has nothing for 1UP yet. That is a gap in the list, not proof it combines with nothing."
+  },
+  {
+   "path": "/items/abel",
+   "kind": "item",
+   "title": "Abel: Binding of Isaac Item Effect | isaac.toys",
+   "description": "What does Abel do in The Binding of Isaac: Repentance? Familiar (3.5 damage / tear, 7.5 damage if picked by Cain or T. Cain). Quality 0 passive item. Item…",
+   "h1": "Abel",
+   "lede": "",
+   "answer": "The list has nothing for Abel yet. That is a gap in the list, not proof it combines with nothing."
   },
   {
    "path": "/characters",
@@ -103,11 +157,29 @@
   {
    "path": "/characters/tainted-lost",
    "kind": "character",
-   "title": "Tainted Lost Synergies | Binding of Isaac | isaac.toys",
-   "description": "Tainted Lost in The Binding of Isaac: Repentance: starting items and 0 character-only synergies. Start a build as Tainted Lost to see what your items do.",
+   "title": "Tainted Lost Starting Items | Binding of Isaac | isaac.toys",
+   "description": "Tainted Lost in The Binding of Isaac: Repentance. Start a build as Tainted Lost to see which synergies apply.",
    "h1": "Tainted Lost",
    "lede": "",
    "answer": "Every general synergy still applies to Tainted Lost. The list just has nothing that is theirs alone."
+  },
+  {
+   "path": "/characters/tainted-cain",
+   "kind": "character",
+   "title": "Tainted Cain Starting Items | Binding of Isaac | isaac.toys",
+   "description": "Tainted Cain in The Binding of Isaac: Repentance. Starts with Bag of Crafting. Start a build as Tainted Cain to see which synergies apply.",
+   "h1": "Tainted Cain",
+   "lede": "",
+   "answer": "Every general synergy still applies to Tainted Cain. The list just has nothing that is theirs alone."
+  },
+  {
+   "path": "/characters/apollyon",
+   "kind": "character",
+   "title": "Apollyon Starting Items | Binding of Isaac | isaac.toys",
+   "description": "Apollyon in The Binding of Isaac: Repentance. Starts with Void. Unlock: Kill Mega Satan (achievement 340). Start a build as Apollyon to see which synergies…",
+   "h1": "Apollyon",
+   "lede": "",
+   "answer": "Every general synergy still applies to Apollyon. The list just has nothing that is theirs alone."
   },
   {
    "path": "/synergies",
@@ -6167,6 +6239,138 @@
     639,
     640,
     641
+   ]
+  }
+ ],
+ "related": [
+  {
+   "kind": "item",
+   "id": 118,
+   "pool": "Devil Room",
+   "ids": [
+    706,
+    360,
+    441,
+    698,
+    477,
+    230
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 1,
+   "pool": "Treasure Room",
+   "ids": [
+    151,
+    104,
+    98,
+    335,
+    150,
+    350
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 90,
+   "pool": null,
+   "ids": [
+    18,
+    50,
+    73,
+    119,
+    130,
+    132
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 105,
+   "pool": "Treasure Room",
+   "ids": [
+    223,
+    723,
+    395,
+    292,
+    108,
+    359
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 477,
+   "pool": "Devil Room",
+   "ids": [
+    360,
+    441,
+    698,
+    230,
+    408,
+    216
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 550,
+   "pool": null,
+   "ids": [
+    429,
+    474,
+    484,
+    551,
+    552,
+    626
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 668,
+   "pool": null,
+   "ids": [
+    626,
+    627,
+    633,
+    673,
+    714,
+    715
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 1,
+   "pool": null,
+   "ids": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 10,
+   "pool": null,
+   "ids": [
+    7,
+    8,
+    9,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 189,
+   "pool": null,
+   "ids": [
+    183,
+    184,
+    185,
+    186,
+    187,
+    188
    ]
   }
  ],

@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from .gamedata import GameData
+from .gamedata import GameData, stat_texts
 
 GAME = "The Binding of Isaac: Repentance"
 TITLE_LIMIT = 60
@@ -94,7 +94,18 @@ def _subject_values(data: GameData, kind: str, record: dict[str, Any]) -> dict[s
     count = len(data.synergies_for(kind, key))
     top = data.top_partners(kind, key)
     fallbacks = data.content["pages"]["fallbacks"]
-    effect = (record.get("effect") or "").rstrip(".") or fallbacks.get(f"{kind}Effect", "")
+    words = data.content["pages"]["meta"]
+    # An item with no words of its own is all numbers: "Tears +0.72" says what it does.
+    effect = (
+        (record.get("effect") or "").rstrip(".") or ", ".join(stat_texts(record)) or fallbacks.get(f"{kind}Effect", "")
+    )
+    pools = data.pool_names(record)
+    start = [data.item_by_id[i]["name"] for i in starting_items(record)]
+    unlock = ""
+    # Only an unlock the game's files explain: "Achievement 476" alone helps nobody in a search result.
+    if data.achievement_by_id.get(record.get("unlock", 0), {}).get("how"):
+        label, value = data.unlock_line(record["unlock"])
+        unlock = fill(words["unlock"], {"label": label, "value": value})
     return {
         "name": record["name"],
         "effect": effect,
@@ -103,7 +114,17 @@ def _subject_values(data: GameData, kind: str, record: dict[str, Any]) -> dict[s
         "synergyWord": "synergy" if count == 1 else "synergies",
         "isAre": "is" if len(top) == 1 else "are",
         "top": join_names(top),
+        "itemKind": words["itemKind"].get(record.get("type", ""), ""),
+        "poolsText": fill(words["pools"][0 if len(pools) == 1 else 1], {"pools": join_names(pools)}) if pools else "",
+        "startsWith": fill(words["startsWith"], {"items": join_names(start)}) if start else "",
+        "unlockText": unlock,
     }
+
+
+def starting_items(character: dict[str, Any]) -> list[int]:
+    """What a character's page lists under "Starts with": the table's items, then the pocket active."""
+    pocket = character.get("pocketActive")
+    return [*character.get("startingItems", []), *([] if pocket is None else [pocket])]
 
 
 def _pool_values(pool: dict[str, Any]) -> dict[str, Any]:
@@ -151,16 +172,19 @@ def _page(
     template = data.content["pages"][kind]
     values = site_values(data, domain)
     answer = ""
+    titles, description = template["titles"], template["description"]
     if extra is not None:
         values.update(extra)
     elif record is not None:
         values.update(_subject_values(data, kind, record))
         answer = fill(template["answer"] if values["n"] else template["answerNone"], values)
+        if not values["n"]:
+            titles, description = template["titlesNone"], template["descriptionNone"]
     return Page(
         kind=kind,
         path=path,
-        title=fit_title(template["titles"], values),
-        description=clamp(fill(template["description"], values)),
+        title=fit_title(titles, values),
+        description=clamp(fill(description, values)),
         h1=fill(template["h1"], values),
         lede=fill(template["lede"], values),
         answer=answer,

@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { StatChips, Tag } from "../components/Badges";
 import { Breadcrumb, FactRow, PageHead, SearchField, TransformationLinks, useUrlSearch } from "../components/Browse";
 import { Icon } from "../components/Icon";
+import { Related } from "../components/Related";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_TRINKETS, addTrinket } from "../engine/buildCodec";
@@ -104,6 +105,7 @@ export function TrinketPage() {
                 <TransformationLinks record={trinket} />
               </FactRow>
             )}
+            <FactRow label={pageContent.facts.trinketId}>{trinket.id}</FactRow>
           </dl>
           <UnlockToggle unlock={trinket.unlock} />
           <div className="entity__actions">
@@ -144,6 +146,7 @@ export function TrinketPage() {
           ))}
         </div>
       </section>
+      <Related kind="trinket" id={trinket.id} />
     </div>
   );
 }

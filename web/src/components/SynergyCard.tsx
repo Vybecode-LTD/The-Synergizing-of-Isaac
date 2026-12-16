@@ -71,7 +71,9 @@ export function SynergyCard({ synergy, openable = true, actions }: SynergyCardPr
           {synergy.custom && <Tag tone="accent">Yours</Tag>}
           {synergy.community && <Tag>Community</Tag>}
           {openable && (
-            <Link className="text-link" to={builderPath(buildFor(synergy))}>
+            // Every build's address is a copy of "/" to a crawler, and there is no end of them
+            // (dev plans/seo-2026-12-16.md).
+            <Link className="text-link" rel="nofollow" to={builderPath(buildFor(synergy))}>
               Open in builder
             </Link>
           )}

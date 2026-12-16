@@ -8,13 +8,20 @@ data and the same templates (data/content/), so they describe the same thing.
 from __future__ import annotations
 
 import json
-import math
 from html import escape
 from typing import Any
 from urllib.parse import quote
 
-from .gamedata import GameData, Synergy, pool_slug
-from .pages import Page, all_paths, fill, site_values, transformation_count, transformation_needs
+from .gamedata import GameData, Synergy, pool_slug, stat_texts
+from .pages import (
+    Page,
+    all_paths,
+    fill,
+    site_values,
+    starting_items,
+    transformation_count,
+    transformation_needs,
+)
 
 RATING_MEANING = {
     "S": "run-defining",
@@ -23,61 +30,46 @@ RATING_MEANING = {
     "C": "minor",
     "D": "avoid: these work against each other",
 }
-STAT_LABELS = {
-    "damage": "Damage",
-    "damageMult": "Damage",
-    "tears": "Tears",
-    "tearsMult": "Tears",
-    "range": "Range",
-    "speed": "Speed",
-    "shotSpeed": "Shot speed",
-    "luck": "Luck",
-    "redHearts": "Red hearts",
-    "soulHearts": "Soul hearts",
-    "blackHearts": "Black hearts",
-    "boneHearts": "Bone hearts",
-}
-AI_CRAWLERS = ("GPTBot", "ChatGPT-User", "PerplexityBot", "Google-Extended", "ClaudeBot", "anthropic-ai")
+# Every crawler may read the pages ("*" already says so); these are named so that nobody has to wonder. The
+# tokens are the ones OpenAI, Anthropic and Perplexity publish (read 2026-12-16), and anthropic-ai, an old one.
+AI_CRAWLERS = (
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "PerplexityBot",
+    "Perplexity-User",
+    "Google-Extended",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "anthropic-ai",
+)
+# Who makes the site, as the footer credits them (decision 0007).
+MAKER = {"@type": "Organization", "name": "CarbonDSP", "url": "https://carbondsp.com/"}
 
 
 def _a(href: str, text: str) -> str:
     return f'<a href="{escape(href, quote=True)}">{escape(text)}</a>'
 
 
-def _trim(value: float) -> str:
-    """Two decimal places at most, halves rounded up: what trim() in web/src/engine/summary.ts prints."""
-    return f"{math.floor(value * 100 + 0.5) / 100:g}"
-
-
-def _stat(key: str, value: float) -> str:
-    if key.endswith("Mult"):
-        return f"{STAT_LABELS[key]} \N{MULTIPLICATION SIGN}{_trim(value)}"
-    sign = "+" if value > 0 else "\N{MINUS SIGN}"
-    return f"{STAT_LABELS[key]} {sign}{_trim(abs(value))}"
-
-
-def _builder_href(s: Synergy) -> str:
-    parts = []
-    if len(s.character_slugs) == 1:
-        parts.append(f"c={s.character_slugs[0]}")
-    if s.item_ids:
-        parts.append("i=" + ".".join(str(i) for i in s.item_ids))
-    if s.trinket_ids:
-        parts.append("t=" + ".".join(str(t) for t in s.trinket_ids))
-    return "/?" + "&".join(parts)
+def _pieces(data: GameData, s: Synergy) -> str:
+    """ "Brimstone + Tammy's Head", each a link to its own page."""
+    pieces = [_a(f"/items/{data.item_by_id[i]['slug']}", data.item_by_id[i]["name"]) for i in s.item_ids]
+    pieces += [_a(f"/trinkets/{data.trinket_by_id[t]['slug']}", data.trinket_by_id[t]["name"]) for t in s.trinket_ids]
+    return " + ".join(pieces)
 
 
 def _synergy(data: GameData, s: Synergy) -> str:
-    pieces = [_a(f"/items/{data.item_by_id[i]['slug']}", data.item_by_id[i]["name"]) for i in s.item_ids]
-    pieces += [_a(f"/trinkets/{data.trinket_by_id[t]['slug']}", data.trinket_by_id[t]["name"]) for t in s.trinket_ids]
-    out = [f"<h3>{' + '.join(pieces)}</h3>"]
+    """No "Open in builder" link here: every /?i=... address is a copy of "/", and the request log showed
+    almost three visits to them for each one to "/" (dev plans/seo-2026-12-16.md).
+    The app has the link, marked nofollow."""
+    out = [f"<h3>{_pieces(data, s)}</h3>"]
     if s.character_slugs:
         who = [_a(f"/characters/{c}", data.character_by_slug[c]["name"]) for c in s.character_slugs]
         out.append(f"<p>as {', '.join(who)}</p>")
     tier = f"{escape(s.rating)} tier, {escape(RATING_MEANING[s.rating])}."
     out.append(f"<p>{tier} Sent in by a visitor and approved.</p>" if s.community else f"<p>{tier}</p>")
     out.append(f"<p>{escape(s.description)}</p>")
-    out.append(f"<p>{_a(_builder_href(s), 'Open in builder')}</p>")
     return "<article>" + "".join(out) + "</article>"
 
 
@@ -96,6 +88,17 @@ def _item_list(data: GameData, ids: list[int]) -> str:
         item = data.item_by_id[n]
         rows.append(f"<li>{_a(f'/items/{item["slug"]}', item['name'])}, quality {item['quality']}</li>")
     return "<ul>" + "".join(rows) + "</ul>"
+
+
+def _related(data: GameData, kind: str, record: dict[str, Any]) -> str:
+    """What to open next: the app's "More Devil Room items" (GameData.related)."""
+    copy = data.content["pages"]["copy"]
+    pool, records = data.related(kind, record)
+    if kind == "trinket":
+        rows = "".join(f"<li>{_a(f'/trinkets/{r["slug"]}', r['name'])}</li>" for r in records)
+        return f"<h2>{escape(copy['relatedTrinkets'])}</h2><ul>{rows}</ul>"
+    heading = fill(copy["relatedPool"], {"pool": pool}) if pool else copy["relatedItems"]
+    return f"<h2>{escape(heading)}</h2>" + _item_list(data, [r["id"] for r in records])
 
 
 def _transformation_links(data: GameData, record: dict[str, Any]) -> str:
@@ -150,6 +153,10 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
     values = site_values(data, domain)
     pages = data.content["pages"]
     out = [f"<h1>{escape(page.h1)}</h1>"]
+    trail = _trail(page, data)
+    if len(trail) == 3:  # Items / Brimstone: the app's breadcrumb, and a detail page's only way back to its list
+        name, path = trail[1]
+        out.insert(0, f'<nav aria-label="Breadcrumb">{_a(path, name)} / {escape(page.h1)}</nav>')
     if page.lede:
         out.append(f"<p>{escape(page.lede)}</p>")
 
@@ -163,7 +170,7 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             for s in data.synergies
             if s.rating == "S" and len(s.item_ids) == 2 and not s.trinket_ids and not s.character_slugs
         ][:4]
-        out += [f"<li>{_a(_builder_href(s), ' + '.join(data.piece_names(s)))}</li>" for s in examples]
+        out += [f"<li>{_pieces(data, s)}</li>" for s in examples]
         out.append("</ul><ul>")
         for href, text in (
             ("/items", "All items"),
@@ -207,28 +214,24 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         effect = record.get("effect") or pages["fallbacks"][f"{page.kind}Effect"] + "."
         out.append(f"<p>{escape(effect)}</p>")
         if record.get("stats"):
-            out.append(
-                "<ul>" + "".join(f"<li>{escape(_stat(k, v))}</li>" for k, v in record["stats"].items()) + "</ul>"
-            )
+            out.append("<ul>" + "".join(f"<li>{escape(text)}</li>" for text in stat_texts(record)) + "</ul>")
         for label, value in data.fact_lines(record):
             out.append(f"<p>{escape(label)}: {escape(value)}.</p>")
         if data.transformation_names(record):
             out.append(f"<p>{escape(pages['copy']['countsToward'])}: {_transformation_links(data, record)}.</p>")
         if record.get("pools"):
-            names = pages["poolNames"]
-            found = sorted((names.get(p, p) for p in record["pools"]), key=str.lower)
-            links = ", ".join(_a(f"/pools/{pool_slug(name)}", name) for name in found)
+            links = ", ".join(_a(f"/pools/{pool_slug(name)}", name) for name in data.pool_names(record))
             out.append(f"<p>Found in: {links}.</p>")
+        out.append(f"<p>{escape(pages['facts'][f'{page.kind}Id'])}: {record['id']}.</p>")
         key = record["id"]
         synergies = data.synergies_for(page.kind, key)
         heading = _count_heading(len(synergies), f"with {record['name']}", "No synergies written down yet")
         out.append(_synergy_section(data, page, heading, synergies))
+        out.append(_related(data, page.kind, record))
 
     elif page.kind == "character":
         record = page.subject
-        start = list(record.get("startingItems", []))
-        if record.get("pocketActive") is not None:
-            start.append(record["pocketActive"])
+        start = starting_items(record)
         if start:
             links = ", ".join(_a(f"/items/{data.item_by_id[i]['slug']}", data.item_by_id[i]["name"]) for i in start)
             out.append(f"<p>Starts with: {links}.</p>")
@@ -290,7 +293,7 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
 
     elif page.kind == "synergies":
         ordered = sorted(data.synergies, key=lambda s: "SABCD".index(s.rating))
-        out.append(f"<p>{len(ordered)} synergies</p>")
+        out.append(f"<p>{len(ordered)} synergies</p><h2>{escape(pages['copy']['synergiesHeading'])}</h2>")
         out += [_synergy(data, s) for s in ordered]
 
     elif page.kind == "about":
@@ -316,7 +319,8 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
 # ---------------------------------------------------------------- head
 
 
-def _breadcrumbs(page: Page, data: GameData, site_url: str) -> dict[str, Any] | None:
+def _trail(page: Page, data: GameData) -> list[tuple[str, str]]:
+    """(name, path) from the home page down to this one; empty for the home page and pages not to be listed."""
     data_labels = data.content["pages"]["copy"]
     labels = {
         "items": "Items",
@@ -330,11 +334,18 @@ def _breadcrumbs(page: Page, data: GameData, site_url: str) -> dict[str, Any] | 
     }
     parts = page.path.strip("/").split("/")
     if not page.indexable or page.kind == "home":
-        return None
+        return []
     trail = [("Builder", "/")]
     trail.append((labels[parts[0]], f"/{parts[0]}"))
     if len(parts) == 2:
         trail.append((page.h1, page.path))
+    return trail
+
+
+def _breadcrumbs(page: Page, data: GameData, site_url: str) -> dict[str, Any] | None:
+    trail = _trail(page, data)
+    if not trail:
+        return None
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -353,7 +364,7 @@ def structured_data(page: Page, data: GameData, site_url: str, domain: str) -> l
     url = site_url + page.path
     out: list[dict[str, Any]] = []
     if page.kind == "home":
-        out.append({"@context": "https://schema.org", **site, "description": page.description})
+        out.append({"@context": "https://schema.org", **site, "description": page.description, "publisher": MAKER})
         out.append(
             {
                 "@context": "https://schema.org",
@@ -365,6 +376,7 @@ def structured_data(page: Page, data: GameData, site_url: str, domain: str) -> l
                 "operatingSystem": "Any",
                 "isAccessibleForFree": True,
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                "publisher": MAKER,
             }
         )
     else:
@@ -399,6 +411,10 @@ def render_head(page: Page, data: GameData, site_url: str, domain: str) -> str:
         meta("property", "og:type", "website"),
         meta("property", "og:site_name", domain),
         meta("property", "og:image", site_url + "/og.png"),
+        # The size web/scripts/build-og.mjs draws; tests/test_seo.py reads it from the file.
+        meta("property", "og:image:width", "1200"),
+        meta("property", "og:image:height", "630"),
+        meta("property", "og:image:alt", fill(data.content["pages"]["copy"]["shareImage"], site_values(data, domain))),
         meta("name", "twitter:card", "summary_large_image"),
     ]
     if page.indexable:
@@ -437,7 +453,7 @@ def robots_txt(site_url: str, indexable: bool) -> str:
 def llms_txt(data: GameData, site_url: str, domain: str) -> str:
     values = site_values(data, domain)
     intro = fill(data.content["pages"]["intro"]["text"], values)
-    top = [s for s in data.synergies if s.rating == "S"][:12]
+    top = [s for s in data.synergies if s.rating == "S" and s.item_ids][:12]
     lines = [
         f"# {domain}",
         "",
@@ -456,5 +472,10 @@ def llms_txt(data: GameData, site_url: str, domain: str) -> str:
         "",
         "## Strongest synergies",
     ]
-    lines += [f"- [{' + '.join(data.piece_names(s))}]({site_url}{_builder_href(s)}): {s.description}" for s in top]
+    # Each links to its first item's page, which has the synergy and the rest of that item's, not to a build.
+    lines += [
+        f"- [{' + '.join(data.piece_names(s))}]({site_url}/items/{data.item_by_id[s.item_ids[0]]['slug']}): "
+        + s.description
+        for s in top
+    ]
     return "\n".join(lines) + "\n"

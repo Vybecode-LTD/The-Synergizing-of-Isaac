@@ -1089,6 +1089,9 @@ def add_submissions(
             # Put the list back: otherwise a retry would skip these as folded and never record their checks.
             path.write_bytes(before)
             raise
+    # The list changed, so the date the site gives for its data does too (the sitemap, /about, llms.txt).
+    meta = data_dir / "meta.json"
+    write_json(meta, {**read_json(meta), "updated": today or datetime.date.today().isoformat()})
     return added
 
 

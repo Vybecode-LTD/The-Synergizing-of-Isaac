@@ -37,7 +37,8 @@ The server builds the prompt from its own data; no free text is accepted from th
 `contracts/pool-and-transformation-pages.md`), `/unlocks` (PR #31, `contracts/unlock-checklist.md`; each row
 has the anchor `#achievement-<id>`, and the visitor's ticks stay in the browser under `isaac-toys:unlocks:v1`,
 a JSON array of achievement ids), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
-`/favicon.ico` answers 301 to `/favicon.svg`. The installable app's files (PR #28,
+Every `GET` page and file also answers `HEAD`, the same without the body. Production also answers
+`/<IndexNow key>.txt` with the key (`api/app/indexnow.py`). `/favicon.ico` answers 301 to `/favicon.svg`. The installable app's files (PR #28,
 `contracts/offline-app.md`): `/manifest.webmanifest` and `/sw.js`, both sent `no-cache`, and `/icons/*.png`.
 `/items` and `/trinkets` take
 `?q=<search>` (browser only: the server answers the bare page and canonical; `contracts/search-keywords.md`).
@@ -101,3 +102,6 @@ Skills `railway-deploy-playbook` (bind `$PORT`, client IP behind the edge, never
   (`contracts/synergy-submissions.md`); `/api/analyze` answers in sections (`read`, `found`), not `text`.
 - 2026-12-12: `POST /api/reports` (no auth) takes a visitor's "This looks wrong" on a live synergy, and the
   database gains a `reports` table (`contracts/this-looks-wrong.md`, decision 0008 point 11).
+- 2026-12-16 (PR #35): `HEAD` answers as `GET` does (it was 405), and production serves the IndexNow key
+  file. The build link is unchanged, but the crawler copy no longer links to builds and the app marks its
+  own links to them `nofollow`: each is a copy of `/` (`dev plans/seo-2026-12-16.md`).

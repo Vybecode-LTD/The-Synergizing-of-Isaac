@@ -58,6 +58,19 @@ export function statLines(stats: Stats | undefined): StatLine[] {
   });
 }
 
+/** "Tears +0.72", "Damage ×2": the same lines as words. Mirrors `stat_texts` in api/app/gamedata.py. */
+export function statTexts(stats: Stats | undefined): string[] {
+  return statLines(stats).map((line) => `${line.label} ${line.text}`);
+}
+
+/** The pools an item is found in, by the names the pages show, A to Z. Mirrors `GameData.pool_names`. */
+export function poolNames(pools: readonly string[] | undefined): string[] {
+  const key = (name: string) => name.toLowerCase();
+  return (pools ?? [])
+    .map((pool) => POOL_NAMES[pool] ?? pool)
+    .sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
+}
+
 /**
  * The raw stat changes of a build: flat changes added up, multipliers multiplied.
  * These are the items' own numbers, before the game's damage and fire-rate

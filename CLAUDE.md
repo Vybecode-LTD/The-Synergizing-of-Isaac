@@ -13,10 +13,10 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-12-12)
+## Current state (2026-12-16)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `5003fac`: 719
-  items, 484 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `6894062`: 719
+  items, 490 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
@@ -24,6 +24,8 @@ it reads its own old data and gets no new work unless the owner asks.
 - Any curated or Community synergy can be reported ("This looks wrong", PR #33, 2026-12-12); the owner reads
   reports at `/admin`'s Reports tab (decision 0008, point 11). PR #30 is another session's draft. What each
   merged PR added: `docs/archive/STATE-HISTORY.md`.
+- PR #35 (2026-12-16) is the SEO session: what search and AI engines see, what was fixed and the owner's
+  steps are in `dev plans/seo-2026-12-16.md`. Read it before changing a title, description or public page.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -76,6 +78,8 @@ the machine's global Python 3.14 lacks wheels for some packages).
 | Browser end-to-end test (installed Chrome here; site running) | `npm run e2e` (in `web/`; `SITE=<url>` for another site, e.g. live, at no cost) |
 | Admin password hash for Railway (asks twice, prints one line) | `.venv\Scripts\python -m app.admin_password` (in `api/`) |
 | Move live Community synergies into the curated file | The weekly Action does it for checked ones. By hand: `python scripts/gamedata.py add-submissions <file> [--checked-only]` (repo root), then a PR |
+| Tell Bing about new pages (IndexNow; **sending needs the owner's OK**) | `.venv\Scripts\python -m app.indexnow https://isaac.toys` (in `api/`): shows what it would send, sends with `--send` |
+| Crawl every page as a search engine does (free) | `python -I "dev plans/tools/seo_crawl.py" <site> <out.json>` (repo root) |
 | Smoke-test a running site (local, CI's image, live) | `.venv\Scripts\python -m app.smoke <url> --ai on\|off\|skip` (in `api/`; `--indexable` for production) |
 
 ## Rules that are specific to this project

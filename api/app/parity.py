@@ -29,9 +29,17 @@ PATHS = [
     "/trinkets",
     "/trinkets/cancer",
     "/trinkets/swallowed-penny",
+    "/trinkets/petrified-poop",
+    "/trinkets/store-credit",
+    "/items/pyro",
+    "/items/the-battery",
+    "/items/1up",
+    "/items/abel",
     "/characters",
     "/characters/azazel",
     "/characters/tainted-lost",
+    "/characters/tainted-cain",
+    "/characters/apollyon",
     "/synergies",
     "/pools",
     "/pools/devil-room",
@@ -103,6 +111,27 @@ FACTS: list[tuple[str, int]] = [
 CHARACTER_UNLOCKS = ["isaac", "magdalene", "azazel", "the-lost", "bethany", "tainted-lost"]
 
 
+# Pickups whose "More ... items" both sides must fill the same way: both ends and the middle of a pool's list,
+# an item no pool holds, and the ends and middle of the trinkets.
+RELATED: list[tuple[str, int]] = [
+    ("item", 118),
+    ("item", 1),
+    ("item", 90),  # the Crane Game's only one of its own: too few to fill a list
+    ("item", 105),
+    ("item", 477),
+    ("item", 550),
+    ("item", 668),
+    ("trinket", 1),
+    ("trinket", 10),
+    ("trinket", 189),
+]
+
+
+def related(data: GameData, kind: str, pickup: int) -> dict[str, Any]:
+    pool, records = data.related(kind, (data.item_by_id if kind == "item" else data.trinket_by_id)[pickup])
+    return {"kind": kind, "id": pickup, "pool": pool, "ids": [r["id"] for r in records]}
+
+
 def character_unlock(data: GameData, slug: str) -> list[str] | None:
     unlock = data.character_by_slug[slug].get("unlock")
     return None if unlock is None else list(data.unlock_line(unlock))
@@ -163,6 +192,7 @@ def snapshot(data: GameData) -> dict[str, Any]:
         "unlockGroups": [
             {"id": g["id"], "achievements": [a["id"] for a in g["achievements"]]} for g in data.unlock_groups()
         ],
+        "related": [related(data, kind, pickup) for kind, pickup in RELATED],
         "characterUnlocks": [{"slug": slug, "line": character_unlock(data, slug)} for slug in CHARACTER_UNLOCKS],
     }
 

@@ -7,13 +7,31 @@ checked by both test suites, so the two cannot drift apart unnoticed.
 from __future__ import annotations
 
 import json
+import math
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
 RATING_ORDER = {"S": 0, "A": 1, "B": 2, "C": 3, "D": 4}
+STAT_LABELS = {
+    "damage": "Damage",
+    "damageMult": "Damage",
+    "tears": "Tears",
+    "tearsMult": "Tears",
+    "range": "Range",
+    "speed": "Speed",
+    "shotSpeed": "Shot speed",
+    "luck": "Luck",
+    "redHearts": "Red hearts",
+    "soulHearts": "Soul hearts",
+    "blackHearts": "Black hearts",
+    "boneHearts": "Bone hearts",
+}
+# How many neighbours a pickup's page links to on each side of it. Mirrors NEIGHBOURS in browse.ts.
+NEIGHBOURS = 3
 
 
 @dataclass(frozen=True)
@@ -64,6 +82,36 @@ def combo_key(items: Iterable[int], trinkets: Iterable[int], characters: Iterabl
 def pool_slug(name: str) -> str:
     """Mom's Chest -> moms-chest: the address of a pool's page. Mirrors `poolSlug` in browse.ts."""
     return re.sub(r"[^a-z0-9]+", "-", re.sub(r"['\N{RIGHT SINGLE QUOTATION MARK}]", "", name.lower())).strip("-")
+
+
+def _trim(value: float) -> str:
+    """Two decimal places at most, halves rounded up: what trim() in web/src/engine/summary.ts prints."""
+    return f"{math.floor(value * 100 + 0.5) / 100:g}"
+
+
+def stat_texts(record: dict[str, Any]) -> list[str]:
+    """ "Tears +0.72", "Damage \N{MULTIPLICATION SIGN}2": one per stat a pickup changes, in a fixed order.
+    Mirrors `statLines` in web/src/engine/summary.ts."""
+    out = []
+    stats = record.get("stats") or {}
+    for key, label in STAT_LABELS.items():
+        value = stats.get(key)
+        if not value:
+            continue
+        if key.endswith("Mult"):
+            out.append(f"{label} \N{MULTIPLICATION SIGN}{_trim(value)}")
+        else:
+            out.append(f"{label} {'+' if value > 0 else '\N{MINUS SIGN}'}{_trim(abs(value))}")
+    return out
+
+
+def beside(ids: list[int], own: int) -> list[int]:
+    """The NEIGHBOURS on each side of `own` in a list, moved along at its ends so the count holds.
+    Mirrors `beside` in browse.ts."""
+    at = ids.index(own)
+    size = 2 * NEIGHBOURS + 1
+    start = max(0, min(at - NEIGHBOURS, len(ids) - size))
+    return [i for i in ids[start : start + size] if i != own]
 
 
 @dataclass
@@ -143,7 +191,8 @@ class GameData:
     # ------------------------------------------------------------ pools and transformations
     # dev plans/contracts/pool-and-transformation-pages.md; mirrors web/src/engine/browse.ts.
 
-    def pool_list(self) -> list[dict[str, Any]]:
+    @cached_property
+    def _pools(self) -> list[dict[str, Any]]:
         """Every item pool, in the order pages.json names them: its items in Repentance, highest quality first
         and then by name, and the items Repentance+ adds to it or takes out (from each item's `plus`)."""
 
@@ -166,6 +215,23 @@ class GameData:
             )
         return out
 
+    @cached_property
+    def _main_pools(self) -> list[tuple[str | None, list[int]]]:
+        """Every item once, under its main pool (see `related`). Last, by number, the ones no pool holds, with
+        any whose main pool has too few of its own to fill a page's list (the Crane Game has one)."""
+        placed: set[int] = set()
+        groups: list[tuple[str | None, list[int]]] = []
+        for pool in self._pools:
+            own = [i for i in pool["items"] if i not in placed]
+            if len(own) > 2 * NEIGHBOURS:
+                groups.append((pool["name"], own))
+                placed.update(own)
+        return [*groups, (None, [i["id"] for i in self.items if i["id"] not in placed])]
+
+    def pool_list(self) -> list[dict[str, Any]]:
+        """Every item pool (`_pools`), worked out once: the items never change while the server runs."""
+        return self._pools
+
     def pool_by_slug(self, slug: str) -> dict[str, Any] | None:
         return next((p for p in self.pool_list() if p["slug"] == slug), None)
 
@@ -181,6 +247,22 @@ class GameData:
             + [("item", self.item_by_id[i], True) for i in t["plusItems"]]
             + [("trinket", self.trinket_by_id[i], True) for i in t["plusTrinkets"]]
         )
+
+    def related(self, kind: str, record: dict[str, Any]) -> tuple[str | None, list[dict[str, Any]]]:
+        """(pool name, records): what a pickup's page offers next, so that no page is a dead end and each is
+        linked from several others. An item's neighbours, best quality first, among the items with the same
+        main pool: the first that holds it, in the order the pages name them, so the links run both ways.
+        With no pool, and for a trinket, the ones beside it by number (pool name None).
+        Mirrors `related` in browse.ts."""
+        if kind == "trinket":
+            return None, [self.trinket_by_id[i] for i in beside([t["id"] for t in self.trinkets], record["id"])]
+        pool, ids = next(g for g in self._main_pools if record["id"] in g[1])
+        return pool, [self.item_by_id[i] for i in beside(ids, record["id"])]
+
+    def pool_names(self, record: dict[str, Any]) -> list[str]:
+        """The pools an item is found in, by the names the pages show, A to Z."""
+        names = self.content["pages"]["poolNames"]
+        return sorted((names.get(p, p) for p in record.get("pools", [])), key=str.lower)
 
     # ------------------------------------------------------------ rules
 
