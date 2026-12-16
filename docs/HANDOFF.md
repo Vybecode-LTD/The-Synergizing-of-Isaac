@@ -2,16 +2,19 @@
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (verified 2026-12-16, about 11 am EST / 16:00 UTC)
+## State (verified 2026-12-16, about 2:50 pm EST / 19:50 UTC)
 
-- **isaac.toys is live from `main` `6894062`**, the weekly fold of 14 December (484 to 490 synergies). Live
-  health: AI on, 719 items, 490 synergies, 0 Community.
-- **PR #35** (`feat/seo-session`): the owner asked for a complete SEO session. Open, **waits for the owner's OK
-  to merge**; nothing of it is live. Findings, evidence, changes and the owner's steps:
-  `dev plans/seo-2026-12-16.md`.
+- **isaac.toys is live from `main` `5239f7b`**: PR #35, the SEO session, merged with the owner's OK at 2:48 pm
+  EST and deployed within a minute. Live health: AI on, 719 items, 490 synergies, 0 Community. Findings,
+  evidence, changes and the owner's steps: `dev plans/seo-2026-12-16.md`.
+- **Checked live after the deploy:** smoke 13 of 13, browser 23 of 23, crawl 989 of 989 at 200 with no page
+  saying "0 known synergies", `HEAD` answers 200 (it was 405), the IndexNow key file is served. CI on `main`
+  passed.
+- **Nothing has been sent to IndexNow.** The dry run lists 989 pages; sending waits for the owner's OK.
+- **PR #36** (`docs/merged-35`): these docs only. Waits for the owner's OK to merge.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 
-## What PR #35 changes
+## What PR #35 changed
 
 Pages with no known synergies stop saying so in Google (701 of 941 did); pages say more of what the data holds
 and link six neighbours; crawlers are not sent to `/?i=…` copies of the builder; `HEAD` answers; the canonical
@@ -23,9 +26,8 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
 
 ## Next steps
 
-1. After the owner merges #35: wait for the deploy, then `app.smoke https://isaac.toys --ai skip --indexable`,
-   `SITE=https://isaac.toys npm run e2e`, `curl -I` on a page (200, it was 405), and the key file
-   (`/<KEY>.txt`, `api/app/indexnow.py`). Then ask for the OK to run `app.indexnow … --send`.
+1. Once the owner says yes: `.venv\Scripts\python -m app.indexnow https://isaac.toys --send` (in `api/`), and
+   note the date in the SEO report. Bingbot has not come once since 26 November, so this comes first.
 2. About the end of December: measure again, as the report's last section says.
 3. Once the owner has sent and closed a real report, mark `dev plans/contracts/this-looks-wrong.md` done.
 4. Tag pages beyond transformations (books, food, batteries…) and quality pages: the report says why. A
