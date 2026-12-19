@@ -675,3 +675,20 @@ model wrote from those pages, not from the submitted words, and the owner accept
 | `spoon-bender+the-wiz` | Spoon Bender, The Wiz | B | From each page's effects | No line names the pair, but homing directly offsets The Wiz's diagonal firing according to each item's own effects. (Spoon Bender 267216, The Wiz 251933) |
 | `soy-milk+the-parasite` | The Parasite, Soy Milk | D | On the wiki | The Parasite's page names Soy Milk and says its tears cannot split without damage increases. (The Parasite 253134, Soy Milk 262070) |
 | `explosivo+pyromaniac` | Pyromaniac, Explosivo | C | From each page's effects | Neither page names the other, but Pyromaniac's healing from all explosions directly covers Explosivo's tear explosions. (Pyromaniac 261189, Explosivo 274293) |
+
+## 2026-12-19: 7 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `book-of-virtues+car-battery` | Car Battery, Book of Virtues | B | On the wiki | Both pages explicitly list this pair, saying Car Battery doubles the wisps spawned on activation, with no version restriction. (Car Battery 274460, Book of Virtues 274714) |
+| `bloody-lust+vengeful-spirit` | Bloody Lust, Vengeful Spirit | B | From each page's effects | Neither page names the other, but both trigger on taking damage and the wisps' contact damage scales with Isaac's damage. (Bloody Lust 264925, Vengeful Spirit 267236) |
+| `20-20+deaths-touch` | Death's Touch, 20/20 | B | From each page's effects | No line on either page names the other item, but their own effects stack plainly. (Death's Touch 267328, 20/20 264727) |
+| `hypercoagulation+little-c-h-a-d+old-bandage+t-childs-heart+c-tainted-bethany` | Little C.H.A.D., Old Bandage, Hypercoagulation, Child's Heart, Tainted Bethany | B | On the wiki | Tainted Bethany's page names Little C.H.A.D. directly; the other members only add heart drops through their own effects. (Little C.H.A.D. 258428, Old Bandage 184340, Hypercoagulation 274161, Child's Heart 275976, Tainted Bethany 263240) |
+| `car-battery+yum-heart` | Yum Heart, Car Battery | C | On the wiki | The Yum Heart page's Synergies section names Car Battery as doubling its healing. (Yum Heart 267254, Car Battery 274460) |
+| `habit+mega-blast` | Habit, Mega Blast | B | From each page's effects | Neither page names the other, but Habit's charge-on-hit applies to any active item, including Mega Blast. (Habit 261866, Mega Blast 268534) |
+| `gimpy+habit+hypercoagulation+old-bandage` | Habit, Old Bandage, Gimpy, Hypercoagulation | B | From each page's effects | No line names any pair, but each member's own effects trigger on taking damage and stack together. (Habit 261866, Old Bandage 184340, Gimpy 264926, Hypercoagulation 274161) |
