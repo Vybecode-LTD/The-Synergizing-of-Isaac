@@ -3,26 +3,26 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-12-14",
+    "date": "2026-12-19",
     "edited": false,
     "pages": [
      {
-      "revision": 261189,
-      "title": "Pyromaniac"
+      "revision": 274460,
+      "title": "Car Battery"
      },
      {
-      "revision": 264728,
-      "title": "Hot Bombs"
+      "revision": 274714,
+      "title": "Book of Virtues"
      }
     ],
-    "verdict": "from_effects",
-    "why": "No line names the pair, but each item's own effects combine into safe, healing fire bombing."
+    "verdict": "on_wiki",
+    "why": "Both pages explicitly list this pair, saying Car Battery doubles the wisps spawned on activation, with no version restriction."
    },
-   "description": "Your own explosions heal you for half a red heart instead of hurting you, so Hot Bombs can be dropped freely and their lingering fires never hurt you either. Together you get 10 extra bombs and can bomb point-blank while the fire keeps damaging enemies. Both items also make you immune to fireplaces and enemy fires, so that protection overlaps rather than stacks.",
-   "id": "hot-bombs+pyromaniac",
+   "description": "With Car Battery, each use of Book of Virtues spawns two wisps instead of one. You build up a ring of orbiting, shot-blocking wisps that fire spectral tears twice as fast.",
+   "id": "book-of-virtues+car-battery",
    "items": [
-    "Pyromaniac",
-    "Hot Bombs"
+    "Car Battery",
+    "Book of Virtues"
    ],
    "rating": "B",
    "trinkets": []
@@ -30,137 +30,190 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-12-14",
-    "edited": true,
+    "date": "2026-12-19",
+    "edited": false,
     "pages": [
      {
-      "revision": 274297,
-      "title": "Dr. Fetus"
+      "revision": 264925,
+      "title": "Bloody Lust"
      },
      {
-      "revision": 262670,
-      "title": "Ghost Bombs"
+      "revision": 267236,
+      "title": "Vengeful Spirit"
      }
     ],
-    "verdict": "on_wiki",
-    "why": "Both pages name the pair in Repentance-marked synergy lines."
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but both trigger on taking damage and the wisps' contact damage scales with Isaac's damage."
    },
-   "description": "Your Dr. Fetus bombs become spectral, passing through obstacles, and can spawn chasing ghosts when they explode. The chance of a ghost depends on your luck. With tear-shrinking items like Soy Milk or Almond Milk, the mini bombs make smaller ghosts that launch straight at enemies and explode, destroying nearby enemy shots.",
-   "id": "dr-fetus+ghost-bombs",
+   "description": "Both items reward getting hit, and both cap at six hits and last until the end of the floor. Each hit raises your damage through Bloody Lust and adds a red wisp from Vengeful Spirit. Because the wisps' contact damage scales with Isaac's damage, Bloody Lust's bonus also makes the wisps hit harder.",
+   "id": "bloody-lust+vengeful-spirit",
    "items": [
-    "Dr. Fetus",
-    "Ghost Bombs"
+    "Bloody Lust",
+    "Vengeful Spirit"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-19",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 267328,
+      "title": "Death's Touch"
+     },
+     {
+      "revision": 264727,
+      "title": "20/20"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line on either page names the other item, but their own effects stack plainly."
+   },
+   "description": "Death's Touch turns your tears into large piercing scythes with extra damage, and 20/20 makes you fire two of them at once. In Repentance each shot from 20/20 deals somewhat reduced damage, but doubling up on big piercing scythes still adds plenty of coverage and total damage. This helps make up for the lower fire rate that Death's Touch causes.",
+   "id": "20-20+deaths-touch",
+   "items": [
+    "Death's Touch",
+    "20/20"
    ],
    "rating": "B",
    "trinkets": []
   },
   {
    "characters": [
-    "Tainted Keeper"
+    "Tainted Bethany"
    ],
    "check": {
-    "date": "2026-12-14",
+    "date": "2026-12-19",
     "edited": false,
     "pages": [
      {
-      "revision": 261870,
-      "title": "Head of the Keeper"
+      "revision": 258428,
+      "title": "Little C.H.A.D."
      },
      {
-      "revision": 274865,
-      "title": "Tainted Keeper"
+      "revision": 184340,
+      "title": "Old Bandage"
+     },
+     {
+      "revision": 274161,
+      "title": "Hypercoagulation"
+     },
+     {
+      "revision": 275976,
+      "title": "Child's Heart"
+     },
+     {
+      "revision": 263240,
+      "title": "Tainted Bethany"
      }
     ],
     "verdict": "on_wiki",
-    "why": "Tainted Keeper's page names Head of the Keeper as a free penny source with no downside."
+    "why": "Tainted Bethany's page names Little C.H.A.D. directly; the other members only add heart drops through their own effects."
    },
-   "description": "Head of the Keeper gives Tainted Keeper's tears a chance to drop a penny wherever they hit an enemy, with no downside. Since Tainted Keeper depends on coins, this is a steady extra source of money.",
-   "id": "head-of-the-keeper+c-tainted-keeper",
+   "description": "As Tainted Bethany, red hearts become blood charges, so Little C.H.A.D. effectively gives her a blood charge every three rooms. Old Bandage and Hypercoagulation add red heart drops when she takes damage, and Child's Heart can turn room rewards and chest, rock, machine and beggar payouts into hearts, all extra fuel for her charges. Hypercoagulation's hearts fly away and vanish quickly, so grab them fast.",
+   "id": "hypercoagulation+little-c-h-a-d+old-bandage+t-childs-heart+c-tainted-bethany",
    "items": [
-    "Head of the Keeper"
+    "Little C.H.A.D.",
+    "Old Bandage",
+    "Hypercoagulation"
    ],
    "rating": "B",
-   "trinkets": []
+   "trinkets": [
+    "Child's Heart"
+   ]
   },
   {
    "characters": [],
    "check": {
-    "date": "2026-12-14",
+    "date": "2026-12-19",
     "edited": false,
     "pages": [
      {
-      "revision": 267216,
-      "title": "Spoon Bender"
+      "revision": 267254,
+      "title": "Yum Heart"
      },
      {
-      "revision": 251933,
-      "title": "The Wiz"
-     }
-    ],
-    "verdict": "from_effects",
-    "why": "No line names the pair, but homing directly offsets The Wiz's diagonal firing according to each item's own effects."
-   },
-   "description": "The Wiz fires two spectral tears diagonally outward, which normally makes aiming awkward. Spoon Bender's homing lets those angled tears curve back toward enemies, so the spread actually lands hits.",
-   "id": "spoon-bender+the-wiz",
-   "items": [
-    "Spoon Bender",
-    "The Wiz"
-   ],
-   "rating": "B",
-   "trinkets": []
-  },
-  {
-   "characters": [],
-   "check": {
-    "date": "2026-12-14",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 253134,
-      "title": "The Parasite"
-     },
-     {
-      "revision": 262070,
-      "title": "Soy Milk"
+      "revision": 274460,
+      "title": "Car Battery"
      }
     ],
     "verdict": "on_wiki",
-    "why": "The Parasite's page names Soy Milk and says its tears cannot split without damage increases."
+    "why": "The Yum Heart page's Synergies section names Car Battery as doubling its healing."
    },
-   "description": "Soy Milk cuts your damage so low that tears usually fall under the threshold The Parasite needs, so they simply vanish on impact instead of splitting. You only get splits back if other items push your damage high enough. On its own, the pair wastes The Parasite.",
-   "id": "soy-milk+the-parasite",
+   "description": "With Car Battery, Yum Heart heals twice as much, restoring two full red hearts per use instead of one. It's a modest boost to a basic healing item.",
+   "id": "car-battery+yum-heart",
    "items": [
-    "The Parasite",
-    "Soy Milk"
-   ],
-   "rating": "D",
-   "trinkets": []
-  },
-  {
-   "characters": [],
-   "check": {
-    "date": "2026-12-14",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 261189,
-      "title": "Pyromaniac"
-     },
-     {
-      "revision": 274293,
-      "title": "Explosivo"
-     }
-    ],
-    "verdict": "from_effects",
-    "why": "Neither page names the other, but Pyromaniac's healing from all explosions directly covers Explosivo's tear explosions."
-   },
-   "description": "Explosivo makes some of your tears stick to enemies and explode a few seconds later, and Pyromaniac makes every explosion heal you instead of hurting you. Fighting up close becomes safe from your own sticky blasts, and in Repentance each blast that catches you heals half a Red Heart. The heal is small and depends on standing near the explosions, so it is a minor bonus.",
-   "id": "explosivo+pyromaniac",
-   "items": [
-    "Pyromaniac",
-    "Explosivo"
+    "Yum Heart",
+    "Car Battery"
    ],
    "rating": "C",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-19",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 261866,
+      "title": "Habit"
+     },
+     {
+      "revision": 268534,
+      "title": "Mega Blast"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but Habit's charge-on-hit applies to any active item, including Mega Blast."
+   },
+   "description": "Taking damage adds a room's worth of charge to Mega Blast, so getting hit helps refill it faster than clearing rooms alone. That lets you fire its powerful, freely aimed laser more often. You still have to trade health for the charge.",
+   "id": "habit+mega-blast",
+   "items": [
+    "Habit",
+    "Mega Blast"
+   ],
+   "rating": "B",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2026-12-19",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 261866,
+      "title": "Habit"
+     },
+     {
+      "revision": 184340,
+      "title": "Old Bandage"
+     },
+     {
+      "revision": 264926,
+      "title": "Gimpy"
+     },
+     {
+      "revision": 274161,
+      "title": "Hypercoagulation"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No line names any pair, but each member's own effects trigger on taking damage and stack together."
+   },
+   "description": "Every hit you take pays you back: Habit charges your active item by a room, Old Bandage and Gimpy each have a chance to drop a Red or Soul Heart, and Hypercoagulation launches out a Red Heart matching the damage taken that vanishes after 1.5 seconds. Together they make getting hit much less costly and keep your active item charged, though you have to chase the Hypercoagulation heart quickly. Old Bandage also adds an empty heart container to refill with those drops.",
+   "id": "gimpy+habit+hypercoagulation+old-bandage",
+   "items": [
+    "Habit",
+    "Old Bandage",
+    "Gimpy",
+    "Hypercoagulation"
+   ],
+   "rating": "B",
    "trinkets": []
   }
  ]
