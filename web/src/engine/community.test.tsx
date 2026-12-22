@@ -3,10 +3,15 @@ import { MemoryRouter } from "react-router";
 import synergiesJson from "@data/synergies.json";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { COMMUNITY_ELEMENT_ID, communitySynergies, gameData, readCommunity } from "./data";
+import type { Item } from "./types";
+
+// Two items no curated synergy uses. Picked, not named: the weekly fold can give any named item a synergy.
+const written = new Set(gameData.synergies.flatMap((s) => s.itemIds));
+const [ONE, TWO] = gameData.items.filter((i) => !written.has(i.id)) as [Item, Item];
 
 const LIVE = {
   id: "community-7",
-  itemIds: [1, 2],
+  itemIds: [ONE.id, TWO.id],
   trinketIds: [],
   characterSlugs: [],
   rating: "A",
@@ -32,7 +37,7 @@ describe("community synergies from the page", () => {
     const out = communitySynergies(
       [
         LIVE,
-        { ...LIVE, id: "community-8", itemIds: [1, 999999], characterSlugs: ["azazel", "nobody"] },
+        { ...LIVE, id: "community-8", itemIds: [ONE.id, 999999], characterSlugs: ["azazel", "nobody"] },
         { ...LIVE, id: "community-9", itemIds: [999999] },
         { ...LIVE, rating: "Z" },
         { ...LIVE, description: 5 },
@@ -43,7 +48,7 @@ describe("community synergies from the page", () => {
     );
     expect(out).toEqual([
       { ...LIVE, community: true },
-      { ...LIVE, id: "community-8", itemIds: [1], characterSlugs: ["azazel"], community: true },
+      { ...LIVE, id: "community-8", itemIds: [ONE.id], characterSlugs: ["azazel"], community: true },
     ]);
     expect(communitySynergies({ not: "a list" }, gameData)).toEqual([]);
   });
@@ -62,7 +67,7 @@ describe("community synergies from the page", () => {
     expect(data.gameData.synergies).toHaveLength(synergiesJson.length + 1);
 
     render(
-      <MemoryRouter initialEntries={["/?i=1.2"]}>
+      <MemoryRouter initialEntries={[`/?i=${ONE.id}.${TWO.id}`]}>
         <App />
       </MemoryRouter>,
     );
@@ -70,13 +75,13 @@ describe("community synergies from the page", () => {
     const card = screen.getByText("The Sad Onion's tears, three at a time.").closest("article")!;
     expect(within(card).getByText("Community")).toBeInTheDocument();
 
-    // The browser counts it as the server does (api/tests/test_community.py): The Sad Onion has a synergy now.
+    // The browser counts it as the server does (api/tests/test_community.py): the item has a synergy now.
     cleanup();
     render(
-      <MemoryRouter initialEntries={["/items/the-sad-onion"]}>
+      <MemoryRouter initialEntries={[`/items/${ONE.slug}`]}>
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { level: 2, name: "1 synergy with The Sad Onion" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: `1 synergy with ${ONE.name}` })).toBeInTheDocument();
   });
 });

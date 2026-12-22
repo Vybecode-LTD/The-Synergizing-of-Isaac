@@ -716,9 +716,15 @@ describe("browse and detail pages", () => {
   });
 
   it("is honest about an item with nothing written for it", () => {
-    open("/items/the-sad-onion");
+    // Picked, not named: a named item stops being empty the day a fold gives it a synergy (2026-12-22).
+    const written = new Set(synergiesJson.flatMap((s) => s.items));
+    open(`/items/${itemsJson.find((i) => !written.has(i.name))!.slug}`);
     expect(screen.getByRole("heading", { level: 2, name: "No synergies written down yet" })).toBeInTheDocument();
     expect(screen.getByText(/That is a gap in the list/)).toBeInTheDocument();
+  });
+
+  it("says when an item only changes stats", () => {
+    open("/items/the-sad-onion");
     expect(screen.getByText("A stat item that only changes your numbers.")).toBeInTheDocument();
   });
 
