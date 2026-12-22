@@ -5545,5 +5545,127 @@
   "characters": [],
   "rating": "B",
   "description": "Every hit you take pays you back: Habit charges your active item by a room, Old Bandage and Gimpy each have a chance to drop a Red or Soul Heart, and Hypercoagulation launches out a Red Heart matching the damage taken that vanishes after 1.5 seconds. Together they make getting hit much less costly and keep your active item charged, though you have to chase the Hypercoagulation heart quickly. Old Bandage also adds an empty heart container to refill with those drops."
+ },
+ {
+  "id": "polyphemus+rock-bottom+soy-milk",
+  "items": [
+   "Polyphemus",
+   "Soy Milk",
+   "Rock Bottom"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "S",
+  "description": "Rock Bottom stops your stats from ever dropping below their best, so you keep Polyphemus's huge damage boost and Soy Milk's huge fire rate boost while ignoring the tears down from one and the damage down from the other. You end up with very high damage and very fast tears together. The penalties still count internally, so later damage ups from other items will struggle to raise your damage any further."
+ },
+ {
+  "id": "razor-blade+c-tainted-lost",
+  "items": [
+   "Razor Blade"
+  ],
+  "trinkets": [],
+  "characters": [
+   "Tainted Lost"
+  ],
+  "rating": "C",
+  "description": "Yeah don't use this combo, it's just a death button"
+ },
+ {
+  "id": "it-hurts+rubber-cement+the-parasite+varicose-veins",
+  "items": [
+   "The Parasite",
+   "Rubber Cement",
+   "Varicose Veins",
+   "It Hurts"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Getting hit with Varicose Veins and It Hurts fires two rings of tears at once, and It Hurts also raises your fire rate for the rest of the room. Rubber Cement keeps The Parasite's tears from splitting on walls, so they only split when they hit enemies, and the original and split tears then bounce off everything. Together you get bouncing, splitting tears plus a burst of damage whenever you take a hit."
+ },
+ {
+  "id": "car-battery+tammys-head",
+  "items": [
+   "Tammy's Head",
+   "Car Battery"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "With Car Battery, Tammy's Head fires 20 tears in a ring around Isaac instead of 10. Each tear still deals your damage plus the flat bonus and carries your tear effects, so the ring hits far harder overall."
+ },
+ {
+  "id": "pyromaniac+t-swallowed-m80",
+  "items": [
+   "Pyromaniac"
+  ],
+  "trinkets": [
+   "Swallowed M80"
+  ],
+  "characters": [],
+  "rating": "B",
+  "description": "When Swallowed M80 makes Isaac explode after taking a hit, Pyromaniac turns that explosion into healing, restoring half a red heart. This offsets some of the damage taken and can make Isaac very hard to kill on early floors."
+ },
+ {
+  "id": "birthright+kamikaze+c-judas",
+  "items": [
+   "Kamikaze",
+   "Birthright"
+  ],
+  "trinkets": [],
+  "characters": [
+   "Judas"
+  ],
+  "rating": "C",
+  "description": "With Birthright, Judas keeps The Book of Belial as a passive under another active item, and its damage boost scales with that item's charge count. Holding Kamikaze! in the active slot lets you set off a Mr. Mega-sized explosion around yourself while Belial's boost stays active. The excerpts don't say how big the boost is with Kamikaze!, and each blast still costs you health."
+ },
+ {
+  "id": "dead-cat+guppys-collar",
+  "items": [
+   "Dead Cat",
+   "Guppy's Collar"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Both are Guppy items, so together they count toward the Guppy transformation, and each gives extra lives. Dead Cat's nine lives are used up before Guppy's Collar gets its chance to revive you, so the Collar's permanent 50% revive acts as a backup once the cat's lives run out."
+ },
+ {
+  "id": "brimstone+revelation",
+  "items": [
+   "Brimstone",
+   "Revelation"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "Brimstone turns your tears into a charged blood laser, and Revelation adds a separate holy laser that fires after you keep shooting for a while and then stop, so you get two beams. Revelation also gives flight. Brimstone's fire rate penalty still applies."
+ },
+ {
+  "id": "head-of-the-keeper+sack-head+c-keeper",
+  "items": [
+   "Sack Head",
+   "Head of the Keeper"
+  ],
+  "trinkets": [],
+  "characters": [
+   "Keeper"
+  ],
+  "rating": "C",
+  "description": "With Head of the Keeper, your tears sometimes drop a coin where they hit an enemy, and Sack Head lets some of those coins become sacks instead. That gives a small extra trickle of grab bags while you fight. Keeper himself adds nothing to this according to the wiki."
+ },
+ {
+  "id": "chemical-peel+kidney-stone+soy-milk+spoon-bender+the-sad-onion",
+  "items": [
+   "The Sad Onion",
+   "Spoon Bender",
+   "Chemical Peel",
+   "Soy Milk",
+   "Kidney Stone"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Soy Milk turns your tears into a very fast stream of weak shots, but Chemical Peel's flat damage bonus on left-eye tears ignores Soy Milk's damage penalty, so DPS rises sharply, and Sad Onion adds a bit more fire rate while Spoon Bender makes the stream home in. Kidney Stone's periodic charged stone does a big multiple of your damage, and its charge time isn't changed by Soy Milk, followed by a rapid tear barrage."
  }
 ]
