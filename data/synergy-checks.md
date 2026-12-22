@@ -692,3 +692,23 @@ model wrote from those pages, not from the submitted words, and the owner accept
 | `car-battery+yum-heart` | Yum Heart, Car Battery | C | On the wiki | The Yum Heart page's Synergies section names Car Battery as doubling its healing. (Yum Heart 267254, Car Battery 274460) |
 | `habit+mega-blast` | Habit, Mega Blast | B | From each page's effects | Neither page names the other, but Habit's charge-on-hit applies to any active item, including Mega Blast. (Habit 261866, Mega Blast 268534) |
 | `gimpy+habit+hypercoagulation+old-bandage` | Habit, Old Bandage, Gimpy, Hypercoagulation | B | From each page's effects | No line names any pair, but each member's own effects trigger on taking damage and stack together. (Habit 261866, Old Bandage 184340, Gimpy 264926, Hypercoagulation 274161) |
+
+## 2026-12-22: 10 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `polyphemus+rock-bottom+soy-milk` | Polyphemus, Soy Milk, Rock Bottom | S | On the wiki | The Rock Bottom page names both Polyphemus and Soy Milk as synergies, and the other two pages confirm each pairing. (Polyphemus 262022, Soy Milk 262070, Rock Bottom 267185) |
+| `razor-blade+c-tainted-lost` | Razor Blade, Tainted Lost | C | No interaction found; words edited by the owner | No line names the pair, and Tainted Lost's excerpt lists no effects that could support a combined description. (Razor Blade 274068, Tainted Lost 275756) |
+| `it-hurts+rubber-cement+the-parasite+varicose-veins` | The Parasite, Rubber Cement, Varicose Veins, It Hurts | B | On the wiki | The wiki names both pairs, Parasite with Rubber Cement and Varicose Veins with It Hurts, and the four effects fit together. (The Parasite 253134, Rubber Cement 267202, Varicose Veins 265602, It Hurts 264828) |
+| `car-battery+tammys-head` | Tammy's Head, Car Battery | B | On the wiki | Tammy's Head's synergy section names Car Battery directly with no version mark. (Tammy's Head 274870, Car Battery 274460) |
+| `pyromaniac+t-swallowed-m80` | Pyromaniac, Swallowed M80 | B | On the wiki | The Swallowed M80 synergy section names Pyromaniac directly, and the half-heart heal matches Pyromaniac's Repentance effect. (Pyromaniac 261189, Swallowed M80 274269) |
+| `birthright+kamikaze+c-judas` | Kamikaze, Birthright, Judas | C | From each page's effects | No line names the pair; the description rests on Birthright's Judas effect plus Kamikaze!'s own effect. (Kamikaze! 270140, Birthright 276499, Judas 274491) |
+| `dead-cat+guppys-collar` | Dead Cat, Guppy's Collar | B | On the wiki | Guppy's Collar's notes name Dead Cat as coming before it in the revival order, and both pages list a Guppy transformation contribution. (Dead Cat 268182, Guppy's Collar 269813) |
+| `brimstone+revelation` | Brimstone, Revelation | B | From each page's effects | No line describes Brimstone and Revelation together directly; the Brimstone mentions only compare them or involve a third item, so this rests on each item's own effects. (Brimstone 269708, Revelation 275044) |
+| `head-of-the-keeper+sack-head+c-keeper` | Sack Head, Head of the Keeper, Keeper | C | On the wiki | Both item pages list the Sack Head and Head of the Keeper pair as a synergy, but neither names regular Keeper. (Sack Head 274205, Head of the Keeper 261870, Keeper 276591) |
+| `chemical-peel+kidney-stone+soy-milk+spoon-bender+the-sad-onion` | The Sad Onion, Spoon Bender, Chemical Peel, Soy Milk, Kidney Stone | A | On the wiki | Both the Chemical Peel and Soy Milk pages name each other as a synergy, and Soy Milk names its Kidney Stone interaction. (The Sad Onion 253132, Spoon Bender 267216, Chemical Peel 264849, Soy Milk 262070, Kidney Stone 269261) |
