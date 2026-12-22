@@ -64,6 +64,8 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
   script must tell that apart from a failed test, and prove the unbroken tests pass first.
 - CI's API job runs `ruff format --check` as well as `ruff check`. Check `gh pr list --state all` before writing
   a PR number into docs.
+- A test must not name an item as having no synergies: a fold can give it one. The Sad Onion's first one failed
+  three folds on 2026-12-22 (four tests). Pick an unused item from the data instead.
 - The fold copies descriptions exactly, so read every checked synergy against its wiki pages first. "Run it now"
   merges into `main` and deploys, and it can land in the middle of a session.
 - Railway deploys a merge before CI on `main` finishes ("Wait for CI" is off). Prove a merge's result first.

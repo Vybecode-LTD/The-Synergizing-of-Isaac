@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from html import escape
 from typing import Any
 
 import pytest
@@ -60,17 +61,19 @@ def test_nothing_is_live_until_the_owner_approves_it(site: TestClient, store: St
     assert inline(site.get("/items/the-sad-onion").text) == []
 
 
-def test_approving_puts_it_on_the_site_at_once(site: TestClient, store: Store) -> None:
-    before = site.get("/items/the-sad-onion").text
+def test_approving_puts_it_on_the_site_at_once(site: TestClient, store: Store, data: GameData) -> None:
+    # Picked, not named: a named item stops being empty the day a fold gives it a synergy (2026-12-22).
+    one, two = [i for i in data.items if not data.synergies_for("item", i["id"])][:2]
+    before = site.get(f"/items/{one['slug']}").text
     assert "<h2>No synergies written down yet</h2>" in before
-    row = sent(store)
+    row = sent(store, (one["id"], two["id"]))
     store.review(row, {"status": "approved"})
 
-    page = site.get("/items/the-sad-onion").text
+    page = site.get(f"/items/{one['slug']}").text
     assert inline(page) == [
         {
             "id": f"community-{row}",
-            "itemIds": [1, 2],
+            "itemIds": [one["id"], two["id"]],
             "trinketIds": [],
             "characterSlugs": [],
             "rating": "A",
@@ -78,7 +81,7 @@ def test_approving_puts_it_on_the_site_at_once(site: TestClient, store: Store) -
         }
     ]
     # The crawler copy counts it, lists it and says where it came from.
-    assert "<h2>1 synergy with The Sad Onion</h2>" in page
+    assert f"<h2>1 synergy with {escape(one['name'])}</h2>" in page
     assert "<p>A tier, strong. Sent in by a visitor and approved.</p>" in page
     assert "The Sad Onion's tears, three at a time." in page
     assert site.get("/api/health").json()["community"] == 1

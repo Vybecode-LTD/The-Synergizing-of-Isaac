@@ -10,6 +10,7 @@ import json
 import re
 import shutil
 from collections.abc import Callable
+from dataclasses import replace
 from pathlib import Path
 
 import httpx
@@ -79,7 +80,12 @@ def test_every_title_and_description_is_its_own_and_fits(data: GameData) -> None
 def test_a_page_without_synergies_says_what_it_does_have(
     data: GameData, path: str, title: str, description: str
 ) -> None:
-    page = describe(path, data, DOMAIN)
+    # Without its own synergies, whatever the weekly fold has given it since (it gave The Sad Onion one on 2026-12-22).
+    kind, slug = path.strip("/").split("/")
+    key = slug if kind == "characters" else next(i["id"] for i in data.items if i["slug"] == slug)
+    own = data.synergies_for("character" if kind == "characters" else "item", key)
+    bare = replace(data, synergies=[s for s in data.synergies if s not in own], synergies_by_pieces={})
+    page = describe(path, bare, DOMAIN)
     assert (page.title, page.description) == (title, description)
 
 
