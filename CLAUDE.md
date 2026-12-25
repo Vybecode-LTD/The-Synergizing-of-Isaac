@@ -13,10 +13,10 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-12-16)
+## Current state (2026-12-24)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `5239f7b`: 719
-  items, 490 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `d9029ce`: 719
+  items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
   checks them against the wiki, and the fold (Mondays 4:17 am EST, or **Run it now** on `/admin`'s Weekly
