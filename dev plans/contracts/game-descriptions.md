@@ -1,6 +1,6 @@
 ---
 feature: The game's own descriptions, and how to earn every unlock
-status: built        # PR #39, waiting for the owner's OK to merge
+status: done         # built in PR #39; merged and live 2026-12-25 (`ea0eb37`), checked live
 approved: 2026-12-24 # the owner asked for both in chat ("find a way to make the item descriptions more detailed", "find a way to include a description of how each unlockable is achieved"); the sources below are this session's choice, for the owner to confirm at the merge (decision 0010)
 plan: this file (one PR); dev plans/assessment-2026-12-10-whats-next.md (#9, and #4's Birthright line)
 pr: 39

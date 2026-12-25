@@ -13,9 +13,9 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-12-24)
+## Current state (2026-12-25)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `d500791`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `ea0eb37`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
@@ -26,10 +26,9 @@ it reads its own old data and gets no new work unless the owner asks.
   merged PR added: `docs/archive/STATE-HISTORY.md`.
 - PR #35 (live 2026-12-16) is the SEO session: what search and AI engines see, what was fixed and the
   owner's steps are in `dev plans/seo-2026-12-16.md`. Read it before changing a title, description or public page.
-- **PR #39 is open and waits for the owner** (merging it is the yes to decision 0010): "What the game says"
-  on item and trinket pages (Repentance+'s own description lines), Birthright on character pages, and how
-  each of the 641 achievements is earned. Contract: `dev plans/contracts/game-descriptions.md`. What to
-  build after it: `dev plans/ideas-2026-12-24.md`.
+- PR #39 (live 2026-12-25, decision 0010): "What the game says" on item and trinket pages (Repentance+'s
+  own description lines), Birthright on character pages, and how each of the 641 achievements is earned.
+  Contract: `dev plans/contracts/game-descriptions.md`. What to build next: `dev plans/ideas-2026-12-24.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -45,7 +44,7 @@ it reads its own old data and gets no new work unless the owner asks.
 | `docs/HANDOFF.md` | The last session: state, next steps, warnings. Read when starting a session |
 | `docs/DEPLOY.md` | Railway ids, every variable (with `GITHUB_FOLD_TOKEN`), the inbox steps. Read before a deploy or a variable |
 | `docs/TESTING.md` | What each suite proves and the last results. Read when writing or running tests |
-| `docs/decisions/` | The owner's decisions (0001 to 0009; 0010, where page text may come from, is proposed in PR #39). Read before re-deciding anything |
+| `docs/decisions/` | The owner's decisions (0001 to 0010). Read before re-deciding anything |
 | `docs/archive/` | `STATE-HISTORY.md` (what each merged PR added), `HANDOFF-ARCHIVE.md`, `desktop-app/` |
 | `dev plans/` | Contracts, the 2026-12-10 assessment and the next session's starting prompt (`README.md` lists them) |
 | `src/`, `*.sln`, `build_mosaic.py` | The frozen desktop app |

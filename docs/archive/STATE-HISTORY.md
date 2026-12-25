@@ -4,10 +4,17 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
-## As of 2026-12-24
+## As of 2026-12-25
 
+- PR #39 (merged and live 2026-12-25 as `ea0eb37`): "What the game says" on every item page and 181 of 188
+  trinket pages: Repentance+'s own description lines (`info_display.xml`, 1.9.7.15), the ones that need
+  another copy, another item, a character or a golden trinket, the Abyss locust and the Book of Virtues
+  wisp; Birthright on all 34 character pages; the same lines in the crawler copy. Every achievement says how
+  it is earned (641 of 641, was 245): the other 396 are the wiki's facts in the site's words
+  (`data/unlock-conditions.json`). The lines load on demand in a chunk of their own, and the server sends
+  each page its own entry so nothing shifts. Decision 0010 (where page text may come from) was accepted
+  with it (`dev plans/contracts/game-descriptions.md`). PR #40 was its docs.
 - PR #38 (merged 2026-12-24 as `d500791`): the docs that closed the fold-fix session. No code or data.
-- PR #39 is open, not merged: its entry goes here when it lands (`dev plans/contracts/game-descriptions.md`).
 
 ## As of 2026-12-16
 

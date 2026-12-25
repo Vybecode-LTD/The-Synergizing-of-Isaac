@@ -1,4 +1,4 @@
-# Starting prompt — isaac.toys (written 2026-12-24, end of the fifteenth session)
+# Starting prompt — isaac.toys (written 2026-12-25, end of the fifteenth session)
 
 Work in `C:\DEV\The-Synergizing-of-Isaac`. Read `CLAUDE.md`, then `docs/HANDOFF.md` (what exists).
 
@@ -14,28 +14,26 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - The wiki answers 403 to scripts here: read it in Chrome, and never try other user agents.
   `@coderabbitai review` posts as the owner, so ask each time.
 - Page text comes from the game's own files, or is the site's own words for a sourced fact. Never copy wiki
-  prose or External Item Descriptions (`docs/decisions/0010-text-sources.md`, proposed).
+  prose or External Item Descriptions (`docs/decisions/0010-text-sources.md`).
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `d500791`, live: 719 items, 507 synergies, 0 Community, AI on. It does not have PR #39.
-- **PR #39** `feat/game-words-and-unlocks` → `main`: "What the game says" on item and trinket pages, Birthright
-  for characters, how all 641 achievements are earned, the ideas document. Open, pushed once; the checkout is
-  on its branch. Its CI ran after this was written.
+- `main` `ea0eb37` (PR #39, merged 25 December on the owner's word), live and proven there: 719 items, 507
+  synergies, 0 Community, AI on; "What the game says" on item and trinket pages, Birthright for characters,
+  how all 641 achievements are earned. Live smoke 13 of 13, live browser test 24 of 24.
+- **PR #40** `docs/close-game-words` → `main`: docs only (state, handoff, this prompt). Open, pushed once;
+  the checkout is on its branch. Its CI ran after this was written.
 - **PR #30** `test/choices-card-gaps`: another session's draft.
 
 ## 4. First job, then the order
-1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 39`, `/api/health`. If #39 is open
-   and green, ask the owner to merge it; if CI is red, fix it first, in one push.
-2. After the merge, prove the deploy (`docs/HANDOFF.md`, next step 1): the live Inner Eye page must hold "What
-   the game says", which it did not on 24 December. Then live `npm run e2e` and `app.smoke`.
-3. Ask the owner which idea from `dev plans/ideas-2026-12-24.md` to build (first pick: follow a run live from
+1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 40`, `/api/health`. If #40 is open
+   and green, ask the owner to merge it (docs only; a merge redeploys the same code).
+2. Ask the owner which idea from `dev plans/ideas-2026-12-24.md` to build (first pick: follow a run live from
    the game's `log.txt`). Contract first (`C:\DEV\_templates\feature-CONTRACT.md`), the owner's OK, then its PR.
-   Fold #39's "merged" doc updates into that PR.
-4. Bing: does Bingbot crawl since the 16 December send? Then measure the SEO work again (both in the handoff).
+3. Bing: does Bingbot crawl since the 16 December send? Then measure the SEO work again (both in the handoff).
 
 ## 5. Waiting on the owner (ask, do not decide)
-The list in `docs/HANDOFF.md`: PR #39 and decision 0010 first, then which idea, then pages for cards and pills.
+The list in `docs/HANDOFF.md`: PR #40 first, then which idea, then pages for cards and pills.
 
 ## 6. Environment and traps
 - Suites: `cd web; npm run check`, `cd ../api; .venv\Scripts\python -m pytest --cov`, `ruff format --check .`.
@@ -49,7 +47,7 @@ The list in `docs/HANDOFF.md`: PR #39 and decision 0010 first, then which idea, 
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0010` (next `0011`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `fourteenth-` and `fifteenth-session-promotion-candidates`. Next PR: 40 (check
+`dev plans/contracts/`. Memory: `fourteenth-` and `fifteenth-session-promotion-candidates`. Next PR: 41 (check
 `gh pr list --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)

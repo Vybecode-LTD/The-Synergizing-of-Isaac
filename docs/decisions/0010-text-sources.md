@@ -1,9 +1,10 @@
 # 0010 — Fuller descriptions come from the game's own files; unlock conditions from the wiki, in our words
 
-**Date:** 2026-12-24 · **Status: proposed.** The owner asked for both results in chat ("find a way to make
+**Date:** 2026-12-24 · **Status: accepted** (owner, 2026-12-25: "Merge when green"; PR #39 is `ea0eb37`).
+The owner asked for both results in chat ("find a way to make
 the item descriptions more detailed", "find a way to include a description of how each unlockable is
-achieved"). Which sources to use was Claude's choice, built in PR #39. **Merging PR #39 is the owner's yes
-to this decision**; until then it is a proposal. It answers the "text source" question the 2026-12-10
+achieved"). Which sources to use was Claude's choice, built in PR #39, whose description said that merging
+it was the owner's yes to this decision. It answers the "text source" question the 2026-12-10
 assessment and the 2026-12-16 SEO session left open.
 
 **Decision.**
