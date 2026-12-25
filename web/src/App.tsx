@@ -12,6 +12,7 @@ import { BuilderPage, EMPTIED } from "./pages/BuilderPage";
 import { CharacterPage, CharactersPage } from "./pages/CharacterPages";
 import { ItemPage, ItemsPage } from "./pages/ItemPages";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { AbyssLocustsPage, BirthrightPage, VirtuesWispsPage } from "./pages/LookupPages";
 import { PoolPage, PoolsPage } from "./pages/PoolPages";
 import { SynergiesPage } from "./pages/SynergiesPage";
 import { TransformationPage, TransformationsPage } from "./pages/TransformationPages";
@@ -154,6 +155,9 @@ export function App() {
           <Route path="transformations" caseSensitive element={<TransformationsPage />} />
           <Route path="transformations/:slug" caseSensitive element={<TransformationPage />} />
           <Route path="unlocks" caseSensitive element={<UnlocksPage />} />
+          <Route path="abyss-locusts" caseSensitive element={<AbyssLocustsPage />} />
+          <Route path="book-of-virtues-wisps" caseSensitive element={<VirtuesWispsPage />} />
+          <Route path="birthright" caseSensitive element={<BirthrightPage />} />
           <Route path="about" caseSensitive element={<AboutPage />} />
           <Route
             path="admin"

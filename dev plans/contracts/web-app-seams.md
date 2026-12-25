@@ -36,12 +36,21 @@ The server builds the prompt from its own data; no free text is accepted from th
 `/synergies`, `/pools`, `/pools/<slug>`, `/transformations`, `/transformations/<slug>` (PR #25,
 `contracts/pool-and-transformation-pages.md`), `/unlocks` (PR #31, `contracts/unlock-checklist.md`; each row
 has the anchor `#achievement-<id>`, and the visitor's ticks stay in the browser under `isaac-toys:unlocks:v1`,
-a JSON array of achievement ids), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
+a JSON array of achievement ids), `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright` (PR #41,
+`contracts/game-lines-and-lookups.md`: every item's Abyss locust, every active item's wisp, Birthright for
+every character), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
 Every `GET` page and file also answers `HEAD`, the same without the body. Production also answers
 `/<IndexNow key>.txt` with the key (`api/app/indexnow.py`). `/favicon.ico` answers 301 to `/favicon.svg`. The installable app's files (PR #28,
 `contracts/offline-app.md`): `/manifest.webmanifest` and `/sw.js`, both sent `no-cache`, and `/icons/*.png`.
 `/items` and `/trinkets` take
 `?q=<search>` (browser only: the server answers the bare page and canonical; `contracts/search-keywords.md`).
+
+**The page's own lines, in the head.** An item, trinket or character page, and each of the three list
+pages, carries `<script type="application/json" id="page-details" data-path="<its path>">`: that page's part
+of `data/details.json`, in the file's shape (`contracts/game-descriptions.md`; a list page's part is one key
+of every item's entry, or the whole Birthright map). The app paints it at once and reads it only where
+`data-path` is the address it is on (`readPageDetails`), then loads the whole file in its own chunk when
+something asks for it (`useDetails(wanted)`).
 
 **Environment (API).** `ANTHROPIC_API_KEY`, `AI_MODEL` (default `claude-opus-5-5`), `AI_EFFORT` (`low`),
 `AI_MAX_TOKENS` (4000), `AI_PER_VISITOR_PER_DAY` (5), `AI_SITE_PER_DAY` (200), `CLIENT_IP_HEADER`

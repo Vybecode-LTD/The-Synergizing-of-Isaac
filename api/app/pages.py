@@ -52,7 +52,8 @@ def long_date(iso: str) -> str:
 @dataclass(frozen=True)
 class Page:
     # home | items | item | trinkets | trinket | characters | character | synergies | pools | pool |
-    # transformations | transformation | about | admin | notFound
+    # transformations | transformation | unlocks | abyssLocusts | virtuesWisps | birthright | about | admin |
+    # notFound
     kind: str
     path: str
     title: str
@@ -192,6 +193,14 @@ def _page(
     )
 
 
+# The three list pages made of the game's own lines (dev plans/contracts/game-lines-and-lookups.md): every
+# Abyss locust, every Book of Virtues wisp, Birthright for every character. Kind to address.
+LOOKUPS = {
+    "abyssLocusts": "/abyss-locusts",
+    "virtuesWisps": "/book-of-virtues-wisps",
+    "birthright": "/birthright",
+}
+
 LISTS = {
     "/items": "items",
     "/trinkets": "trinkets",
@@ -200,6 +209,7 @@ LISTS = {
     "/pools": "pools",
     "/transformations": "transformations",
     "/unlocks": "unlocks",
+    **{path: kind for kind, path in LOOKUPS.items()},
     "/about": "about",
     # The owner's inbox. A page like the others, but never indexed and never in the sitemap.
     "/admin": "admin",
@@ -233,7 +243,9 @@ def describe(path: str, data: GameData, domain: str) -> Page:
 def all_paths(data: GameData) -> list[str]:
     """Every public URL, for the sitemap."""
     return (
-        ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations", "/unlocks", "/about"]
+        ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations", "/unlocks"]
+        + list(LOOKUPS.values())
+        + ["/about"]
         + [f"/items/{i['slug']}" for i in data.items]
         + [f"/trinkets/{t['slug']}" for t in data.trinkets]
         + [f"/characters/{c['slug']}" for c in data.characters]

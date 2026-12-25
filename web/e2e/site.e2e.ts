@@ -10,6 +10,46 @@ const data = (name: string): unknown[] =>
 const SYNERGIES = data("synergies.json").length;
 const ITEMS = data("items.json") as { pools?: string[] }[];
 const inPool = (pool: string) => ITEMS.filter((i) => i.pools?.includes(pool)).length;
+const CHARACTERS = data("characters.json").length;
+const DETAILS = JSON.parse(readFileSync(new URL("../../data/details.json", import.meta.url), "utf-8")) as {
+  items: Record<string, { lines?: string[]; abyss?: string[]; wisp?: string[] }>;
+};
+const LOCUSTS = Object.values(DETAILS.items).filter((detail) => detail.abyss).length;
+const WISPS = Object.values(DETAILS.items).filter((detail) => detail.wisp).length;
+const DETAILS_CHUNK = /\/assets\/details-[\w-]+\.js$/;
+
+/**
+ * Holds the descriptions' chunk back until `release()`: what is on the page meanwhile came with the page.
+ * `asked` settles when the page requests the chunk, `count()` says how often it has.
+ */
+async function holdDetails(page: Page) {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  let seen!: () => void;
+  const asked = new Promise<void>((resolve) => (seen = resolve));
+  let requests = 0;
+  await page.route(DETAILS_CHUNK, async (route) => {
+    requests += 1;
+    seen();
+    await held;
+    await route.continue();
+  });
+  return { release, asked, count: () => requests };
+}
+
+/** Where the things above the choices sit: the search box, the shelf and the button under it. */
+async function builderBoxes(page: Page) {
+  const boxes = [];
+  for (const part of [
+    page.getByRole("combobox", { name: "Add an item or trinket" }),
+    page.getByRole("list", { name: "Your build" }),
+    page.getByRole("button", { name: "What each one does" }),
+    results(page),
+  ]) {
+    boxes.push(await part.boundingBox());
+  }
+  return boxes;
+}
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -232,9 +272,11 @@ test.describe("desktop", () => {
     // The page does not jump sideways or lose its synergies when the lines arrive.
     await expect(page.locator("#item-synergies")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    // The label opens the list of every item's locust (dev plans/contracts/game-lines-and-lookups.md).
     await words.getByRole("link", { name: "Abyss locust" }).click();
-    await expect(page).toHaveURL(/\/items\/abyss$/);
-    await expect(page.getByRole("region", { name: "What the game says" }).getByText("Abyss locust")).toBeVisible();
+    await expect(page).toHaveURL(/\/abyss-locusts$/);
+    await expect(h1(page)).toHaveText("Abyss locusts");
+    await expect(page.locator(".lookup__row")).toHaveCount(LOCUSTS);
 
     await page.goto("/trinkets/missing-poster");
     await expect(page.getByRole("region", { name: "What the game says" }).getByText("Golden and with Mom's Box")).toBeVisible();
@@ -242,7 +284,9 @@ test.describe("desktop", () => {
     await page.goto("/characters/azazel");
     await expect(page.getByText("Massively increases the width of Azazel's Brimstone beam")).toBeVisible();
     await page.locator("dt").getByRole("link", { name: "Birthright" }).click();
-    await expect(page).toHaveURL(/\/items\/birthright$/);
+    await expect(page).toHaveURL(/\/birthright$/);
+    await expect(h1(page)).toHaveText("Birthright for every character");
+    await expect(page.locator(".lookup__row")).toHaveCount(CHARACTERS);
   });
 
   test("a pool on an item page opens that pool's page, and the builder finds a room", async ({ page }) => {
@@ -361,6 +405,136 @@ test.describe("desktop", () => {
   });
 });
 
+// dev plans/contracts/game-lines-and-lookups.md. The offline worker is off here: once it controls a page it
+// answers the chunk from its store, and these tests are about what shows before the chunk arrives.
+test.describe("the game's lines, before and after their chunk arrives", () => {
+  test.use({ viewport: DESKTOP, colorScheme: "light", serviceWorkers: "block" });
+
+  test("the Abyss locusts page lists every locust before the chunk arrives, and the filter narrows them", async ({ page }) => {
+    const chunk = await holdDetails(page);
+    const response = await page.goto("/abyss-locusts");
+    expect(response?.status()).toBe(200);
+    await expect(h1(page)).toHaveText("Abyss locusts");
+    await expect(page).toHaveTitle("Every Abyss Locust: Binding of Isaac Repentance | isaac.toys");
+    await chunk.asked;
+    // The chunk is still held back: these rows came with the page.
+    const rows = page.locator(".lookup__row");
+    await expect(rows).toHaveCount(LOCUSTS);
+    await expect(page.locator(".count")).toHaveText(`${LOCUSTS} items`);
+    const before = [await rows.first().boundingBox(), await rows.nth(40).boundingBox()];
+
+    const arrived = page.waitForResponse((r) => DETAILS_CHUNK.test(r.url()));
+    chunk.release();
+    expect((await arrived).ok()).toBe(true);
+    await expect(rows).toHaveCount(LOCUSTS);
+    expect([await rows.first().boundingBox(), await rows.nth(40).boundingBox()]).toEqual(before);
+
+    await page.getByRole("searchbox", { name: "Search Abyss locusts" }).fill("brimstone");
+    await expect(page.locator(".count")).toHaveText(new RegExp(`^\\d+ of ${LOCUSTS} items$`));
+    expect(await rows.count()).toBeLessThan(20);
+    const brimstone = rows.filter({ has: page.getByRole("link", { name: "Brimstone", exact: true }) });
+    await expect(brimstone).toContainText(DETAILS.items["118"]!.abyss![0]!);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+    // A row opens the item, and the item's label leads back to the list.
+    await brimstone.getByRole("link", { name: "Brimstone", exact: true }).click();
+    await expect(page).toHaveURL(/\/items\/brimstone$/);
+    await page.getByRole("region", { name: "What the game says" }).getByRole("link", { name: "Abyss locust" }).click();
+    await expect(page).toHaveURL(/\/abyss-locusts$/);
+    await expect(rows).toHaveCount(LOCUSTS);
+  });
+
+  test("the wisp and Birthright pages answer with a row each, and link the item they are about", async ({ page }) => {
+    const wisps = await page.goto("/book-of-virtues-wisps");
+    expect(wisps?.status()).toBe(200);
+    await expect(h1(page)).toHaveText("Book of Virtues wisps");
+    await expect(page.locator(".lookup__row")).toHaveCount(WISPS);
+    await expect(page.getByRole("link", { name: "More about Book of Virtues" })).toHaveAttribute("href", "/items/book-of-virtues");
+
+    const birthright = await page.goto("/birthright");
+    expect(birthright?.status()).toBe(200);
+    await expect(page).toHaveTitle(`All ${CHARACTERS} Birthright Effects: Binding of Isaac | isaac.toys`);
+    await expect(page.locator(".lookup__row")).toHaveCount(CHARACTERS);
+    await page.getByRole("searchbox", { name: "Search Birthright for every character" }).fill("brimstone beam");
+    await expect(page.locator(".lookup__row")).toHaveCount(1);
+    await expect(page.locator(".lookup__row").getByRole("link", { name: "Azazel", exact: true })).toBeVisible();
+    await expect(page.locator(".count")).toHaveText(`1 of ${CHARACTERS} characters`);
+  });
+
+  test("a builder nobody has touched never asks for the chunk; the box asks at its first focus", async ({ page }) => {
+    const chunk = await holdDetails(page);
+    await page.goto("/?i=118.38");
+    await expect(results(page)).toHaveText("1 synergy");
+    await page.waitForLoadState("networkidle");
+    expect(chunk.count()).toBe(0);
+
+    await page.getByRole("combobox", { name: "Add an item or trinket" }).focus();
+    await chunk.asked;
+    expect(chunk.count()).toBe(1);
+    chunk.release();
+  });
+
+  test("a search reads what the game says, in the item list and in the builder's box", async ({ page }) => {
+    // A Pony's name and short line say none of these words; its game lines do.
+    await page.goto("/items");
+    const arrived = page.waitForResponse((r) => DETAILS_CHUNK.test(r.url()));
+    await page.getByRole("searchbox", { name: "Search items" }).fill("flight");
+    expect((await arrived).ok()).toBe(true);
+    await expect(page.locator(".tile").filter({ hasText: "A Pony" })).toHaveCount(1);
+
+    await page.goto("/");
+    const picker = page.getByRole("combobox", { name: "Add an item or trinket" });
+    await picker.fill("invulnerable dashing");
+    const pony = page.getByRole("option").filter({ hasText: "A Pony" });
+    // The line that answered the search comes first in the row.
+    await expect(pony.locator(".picker__effect")).toHaveText(
+      /^Isaac is invulnerable and deals contact damage while dashing · Dash across the screen/,
+    );
+    await pony.click();
+    await expect(page.getByRole("list", { name: "Your build" }).getByRole("link", { name: "A Pony" })).toBeVisible();
+  });
+
+  test("what each one does opens under the shelf with the game's lines, and closes", async ({ page }) => {
+    const chunk = await holdDetails(page);
+    await page.goto("/?i=118.38");
+    await page.waitForLoadState("networkidle");
+    expect(chunk.count()).toBe(0);
+    await page.getByRole("button", { name: "What each one does" }).click();
+    const list = page.getByRole("list", { name: "What each pickup does" });
+    // Until the chunk arrives, each pickup's short line.
+    await expect(list.locator(".build-words__row")).toHaveCount(2);
+    await expect(list.getByText("Tears become blood laser, hits 9 times")).toBeVisible();
+    chunk.release();
+    await expect(list.getByText(DETAILS.items["118"]!.lines![0]!)).toBeVisible();
+    await expect(list.getByText(DETAILS.items["38"]!.lines![0]!)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.getByRole("button", { name: "Hide what each one does" }).click();
+    await expect(list).toBeHidden();
+  });
+
+  test("with a build and two choices remembered, nothing above the choices moves when the chunk arrives", async ({ page }) => {
+    await page.addInitScript(() => {
+      const picks = [38, 130].map((id) => ({ kind: "item", id }));
+      sessionStorage.setItem("isaac-toys:choices:v1", JSON.stringify(picks));
+    });
+    const chunk = await holdDetails(page);
+    await page.goto("/?i=118.105");
+    await expect(page.locator(".choice")).toHaveCount(2);
+    // The cards want the game's lines at once; until they arrive each shows its short line.
+    await chunk.asked;
+    const pony = page.getByRole("list", { name: "Your choices" }).getByRole("listitem", { name: "A Pony", exact: true });
+    await expect(pony.getByRole("list", { name: "What the game says about A Pony" })).toHaveCount(0);
+    const before = await builderBoxes(page);
+    expect(before.every((box) => box !== null && box.height > 0)).toBe(true);
+
+    chunk.release();
+    await expect(pony.getByRole("list", { name: "What the game says about A Pony" }).getByRole("listitem")).toHaveCount(
+      DETAILS.items["130"]!.lines!.length,
+    );
+    expect(await builderBoxes(page)).toEqual(before);
+  });
+});
+
 test.describe("phone", () => {
   test.use({ viewport: PHONE, colorScheme: "dark" });
 
@@ -390,6 +564,21 @@ test.describe("phone", () => {
     await expect(page.locator(".choice")).toHaveCount(4);
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width).toBeLessThanOrEqual(PHONE.width);
+  });
+
+  // dev plans/contracts/game-lines-and-lookups.md: long lines wrap; nothing pushes the page sideways.
+  test("the locust list and the list under the shelf fit a phone", async ({ page }) => {
+    const scrollWidth = () => page.evaluate(() => document.documentElement.scrollWidth);
+    await page.goto("/abyss-locusts");
+    await expect(page.locator(".lookup__row")).toHaveCount(LOCUSTS);
+    expect(await scrollWidth()).toBeLessThanOrEqual(PHONE.width);
+
+    // Book of Virtues has five long lines of its own.
+    await page.goto("/?i=118.584");
+    await page.getByRole("button", { name: "What each one does" }).click();
+    const list = page.getByRole("list", { name: "What each pickup does" });
+    await expect(list.getByText(DETAILS.items["584"]!.lines![0]!)).toBeVisible();
+    expect(await scrollWidth()).toBeLessThanOrEqual(PHONE.width);
   });
 
   test("the report dialog fits a phone, and every reason is a full-size target", async ({ page }) => {

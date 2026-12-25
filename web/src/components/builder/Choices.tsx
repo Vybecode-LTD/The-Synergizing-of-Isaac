@@ -4,8 +4,10 @@ import { Link } from "react-router";
 import { MAX_ITEMS, MAX_TRINKETS } from "../../engine/buildCodec";
 import { MAX_CHOICES, bestFit, compareChoices, fitReason, partnersText, type Choice, type Pick } from "../../engine/choices";
 import { gameData } from "../../engine/data";
+import { searchLines } from "../../engine/details";
 import { progressText } from "../../engine/summary";
 import type { Build, Item, Synergy, Trinket } from "../../engine/types";
+import { useDetails } from "../../hooks/useDetails";
 import { QualityPips, RatingBadge, StatChips, Tag } from "../Badges";
 import { EntityPicker } from "../EntityPicker";
 import { Icon } from "../Icon";
@@ -104,6 +106,8 @@ function ChoiceCard({ choice, fit, room, onRemove, onTake }: ChoiceCardProps) {
   const href = `/${choice.kind === "item" ? "items" : "trinkets"}/${record.slug}`;
   const shown = choice.gains.slice(0, GAINS_SHOWN);
   const more = choice.gains.length - shown.length;
+  // What the game says about it; its short line where the game says nothing or the lines have not arrived.
+  const lines = searchLines(useDetails(), choice.kind, choice.id);
 
   return (
     <li className="choice" data-fit={fit || undefined} aria-label={record.name}>
@@ -132,7 +136,15 @@ function ChoiceCard({ choice, fit, room, onRemove, onTake }: ChoiceCardProps) {
         </p>
       )}
 
-      {record.effect && <p className="choice__effect">{record.effect}</p>}
+      {lines.length > 0 ? (
+        <ul className="game-lines" role="list" aria-label={`What the game says about ${record.name}`}>
+          {lines.map((line, index) => (
+            <li key={index}>{line}</li>
+          ))}
+        </ul>
+      ) : (
+        record.effect && <p className="choice__effect">{record.effect}</p>
+      )}
       {item?.devilPrice !== undefined && <p className="choice__effect">{devilPrice(item.devilPrice)}</p>}
 
       {choice.gains.length === 0 ? (

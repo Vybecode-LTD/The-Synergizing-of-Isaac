@@ -49,6 +49,39 @@
     align-items: center;
   }
 
+  /* ---- "What each one does": the shelf in words, closed until pressed -------- */
+  .build-words {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    gap: var(--gap-related);
+  }
+
+  .build-words__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--width-card-min), 100%), 1fr));
+    gap: var(--gap-related) var(--gap-separate);
+    padding: var(--pad-card);
+    list-style: none;
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-2xl);
+  }
+
+  .build-words__row {
+    display: flex;
+    gap: var(--gap-related);
+    align-items: flex-start;
+    min-inline-size: 0;
+  }
+
+  .build-words__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-fused);
+    min-inline-size: 0;
+  }
+
   .builder__results {
     display: flex;
     flex-direction: column;

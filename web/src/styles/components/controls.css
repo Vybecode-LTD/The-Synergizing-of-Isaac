@@ -145,6 +145,33 @@
   }
 
   /* ---- Links that sit in running text or lists --------------------------- */
+  /* A pickup's or a character's name where it heads a row: under the shelf and on the list pages. */
+  .name-link {
+    overflow-wrap: anywhere;
+    font: var(--type-tile);
+    color: var(--fg-strong);
+    text-decoration: underline;
+    text-decoration-thickness: var(--stroke-thick);
+    text-underline-offset: var(--offset-underline);
+  }
+
+  .name-link:hover { text-decoration-thickness: var(--stroke-ink); }
+
+  .name-link:focus-visible {
+    outline: var(--stroke-focus) solid var(--border-focus);
+    outline-offset: var(--stroke-focus);
+  }
+
+  /* The game's own lines about a pickup, one to a row, where they are not a page's main words. */
+  .game-lines {
+    display: grid;
+    gap: var(--gap-fused);
+    padding: var(--space-0);
+    font: var(--type-body);
+    color: var(--fg-default);
+    list-style: none;
+  }
+
   .text-link {
     /* A button set as a link (the search hints) keeps the browser's padding otherwise, and the
        punctuation after it drifts off. */

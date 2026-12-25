@@ -1,8 +1,10 @@
 import { useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
 import { useNavigate } from "react-router";
 import { gameData } from "../engine/data";
-import { find } from "../engine/search";
+import { searchLines } from "../engine/details";
+import { find, matchedFirst, parseQuery } from "../engine/search";
 import type { PickupKind } from "../engine/synergy";
+import { useDetails } from "../hooks/useDetails";
 import { pageContent } from "../seo";
 import { LockedTag, QualityPips, Tag } from "./Badges";
 import { Icon } from "./Icon";
@@ -14,6 +16,8 @@ interface Entry {
   id: number;
   name: string;
   effect: string;
+  /** The game's own lines, once their chunk has loaded: searched after the name and the short line. */
+  lines?: readonly string[];
   quality?: number;
   type?: "active" | "passive";
   pools?: readonly string[];
@@ -43,6 +47,11 @@ const ENTRIES: Entry[] = [
   })),
 ];
 
+/** A row's second line: what the game says, the line that answers the search first; else the short line. */
+function rowLine(entry: Entry, text: string): string {
+  return entry.lines?.length ? matchedFirst(text, entry.lines).join(" · ") : entry.effect;
+}
+
 export interface EntityPickerHandle {
   focus: () => void;
 }
@@ -62,6 +71,14 @@ interface EntityPickerProps {
  */
 export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityPickerProps) {
   const [query, setQuery] = useState("");
+  // The game's lines are fetched at the first focus, not before: an untouched box costs nothing.
+  const [asked, setAsked] = useState(false);
+  const details = useDetails(asked);
+  const entries = useMemo(
+    () => (details ? ENTRIES.map((e) => ({ ...e, lines: searchLines(details, e.kind, e.id) })) : ENTRIES),
+    [details],
+  );
+  const text = useMemo(() => parseQuery(query).text, [query]);
   const locked = useIsLocked();
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
@@ -73,14 +90,14 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
   useImperativeHandle(ref, () => ({ focus: () => inputRef.current?.focus() }), []);
 
   const { results, total, filters } = useMemo(() => {
-    const free = ENTRIES.filter((e) => !(e.kind === "item" ? taken.items : taken.trinkets).includes(e.id));
+    const free = entries.filter((e) => !(e.kind === "item" ? taken.items : taken.trinkets).includes(e.id));
     return find(query, free, 8);
-  }, [query, taken.items, taken.trinkets]);
+  }, [query, entries, taken.items, taken.trinkets]);
   // A room, quality or type in the search means every match is an item. When there are more than fit, the
   // last row links to the Items page, with its count: everything, what is already in the build included.
   const allItems = useMemo(
-    () => (filters.length > 0 && total > results.length ? find(query, ENTRIES, 0).total : 0),
-    [filters.length, total, results.length, query],
+    () => (filters.length > 0 && total > results.length ? find(query, entries, 0).total : 0),
+    [filters.length, total, results.length, query, entries],
   );
   const rows = results.length + (allItems > 0 ? 1 : 0);
 
@@ -154,7 +171,10 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
             setActive(0);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            setOpen(true);
+            setAsked(true);
+          }}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
         />
@@ -178,7 +198,7 @@ export function EntityPicker({ label, placeholder, taken, onPick, ref }: EntityP
             <Sprite kind={entry.kind} id={entry.id} />
             <span className="picker__text">
               <span className="picker__name">{entry.name}</span>
-              {entry.effect && <span className="picker__effect">{entry.effect}</span>}
+              {rowLine(entry, text) && <span className="picker__effect">{rowLine(entry, text)}</span>}
             </span>
             {locked(entry.unlock) && <LockedTag>{pageContent.copy.lockedTag}</LockedTag>}
             {entry.kind === "item" ? <QualityPips quality={entry.quality ?? 0} /> : <Tag>Trinket</Tag>}

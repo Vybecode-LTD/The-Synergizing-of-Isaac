@@ -1,4 +1,4 @@
-# Starting prompt — isaac.toys (written 2026-12-25, end of the fifteenth session)
+# Starting prompt — isaac.toys (written 2026-12-25, end of the sixteenth session)
 
 Work in `C:\DEV\The-Synergizing-of-Isaac`. Read `CLAUDE.md`, then `docs/HANDOFF.md` (what exists).
 
@@ -18,41 +18,46 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `ea0eb37` (PR #39, merged 25 December on the owner's word), live and proven there: 719 items, 507
-  synergies, 0 Community, AI on; "What the game says" on item and trinket pages, Birthright for characters,
-  how all 641 achievements are earned. Live smoke 13 of 13, live browser test 24 of 24.
-- **PR #40** `docs/close-game-words` → `main`: docs only (state, handoff, this prompt). Open, pushed once;
-  the checkout is on its branch. Its CI ran after this was written.
+- `main` `59a2941` (PR #40, docs only, on PR #39's code), deployed and healthy: 719 items, 507 synergies,
+  0 Community, AI on.
+- **PR #41** `feat/game-lines-and-lookups` → `main`: open, pushed once, the checkout is on its branch. The
+  game's lines in the builder, search by them, and `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`.
+  **Not merged, not live**: the live `/abyss-locusts` answered 404 when this was written. Local results: web 545
+  tests, API 605, browser test 31 of 31, smoke 14 of 14, 16 of 16 mutations caught. Its CI ran after this.
 - **PR #30** `test/choices-card-gaps`: another session's draft.
 
 ## 4. First job, then the order
-1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `gh pr checks 40`, `/api/health`. If #40 is open
-   and green, ask the owner to merge it (docs only; a merge redeploys the same code).
-2. Ask the owner which idea from `dev plans/ideas-2026-12-24.md` to build (first pick: follow a run live from
-   the game's `log.txt`). Contract first (`C:\DEV\_templates\feature-CONTRACT.md`), the owner's OK, then its PR.
+1. `git fetch origin`, `git log -1 origin/main`, `gh pr view 41`, `gh pr checks 41`, the Codex review on it.
+   Red CI or a real finding: fix with a test, one push. Green: ask the owner to merge.
+2. If #41 is merged: prove it live (`docs/HANDOFF.md`, Next steps 2), then ask whether IndexNow may send the
+   three addresses. Mark the contract done, add #41 to `STATE-HISTORY.md` and fix `CLAUDE.md`'s #41 line in the
+   next PR, not one of their own.
 3. Bing: does Bingbot crawl since the 16 December send? Then measure the SEO work again (both in the handoff).
+4. Ask which idea is next (the owner accepted Chrome and Edge only for the run tracker). Contract first
+   (`C:\DEV\_templates\feature-CONTRACT.md`), the owner's OK, then its PR.
 
 ## 5. Waiting on the owner (ask, do not decide)
-The list in `docs/HANDOFF.md`: PR #40 first, then which idea, then pages for cards and pills.
+The list in `docs/HANDOFF.md`: the merge of #41 first, then IndexNow, the "could not load" line for a list page,
+pages for cards and pills, which idea is next.
 
 ## 6. Environment and traps
 - Suites: `cd web; npm run check`, `cd ../api; .venv\Scripts\python -m pytest --cov`, `ruff format --check .`.
-  `-q` prints no summary line: add `-o addopts=`. On a busy PC: `npx vitest run --maxWorkers=1`.
-- Data: `python scripts/gamedata.py build`, `validate`, then `python -m app.parity` in `api/`. `details.json` and
-  `achievements.json` are generated; `unlock-conditions.json` is by hand.
-- Commit messages and PR bodies go in a file (`-F`, `--body-file`). `CLAUDE.md` and `dev plans/` are CRLF.
+  `-q` prints no summary line: add `-o addopts=`. On a busy PC: `npx vitest run --maxWorkers=1`. No Prettier here.
+- Data: `python scripts/gamedata.py build`, `validate`, then `python -m app.parity` in `api/`.
+- Commit messages and PR bodies go in a file (`-F`, `--body-file`). `CLAUDE.md` is CRLF.
 - Restart 8001 after every `npm run build` and wait for 200 before `npm run e2e`.
-- Never stop a mutation run mid-mutation without restoring the file it holds (handoff, Warnings).
+- The contrast gate cannot fill a filter and stalls on long lists; a load that times out may be the PC, so
+  retry the load, never a failure (handoff, Warnings).
 - Merge with `gh pr merge N --merge --match-head-commit <sha>` (merge commits, as before).
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0010` (next `0011`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `fourteenth-` and `fifteenth-session-promotion-candidates`. Next PR: 41 (check
+`dev plans/contracts/`. Memory: `fifteenth-` and `sixteenth-session-promotion-candidates`. Next PR: 42 (check
 `gh pr list --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
-1. Data a page loads on demand shifts the layout unless the server sends that page's slice with it.
-2. Stopping a mutation run mid-mutation leaves the source mutated: restore from its backup, then validate.
-3. A probe must count what it measured: one selected a heading by id and reported "no overflow" for a section.
-4. A made-up fixture that borrows a real name becomes a "fact" in a docstring: use the real name or a fake one.
-5. The contrast gate's `--hover-every-state` does not finish on a page with hundreds of controls.
+1. Under `MemoryRouter`, jsdom's address stays `/`: code that reads `location` itself needs `history.replaceState`.
+2. To hold a lazy chunk back in Playwright, block the service worker for that test, then route the chunk.
+3. A mutation script finds every anchor before it writes one, and calls the venv's Python by absolute path.
+4. A gate option `selector=value` splits at the last `=`; print how many elements were measured.
+5. Print which browser a gate launched; retry a load timeout, never a contrast failure.
