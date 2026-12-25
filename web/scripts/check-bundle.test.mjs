@@ -102,6 +102,25 @@ describe("bundle check", () => {
     expect(checkBundle(reordered, chunks)).toEqual([]);
   });
 
+  it("lets the descriptions sit alone in a details chunk that is loaded on demand", () => {
+    const files = { ...SPLIT, "details-d4.js": "details" };
+    const chunks = (details) => report({ "index-a1.js": APP, "data-b2.js": DATA, "vendor-c3.js": VENDOR, ...details });
+    const alone = { "details-d4.js": ["data/details.json"] };
+    expect(checkBundle(fakeDist(files, preload("data-b2.js")), chunks(alone))).toEqual([]);
+    expect(checkBundle(fakeDist(files, preload("data-b2.js", "details-d4.js")), chunks(alone))).toEqual([
+      "index.html modulepreloads details-d4.js, which pages load on demand",
+    ]);
+    const shared = { "details-d4.js": ["data/details.json", "web/src/engine/details.ts"] };
+    expect(checkBundle(fakeDist(files, preload("data-b2.js")), chunks(shared))).toEqual([
+      "data/details.json is in details-d4.js, not alone in one details chunk",
+    ]);
+    const inData = report({ "index-a1.js": APP, "data-b2.js": [...DATA, "data/details.json"], "vendor-c3.js": VENDOR });
+    expect(checkBundle(fakeDist(SPLIT, preload("data-b2.js")), inData)).toEqual([
+      "data/details.json is in data-b2.js, not alone in one details chunk",
+      "index.html modulepreloads data-b2.js, which pages load on demand",
+    ]);
+  });
+
   it("fails a page with no entry script", () => {
     const dist = fakeDist({ "data-b2.js": "data" });
     writeFileSync(path.join(dist, "index.html"), "<head></head>");

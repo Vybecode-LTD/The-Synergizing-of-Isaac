@@ -4,6 +4,11 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
+## As of 2026-12-24
+
+- PR #38 (merged 2026-12-24 as `d500791`): the docs that closed the fold-fix session. No code or data.
+- PR #39 is open, not merged: its entry goes here when it lands (`dev plans/contracts/game-descriptions.md`).
+
 ## As of 2026-12-16
 
 - PR #37 (merged and live 2026-12-22 as `665b4ab`): four tests no longer rely on The Sad Onion having no synergies,

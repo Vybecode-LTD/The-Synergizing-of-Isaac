@@ -176,8 +176,8 @@ describe("factLines", () => {
       charge: 4,
       quality: 3 as const,
     };
-    expect(lines({ unlock: 404, plus })).toEqual([
-      "Unlock: Achievement 404 (the game’s files don’t say how to earn it)",
+    expect(lines({ unlock: 1, plus })).toEqual([
+      "Unlock: Have 7 or more max red hearts at one time (achievement 1)",
       "In Repentance+: Quality 3; 4 charges; devil deal price 1 heart container; also found in Devil Room; " +
         "no longer found in Beggar, Shop",
     ]);
@@ -203,9 +203,20 @@ describe("unlockLine", () => {
     expect(line(1)).toEqual({ label: "Unlock", value: "Have 7 or more max red hearts at one time (achievement 1)" });
   });
 
-  it("says so where they don't, rather than guessing", () => {
-    // Rune of Berkano: the file's comment is another achievement's, so it is left out.
-    expect(line(95).value).toBe("Achievement 95 (the game’s files don’t say how to earn it)");
+  // dev plans/contracts/game-descriptions.md, section 4
+  it("says what the wiki says where the game's files don't", () => {
+    // Rune of Berkano: the file's comment is another achievement's, so the words are from
+    // data/unlock-conditions.json.
+    expect(line(95).value).toBe("Beat Challenge #20 (Purist) (achievement 95)");
+    expect(gameData.achievements.filter((a) => !a.how)).toEqual([]);
+  });
+
+  it("says so, rather than guessing, for an achievement with no way to earn it written down", () => {
+    // `validate` refuses such data; this is what a page would fall back to.
+    const silent = new Map([[95, { id: 95, name: "Rune of Berkano" }]]);
+    expect(unlockLine(95, silent, pageContent.facts).value).toBe(
+      "Achievement 95 (the game’s files don’t say how to earn it)",
+    );
   });
 
   it("still names an achievement the data has no record of, rather than dropping the line", () => {

@@ -12,6 +12,7 @@ import {
   toggled,
   useUrlSearch,
 } from "../components/Browse";
+import { GameWords } from "../components/GameWords";
 import { Icon } from "../components/Icon";
 import { Related } from "../components/Related";
 import { Sprite } from "../components/Sprite";
@@ -193,6 +194,7 @@ export function ItemPage() {
         </div>
       </section>
 
+      <GameWords kind="item" id={item.id} />
       <section className="results__section" aria-labelledby="item-synergies">
         <h2 id="item-synergies" className="results__title">
           {synergies.length === 0

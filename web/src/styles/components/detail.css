@@ -148,6 +148,23 @@
     color: var(--fg-strong);
   }
 
+  /* ---- What the game says: the game's own description lines ------------------- */
+  /* Several lines read as separate statements, not one run-on value. Under a label they are that
+     row's value and take its type. */
+  .game-words__lines {
+    display: grid;
+    gap: var(--gap-tight);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  /* The lines that always hold are the section's main words: the size of a lede, at full strength. */
+  .game-words > .game-words__lines {
+    max-inline-size: var(--measure-prose);
+    font: var(--type-lead);
+    color: var(--fg-strong);
+  }
+
   .inline-items {
     display: flex;
     flex-wrap: wrap;

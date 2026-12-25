@@ -2,6 +2,7 @@ import parityJson from "@data/tests/parity.json";
 import { describe, expect, it } from "vitest";
 import { mainPools, poolList, related, transformationMembers } from "./engine/browse";
 import { gameData } from "./engine/data";
+import { birthrightLines, detailFor, detailTexts, loadDetails } from "./engine/details";
 import { factLines, transformationNames, unlockLine } from "./engine/summary";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
 import type { Build } from "./engine/types";
@@ -22,7 +23,11 @@ describe("the browser agrees with the server", () => {
     expect(parityJson.transformationMembers).toHaveLength(15);
     expect(parityJson.unlockGroups).toHaveLength(4);
     expect(parityJson.characterUnlocks.some((c) => c.line === null)).toBe(true);
-    expect(parityJson.characterUnlocks.some((c) => c.line?.[1]?.startsWith("Achievement"))).toBe(true);
+    // Every achievement says how to earn it now (contracts/game-descriptions.md): none is a bare number.
+    expect(parityJson.characterUnlocks.some((c) => c.line?.[1]?.startsWith("Achievement"))).toBe(false);
+    expect(parityJson.details.some((d) => d.lines.length === 0)).toBe(true);
+    expect(parityJson.details.filter((d) => d.lines.length > 1).length).toBeGreaterThanOrEqual(8);
+    expect(parityJson.birthright.every((b) => b.lines.length > 0)).toBe(true);
   });
 
   // dev plans/contracts/unlock-checklist.md
@@ -36,6 +41,20 @@ describe("the browser agrees with the server", () => {
     const unlock = gameData.characterBySlug.get(slug)?.unlock;
     const line = unlock === undefined ? null : unlockLine(unlock, gameData.achievementById, pageContent.facts);
     expect(line && [line.label, line.value]).toEqual(expected.line);
+  });
+
+  // dev plans/contracts/game-descriptions.md
+  it.each(parityJson.details.map((d) => [`${d.kind} ${d.id}`, d] as const))(
+    "writes what the game says about %s the same way",
+    async (_name, expected) => {
+      const details = await loadDetails();
+      const detail = detailFor(details, expected.kind as "item" | "trinket", expected.id);
+      expect(detailTexts(detail, pageContent.details)).toEqual(expected.lines);
+    },
+  );
+
+  it.each(parityJson.birthright.map((b) => [b.slug, b] as const))("writes Birthright for %s the same way", async (slug, expected) => {
+    expect(birthrightLines(await loadDetails(), slug)).toEqual(expected.lines);
   });
 
   it("gives every pool the same address and the same lists", () => {

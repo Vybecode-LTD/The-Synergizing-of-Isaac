@@ -106,8 +106,25 @@ FACTS: list[tuple[str, int]] = [
 ]
 
 
+# Pickups whose "What the game says" both sides must write the same way (contracts/game-descriptions.md).
+DETAILS: list[tuple[str, int]] = [
+    ("item", 2),  # The Inner Eye: a line, "With another copy", an Abyss locust
+    ("item", 1),  # The Sad Onion: the locust alone
+    ("item", 105),  # The D6: a locust and a wisp
+    ("item", 135),  # IV Bag: "As Keeper or Tainted Keeper"
+    ("item", 63),  # The Battery: "With Jacob's Ladder and 120 Volt"
+    ("item", 619),  # Birthright: a note per character
+    ("item", 706),  # Abyss: its own locust line
+    ("item", 713),  # Sumptorium: a wisp line that needs a character
+    ("trinket", 23),  # Missing Poster: golden and Mom's Box
+    ("trinket", 48),  # Black Lipstick: three steps
+    ("trinket", 27),  # a trinket the game's file has no entry for
+]
+BIRTHRIGHT = ["isaac", "judas", "jacob-and-esau", "tainted-lazarus", "tainted-forgotten"]
+
+
 # Characters whose Unlock line both sides must write the same way (contracts/unlock-checklist.md): none for
-# Isaac, a checked condition (Magdalene, Azazel), and the achievement alone (The Lost, Bethany, Tainted Lost).
+# Isaac; a condition from the game's files (Magdalene, Azazel); one from the wiki (The Lost, Bethany, Tainted Lost).
 CHARACTER_UNLOCKS = ["isaac", "magdalene", "azazel", "the-lost", "bethany", "tainted-lost"]
 
 
@@ -194,6 +211,8 @@ def snapshot(data: GameData) -> dict[str, Any]:
         ],
         "related": [related(data, kind, pickup) for kind, pickup in RELATED],
         "characterUnlocks": [{"slug": slug, "line": character_unlock(data, slug)} for slug in CHARACTER_UNLOCKS],
+        "details": [{"kind": kind, "id": pickup, "lines": data.detail_texts(kind, pickup)} for kind, pickup in DETAILS],
+        "birthright": [{"slug": slug, "lines": data.birthright_lines(slug)} for slug in BIRTHRIGHT],
     }
 
 

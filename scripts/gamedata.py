@@ -4,6 +4,7 @@
     python scripts/gamedata.py import-item-facts <items.xml>                    # charges, devil prices, unlocks
     python scripts/gamedata.py import-game-files --repentance <dir> --repentance-label <text> \
                                                  --plus <dir> --plus-label <text>  # both games' XML facts
+    python scripts/gamedata.py import-descriptions <info_display.xml> --label <text>  # the game's own descriptions
     python scripts/gamedata.py build                                            # sources -> items/trinkets/characters
     python scripts/gamedata.py migrate-synergies                                # one-off: legacy desktop synergies -> data/
     python scripts/gamedata.py validate                                         # exit 1 on any problem
@@ -354,6 +355,64 @@ def extract_players(players_xml: Path) -> dict[str, dict]:
     return dict(sorted(players.items()))
 
 
+# ---------------------------------------------------------------- the game's own descriptions
+# dev plans/contracts/game-descriptions.md. Repentance+ ships info_display.xml: the lines its item
+# descriptions show, some only with another item held, as a character, or for a golden trinket.
+
+MARKUP = re.compile(r"<[a-z]+=[^>]*>")
+DESCRIPTION_SECTIONS = {"collectibles": "items", "trinkets": "trinkets", "cards": "cards", "pills": "pills"}
+# info_display.xml's condition attributes, as the stored line names them. `tag` is 1 for a golden trinket
+# or a horse pill and 2 for the ordinary one.
+CONDITION_LISTS = {
+    "collectible": "items",
+    "notcollectible": "notItems",
+    "trinket": "trinkets",
+    "nottrinket": "notTrinkets",
+    "player": "players",
+    "notplayer": "notPlayers",
+}
+
+
+def extract_descriptions(info_display_xml: Path) -> dict[str, dict[str, list[dict]]]:
+    """info_display.xml: every line of every description, with the conditions it is shown under. The colour
+    markup is dropped, and so is a line that is markup alone (Teleport 2.0's room icons). The file has four
+    root elements, which XML does not allow, so it is read inside one."""
+    raw = info_display_xml.read_bytes()
+    text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
+    root = ElementTree.fromstring(f"<info_display>{text}</info_display>")
+    found: dict[str, dict[str, list[dict]]] = {}
+    for section in root:
+        if section.tag not in DESCRIPTION_SECTIONS:
+            raise SystemExit(f"info_display.xml: a section the import has no words for: {section.tag}")
+        entries: dict[str, list[dict]] = {}
+        for entry in section:
+            lines = []
+            for info in entry:
+                unknown = set(info.attrib) - set(CONDITION_LISTS) - {"text", "tag"}
+                if unknown:
+                    raise SystemExit(f"info_display.xml {section.tag} {entry.get('id')}: unknown {sorted(unknown)}")
+                words = " ".join(MARKUP.sub("", info.get("text", "")).split())
+                if not words.strip("> "):
+                    continue
+                line: dict = {"text": words}
+                for attribute, key in CONDITION_LISTS.items():
+                    if info.get(attribute):
+                        line[key] = [int(n) for n in info.get(attribute).split(",")]
+                if info.get("tag"):
+                    line["tag"] = int(info.get("tag"))
+                lines.append(line)
+            entries[entry.get("id")] = lines
+        found[DESCRIPTION_SECTIONS[section.tag]] = by_game_id(entries)
+    return found
+
+
+def import_descriptions(info_display_xml: Path, label: str) -> None:
+    """Refresh data/sources/game-descriptions.json from Repentance+'s info_display.xml."""
+    found = extract_descriptions(info_display_xml)
+    write_json(SOURCES / "game-descriptions.json", {"source": f"{label}/info_display.xml", **found})
+    print("imported descriptions: " + ", ".join(f"{len(found[k])} {k}" for k in found))
+
+
 # Comments in achievements.xml that open a section rather than say how to earn the entry under them.
 SECTION_NOTE = re.compile(r"Afterbirth\+( Booster #\d+)?|Repentance|it's a secret\.\.\.")
 QUOTED_NAME = re.compile(r'"([^"]+)"')
@@ -423,6 +482,10 @@ def import_game_files(repentance: Path, repentance_label: str, plus: Path, plus_
     }
     write_json(path, facts)
     print(f"imported: Repentance from {repentance_label}, Repentance+ from {plus_label}")
+    if (plus / "info_display.xml").exists():
+        import_descriptions(plus / "info_display.xml", plus_label)
+    else:  # Repentance+ before 1.9.7.13 had no item-info screen, so no such file
+        print("no info_display.xml in the Repentance+ folder: the descriptions stay as they are")
 
 
 # ---------------------------------------------------------------- build
@@ -581,9 +644,16 @@ def how_words(raw: str) -> str:
     return text[:1].upper() + text[1:]
 
 
-def build_achievements(facts: dict, items: list[dict], trinkets: list[dict], characters: list[dict]) -> list[dict]:
-    """data/achievements.json: every achievement by id, with how to earn it where checked, and the items,
-    trinkets and characters it unlocks (from their own `unlock`). Repentance+'s own are marked `plus`."""
+def build_achievements(
+    facts: dict, items: list[dict], trinkets: list[dict], characters: list[dict], conditions: dict[str, str] | None = None
+) -> list[dict]:
+    """data/achievements.json: every achievement by id, with how to earn it, and the items, trinkets and
+    characters it unlocks (from their own `unlock`). Repentance+'s own are marked `plus`.
+
+    How to earn one is the game's own comment where the wiki agrees with it. For the rest it is
+    `conditions`, data/unlock-conditions.json: the wiki's facts in the site's words. A number in both would
+    have two sources, so the build stops (dev plans/contracts/game-descriptions.md)."""
+    conditions = conditions or {}
     records: dict[int, dict] = {}
     for key, found in facts["achievements"]["achievements"].items():
         n = int(key)
@@ -593,6 +663,15 @@ def build_achievements(facts: dict, items: list[dict], trinkets: list[dict], cha
         records[n] = record
     for key, found in facts.get("plus", {}).get("achievements", {}).items():
         records[int(key)] = {"id": int(key), "name": found["name"], "plus": True}
+    for key, how in conditions.items():
+        record = records.get(int(key)) if key.isdigit() else None
+        if record is None:
+            raise SystemExit(f"unlock-conditions.json: {key!r} is not an achievement")
+        if "how" in record:
+            raise SystemExit(f"unlock-conditions.json: achievement {key} already has the game's own condition")
+        if not how.strip():
+            raise SystemExit(f"unlock-conditions.json: achievement {key} has no words")
+        record["how"] = how.strip()
     for field, label, recs, key in (
         ("items", "item", items, "id"),
         ("trinkets", "trinket", trinkets, "id"),
@@ -608,6 +687,137 @@ def build_achievements(facts: dict, items: list[dict], trinkets: list[dict], cha
                 )
             records[r["unlock"]].setdefault(field, []).append(r[key])
     return [records[n] for n in sorted(records)]
+
+
+# ---------------------------------------------------------------- details (contracts/game-descriptions.md)
+
+ABYSS, BOOK_OF_VIRTUES = 706, 584
+# The game numbers a character's other forms on their own (Dark Judas, Lazarus risen, The Soul, Esau, Tainted
+# Lazarus's dead half, Tainted Jacob's ghost, Tainted Forgotten's soul). A line for one is the character's.
+PLAYER_FORMS = {11: 8, 12: 3, 17: 16, 20: 19, 38: 29, 39: 37, 40: 35}
+PLUS_VERSION = re.compile(r"\d+\.\d+\.\d+\.\d+")
+
+
+def listed(names: list[str], last: str) -> str:
+    """ "A", "A or B", "A, B or C" (or with "and")."""
+    return names[0] if len(names) == 1 else f"{', '.join(names[:-1])} {last} {names[-1]}"
+
+
+def build_details(
+    descriptions: dict, items: list[dict], trinkets: list[dict], characters: list[dict], words: dict
+) -> dict:
+    """data/details.json: the game's own description of every item and trinket, ready to print.
+
+    Per pickup: `lines` always shown; `notes`, lines under the condition they need ("With another copy",
+    "As Keeper or Tainted Keeper", "Golden"); for items, `abyss` (the locust Abyss makes of it) and `wisp`
+    (its Book of Virtues wisp). A condition that only says "the ordinary case" (not golden, without Mom's
+    Box, not as Keeper) puts its lines in `lines`. `birthright` is Birthright's line for each character.
+    Notes that say the same share one label ("Golden or with Mom's Box", "..., or both" when the two
+    together say it too); a note that repeats `lines` is dropped. A condition the words below can't say
+    stops the build: a new game version must not be guessed at.
+
+    Several items in one condition are all needed: A Missing Page's lines go 80, 120, 160, 200 damage as
+    golden, Mom's Box and Missing Page 2 add up, and "Mom's Box, Missing Page 2" is the step above either
+    alone. Several characters are alternatives."""
+    item_names = {i["id"]: i["name"] for i in items}
+    trinket_names = {t["id"]: t["name"] for t in trinkets}
+    character_by_game_id = {c["gameId"]: c for c in characters}
+
+    def named(ids: list[int], names: dict[int, str], what: str, where: str) -> list[str]:
+        missing = [n for n in ids if n not in names]
+        if missing:
+            raise SystemExit(f"details: {where} names {what} {missing}, which the roster lacks")
+        return [names[n] for n in ids]
+
+    def players(ids: list[int], where: str) -> list[dict]:
+        found: list[dict] = []
+        for n in ids:
+            character = character_by_game_id.get(PLAYER_FORMS.get(n, n))
+            if character is None:
+                raise SystemExit(f"details: {where} names player {n}, which the roster lacks")
+            if character not in found:
+                found.append(character)
+        return found
+
+    def label(line: dict, kind: str, own: int, where: str, skip_items: tuple[int, ...] = ()) -> tuple[str, ...]:
+        """What a line needs, one part per kind of condition; all of them at once. () is the ordinary case."""
+        parts: list[str] = []
+        if line.get("tag") == 1:
+            if kind != "trinket":
+                raise SystemExit(f"details: {where} has a golden line, which only trinkets have words for")
+            parts.append(words["golden"])
+        held = [n for n in line.get("items", []) if n not in skip_items]
+        if kind == "item" and held == [own]:
+            parts.append(words["another"])
+        elif held:
+            parts.append(words["with"].replace("{names}", listed(named(held, item_names, "item", where), "and")))
+        if line.get("trinkets"):
+            names = named(line["trinkets"], trinket_names, "trinket", where)
+            parts.append(words["with"].replace("{names}", listed(names, "and")))
+        if line.get("players"):
+            names = [c["name"] for c in players(line["players"], where)]
+            parts.append(words["as"].replace("{names}", listed(names, "or")))
+        return tuple(parts)
+
+    def capital(text: str) -> str:
+        return text[:1].upper() + text[1:]
+
+    def together(parts: tuple[str, ...]) -> str:
+        return f" {words['and']} ".join(parts)
+
+    def either(labels: list[tuple[str, ...]]) -> str:
+        """One label for conditions that say the same lines: "golden or with Mom's Box"; "..., or both"
+        when the third is the first two at once; "; or" between them once one has an "and" of its own."""
+        singles = [parts[0] for parts in labels if len(parts) == 1]
+        if len(labels) == 3 and len(singles) == 2 and any(set(parts) == set(singles) for parts in labels):
+            return words["orBoth"].replace("{first}", singles[0]).replace("{second}", singles[1])
+        joiner = f"; {words['or']} " if any(len(parts) > 1 for parts in labels) else f" {words['or']} "
+        return joiner.join(together(parts) for parts in labels)
+
+    def assemble(kind: str, own: int, lines: list[dict]) -> dict:
+        where = f"{kind} {own}"
+        base: list[str] = []
+        notes: dict[tuple[str, ...], list[str]] = {}
+        special: dict[str, list[str]] = {"abyss": [], "wisp": []}
+        for line in lines:
+            held = line.get("items", [])
+            target = "abyss" if held == [ABYSS] else "wisp" if held == [BOOK_OF_VIRTUES] else None
+            if kind == "item" and target:
+                who = label(line, kind, own, where, skip_items=(ABYSS, BOOK_OF_VIRTUES))
+                special[target].append(f"{capital(together(who))}: {line['text']}" if who else line["text"])
+                continue
+            said = label(line, kind, own, where)
+            (notes.setdefault(said, []) if said else base).append(line["text"])
+        merged: dict[tuple[str, ...], list[tuple[str, ...]]] = {}
+        for said, texts in notes.items():
+            if tuple(texts) != tuple(base):
+                merged.setdefault(tuple(texts), []).append(said)
+        entry: dict = {}
+        if base:
+            entry["lines"] = base
+        if merged:
+            entry["notes"] = [
+                {"label": capital(either(labels)), "lines": list(texts)} for texts, labels in merged.items()
+            ]
+        entry.update({key: texts for key, texts in special.items() if texts})
+        return entry
+
+    out: dict = {"source": descriptions["source"], "version": "", "items": {}, "trinkets": {}, "birthright": {}}
+    version = PLUS_VERSION.search(descriptions["source"])
+    if not version:
+        raise SystemExit(f"details: no Repentance+ version in {descriptions['source']!r}")
+    out["version"] = version.group(0)
+    for kind, key, names in (("item", "items", item_names), ("trinket", "trinkets", trinket_names)):
+        for raw_id, lines in descriptions[key].items():
+            if int(raw_id) in names and (entry := assemble(kind, int(raw_id), lines)):
+                out[key][raw_id] = entry
+    birthright = next((i["id"] for i in items if i["name"] == "Birthright"), None)
+    for line in descriptions["items"].get(str(birthright), []):
+        if set(line) - {"text", "players"}:
+            continue
+        for character in players(line.get("players", []), "Birthright"):
+            out["birthright"].setdefault(character["slug"], []).append(line["text"])
+    return out
 
 
 def assign_slugs(records: list[dict], overrides: dict[int, str]) -> None:
@@ -677,16 +887,26 @@ def build() -> None:
             rec["unlock"] = p["achievement"]
         characters.append(rec)
 
-    achievements = build_achievements(facts, items, trinkets, characters)
+    conditions = read_json(DATA / "unlock-conditions.json")["conditions"]
+    achievements = build_achievements(facts, items, trinkets, characters, conditions)
+    details = build_details(
+        read_json(SOURCES / "game-descriptions.json"),
+        items,
+        trinkets,
+        characters,
+        read_json(DATA / "content" / "pages.json")["details"],
+    )
 
     write_json(DATA / "items.json", items)
     write_json(DATA / "trinkets.json", trinkets)
     write_json(DATA / "characters.json", characters)
     write_json(DATA / "achievements.json", achievements)
+    write_json(DATA / "details.json", details)
     write_meta()
     print(
         f"built: {len(items)} items, {len(trinkets)} trinkets, {len(characters)} characters, "
-        f"{len(achievements)} achievements ({sum(1 for a in achievements if 'how' in a)} with how)"
+        f"{len(achievements)} achievements ({sum(1 for a in achievements if 'how' in a)} with how), "
+        f"descriptions for {len(details['items'])} items and {len(details['trinkets'])} trinkets"
     )
 
 
@@ -836,8 +1056,26 @@ def validate(data_dir: Path = DATA) -> list[str]:
     for c in characters:
         if "unlock" in c and not is_achievement_number(c["unlock"]):
             problems.append(f"character {c['name']!r}: unlock must be an achievement number")
-    problems += validate_unlocks(read_json(data_dir / "achievements.json"), items, trinkets, characters)
+    achievements = read_json(data_dir / "achievements.json")
+    problems += validate_unlocks(achievements, items, trinkets, characters)
+    problems += [f"achievement {a['id']} {a['name']!r}: no way to earn it is written down" for a in achievements if not a.get("how")]
+    problems += validate_details(data_dir, items, trinkets, characters)
     return problems
+
+
+def validate_details(data_dir: Path, items: list[dict], trinkets: list[dict], characters: list[dict]) -> list[str]:
+    """details.json is generated: it must be what `build` makes of its source and the words in pages.json
+    today, so a hand edit, a stale copy or a reworded label is caught (contracts/game-descriptions.md)."""
+    source = data_dir / "sources" / "game-descriptions.json"
+    if not source.exists() or not (data_dir / "details.json").exists():
+        return ["details.json or sources/game-descriptions.json is missing: run import-descriptions, then build"]
+    words = read_json(data_dir / "content" / "pages.json").get("details")
+    if not words:
+        return ["content/pages.json has no `details` words"]
+    expected = build_details(read_json(source), items, trinkets, characters, words)
+    if read_json(data_dir / "details.json") != expected:
+        return ["details.json is not what build makes of sources/game-descriptions.json: run build"]
+    return []
 
 
 def is_achievement_number(value: object) -> bool:
@@ -1142,6 +1380,9 @@ def main(argv: list[str] | None = None) -> int:
     files.add_argument("--repentance-label", required=True, help="where it came from, e.g. the mirror and version")
     files.add_argument("--plus", type=Path, required=True, help="Repentance+'s resources folder")
     files.add_argument("--plus-label", required=True)
+    words = sub.add_parser("import-descriptions", help="the game's own item descriptions, from Repentance+'s info_display.xml")
+    words.add_argument("info_display_xml", type=Path)
+    words.add_argument("--label", required=True, help="where it came from, e.g. the mirror and version")
     sub.add_parser("build")
     sub.add_parser("migrate-synergies")
     sub.add_parser("validate")
@@ -1160,6 +1401,8 @@ def main(argv: list[str] | None = None) -> int:
         import_item_facts(args.items_xml)
     elif args.command == "import-game-files":
         import_game_files(args.repentance, args.repentance_label, args.plus, args.plus_label)
+    elif args.command == "import-descriptions":
+        import_descriptions(args.info_display_xml, args.label)
     elif args.command == "build":
         build()
     elif args.command == "migrate-synergies":

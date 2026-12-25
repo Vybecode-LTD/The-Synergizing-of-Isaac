@@ -167,7 +167,7 @@
    "path": "/characters/tainted-cain",
    "kind": "character",
    "title": "Tainted Cain Starting Items | Binding of Isaac | isaac.toys",
-   "description": "Tainted Cain in The Binding of Isaac: Repentance. Starts with Bag of Crafting. Start a build as Tainted Cain to see which synergies apply.",
+   "description": "Tainted Cain in The Binding of Isaac: Repentance. Starts with Bag of Crafting. Unlock: Reach Home with Cain and open its hidden closet (the Red Key opens it)…",
    "h1": "Tainted Cain",
    "lede": "",
    "answer": "Every general synergy still applies to Tainted Cain. The list just has nothing that is theirs alone."
@@ -257,7 +257,7 @@
    "path": "/unlocks",
    "kind": "unlocks",
    "title": "Isaac Unlocks Checklist: 641 Achievements | isaac.toys",
-   "description": "Tick off all 641 achievements in The Binding of Isaac: Repentance+ (637 in Repentance) and see what each unlocks and, for 245, how to earn it. Kept in your…",
+   "description": "Tick off all 641 achievements in The Binding of Isaac: Repentance+ (637 in Repentance) and see what each unlocks and how to earn it. Kept in your browser.",
    "h1": "Unlocks checklist",
    "lede": "Tick what you have unlocked. It stays in this browser, and the builder then marks what is still locked.",
    "answer": ""
@@ -2864,7 +2864,7 @@
     ],
     [
      "Unlock",
-     "Achievement 282 (the game’s files don’t say how to earn it)"
+     "Beat Delirium with Isaac (achievement 282)"
     ]
    ]
   },
@@ -2964,7 +2964,7 @@
     ],
     [
      "Unlock",
-     "Achievement 295 (the game’s files don’t say how to earn it)"
+     "Beat Delirium with Apollyon (achievement 295)"
     ],
     [
      "In Repentance+",
@@ -6445,21 +6445,196 @@
    "slug": "the-lost",
    "line": [
     "Unlock",
-    "Achievement 82 (the game’s files don’t say how to earn it)"
+    "Die in a Sacrifice Room while holding the Missing Poster (achievement 82)"
    ]
   },
   {
    "slug": "bethany",
    "line": [
     "Unlock",
-    "Achievement 404 (the game’s files don’t say how to earn it)"
+    "Beat Mom's Heart or It Lives! on Hard mode with Lazarus without dying once (achievement 404)"
    ]
   },
   {
    "slug": "tainted-lost",
    "line": [
     "Unlock",
-    "Achievement 484 (the game’s files don’t say how to earn it)"
+    "Reach Home with The Lost and open its hidden closet (the Red Key opens it) (achievement 484)"
+   ]
+  }
+ ],
+ "details": [
+  {
+   "kind": "item",
+   "id": 2,
+   "lines": [
+    "Fires 3 tears in a cone shape",
+    "With another copy: Fires 1 additional tear",
+    "Abyss locust: x3 locusts 1.5x Isaac's damage"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 1,
+   "lines": [
+    "Abyss locust: x1 locust 1.5x Isaac's damage"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 105,
+   "lines": [
+    "Rerolls all pedestal items in the room with a different item from the room's item pool",
+    "Abyss locust: 1x rerolling locust 2x Isaac's damage",
+    "Book of Virtues wisp: x1 middle wisp - 4 hp - 3 damage"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 135,
+   "lines": [
+    "Deals 1/2 heart of self damage to spawn 1-3 coins",
+    "Damages red hearts before other heart types",
+    "As Keeper or Tainted Keeper: Deals self damage to spawn 0-1 coins",
+    "Abyss locust: x1 locust 1x Isaac's damage",
+    "Book of Virtues wisp: x1 outer wisp - 1 hp - 3 damage"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 63,
+   "lines": [
+    "Allows active items to store up to 2 charges",
+    "With Jacob's Ladder and 120 Volt: Increases the number of sparks generated",
+    "Abyss locust: x1 shocking locust 1x Isaac's damage"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 619,
+   "lines": [
+    "As Isaac: Passive item with a unique specialized effect for each character",
+    "As Isaac: New pedestal items cycle between 2 different items, allowing 1 to be chosen",
+    "As Magdalene: Grants 1 red heart container and increases Maggy's maximum heart limit from 12 to 18",
+    "As Cain: +1 luck",
+    "As Cain: Guarantees that an arcade with additional machines will spawn on every future floor that can spawn one",
+    "As Judas: Grants the Book of Belial as a permanent active item that combines with other active items rather than swapping with them",
+    "As Judas: Using Judas' active item then has an additional effect of granting a damage boost for the current room, scaling with the second active item's charges",
+    "As Blue Baby: Every HP upgrade item grants 2 soul hearts instead of 1",
+    "As Eve: The effects of dead bird and whore of babylon are permanently active",
+    "As Samson: Increases bloody lust's maximum number of activations per floor from 6 to 10",
+    "As Azazel: Massively increases the width of Azazel's Brimstone beam",
+    "As Lazarus: Lazarus' resurrection effect gains a degrading damage boost that lasts longer if enemies are killed in quick succession",
+    "As Eden: Spawns 3 random pedestal items from 3 random item pools on pickup. When 1 of them is picked up, the other 2 will vanish",
+    "As The Lost: Purges all item pools of items that are effectively useless to The Lost, like HP upgrades",
+    "As Lilith: All offensive following familiars stack tightly in front of Lilith, making it easier to direct their attacks or use them as shields",
+    "As Keeper: Grants 1 additional coin heart",
+    "As Apollyon: Improves Void's effect by giving it a chance to spawn a pedestal item it previously consumed each time Void is activated",
+    "As The Forgotten: Removes the chain binding the Forgotten's Soul to his skeleton, allowing free movement while in Soul form",
+    "As Bethany: When activating an active item using soul heart charges, there's a 50% chance no charges will be consumed",
+    "As Jacob and Esau: Whichever twin picks this up is granted copies of the last 3 pedestal items picked up by the other twin",
+    "As Tainted Isaac: Increases passive item inventory capacity from 8 to 12",
+    "As Tainted Magdalene: Grants 1 red heart container to Maggy's health meter. This heart container does not drain over time",
+    "As Tainted Cain: Doubles the amount of random pickups that spawn when touching a pedestal item",
+    "As Tainted Judas: Increases the size of the Dark Arts aura",
+    "As Tainted Blue Baby: Increases the maximum limit of stored poops from 9 to 29",
+    "As Tainted Eve: Clots created from Eve's red hearts drop a temporary half red heart pickup when they die",
+    "As Tainted Samson: Each kill made in Berserk mode adds 3 more seconds to its duration instead of 1 second",
+    "As Tainted Azazel: Doubles the size of the Hemoptysis sneeze burst",
+    "As Tainted Lazarus: Lazarus' inactive half appears next to his active half at all times, moving and attacking in unison. The inactive half is immune to damage but can still fire shots",
+    "As Tainted Eden: On pickup, whichever items you're currently holding are made immune from future rerolls on hit. Items picked up after Birthright are still subjected to the reroll-on-hit effect",
+    "As Tainted Lost: Grants 1 extra life. Also deals 200 damage to nearby enemies when this extra life triggers",
+    "As Tainted Lilith: Any following familiars gained will stack tightly and attach to the umbilical cord along with Gello",
+    "As Tainted Keeper: Grants a magnet-like effect that pulls the temporary coins dropped by slain enemies towards Keeper",
+    "As Tainted Apollyon: Abyss locusts no longer automatically return after each launch, and instead remain deployed against enemies for as long as any attack buttons are held down",
+    "As Tainted Forgotten: Grants a permanent pocket active item called Recall. When activated, Recall retrieves the skeleton from wherever it is, pulling it across the room directly to the soul and damaging enemies in its path as it returns",
+    "As Tainted Bethany: Grants 4 jumbo-sized Lemegeton wisps on pickup, randomly selected from high-quality items. These wisps are still susceptible to damage, but start with large health pools",
+    "As Tainted Jacob: Splits Dark Esau into two. Both Esaus will chase Jacob and charge in unison, Activating Anima Sola also chains and releases both Esaus simultaneously.",
+    "Abyss locust: x1 locust 1.5x Isaac's damage"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 706,
+   "lines": [
+    "Abyss consumes all pedestal items in the current room, transforming each one into a permanent locust familiar",
+    "Locust familiars charge across the room in whichever direction Isaac fires and deal contact damage to enemies that scales with Isaac's tear damage",
+    "Consuming certain items with Abyss grants specialized locusts with bonus attributes",
+    "Abyss locust: x16 special locusts",
+    "Book of Virtues wisp: x1 middle wisp - 10 hp - doesn't shoot"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 713,
+   "lines": [
+    "Consumes 1/2 heart and spawns a clot familiar",
+    "Clot familiars mirror Isaac's movements and shots and can be held in place by holding down the drop button",
+    "As Tainted Eve: Firing continuously for 2 seconds converts 1/2 heart into a clot familiar",
+    "As Tainted Eve: Activation consumes all active clots, pulling them back into Eve and restoring 1/2 heart each",
+    "As Tainted Eve: Clot familiars mirror Eve's movements and shots and can be held in place by holding down the drop button",
+    "Abyss locust: x1 locust 1.5x Isaac's damage",
+    "Book of Virtues wisp: As Tainted Eve: Spawns a wisp for each consumed clot"
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 23,
+   "lines": [
+    "A sacrificial offering",
+    "33% chance to reveal the location of the super secret room",
+    "Golden or with Mom's Box: 66% chance to reveal the location of the super secret room",
+    "Golden and with Mom's Box: 100% chance to reveal the location of the super secret room"
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 48,
+   "lines": [
+    "5% chance to deal 80 damage to the room when taking damage",
+    "Necronomicon, black hearts, and Dry Baby also do this increased damage",
+    "Golden or with Mom's Box or with Missing Page 2: 5% chance to deal 120 damage to the room when taking damage",
+    "Golden and with Mom's Box; or golden and with Missing Page 2; or with Mom's Box and Missing Page 2: 5% chance to deal 160 damage to the room when taking damage",
+    "Golden and with Mom's Box and Missing Page 2: 5% chance to deal 200 damage to the room when taking damage"
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 27,
+   "lines": []
+  }
+ ],
+ "birthright": [
+  {
+   "slug": "isaac",
+   "lines": [
+    "Passive item with a unique specialized effect for each character",
+    "New pedestal items cycle between 2 different items, allowing 1 to be chosen"
+   ]
+  },
+  {
+   "slug": "judas",
+   "lines": [
+    "Grants the Book of Belial as a permanent active item that combines with other active items rather than swapping with them",
+    "Using Judas' active item then has an additional effect of granting a damage boost for the current room, scaling with the second active item's charges"
+   ]
+  },
+  {
+   "slug": "jacob-and-esau",
+   "lines": [
+    "Whichever twin picks this up is granted copies of the last 3 pedestal items picked up by the other twin"
+   ]
+  },
+  {
+   "slug": "tainted-lazarus",
+   "lines": [
+    "Lazarus' inactive half appears next to his active half at all times, moving and attacking in unison. The inactive half is immune to damage but can still fire shots"
+   ]
+  },
+  {
+   "slug": "tainted-forgotten",
+   "lines": [
+    "Grants a permanent pocket active item called Recall. When activated, Recall retrieves the skeleton from wherever it is, pulling it across the room directly to the soul and damaging enemies in its path as it returns"
    ]
   }
  ]

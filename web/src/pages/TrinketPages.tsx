@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { StatChips, Tag } from "../components/Badges";
 import { Breadcrumb, FactRow, PageHead, SearchField, TransformationLinks, useUrlSearch } from "../components/Browse";
+import { GameWords } from "../components/GameWords";
 import { Icon } from "../components/Icon";
 import { Related } from "../components/Related";
 import { Sprite } from "../components/Sprite";
@@ -133,6 +134,7 @@ export function TrinketPage() {
         </div>
       </section>
 
+      <GameWords kind="trinket" id={trinket.id} />
       <section className="results__section" aria-labelledby="trinket-synergies">
         <h2 id="trinket-synergies" className="results__title">
           {synergies.length === 0

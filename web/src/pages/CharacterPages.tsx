@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Tag } from "../components/Badges";
 import { Breadcrumb, FactRow, PageHead } from "../components/Browse";
+import { BirthrightRow } from "../components/GameWords";
 import { Icon } from "../components/Icon";
 import { Portrait, Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
@@ -95,6 +96,7 @@ export function CharacterPage() {
               </dd>
             </div>
             {unlock && <FactRow label={unlock.label}>{unlock.value}</FactRow>}
+            <BirthrightRow slug={character.slug} />
           </dl>
           <p className="entity__note">{pageContent.copy.startingItemsNote}</p>
           <UnlockToggle unlock={character.unlock} />

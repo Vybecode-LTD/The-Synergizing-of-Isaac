@@ -258,9 +258,13 @@ def test_the_shipped_data_carries_the_checked_conditions() -> None:
     assert by_id[6]["items"] == [73, 207]  # Cube of Meat and Ball of Bandages
     assert by_id[9]["how"] == "Beat Boss Rush with Azazel"
     assert by_id[1]["characters"] == ["magdalene"]
-    for shuffled in (95, 105, 120):  # the file's comments name another achievement's challenge
-        assert "how" not in by_id[shuffled]
-    assert sum(1 for a in achievements if "how" in a) == 245
+    # The file's comments name another achievement's challenge for these three, so the words are the
+    # wiki's, from data/unlock-conditions.json (tests/test_details.py covers that file).
+    conditions = json.loads((REPO / "data" / "unlock-conditions.json").read_text(encoding="utf-8"))["conditions"]
+    for shuffled in (95, 105, 120):
+        assert by_id[shuffled]["how"] == conditions[str(shuffled)]
+    assert by_id[95]["how"] == "Beat Challenge #20 (Purist)"
+    assert sum(1 for a in achievements if "how" in a) == 641
     # Names read out of an unlock message are the wiki's where the message is a sentence or an old name;
     # Steam's own names stand.
     assert by_id[79]["name"] == "Azazel"
@@ -287,10 +291,10 @@ def test_the_unlocks_page_lists_every_achievement_for_crawlers(client: Any) -> N
         '<a href="/items/ball-of-bandages">Ball of Bandages</a>. Beat Mom for the 1st time.</li>'
     )
     assert cube in html
-    q = "\N{RIGHT SINGLE QUOTATION MARK}"
-    unknown = f"The game{q}s files don{q}t say how to earn it."
-    assert f'<li id="achievement-95">95. Rune of Berkano. {unknown}</li>' in html
-    assert f'<li id="achievement-638">638. Play Online (Repentance+ only). {unknown}</li>' in html
+    # Conditions the game's files do not give come from data/unlock-conditions.json.
+    assert '<li id="achievement-95">95. Rune of Berkano. Beat Challenge #20 (Purist).</li>' in html
+    assert '<li id="achievement-638">638. Play Online (Repentance+ only). Play an online game.</li>' in html
+    assert "say how to earn it" not in html
     assert '<a href="/characters/magdalene">Magdalene</a>. Have 7 or more max red hearts at one time.' in html
     for heading in ("Characters (33)", "Items (271)", "Trinkets (96)", "Everything else (241)"):
         assert f"<h2>{heading}</h2>" in html, heading
@@ -300,6 +304,7 @@ def test_the_unlocks_page_lists_every_achievement_for_crawlers(client: Any) -> N
 def test_a_character_page_says_which_achievement_unlocks_it(client: Any) -> None:
     magdalene = client.get("/characters/magdalene").text
     assert "<p>Unlock: Have 7 or more max red hearts at one time (achievement 1).</p>" in magdalene
-    assert "<p>Unlock: Achievement 404 (" in client.get("/characters/bethany").text
+    bethany = client.get("/characters/bethany").text
+    assert "Hard mode with Lazarus without dying once (achievement 404).</p>" in bethany
     # Isaac needs no achievement.
     assert "<p>Unlock:" not in client.get("/characters/isaac").text

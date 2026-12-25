@@ -423,6 +423,7 @@
  {
   "id": 58,
   "name": "Dad's Key",
+  "how": "Pick up both Key Pieces from the Angels in one run",
   "items": [
    175
   ]
@@ -503,7 +504,8 @@
  },
  {
   "id": 69,
-  "name": "!Platinum God!"
+  "name": "!Platinum God!",
+  "how": "Collect every item and unlock every secret and ending the game had before its expansions, apart from The Lost and his 6 unlocks"
  },
  {
   "id": 70,
@@ -604,6 +606,7 @@
  {
   "id": 82,
   "name": "The Lost",
+  "how": "Die in a Sacrifice Room while holding the Missing Poster",
   "characters": [
    "the-lost"
   ]
@@ -615,7 +618,8 @@
  },
  {
   "id": 84,
-  "name": "The Real Platinum God"
+  "name": "The Real Platinum God",
+  "how": "Collect every item and unlock every secret and ending the game had before its expansions"
  },
  {
   "id": 85,
@@ -627,15 +631,18 @@
  },
  {
   "id": 86,
-  "name": "The Cellar"
+  "name": "The Cellar",
+  "how": "Beat every Basement boss, on whatever floor they appear (Baby Plum is not needed)"
  },
  {
   "id": 87,
-  "name": "The Catacombs"
+  "name": "The Catacombs",
+  "how": "Beat every Caves boss, on whatever floor they appear (Bumbino is not needed)"
  },
  {
   "id": 88,
-  "name": "The Necropolis"
+  "name": "The Necropolis",
+  "how": "Beat every Depths boss, on whatever floor they appear (Reap Creep is not needed)"
  },
  {
   "id": 89,
@@ -669,7 +676,8 @@
  },
  {
   "id": 95,
-  "name": "Rune of Berkano"
+  "name": "Rune of Berkano",
+  "how": "Beat Challenge #20 (Purist)"
  },
  {
   "id": 96,
@@ -731,6 +739,7 @@
  {
   "id": 105,
   "name": "Missing No.",
+  "how": "Beat Boss Rush with Lazarus",
   "items": [
    258
   ]
@@ -849,7 +858,8 @@
  },
  {
   "id": 120,
-  "name": "Suicide King"
+  "name": "Suicide King",
+  "how": "Beat Challenge #7 (Suicide King)"
  },
  {
   "id": 121,
@@ -1114,49 +1124,60 @@
  {
   "id": 156,
   "name": "Godhead",
+  "how": "Earn all 12 Hard mode completion marks with The Lost",
   "items": [
    331
   ]
  },
  {
   "id": 157,
-  "name": "Darkness Falls"
+  "name": "Darkness Falls",
+  "how": "Beat Mom's Heart 11 times and beat ??? with Eve"
  },
  {
   "id": 158,
-  "name": "The Tank"
+  "name": "The Tank",
+  "how": "Have 7 or more max red hearts at one time"
  },
  {
   "id": 159,
-  "name": "Solar System"
+  "name": "Solar System",
+  "how": "Beat Mom's Heart 3 times"
  },
  {
   "id": 160,
-  "name": "Suicide King"
+  "name": "Suicide King",
+  "how": "Beat Mom's Heart 11 times and unlock Lazarus"
  },
  {
   "id": 161,
-  "name": "Cat Got Your Tongue"
+  "name": "Cat Got Your Tongue",
+  "how": "Become Guppy"
  },
  {
   "id": 162,
-  "name": "Demo Man"
+  "name": "Demo Man",
+  "how": "Beat Mom's Heart 9 times"
  },
  {
   "id": 163,
-  "name": "Cursed!"
+  "name": "Cursed!",
+  "how": "Have 7 or more max red hearts at one time"
  },
  {
   "id": 164,
-  "name": "Glass Cannon"
+  "name": "Glass Cannon",
+  "how": "Beat Challenge #19 (The Family Man), beat Lokii, and unlock Judas and It Lives!"
  },
  {
   "id": 165,
-  "name": "The Family Man"
+  "name": "The Family Man",
+  "how": "Pick up both Key Pieces from the Angels in one run and beat Mom's Heart 11 times"
  },
  {
   "id": 166,
-  "name": "Purist"
+  "name": "Purist",
+  "how": "Beat Mom"
  },
  {
   "id": 167,
@@ -1185,11 +1206,13 @@
  },
  {
   "id": 172,
-  "name": "Wrapped Baby"
+  "name": "Wrapped Baby",
+  "how": "Beat Mom's Heart or It Lives! on Hard mode with Lazarus"
  },
  {
   "id": 173,
-  "name": "Begotten Baby"
+  "name": "Begotten Baby",
+  "how": "Beat Mom's Heart or It Lives! on Hard mode with Azazel"
  },
  {
   "id": 174,
@@ -1583,6 +1606,7 @@
  {
   "id": 232,
   "name": "Kidney Stone",
+  "how": "Beat Challenge #29 (Onan's Streak)",
   "items": [
    440
   ]
@@ -1590,6 +1614,7 @@
  {
   "id": 233,
   "name": "Blank Rune",
+  "how": "Beat Challenge #30 (The Guardian)",
   "items": [
    263
   ]
@@ -1601,7 +1626,8 @@
  },
  {
   "id": 235,
-  "name": "1001%"
+  "name": "1001%",
+  "how": "Unlock 275 achievements and have at least 510 items on the collection page"
  },
  {
   "id": 236,
@@ -1700,130 +1726,161 @@
  },
  {
   "id": 252,
-  "name": "Hive Baby"
+  "name": "Hive Baby",
+  "how": "Earn every Hard mode completion mark with Blue Baby"
  },
  {
   "id": 253,
-  "name": "Buddy Baby"
+  "name": "Buddy Baby",
+  "how": "Earn every Hard mode completion mark with Isaac"
  },
  {
   "id": 254,
-  "name": "Colorful Baby"
+  "name": "Colorful Baby",
+  "how": "Earn every Hard mode completion mark with Magdalene"
  },
  {
   "id": 255,
-  "name": "Whore Baby"
+  "name": "Whore Baby",
+  "how": "Earn every Hard mode completion mark with Eve"
  },
  {
   "id": 256,
-  "name": "Cracked Baby"
+  "name": "Cracked Baby",
+  "how": "Earn every Hard mode completion mark with Eden"
  },
  {
   "id": 257,
-  "name": "Dripping Baby"
+  "name": "Dripping Baby",
+  "how": "Earn every Hard mode completion mark with Lazarus"
  },
  {
   "id": 258,
-  "name": "Blinding Baby"
+  "name": "Blinding Baby",
+  "how": "Use the Blank Card while holding XIX - The Sun"
  },
  {
   "id": 259,
-  "name": "Sucky Baby"
+  "name": "Sucky Baby",
+  "how": "Earn every Hard mode completion mark with Azazel"
  },
  {
   "id": 260,
-  "name": "Dark Baby"
+  "name": "Dark Baby",
+  "how": "Earn every Hard mode completion mark with Lilith"
  },
  {
   "id": 261,
-  "name": "Picky Baby"
+  "name": "Picky Baby",
+  "how": "Earn every Hard mode completion mark with Cain"
  },
  {
   "id": 262,
-  "name": "Revenge Baby"
+  "name": "Revenge Baby",
+  "how": "Earn every Hard mode completion mark with Samson"
  },
  {
   "id": 263,
-  "name": "Belial Baby"
+  "name": "Belial Baby",
+  "how": "Earn every Hard mode completion mark with Judas"
  },
  {
   "id": 264,
-  "name": "Sale Baby"
+  "name": "Sale Baby",
+  "how": "Earn every Hard mode completion mark with Keeper"
  },
  {
   "id": 265,
-  "name": "XXXXXXXXL"
+  "name": "XXXXXXXXL",
+  "how": "Beat Mom"
  },
  {
   "id": 266,
-  "name": "SPEED!"
+  "name": "SPEED!",
+  "how": "Beat Mom"
  },
  {
   "id": 267,
-  "name": "Blue Bomber"
+  "name": "Blue Bomber",
+  "how": "Destroy 10 tinted rocks and beat Mom's Heart 11 times"
  },
  {
   "id": 268,
-  "name": "PAY TO PLAY"
+  "name": "PAY TO PLAY",
+  "how": "Beat Isaac with Cain and destroy 10 tinted rocks (Repentance+ asks only for the first)"
  },
  {
   "id": 269,
-  "name": "Have a heart"
+  "name": "Have a heart",
+  "how": "Beat Mom"
  },
  {
   "id": 270,
-  "name": "I RULE!"
+  "name": "I RULE!",
+  "how": "Beat Mega Satan and unlock The Negative"
  },
  {
   "id": 271,
-  "name": "BRAINS!"
+  "name": "BRAINS!",
+  "how": "Beat Isaac 5 times"
  },
  {
   "id": 272,
-  "name": "PRIDE DAY!"
+  "name": "PRIDE DAY!",
+  "how": "Beat Mom"
  },
  {
   "id": 273,
-  "name": "Onan's Streak"
+  "name": "Onan's Streak",
+  "how": "Unlock Judas and It Lives!"
  },
  {
   "id": 274,
-  "name": "The Guardian"
+  "name": "The Guardian",
+  "how": "Beat Mom"
  },
  {
   "id": 275,
-  "name": "Generosity"
+  "name": "Generosity",
+  "how": "Donate 999 coins to the Greed Donation Machine"
  },
  {
   "id": 276,
   "name": "Mega Blast",
+  "how": "Beat Mega Satan with every character who is not tainted",
   "items": [
    441
   ]
  },
  {
   "id": 277,
-  "name": "Backasswards"
+  "name": "Backasswards",
+  "how": "Beat Mega Satan and unlock The Negative"
  },
  {
   "id": 278,
-  "name": "Aprils fool"
+  "name": "Aprils fool",
+  "how": "Beat Mom"
  },
  {
   "id": 279,
-  "name": "Pokey mans"
+  "name": "Pokey mans",
+  "how": "Beat Mom's Heart 11 times"
  },
  {
   "id": 280,
-  "name": "Ultra hard"
+  "name": "Ultra hard",
+  "how": "Beat Mega Satan and unlock The Negative"
  },
  {
   "id": 281,
-  "name": "PONG"
+  "name": "PONG",
+  "how": "Beat Isaac 5 times"
  },
  {
   "id": 282,
   "name": "D infinity",
+  "how": "Beat Delirium with Isaac",
   "items": [
    489
   ]
@@ -1831,6 +1888,7 @@
  {
   "id": 283,
   "name": "Eucharist",
+  "how": "Beat Delirium with Magdalene",
   "items": [
    499
   ]
@@ -1838,6 +1896,7 @@
  {
   "id": 284,
   "name": "Silver Dollar",
+  "how": "Beat Delirium with Cain",
   "trinkets": [
    110
   ]
@@ -1845,6 +1904,7 @@
  {
   "id": 285,
   "name": "Shade",
+  "how": "Beat Delirium with Judas",
   "items": [
    468
   ]
@@ -1852,6 +1912,7 @@
  {
   "id": 286,
   "name": "King Baby",
+  "how": "Beat Delirium with Blue Baby",
   "items": [
    472
   ]
@@ -1859,6 +1920,7 @@
  {
   "id": 287,
   "name": "Bloody Crown",
+  "how": "Beat Delirium with Samson",
   "trinkets": [
    111
   ]
@@ -1866,6 +1928,7 @@
  {
   "id": 288,
   "name": "Dull Razor",
+  "how": "Beat Delirium with Eve",
   "items": [
    486
   ]
@@ -1873,6 +1936,7 @@
  {
   "id": 289,
   "name": "Eden's Soul",
+  "how": "Beat Delirium with Eden",
   "items": [
    490
   ]
@@ -1880,6 +1944,7 @@
  {
   "id": 290,
   "name": "Dark Prince's Crown",
+  "how": "Beat Delirium with Azazel",
   "items": [
    442
   ]
@@ -1887,6 +1952,7 @@
  {
   "id": 291,
   "name": "Compound Fracture",
+  "how": "Beat Delirium with Lazarus",
   "items": [
    453
   ]
@@ -1894,17 +1960,20 @@
  {
   "id": 292,
   "name": "Euthanasia",
+  "how": "Beat Delirium with Lilith",
   "items": [
    496
   ]
  },
  {
   "id": 293,
-  "name": "Holy Card"
+  "name": "Holy Card",
+  "how": "Beat Delirium with The Lost"
  },
  {
   "id": 294,
   "name": "Crooked Penny",
+  "how": "Beat Delirium with Keeper",
   "items": [
    485
   ]
@@ -1912,6 +1981,7 @@
  {
   "id": 295,
   "name": "Void",
+  "how": "Beat Delirium with Apollyon",
   "items": [
    477
   ]
@@ -1919,6 +1989,7 @@
  {
   "id": 296,
   "name": "D1",
+  "how": "Beat Ultra Greedier with Isaac",
   "items": [
    476
   ]
@@ -1926,6 +1997,7 @@
  {
   "id": 297,
   "name": "Glyph of Balance",
+  "how": "Beat Ultra Greedier with Magdalene",
   "items": [
    464
   ]
@@ -1933,6 +2005,7 @@
  {
   "id": 298,
   "name": "Sack of Sacks",
+  "how": "Beat Ultra Greedier with Cain",
   "items": [
    500
   ]
@@ -1940,6 +2013,7 @@
  {
   "id": 299,
   "name": "Eye of Belial",
+  "how": "Beat Ultra Greedier with Judas",
   "items": [
    462
   ]
@@ -1947,6 +2021,7 @@
  {
   "id": 300,
   "name": "Meconium",
+  "how": "Beat Ultra Greedier with Blue Baby",
   "trinkets": [
    91
   ]
@@ -1954,6 +2029,7 @@
  {
   "id": 301,
   "name": "Stem Cell",
+  "how": "Beat Ultra Greedier with Samson",
   "trinkets": [
    119
   ]
@@ -1961,6 +2037,7 @@
  {
   "id": 302,
   "name": "Crow Heart",
+  "how": "Beat Ultra Greedier with Eve",
   "trinkets": [
    107
   ]
@@ -1968,6 +2045,7 @@
  {
   "id": 303,
   "name": "Metronome",
+  "how": "Beat Ultra Greedier with Eden",
   "items": [
    488
   ]
@@ -1975,6 +2053,7 @@
  {
   "id": 304,
   "name": "Bat Wing",
+  "how": "Beat Ultra Greedier with Azazel",
   "trinkets": [
    118
   ]
@@ -1982,6 +2061,7 @@
  {
   "id": 305,
   "name": "Plan C",
+  "how": "Beat Ultra Greedier with Lazarus",
   "items": [
    475
   ]
@@ -1989,6 +2069,7 @@
  {
   "id": 306,
   "name": "Duality",
+  "how": "Beat Ultra Greedier with Lilith",
   "items": [
    498
   ]
@@ -1996,6 +2077,7 @@
  {
   "id": 307,
   "name": "Dad's Lost Coin",
+  "how": "Beat Ultra Greedier with The Lost",
   "items": [
    455
   ]
@@ -2003,17 +2085,20 @@
  {
   "id": 308,
   "name": "Eye of Greed",
+  "how": "Beat Ultra Greedier with Keeper",
   "items": [
    450
   ]
  },
  {
   "id": 309,
-  "name": "Black Rune"
+  "name": "Black Rune",
+  "how": "Beat Ultra Greedier with Apollyon"
  },
  {
   "id": 310,
   "name": "Locust of Wrath",
+  "how": "Beat Isaac with Apollyon",
   "trinkets": [
    113
   ]
@@ -2021,6 +2106,7 @@
  {
   "id": 311,
   "name": "Locust of Pestilence",
+  "how": "Beat Satan with Apollyon",
   "trinkets": [
    114
   ]
@@ -2028,6 +2114,7 @@
  {
   "id": 312,
   "name": "Locust of Famine",
+  "how": "Beat ??? with Apollyon",
   "trinkets": [
    115
   ]
@@ -2035,6 +2122,7 @@
  {
   "id": 313,
   "name": "Locust of Death",
+  "how": "Beat The Lamb with Apollyon",
   "trinkets": [
    116
   ]
@@ -2042,6 +2130,7 @@
  {
   "id": 314,
   "name": "Locust of Conquest",
+  "how": "Beat Boss Rush with Apollyon",
   "trinkets": [
    117
   ]
@@ -2049,6 +2138,7 @@
  {
   "id": 315,
   "name": "Hushy",
+  "how": "Beat Hush with Apollyon",
   "items": [
    470
   ]
@@ -2056,88 +2146,108 @@
  {
   "id": 316,
   "name": "Brown Nugget",
+  "how": "Beat Ultra Greed with Apollyon",
   "items": [
    504
   ]
  },
  {
   "id": 317,
-  "name": "Mort Baby"
+  "name": "Mort Baby",
+  "how": "Beat Mega Satan with Apollyon"
  },
  {
   "id": 318,
   "name": "Smelter",
+  "how": "Beat Mom's Heart or It Lives! on Hard mode with Apollyon",
   "items": [
    479
   ]
  },
  {
   "id": 319,
-  "name": "Apollyon Baby"
+  "name": "Apollyon Baby",
+  "how": "Earn every Hard mode completion mark with Apollyon"
  },
  {
   "id": 320,
-  "name": "New Area"
+  "name": "New Area",
+  "how": "Beat Hush"
  },
  {
   "id": 321,
-  "name": "Once more with feeling!"
+  "name": "Once more with feeling!",
+  "how": "Finish a Victory Lap by beating The Lamb"
  },
  {
   "id": 322,
-  "name": "Hat trick!"
+  "name": "Hat trick!",
+  "how": "Reach a 3-win streak"
  },
  {
   "id": 323,
-  "name": "5 nights at moms"
+  "name": "5 nights at moms",
+  "how": "Reach a 5-win streak, playing a different character each time"
  },
  {
   "id": 324,
-  "name": "Sin collector"
+  "name": "Sin collector",
+  "how": "Fill in every entry of the Bestiary"
  },
  {
   "id": 325,
-  "name": "Dedication"
+  "name": "Dedication",
+  "how": "Take part in 31 Daily Challenges (not necessarily on days in a row)"
  },
  {
   "id": 326,
-  "name": "ZIP!"
+  "name": "ZIP!",
+  "how": "Beat The Lamb in under 20 minutes"
  },
  {
   "id": 327,
-  "name": "It's the key"
+  "name": "It's the key",
+  "how": "Beat The Lamb without picking up a single heart, coin or bomb in the whole run"
  },
  {
   "id": 328,
-  "name": "Mr. Resetter!"
+  "name": "Mr. Resetter!",
+  "how": "Reset 7 times in a row (on Switch and PS4: reach a streak of 10 losses)"
  },
  {
   "id": 329,
-  "name": "Living on the edge"
+  "name": "Living on the edge",
+  "how": "Finish both floors of a chapter after the Basement with only half a heart of health in total"
  },
  {
   "id": 330,
-  "name": "U broke it!"
+  "name": "U broke it!",
+  "how": "Hold 50 items in one run"
  },
  {
   "id": 331,
-  "name": "Laz Bleeds More!"
+  "name": "Laz Bleeds More!",
+  "how": "Beat Challenge #31 (Backasswards)"
  },
  {
   "id": 332,
-  "name": "Maggy now hold a pill!"
+  "name": "Maggy now hold a pill!",
+  "how": "Beat Challenge #32 (Aprils Fool)"
  },
  {
   "id": 333,
-  "name": "Charged Key"
+  "name": "Charged Key",
+  "how": "Beat Challenge #33 (Pokey Mans)"
  },
  {
   "id": 334,
-  "name": "Samson feels healthy!"
+  "name": "Samson feels healthy!",
+  "how": "Beat Challenge #34 (Ultra Hard)"
  },
  {
   "id": 335,
   "name": "Greed's Gullet",
+  "how": "Beat Challenge #35 (Pong)",
   "items": [
    501
   ]
@@ -2145,24 +2255,28 @@
  {
   "id": 336,
   "name": "The Marathon",
+  "how": "Reach a 5-win streak in Daily Challenges",
   "trinkets": [
    92
   ]
  },
  {
   "id": 337,
-  "name": "RERUN"
+  "name": "RERUN",
+  "how": "Finish 3 Victory Laps by beating The Lamb"
  },
  {
   "id": 338,
   "name": "Delirious",
+  "how": "Beat Delirium",
   "items": [
    510
   ]
  },
  {
   "id": 339,
-  "name": "1000000%"
+  "name": "1000000%",
+  "how": "Unlock 402 achievements and have at least 510 items on the collection page"
  },
  {
   "id": 340,
@@ -2215,6 +2329,7 @@
  {
   "id": 349,
   "name": "Black Hole",
+  "how": "Kill 20 Portals",
   "items": [
    512
   ]
@@ -2222,6 +2337,7 @@
  {
   "id": 350,
   "name": "Mystery Gift",
+  "how": "Destroy 500 rocks",
   "items": [
    515
   ]
@@ -2229,6 +2345,7 @@
  {
   "id": 351,
   "name": "Sprinkler",
+  "how": "Beat Chapter 1 without taking damage",
   "items": [
    516
   ]
@@ -2236,6 +2353,7 @@
  {
   "id": 352,
   "name": "Angry Fly",
+  "how": "Become Beelzebub",
   "items": [
    511
   ]
@@ -2243,6 +2361,7 @@
  {
   "id": 353,
   "name": "Bozo",
+  "how": "Destroy 5 rainbow poops",
   "items": [
    513
   ]
@@ -2250,6 +2369,7 @@
  {
   "id": 354,
   "name": "Broken Modem",
+  "how": "Finish 7 Daily Challenges, touching the trophy at the end",
   "items": [
    514
   ]
@@ -2257,6 +2377,7 @@
  {
   "id": 355,
   "name": "Buddy in a Box",
+  "how": "Pick up 5 familiars in one run",
   "items": [
    518
   ]
@@ -2264,6 +2385,7 @@
  {
   "id": 356,
   "name": "Fast Bombs",
+  "how": "Beat Little Horn 20 times",
   "items": [
    517
   ]
@@ -2271,6 +2393,7 @@
  {
   "id": 357,
   "name": "Lil Delirium",
+  "how": "Beat Delirium for the 1st time",
   "items": [
    519
   ]
@@ -2278,6 +2401,7 @@
  {
   "id": 358,
   "name": "Hairpin",
+  "how": "Recharge with Lil' Batteries 20 times",
   "trinkets": [
    120
   ]
@@ -2285,6 +2409,7 @@
  {
   "id": 359,
   "name": "Wooden Cross",
+  "how": "Sleep in a bed",
   "trinkets": [
    121
   ]
@@ -2292,25 +2417,30 @@
  {
   "id": 360,
   "name": "Butter",
+  "how": "Finish 2 Victory Laps by beating The Lamb",
   "trinkets": [
    122
   ]
  },
  {
   "id": 361,
-  "name": "Huge Growth"
+  "name": "Huge Growth",
+  "how": "Grow to 3 times your starting size (5 to 7 size increases)"
  },
  {
   "id": 362,
-  "name": "Ancient Recall"
+  "name": "Ancient Recall",
+  "how": "Use cards and runes 20 times"
  },
  {
   "id": 363,
-  "name": "Era Walk"
+  "name": "Era Walk",
+  "how": "Have both the Broken Watch and the Stop Watch in your collection"
  },
  {
   "id": 364,
   "name": "Coupon",
+  "how": "Buy 50 things from Shops, Devil Rooms or Black Markets",
   "items": [
    521
   ]
@@ -2318,6 +2448,7 @@
  {
   "id": 365,
   "name": "Telekinesis",
+  "how": "Beat Chapter 2 without taking damage",
   "items": [
    522
   ]
@@ -2325,6 +2456,7 @@
  {
   "id": 366,
   "name": "Moving Box",
+  "how": "Use Pandora's Box in the Dark Room",
   "items": [
    523
   ]
@@ -2332,6 +2464,7 @@
  {
   "id": 367,
   "name": "Jumper Cables",
+  "how": "Pick up 2 battery items in one run (those the game tags 'battery')",
   "items": [
    520
   ]
@@ -2339,6 +2472,7 @@
  {
   "id": 368,
   "name": "Leprosy",
+  "how": "Beat Chapter 3 without taking damage",
   "items": [
    525
   ]
@@ -2346,6 +2480,7 @@
  {
   "id": 369,
   "name": "Technology Zero",
+  "how": "Pick up 2 technology items in one run (those the game tags 'tech')",
   "items": [
    524
   ]
@@ -2353,6 +2488,7 @@
  {
   "id": 370,
   "name": "Filigree Feather",
+  "how": "Get both Key Piece 1 and Key Piece 2",
   "trinkets": [
    123
   ]
@@ -2360,6 +2496,7 @@
  {
   "id": 371,
   "name": "Mr. Me",
+  "how": "Open 20 locked chests",
   "items": [
    527
   ]
@@ -2367,6 +2504,7 @@
  {
   "id": 372,
   "name": "7 Seals",
+  "how": "Beat all 5 Harbingers",
   "items": [
    526
   ]
@@ -2374,6 +2512,7 @@
  {
   "id": 373,
   "name": "Angelic Prism",
+  "how": "Beat an Angel 10 times",
   "items": [
    528
   ]
@@ -2381,6 +2520,7 @@
  {
   "id": 374,
   "name": "Pop!",
+  "how": "Beat Chapter 4 without taking damage",
   "items": [
    529
   ]
@@ -2388,6 +2528,7 @@
  {
   "id": 375,
   "name": "Door Stop",
+  "how": "Blow open doors and Secret Room walls 50 times",
   "trinkets": [
    124
   ]
@@ -2395,6 +2536,7 @@
  {
   "id": 376,
   "name": "Death's List",
+  "how": "Take 25 deals with the Devil",
   "items": [
    530
   ]
@@ -2402,6 +2544,7 @@
  {
   "id": 377,
   "name": "Haemolacria",
+  "how": "Get Blood Clot 10 times",
   "items": [
    531
   ]
@@ -2409,6 +2552,7 @@
  {
   "id": 378,
   "name": "Lachryphagy",
+  "how": "Take 10 tears-up items or pills in one run",
   "items": [
    532
   ]
@@ -2416,6 +2560,7 @@
  {
   "id": 379,
   "name": "Schoolbag",
+  "how": "Enter 6 Shops in one run",
   "items": [
    534
   ]
@@ -2423,6 +2568,7 @@
  {
   "id": 380,
   "name": "Trisagion",
+  "how": "Take 25 Angel Room items",
   "items": [
    533
   ]
@@ -2430,6 +2576,7 @@
  {
   "id": 381,
   "name": "Extension Cord",
+  "how": "Have The Battery, 9 Volt and Car Battery in your collection",
   "trinkets": [
    125
   ]
@@ -2437,6 +2584,7 @@
  {
   "id": 382,
   "name": "Flat Stone",
+  "how": "Get Rubber Cement 5 times",
   "items": [
    540
   ]
@@ -2444,6 +2592,7 @@
  {
   "id": 383,
   "name": "Sacrificial Altar",
+  "how": "Take 50 deals with the Devil",
   "items": [
    536
   ]
@@ -2451,6 +2600,7 @@
  {
   "id": 384,
   "name": "Lil Spewer",
+  "how": "Die to your own explosive, poisoning shot (Ipecac, Bob's Rotten Head, Fire Mind or Explosivo with Scorpio, or a Horf! pill)",
   "items": [
    537
   ]
@@ -2458,6 +2608,7 @@
  {
   "id": 385,
   "name": "Blanket",
+  "how": "Sleep in 10 beds",
   "items": [
    535
   ]
@@ -2465,6 +2616,7 @@
  {
   "id": 386,
   "name": "Marbles",
+  "how": "Use 5 Gulp! pills in one run (Placebo's uses count)",
   "items": [
    538
   ]
@@ -2472,6 +2624,7 @@
  {
   "id": 387,
   "name": "Mystery Egg",
+  "how": "Have 3 charmed enemies in one room",
   "items": [
    539
   ]
@@ -2479,6 +2632,7 @@
  {
   "id": 388,
   "name": "Rotten Penny",
+  "how": "Have 20 blue flies at one time",
   "trinkets": [
    126
   ]
@@ -2486,6 +2640,7 @@
  {
   "id": 389,
   "name": "Baby-Bender",
+  "how": "Use I - The Magician or Telepathy For Dummies while you already have homing tears",
   "trinkets": [
    127
   ]
@@ -2493,13 +2648,15 @@
  {
   "id": 390,
   "name": "The Forgotten",
+  "how": "Beat the first floor's boss within a minute and bomb the starting room for the Broken Shovel; hold it through Boss Rush to complete Mom's Shovel; then use the shovel on the dirt patch in the Dark Room",
   "characters": [
    "the-forgotten"
   ]
  },
  {
   "id": 391,
-  "name": "Bone Heart"
+  "name": "Bone Heart",
+  "how": "Unlock The Forgotten"
  },
  {
   "id": 392,
@@ -2583,7 +2740,8 @@
  },
  {
   "id": 402,
-  "name": "Bone Baby"
+  "name": "Bone Baby",
+  "how": "Earn every Hard mode completion mark with The Forgotten"
  },
  {
   "id": 403,
@@ -2593,6 +2751,7 @@
  {
   "id": 404,
   "name": "Bethany",
+  "how": "Beat Mom's Heart or It Lives! on Hard mode with Lazarus without dying once",
   "characters": [
    "bethany"
   ]
@@ -2600,6 +2759,7 @@
  {
   "id": 405,
   "name": "Jacob and Esau",
+  "how": "Beat Mother",
   "characters": [
    "jacob-and-esau"
   ]
@@ -2607,17 +2767,20 @@
  {
   "id": 406,
   "name": "The Planetarium",
+  "how": "Pick up 3 star items in one run (those the game tags 'stars')",
   "trinkets": [
    152
   ]
  },
  {
   "id": 407,
-  "name": "A Secret Exit"
+  "name": "A Secret Exit",
+  "how": "Beat Hush 3 times"
  },
  {
   "id": 408,
   "name": "Forgotten Lullaby",
+  "how": "Blow up The Siren's skull after beating her",
   "trinkets": [
    141
   ]
@@ -2625,6 +2788,7 @@
  {
   "id": 409,
   "name": "Fruity Plum",
+  "how": "Beat Baby Plum 10 times",
   "items": [
    649
   ]
@@ -2632,40 +2796,48 @@
  {
   "id": 410,
   "name": "Plum Flute",
+  "how": "Let Baby Plum fly away instead of killing her",
   "items": [
    650
   ]
  },
  {
   "id": 411,
-  "name": "Rotten Heart"
+  "name": "Rotten Heart",
+  "how": "Enter the Corpse for the 1st time"
  },
  {
   "id": 412,
-  "name": "Dross"
+  "name": "Dross",
+  "how": "Beat every Downpour boss"
  },
  {
   "id": 413,
-  "name": "Ashpit"
+  "name": "Ashpit",
+  "how": "Beat every Mines boss"
  },
  {
   "id": 414,
-  "name": "Gehenna"
+  "name": "Gehenna",
+  "how": "Beat every Mausoleum boss"
  },
  {
   "id": 415,
   "name": "Red Key",
+  "how": "Open Mom's Chest in Home",
   "items": [
    580
   ]
  },
  {
   "id": 416,
-  "name": "Wisp Baby"
+  "name": "Wisp Baby",
+  "how": "Beat Mom's Heart or It Lives! on Hard mode with Bethany"
  },
  {
   "id": 417,
   "name": "Book of Virtues",
+  "how": "Beat Isaac with Bethany",
   "items": [
    584
   ]
@@ -2673,6 +2845,7 @@
  {
   "id": 418,
   "name": "Urn of Souls",
+  "how": "Beat Satan with Bethany",
   "items": [
    640
   ]
@@ -2680,6 +2853,7 @@
  {
   "id": 419,
   "name": "Blessed Penny",
+  "how": "Beat ??? with Bethany",
   "trinkets": [
    131
   ]
@@ -2687,6 +2861,7 @@
  {
   "id": 420,
   "name": "Alabaster Box",
+  "how": "Beat The Lamb with Bethany",
   "items": [
    585
   ]
@@ -2694,6 +2869,7 @@
  {
   "id": 421,
   "name": "Beth's Faith",
+  "how": "Beat Boss Rush with Bethany",
   "trinkets": [
    142
   ]
@@ -2701,6 +2877,7 @@
  {
   "id": 422,
   "name": "Soul Locket",
+  "how": "Beat Ultra Greed with Bethany",
   "items": [
    686
   ]
@@ -2708,6 +2885,7 @@
  {
   "id": 423,
   "name": "Divine Intervention",
+  "how": "Beat Hush with Bethany",
   "items": [
    568
   ]
@@ -2715,6 +2893,7 @@
  {
   "id": 424,
   "name": "Vade Retro",
+  "how": "Beat Ultra Greedier with Bethany",
   "items": [
    653
   ]
@@ -2722,25 +2901,30 @@
  {
   "id": 425,
   "name": "Star of Bethlehem",
+  "how": "Beat Delirium with Bethany",
   "items": [
    651
   ]
  },
  {
   "id": 426,
-  "name": "Hope Baby"
+  "name": "Hope Baby",
+  "how": "Earn every Hard mode completion mark with Bethany"
  },
  {
   "id": 427,
-  "name": "Glowing Baby"
+  "name": "Glowing Baby",
+  "how": "Beat Mega Satan with Bethany"
  },
  {
   "id": 428,
-  "name": "Double Baby"
+  "name": "Double Baby",
+  "how": "Beat Mom's Heart or It Lives! on Hard mode with Jacob and Esau"
  },
  {
   "id": 429,
   "name": "The Stairway",
+  "how": "Beat Isaac with Jacob and Esau",
   "items": [
    586
   ]
@@ -2748,6 +2932,7 @@
  {
   "id": 430,
   "name": "Red Stew",
+  "how": "Beat Satan with Jacob and Esau",
   "items": [
    621
   ]
@@ -2755,6 +2940,7 @@
  {
   "id": 431,
   "name": "Birthright",
+  "how": "Beat ??? with Jacob and Esau",
   "items": [
    619
   ]
@@ -2762,6 +2948,7 @@
  {
   "id": 432,
   "name": "Damocles",
+  "how": "Beat The Lamb with Jacob and Esau",
   "items": [
    577
   ]
@@ -2769,6 +2956,7 @@
  {
   "id": 433,
   "name": "Rock Bottom",
+  "how": "Beat Boss Rush with Jacob and Esau",
   "items": [
    562
   ]
@@ -2776,6 +2964,7 @@
  {
   "id": 434,
   "name": "Inner Child",
+  "how": "Beat Ultra Greed with Jacob and Esau",
   "items": [
    688
   ]
@@ -2783,6 +2972,7 @@
  {
   "id": 435,
   "name": "Vanishing Twin",
+  "how": "Beat Hush with Jacob and Esau",
   "items": [
    697
   ]
@@ -2790,6 +2980,7 @@
  {
   "id": 436,
   "name": "Genesis",
+  "how": "Beat Ultra Greedier with Jacob and Esau",
   "items": [
    622
   ]
@@ -2797,21 +2988,25 @@
  {
   "id": 437,
   "name": "Suplex!",
+  "how": "Beat Delirium with Jacob and Esau",
   "items": [
    709
   ]
  },
  {
   "id": 438,
-  "name": "Solomon's Baby"
+  "name": "Solomon's Baby",
+  "how": "Earn every Hard mode completion mark with Jacob and Esau"
  },
  {
   "id": 439,
-  "name": "Illusion Baby"
+  "name": "Illusion Baby",
+  "how": "Beat Mega Satan with Jacob and Esau"
  },
  {
   "id": 440,
   "name": "Meat Cleaver",
+  "how": "Beat Mother with Isaac",
   "items": [
    631
   ]
@@ -2819,6 +3014,7 @@
  {
   "id": 441,
   "name": "Options?",
+  "how": "Beat The Beast with Isaac",
   "items": [
    670
   ]
@@ -2826,6 +3022,7 @@
  {
   "id": 442,
   "name": "Yuck Heart",
+  "how": "Beat Mother with Magdalene",
   "items": [
    639
   ]
@@ -2833,6 +3030,7 @@
  {
   "id": 443,
   "name": "Candy Heart",
+  "how": "Beat The Beast with Magdalene",
   "items": [
    671
   ]
@@ -2840,6 +3038,7 @@
  {
   "id": 444,
   "name": "Guppy's Eye",
+  "how": "Beat Mother with Cain",
   "items": [
    665
   ]
@@ -2847,6 +3046,7 @@
  {
   "id": 445,
   "name": "A Pound of Flesh",
+  "how": "Beat The Beast with Cain",
   "items": [
    672
   ]
@@ -2854,6 +3054,7 @@
  {
   "id": 446,
   "name": "Akeldama",
+  "how": "Beat Mother with Judas",
   "items": [
    641
   ]
@@ -2861,6 +3062,7 @@
  {
   "id": 447,
   "name": "Redemption",
+  "how": "Beat The Beast with Judas",
   "items": [
    673
   ]
@@ -2868,6 +3070,7 @@
  {
   "id": 448,
   "name": "Eternal D6",
+  "how": "Beat Mother with Blue Baby",
   "items": [
    609
   ]
@@ -2875,6 +3078,7 @@
  {
   "id": 449,
   "name": "Montezuma's Revenge",
+  "how": "Beat The Beast with Blue Baby",
   "items": [
    680
   ]
@@ -2882,6 +3086,7 @@
  {
   "id": 450,
   "name": "Bird Cage",
+  "how": "Beat Mother with Eve",
   "items": [
    610
   ]
@@ -2889,6 +3094,7 @@
  {
   "id": 451,
   "name": "Cracked Orb",
+  "how": "Beat The Beast with Eve",
   "items": [
    675
   ]
@@ -2896,6 +3102,7 @@
  {
   "id": 452,
   "name": "Bloody Gust",
+  "how": "Beat Mother with Samson",
   "items": [
    695
   ]
@@ -2903,6 +3110,7 @@
  {
   "id": 453,
   "name": "Empty Heart",
+  "how": "Beat The Beast with Samson",
   "items": [
    676
   ]
@@ -2910,6 +3118,7 @@
  {
   "id": 454,
   "name": "Devil's Crown",
+  "how": "Beat Mother with Azazel",
   "trinkets": [
    146
   ]
@@ -2917,6 +3126,7 @@
  {
   "id": 455,
   "name": "Lil Abaddon",
+  "how": "Beat The Beast with Azazel",
   "items": [
    679
   ]
@@ -2924,6 +3134,7 @@
  {
   "id": 456,
   "name": "Tinytoma",
+  "how": "Beat Mother with Lazarus",
   "items": [
    645
   ]
@@ -2931,6 +3142,7 @@
  {
   "id": 457,
   "name": "Astral Projection",
+  "how": "Beat The Beast with Lazarus",
   "items": [
    677
   ]
@@ -2938,6 +3150,7 @@
  {
   "id": 458,
   "name": "'M",
+  "how": "Beat Mother with Eden",
   "trinkets": [
    138
   ]
@@ -2945,6 +3158,7 @@
  {
   "id": 459,
   "name": "Everything Jar",
+  "how": "Beat The Beast with Eden",
   "items": [
    720
   ]
@@ -2952,6 +3166,7 @@
  {
   "id": 460,
   "name": "Lost Soul",
+  "how": "Beat Mother with The Lost",
   "items": [
    612
   ]
@@ -2959,6 +3174,7 @@
  {
   "id": 461,
   "name": "Hungry Soul",
+  "how": "Beat The Beast with The Lost",
   "items": [
    684
   ]
@@ -2966,6 +3182,7 @@
  {
   "id": 462,
   "name": "Blood Puppy",
+  "how": "Beat Mother with Lilith",
   "items": [
    565
   ]
@@ -2973,6 +3190,7 @@
  {
   "id": 463,
   "name": "C Section",
+  "how": "Beat The Beast with Lilith",
   "items": [
    678
   ]
@@ -2980,6 +3198,7 @@
  {
   "id": 464,
   "name": "Keeper's Sack",
+  "how": "Beat Mother with Keeper",
   "items": [
    716
   ]
@@ -2987,6 +3206,7 @@
  {
   "id": 465,
   "name": "Keeper's Box",
+  "how": "Beat The Beast with Keeper",
   "items": [
    719
   ]
@@ -2994,6 +3214,7 @@
  {
   "id": 466,
   "name": "Lil Portal",
+  "how": "Beat Mother with Apollyon",
   "items": [
    681
   ]
@@ -3001,6 +3222,7 @@
  {
   "id": 467,
   "name": "Worm Friend",
+  "how": "Beat The Beast with Apollyon",
   "items": [
    682
   ]
@@ -3008,6 +3230,7 @@
  {
   "id": 468,
   "name": "Bone Spurs",
+  "how": "Beat Mother with The Forgotten",
   "items": [
    683
   ]
@@ -3015,6 +3238,7 @@
  {
   "id": 469,
   "name": "Spirit Shackles",
+  "how": "Beat The Beast with The Forgotten",
   "items": [
    674
   ]
@@ -3022,6 +3246,7 @@
  {
   "id": 470,
   "name": "Revelation",
+  "how": "Beat Mother with Bethany",
   "items": [
    643
   ]
@@ -3029,6 +3254,7 @@
  {
   "id": 471,
   "name": "Jar of Wisps",
+  "how": "Beat The Beast with Bethany",
   "items": [
    685
   ]
@@ -3036,6 +3262,7 @@
  {
   "id": 472,
   "name": "Magic Skin",
+  "how": "Beat Mother with Jacob and Esau",
   "items": [
    642
   ]
@@ -3043,6 +3270,7 @@
  {
   "id": 473,
   "name": "Friend Finder",
+  "how": "Beat The Beast with Jacob and Esau",
   "items": [
    687
   ]
@@ -3050,6 +3278,7 @@
  {
   "id": 474,
   "name": "The Broken",
+  "how": "Reach Home with Isaac and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-isaac"
   ]
@@ -3057,6 +3286,7 @@
  {
   "id": 475,
   "name": "The Dauntless",
+  "how": "Reach Home with Magdalene and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-magdalene"
   ]
@@ -3064,6 +3294,7 @@
  {
   "id": 476,
   "name": "The Hoarder",
+  "how": "Reach Home with Cain and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-cain"
   ]
@@ -3071,6 +3302,7 @@
  {
   "id": 477,
   "name": "The Deceiver",
+  "how": "Reach Home with Judas and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-judas"
   ]
@@ -3078,6 +3310,7 @@
  {
   "id": 478,
   "name": "The Soiled",
+  "how": "Reach Home with Blue Baby and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-blue-baby"
   ]
@@ -3085,6 +3318,7 @@
  {
   "id": 479,
   "name": "The Curdled",
+  "how": "Reach Home with Eve and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-eve"
   ]
@@ -3092,6 +3326,7 @@
  {
   "id": 480,
   "name": "The Savage",
+  "how": "Reach Home with Samson and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-samson"
   ]
@@ -3099,6 +3334,7 @@
  {
   "id": 481,
   "name": "The Benighted",
+  "how": "Reach Home with Azazel and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-azazel"
   ]
@@ -3106,6 +3342,7 @@
  {
   "id": 482,
   "name": "The Enigma",
+  "how": "Reach Home with Lazarus and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-lazarus"
   ]
@@ -3113,6 +3350,7 @@
  {
   "id": 483,
   "name": "The Capricious",
+  "how": "Reach Home with Eden and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-eden"
   ]
@@ -3120,6 +3358,7 @@
  {
   "id": 484,
   "name": "The Baleful",
+  "how": "Reach Home with The Lost and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-lost"
   ]
@@ -3127,6 +3366,7 @@
  {
   "id": 485,
   "name": "The Harlot",
+  "how": "Reach Home with Lilith and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-lilith"
   ]
@@ -3134,6 +3374,7 @@
  {
   "id": 486,
   "name": "The Miser",
+  "how": "Reach Home with Keeper and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-keeper"
   ]
@@ -3141,6 +3382,7 @@
  {
   "id": 487,
   "name": "The Empty",
+  "how": "Reach Home with Apollyon and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-apollyon"
   ]
@@ -3148,6 +3390,7 @@
  {
   "id": 488,
   "name": "The Fettered",
+  "how": "Reach Home with The Forgotten and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-forgotten"
   ]
@@ -3155,6 +3398,7 @@
  {
   "id": 489,
   "name": "The Zealot",
+  "how": "Reach Home with Bethany and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-bethany"
   ]
@@ -3162,6 +3406,7 @@
  {
   "id": 490,
   "name": "The Deserter",
+  "how": "Reach Home with Jacob and Esau and open its hidden closet (the Red Key opens it)",
   "characters": [
    "tainted-jacob"
   ]
@@ -3169,6 +3414,7 @@
  {
   "id": 491,
   "name": "Glitched Crown",
+  "how": "Beat The Beast with Tainted Isaac",
   "items": [
    689
   ]
@@ -3176,6 +3422,7 @@
  {
   "id": 492,
   "name": "Belly Jelly",
+  "how": "Beat The Beast with Tainted Magdalene",
   "items": [
    690
   ]
@@ -3183,6 +3430,7 @@
  {
   "id": 493,
   "name": "Blue Key",
+  "how": "Beat The Beast with Tainted Cain",
   "trinkets": [
    150
   ]
@@ -3190,6 +3438,7 @@
  {
   "id": 494,
   "name": "Sanguine Bond",
+  "how": "Beat The Beast with Tainted Judas",
   "items": [
    692
   ]
@@ -3197,6 +3446,7 @@
  {
   "id": 495,
   "name": "The Swarm",
+  "how": "Beat The Beast with Tainted Blue Baby",
   "items": [
    693
   ]
@@ -3204,6 +3454,7 @@
  {
   "id": 496,
   "name": "Heartbreak",
+  "how": "Beat The Beast with Tainted Eve",
   "items": [
    694
   ]
@@ -3211,6 +3462,7 @@
  {
   "id": 497,
   "name": "Larynx",
+  "how": "Beat The Beast with Tainted Samson",
   "items": [
    611
   ]
@@ -3218,6 +3470,7 @@
  {
   "id": 498,
   "name": "Azazel's Rage",
+  "how": "Beat The Beast with Tainted Azazel",
   "items": [
    699
   ]
@@ -3225,6 +3478,7 @@
  {
   "id": 499,
   "name": "Salvation",
+  "how": "Beat The Beast with Tainted Lazarus",
   "items": [
    696
   ]
@@ -3232,6 +3486,7 @@
  {
   "id": 500,
   "name": "TMTRAINER",
+  "how": "Beat The Beast with Tainted Eden",
   "items": [
    721
   ]
@@ -3239,6 +3494,7 @@
  {
   "id": 501,
   "name": "Sacred Orb",
+  "how": "Beat The Beast with Tainted Lost",
   "items": [
    691
   ]
@@ -3246,6 +3502,7 @@
  {
   "id": 502,
   "name": "Twisted Pair",
+  "how": "Beat The Beast with Tainted Lilith",
   "items": [
    698
   ]
@@ -3253,6 +3510,7 @@
  {
   "id": 503,
   "name": "Strawman",
+  "how": "Beat The Beast with Tainted Keeper",
   "items": [
    667
   ]
@@ -3260,6 +3518,7 @@
  {
   "id": 504,
   "name": "Echo Chamber",
+  "how": "Beat The Beast with Tainted Apollyon",
   "items": [
    700
   ]
@@ -3267,6 +3526,7 @@
  {
   "id": 505,
   "name": "Isaac's Tomb",
+  "how": "Beat The Beast with Tainted Forgotten",
   "items": [
    701
   ]
@@ -3274,6 +3534,7 @@
  {
   "id": 506,
   "name": "Vengeful Spirit",
+  "how": "Beat The Beast with Tainted Bethany",
   "items": [
    702
   ]
@@ -3281,49 +3542,60 @@
  {
   "id": 507,
   "name": "Esau Jr.",
+  "how": "Beat The Beast with Tainted Jacob",
   "items": [
    703
   ]
  },
  {
   "id": 508,
-  "name": "Bloody Mary"
+  "name": "Bloody Mary",
+  "how": "Unlock Bethany, Blood Bag and It Lives!"
  },
  {
   "id": 509,
-  "name": "Baptism by Fire"
+  "name": "Baptism by Fire",
+  "how": "Beat Satan with Bethany, beat Mom's Heart 11 times, and unlock Maggy's Faith"
  },
  {
   "id": 510,
-  "name": "Isaac's Awakening"
+  "name": "Isaac's Awakening",
+  "how": "Beat Mother"
  },
  {
   "id": 511,
-  "name": "Seeing Double"
+  "name": "Seeing Double",
+  "how": "Beat Mother"
  },
  {
   "id": 512,
-  "name": "Pica Run"
+  "name": "Pica Run",
+  "how": "Beat Mom's Heart 11 times and unlock Marbles"
  },
  {
   "id": 513,
-  "name": "Hot Potato"
+  "name": "Hot Potato",
+  "how": "Unlock Tainted Forgotten"
  },
  {
   "id": 514,
-  "name": "Cantripped!"
+  "name": "Cantripped!",
+  "how": "Unlock Tainted Cain"
  },
  {
   "id": 515,
-  "name": "Red Redemption"
+  "name": "Red Redemption",
+  "how": "Unlock Tainted Jacob"
  },
  {
   "id": 516,
-  "name": "DELETE THIS"
+  "name": "DELETE THIS",
+  "how": "Unlock Tainted Eden"
  },
  {
   "id": 517,
   "name": "Dirty Mind",
+  "how": "Beat Challenge #36 (Scat Man)",
   "items": [
    576
   ]
@@ -3331,6 +3603,7 @@
  {
   "id": 518,
   "name": "Sigil of Baphomet",
+  "how": "Beat Challenge #37 (Bloody Mary)",
   "trinkets": [
    189
   ]
@@ -3338,6 +3611,7 @@
  {
   "id": 519,
   "name": "Purgatory",
+  "how": "Beat Challenge #38 (Baptism by Fire)",
   "items": [
    634
   ]
@@ -3345,6 +3619,7 @@
  {
   "id": 520,
   "name": "Spirit Sword",
+  "how": "Beat Challenge #39 (Isaac's Awakening)",
   "items": [
    579
   ]
@@ -3352,6 +3627,7 @@
  {
   "id": 521,
   "name": "Broken Glasses",
+  "how": "Beat Challenge #40 (Seeing Double)",
   "trinkets": [
    187
   ]
@@ -3359,6 +3635,7 @@
  {
   "id": 522,
   "name": "Ice Cube",
+  "how": "Beat Challenge #41 (Pica Run)",
   "trinkets": [
    188
   ]
@@ -3366,97 +3643,120 @@
  {
   "id": 523,
   "name": "Charged Penny",
+  "how": "Donate to Battery Bums until they have paid out an item 5 times",
   "trinkets": [
    147
   ]
  },
  {
   "id": 524,
-  "name": "The Fool"
+  "name": "The Fool",
+  "how": "Beat Ultra Greedier with Tainted Lost"
  },
  {
   "id": 525,
-  "name": "The Magician"
+  "name": "The Magician",
+  "how": "Beat Ultra Greedier with Tainted Judas"
  },
  {
   "id": 526,
-  "name": "The High Priestess"
+  "name": "The High Priestess",
+  "how": "Beat Ultra Greedier with Tainted Lilith"
  },
  {
   "id": 527,
-  "name": "The Empress"
+  "name": "The Empress",
+  "how": "Beat Ultra Greedier with Tainted Eve"
  },
  {
   "id": 528,
-  "name": "The Emperor"
+  "name": "The Emperor",
+  "how": "Beat Ultra Greedier with Tainted Blue Baby"
  },
  {
   "id": 529,
-  "name": "The Hierophant"
+  "name": "The Hierophant",
+  "how": "Beat Ultra Greedier with Tainted Bethany"
  },
  {
   "id": 530,
-  "name": "The Lovers"
+  "name": "The Lovers",
+  "how": "Beat Ultra Greedier with Tainted Magdalene"
  },
  {
   "id": 531,
-  "name": "The Chariot"
+  "name": "The Chariot",
+  "how": "Beat Challenge #42 (Hot Potato)"
  },
  {
   "id": 532,
-  "name": "Justice"
+  "name": "Justice",
+  "how": "Beat Challenge #43 (Cantripped)"
  },
  {
   "id": 533,
-  "name": "The Hermit"
+  "name": "The Hermit",
+  "how": "Beat Challenge #44 (Red Redemption)"
  },
  {
   "id": 534,
-  "name": "Wheel of Fortune"
+  "name": "Wheel of Fortune",
+  "how": "Beat Ultra Greedier with Tainted Cain"
  },
  {
   "id": 535,
-  "name": "Strength"
+  "name": "Strength",
+  "how": "Beat Ultra Greedier with Tainted Samson"
  },
  {
   "id": 536,
-  "name": "The Hanged Man"
+  "name": "The Hanged Man",
+  "how": "Beat Ultra Greedier with Tainted Keeper"
  },
  {
   "id": 537,
-  "name": "Death"
+  "name": "Death",
+  "how": "Beat Ultra Greedier with Tainted Forgotten"
  },
  {
   "id": 538,
-  "name": "Temperance"
+  "name": "Temperance",
+  "how": "Beat Challenge #45 (DELETE THIS)"
  },
  {
   "id": 539,
-  "name": "The Devil"
+  "name": "The Devil",
+  "how": "Beat Ultra Greedier with Tainted Azazel"
  },
  {
   "id": 540,
-  "name": "The Tower"
+  "name": "The Tower",
+  "how": "Beat Ultra Greedier with Tainted Apollyon"
  },
  {
   "id": 541,
-  "name": "The Stars"
+  "name": "The Stars",
+  "how": "Beat Ultra Greedier with Tainted Isaac"
  },
  {
   "id": 542,
-  "name": "The Sun and the Moon"
+  "name": "The Sun and the Moon",
+  "how": "Beat Ultra Greedier with Tainted Jacob"
  },
  {
   "id": 543,
-  "name": "Judgement"
+  "name": "Judgement",
+  "how": "Beat Ultra Greedier with Tainted Lazarus"
  },
  {
   "id": 544,
-  "name": "The World"
+  "name": "The World",
+  "how": "Beat Ultra Greedier with Tainted Eden"
  },
  {
   "id": 545,
   "name": "Old Capacitor",
+  "how": "Kill 10 Battery Bums",
   "trinkets": [
    143
   ]
@@ -3464,6 +3764,7 @@
  {
   "id": 546,
   "name": "Brimstone Bombs",
+  "how": "Break Hornfel's minecart, then kill him before he escapes",
   "items": [
    646
   ]
@@ -3471,6 +3772,7 @@
  {
   "id": 547,
   "name": "Mega Mush",
+  "how": "Earn every Hard mode completion mark with every character who is not tainted",
   "items": [
    625
   ]
@@ -3478,6 +3780,7 @@
  {
   "id": 548,
   "name": "Mom's Lock",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Isaac",
   "trinkets": [
    153
   ]
@@ -3485,6 +3788,7 @@
  {
   "id": 549,
   "name": "Dice Bag",
+  "how": "Beat Mother with Tainted Isaac",
   "trinkets": [
    154
   ]
@@ -3492,6 +3796,7 @@
  {
   "id": 550,
   "name": "Holy Crown",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Magdalene",
   "trinkets": [
    155
   ]
@@ -3499,6 +3804,7 @@
  {
   "id": 551,
   "name": "Mother's Kiss",
+  "how": "Beat Mother with Tainted Magdalene",
   "trinkets": [
    156
   ]
@@ -3506,6 +3812,7 @@
  {
   "id": 552,
   "name": "Gilded Key",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Cain",
   "trinkets": [
    159
   ]
@@ -3513,6 +3820,7 @@
  {
   "id": 553,
   "name": "Lucky Sack",
+  "how": "Beat Mother with Tainted Cain",
   "trinkets": [
    160
   ]
@@ -3520,6 +3828,7 @@
  {
   "id": 554,
   "name": "Your Soul",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Judas",
   "trinkets": [
    173
   ]
@@ -3527,6 +3836,7 @@
  {
   "id": 555,
   "name": "Number Magnet",
+  "how": "Beat Mother with Tainted Judas",
   "trinkets": [
    174
   ]
@@ -3534,6 +3844,7 @@
  {
   "id": 556,
   "name": "Dingle Berry",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Blue Baby",
   "trinkets": [
    163
   ]
@@ -3541,6 +3852,7 @@
  {
   "id": 557,
   "name": "Ring Cap",
+  "how": "Beat Mother with Tainted Blue Baby",
   "trinkets": [
    164
   ]
@@ -3548,6 +3860,7 @@
  {
   "id": 558,
   "name": "Strange Key",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Eve",
   "trinkets": [
    175
   ]
@@ -3555,6 +3868,7 @@
  {
   "id": 559,
   "name": "Lil Clot",
+  "how": "Beat Mother with Tainted Eve",
   "trinkets": [
    176
   ]
@@ -3562,6 +3876,7 @@
  {
   "id": 560,
   "name": "Temporary Tattoo",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Samson",
   "trinkets": [
    177
   ]
@@ -3569,6 +3884,7 @@
  {
   "id": 561,
   "name": "Swallowed M80",
+  "how": "Beat Mother with Tainted Samson",
   "trinkets": [
    178
   ]
@@ -3576,6 +3892,7 @@
  {
   "id": 562,
   "name": "Wicked Crown",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Azazel",
   "trinkets": [
    161
   ]
@@ -3583,6 +3900,7 @@
  {
   "id": 563,
   "name": "Azazel's Stump",
+  "how": "Beat Mother with Tainted Azazel",
   "trinkets": [
    162
   ]
@@ -3590,6 +3908,7 @@
  {
   "id": 564,
   "name": "Torn Pocket",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Lazarus",
   "trinkets": [
    158
   ]
@@ -3597,6 +3916,7 @@
  {
   "id": 565,
   "name": "Torn Card",
+  "how": "Beat Mother with Tainted Lazarus",
   "trinkets": [
    157
   ]
@@ -3604,6 +3924,7 @@
  {
   "id": 566,
   "name": "Nuh Uh!",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Eden",
   "trinkets": [
    165
   ]
@@ -3611,6 +3932,7 @@
  {
   "id": 567,
   "name": "Modeling Clay",
+  "how": "Beat Mother with Tainted Eden",
   "trinkets": [
    166
   ]
@@ -3618,6 +3940,7 @@
  {
   "id": 568,
   "name": "Kid's Drawing",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Lost",
   "trinkets": [
    169
   ]
@@ -3625,6 +3948,7 @@
  {
   "id": 569,
   "name": "Crystal Key",
+  "how": "Beat Mother with Tainted Lost",
   "trinkets": [
    170
   ]
@@ -3632,6 +3956,7 @@
  {
   "id": 570,
   "name": "The Twins",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Lilith",
   "trinkets": [
    183
   ]
@@ -3639,6 +3964,7 @@
  {
   "id": 571,
   "name": "Adoption Papers",
+  "how": "Beat Mother with Tainted Lilith",
   "trinkets": [
    184
   ]
@@ -3646,6 +3972,7 @@
  {
   "id": 572,
   "name": "Keeper's Bargain",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Keeper",
   "trinkets": [
    171
   ]
@@ -3653,6 +3980,7 @@
  {
   "id": 573,
   "name": "Cursed Penny",
+  "how": "Beat Mother with Tainted Keeper",
   "trinkets": [
    172
   ]
@@ -3660,6 +3988,7 @@
  {
   "id": 574,
   "name": "Cricket Leg",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Apollyon",
   "trinkets": [
    185
   ]
@@ -3667,6 +3996,7 @@
  {
   "id": 575,
   "name": "Apollyon's Best Friend",
+  "how": "Beat Mother with Tainted Apollyon",
   "trinkets": [
    186
   ]
@@ -3674,6 +4004,7 @@
  {
   "id": 576,
   "name": "Polished Bone",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Forgotten",
   "trinkets": [
    167
   ]
@@ -3681,6 +4012,7 @@
  {
   "id": 577,
   "name": "Hollow Heart",
+  "how": "Beat Mother with Tainted Forgotten",
   "trinkets": [
    168
   ]
@@ -3688,6 +4020,7 @@
  {
   "id": 578,
   "name": "Expansion Pack",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Bethany",
   "trinkets": [
    181
   ]
@@ -3695,6 +4028,7 @@
  {
   "id": 579,
   "name": "Beth's Essence",
+  "how": "Beat Mother with Tainted Bethany",
   "trinkets": [
    182
   ]
@@ -3702,6 +4036,7 @@
  {
   "id": 580,
   "name": "RC Remote",
+  "how": "Beat Isaac, ???, Satan and The Lamb with Tainted Jacob",
   "trinkets": [
    179
   ]
@@ -3709,6 +4044,7 @@
  {
   "id": 581,
   "name": "Found Soul",
+  "how": "Beat Mother with Tainted Jacob",
   "trinkets": [
    180
   ]
@@ -3716,6 +4052,7 @@
  {
   "id": 582,
   "name": "Member Card",
+  "how": "Spend 40 or more coins in a single Shop",
   "items": [
    602
   ]
@@ -3723,6 +4060,7 @@
  {
   "id": 583,
   "name": "Golden Razor",
+  "how": "In one run, hold 99 coins, then spend them all",
   "items": [
    555
   ]
@@ -3730,6 +4068,7 @@
  {
   "id": 584,
   "name": "Spindown Dice",
+  "how": "Beat Delirium with Tainted Isaac",
   "items": [
    723
   ]
@@ -3737,6 +4076,7 @@
  {
   "id": 585,
   "name": "Hypercoagulation",
+  "how": "Beat Delirium with Tainted Magdalene",
   "items": [
    724
   ]
@@ -3744,6 +4084,7 @@
  {
   "id": 586,
   "name": "Bag of Crafting",
+  "how": "Beat Delirium with Tainted Cain",
   "items": [
    710
   ]
@@ -3751,6 +4092,7 @@
  {
   "id": 587,
   "name": "Dark Arts",
+  "how": "Beat Delirium with Tainted Judas",
   "items": [
    705
   ]
@@ -3758,6 +4100,7 @@
  {
   "id": 588,
   "name": "IBS",
+  "how": "Beat Delirium with Tainted Blue Baby",
   "items": [
    725
   ]
@@ -3765,6 +4108,7 @@
  {
   "id": 589,
   "name": "Sumptorium",
+  "how": "Beat Delirium with Tainted Eve",
   "items": [
    713
   ]
@@ -3772,6 +4116,7 @@
  {
   "id": 590,
   "name": "Berserk!",
+  "how": "Beat Delirium with Tainted Samson",
   "items": [
    704
   ]
@@ -3779,6 +4124,7 @@
  {
   "id": 591,
   "name": "Hemoptysis",
+  "how": "Beat Delirium with Tainted Azazel",
   "items": [
    726
   ]
@@ -3786,17 +4132,20 @@
  {
   "id": 592,
   "name": "Flip",
+  "how": "Beat Delirium with Tainted Lazarus",
   "items": [
    711
   ]
  },
  {
   "id": 593,
-  "name": "Corrupted Data"
+  "name": "Corrupted Data",
+  "how": "Beat Delirium with Tainted Eden"
  },
  {
   "id": 594,
   "name": "Ghost Bombs",
+  "how": "Beat Delirium with Tainted Lost",
   "items": [
    727
   ]
@@ -3804,6 +4153,7 @@
  {
   "id": 595,
   "name": "Gello",
+  "how": "Beat Delirium with Tainted Lilith",
   "items": [
    728
   ]
@@ -3811,6 +4161,7 @@
  {
   "id": 596,
   "name": "Keeper's Kin",
+  "how": "Beat Delirium with Tainted Keeper",
   "items": [
    717
   ]
@@ -3818,6 +4169,7 @@
  {
   "id": 597,
   "name": "Abyss",
+  "how": "Beat Delirium with Tainted Apollyon",
   "items": [
    706
   ]
@@ -3825,6 +4177,7 @@
  {
   "id": 598,
   "name": "Decap Attack",
+  "how": "Beat Delirium with Tainted Forgotten",
   "items": [
    729
   ]
@@ -3832,6 +4185,7 @@
  {
   "id": 599,
   "name": "Lemegeton",
+  "how": "Beat Delirium with Tainted Bethany",
   "items": [
    712
   ]
@@ -3839,179 +4193,221 @@
  {
   "id": 600,
   "name": "Anima Sola",
+  "how": "Beat Delirium with Tainted Jacob",
   "items": [
    722
   ]
  },
  {
   "id": 601,
-  "name": "Mega Chest"
+  "name": "Mega Chest",
+  "how": "Beat Mega Satan with Tainted Isaac"
  },
  {
   "id": 602,
-  "name": "Queen of Hearts"
+  "name": "Queen of Hearts",
+  "how": "Beat Mega Satan with Tainted Magdalene"
  },
  {
   "id": 603,
-  "name": "Gold Pill"
+  "name": "Gold Pill",
+  "how": "Beat Mega Satan with Tainted Cain"
  },
  {
   "id": 604,
-  "name": "Black Sack"
+  "name": "Black Sack",
+  "how": "Beat Mega Satan with Tainted Judas"
  },
  {
   "id": 605,
-  "name": "Charming Poop"
+  "name": "Charming Poop",
+  "how": "Beat Mega Satan with Tainted Blue Baby"
  },
  {
   "id": 606,
-  "name": "Horse Pill"
+  "name": "Horse Pill",
+  "how": "Beat Mega Satan with Tainted Eve"
  },
  {
   "id": 607,
-  "name": "Crane Game"
+  "name": "Crane Game",
+  "how": "Beat Mega Satan with Tainted Samson"
  },
  {
   "id": 608,
-  "name": "Hell Game"
+  "name": "Hell Game",
+  "how": "Beat Mega Satan with Tainted Azazel"
  },
  {
   "id": 609,
-  "name": "Wooden Chest"
+  "name": "Wooden Chest",
+  "how": "Beat Mega Satan with Tainted Lazarus"
  },
  {
   "id": 610,
-  "name": "Wild Card"
+  "name": "Wild Card",
+  "how": "Beat Mega Satan with Tainted Eden"
  },
  {
   "id": 611,
-  "name": "Haunted Chest"
+  "name": "Haunted Chest",
+  "how": "Beat Mega Satan with Tainted Lost"
  },
  {
   "id": 612,
-  "name": "Fool's Gold"
+  "name": "Fool's Gold",
+  "how": "Beat Mega Satan with Tainted Lilith"
  },
  {
   "id": 613,
-  "name": "Golden Penny"
+  "name": "Golden Penny",
+  "how": "Beat Mega Satan with Tainted Keeper"
  },
  {
   "id": 614,
-  "name": "Rotten Beggar"
+  "name": "Rotten Beggar",
+  "how": "Beat Mega Satan with Tainted Apollyon"
  },
  {
   "id": 615,
-  "name": "Golden Battery"
+  "name": "Golden Battery",
+  "how": "Beat Mega Satan with Tainted Forgotten"
  },
  {
   "id": 616,
-  "name": "Confessional"
+  "name": "Confessional",
+  "how": "Beat Mega Satan with Tainted Bethany"
  },
  {
   "id": 617,
-  "name": "Golden Trinket"
+  "name": "Golden Trinket",
+  "how": "Beat Mega Satan with Tainted Jacob"
  },
  {
   "id": 618,
-  "name": "Soul of Isaac"
+  "name": "Soul of Isaac",
+  "how": "Beat Hush and Boss Rush with Tainted Isaac"
  },
  {
   "id": 619,
-  "name": "Soul of Magdalene"
+  "name": "Soul of Magdalene",
+  "how": "Beat Hush and Boss Rush with Tainted Magdalene"
  },
  {
   "id": 620,
-  "name": "Soul of Cain"
+  "name": "Soul of Cain",
+  "how": "Beat Hush and Boss Rush with Tainted Cain"
  },
  {
   "id": 621,
-  "name": "Soul of Judas"
+  "name": "Soul of Judas",
+  "how": "Beat Hush and Boss Rush with Tainted Judas"
  },
  {
   "id": 622,
-  "name": "Soul of ???"
+  "name": "Soul of ???",
+  "how": "Beat Hush and Boss Rush with Tainted Blue Baby"
  },
  {
   "id": 623,
-  "name": "Soul of Eve"
+  "name": "Soul of Eve",
+  "how": "Beat Hush and Boss Rush with Tainted Eve"
  },
  {
   "id": 624,
-  "name": "Soul of Samson"
+  "name": "Soul of Samson",
+  "how": "Beat Hush and Boss Rush with Tainted Samson"
  },
  {
   "id": 625,
-  "name": "Soul of Azazel"
+  "name": "Soul of Azazel",
+  "how": "Beat Hush and Boss Rush with Tainted Azazel"
  },
  {
   "id": 626,
-  "name": "Soul of Lazarus"
+  "name": "Soul of Lazarus",
+  "how": "Beat Hush and Boss Rush with Tainted Lazarus"
  },
  {
   "id": 627,
-  "name": "Soul of Eden"
+  "name": "Soul of Eden",
+  "how": "Beat Hush and Boss Rush with Tainted Eden"
  },
  {
   "id": 628,
-  "name": "Soul of the Lost"
+  "name": "Soul of the Lost",
+  "how": "Beat Hush and Boss Rush with Tainted Lost"
  },
  {
   "id": 629,
-  "name": "Soul of Lilith"
+  "name": "Soul of Lilith",
+  "how": "Beat Hush and Boss Rush with Tainted Lilith"
  },
  {
   "id": 630,
-  "name": "Soul of the Keeper"
+  "name": "Soul of the Keeper",
+  "how": "Beat Hush and Boss Rush with Tainted Keeper"
  },
  {
   "id": 631,
-  "name": "Soul of Apollyon"
+  "name": "Soul of Apollyon",
+  "how": "Beat Hush and Boss Rush with Tainted Apollyon"
  },
  {
   "id": 632,
-  "name": "Soul of the Forgotten"
+  "name": "Soul of the Forgotten",
+  "how": "Beat Hush and Boss Rush with Tainted Forgotten"
  },
  {
   "id": 633,
-  "name": "Soul of Bethany"
+  "name": "Soul of Bethany",
+  "how": "Beat Hush and Boss Rush with Tainted Bethany"
  },
  {
   "id": 634,
-  "name": "Soul of Jacob"
+  "name": "Soul of Jacob",
+  "how": "Beat Hush and Boss Rush with Tainted Jacob"
  },
  {
   "id": 635,
-  "name": "A Strange Door"
+  "name": "A Strange Door",
+  "how": "Beat Mother"
  },
  {
   "id": 636,
   "name": "Death Certificate",
+  "how": "Earn every Hard mode completion mark with every character, tainted ones included",
   "items": [
    628
   ]
  },
  {
   "id": 637,
-  "name": "Dead God"
+  "name": "Dead God",
+  "how": "Unlock every other achievement and collect every item (in Repentance+, its 4 achievements too)"
  },
  {
   "id": 638,
   "name": "Play Online",
-  "plus": true
+  "plus": true,
+  "how": "Play an online game"
  },
  {
   "id": 639,
   "name": "Win Online",
-  "plus": true
+  "plus": true,
+  "how": "Win an online run"
  },
  {
   "id": 640,
   "name": "Win Online Daily",
-  "plus": true
+  "plus": true,
+  "how": "Win an online Daily run"
  },
  {
   "id": 641,
   "name": "Item Info",
-  "plus": true
+  "plus": true,
+  "how": "Beat Mom"
  }
 ]

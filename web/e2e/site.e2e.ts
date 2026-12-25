@@ -124,6 +124,8 @@ test.describe("desktop", () => {
     });
     expect(stored).toContain("/");
     expect(stored.some((path) => path.startsWith("/assets/data-"))).toBe(true);
+    // The game's descriptions load on demand online, and are stored with the rest for offline.
+    expect(stored.some((path) => path.startsWith("/assets/details-"))).toBe(true);
     expect(stored).toContain("/sprites/items.webp");
 
     // Online, a page still comes from the server, and the worker then refreshes its stored "/", so an offline
@@ -150,6 +152,7 @@ test.describe("desktop", () => {
       expect(await page.evaluate(async () => (await fetch("/sprites/items.webp")).ok)).toBe(true);
       await page.goto("/items/brimstone");
       await expect(h1(page)).toContainText("Brimstone");
+      await expect(page.getByRole("region", { name: "What the game says" }).getByRole("listitem").first()).toBeVisible();
       await page.goto("/pools/devil-room");
       await expect(h1(page)).toHaveText("Devil Room items");
     } finally {
@@ -213,6 +216,33 @@ test.describe("desktop", () => {
     await expect(page).toHaveURL(/\/items\/brimstone$/);
     await expect(h1(page)).toHaveText("Brimstone");
     await expect(page).toHaveTitle("Brimstone Synergies in The Binding of Isaac | isaac.toys");
+  });
+
+  // dev plans/contracts/game-descriptions.md: the lines come in a chunk of their own, after the page.
+  test("an item's page says what the game says, a trinket's what gold changes, a character's what Birthright does", async ({
+    page,
+  }) => {
+    const chunk = page.waitForResponse((response) => /\/assets\/details-[\w-]+\.js$/.test(response.url()));
+    await page.goto("/items/the-inner-eye");
+    expect((await chunk).ok()).toBe(true);
+    const words = page.getByRole("region", { name: "What the game says" });
+    await expect(words.getByText("Fires 3 tears in a cone shape")).toBeVisible();
+    await expect(words.getByText("With another copy")).toBeVisible();
+    await expect(words.getByText(/as of Repentance\+ \d+(\.\d+)+\. A number can differ in Repentance\.$/)).toBeVisible();
+    // The page does not jump sideways or lose its synergies when the lines arrive.
+    await expect(page.locator("#item-synergies")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await words.getByRole("link", { name: "Abyss locust" }).click();
+    await expect(page).toHaveURL(/\/items\/abyss$/);
+    await expect(page.getByRole("region", { name: "What the game says" }).getByText("Abyss locust")).toBeVisible();
+
+    await page.goto("/trinkets/missing-poster");
+    await expect(page.getByRole("region", { name: "What the game says" }).getByText("Golden and with Mom's Box")).toBeVisible();
+
+    await page.goto("/characters/azazel");
+    await expect(page.getByText("Massively increases the width of Azazel's Brimstone beam")).toBeVisible();
+    await page.locator("dt").getByRole("link", { name: "Birthright" }).click();
+    await expect(page).toHaveURL(/\/items\/birthright$/);
   });
 
   test("a pool on an item page opens that pool's page, and the builder finds a room", async ({ page }) => {

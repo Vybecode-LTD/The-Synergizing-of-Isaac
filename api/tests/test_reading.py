@@ -159,7 +159,7 @@ def test_the_admin_page_is_a_page_that_is_never_indexed(client: TestClient) -> N
 @pytest.fixture
 def data_copy(tmp_path: Path) -> Path:
     copy = tmp_path / "data"
-    shutil.copytree(REPO / "data", copy, ignore=shutil.ignore_patterns("sprites", "sources", "tests"))
+    shutil.copytree(REPO / "data", copy, ignore=shutil.ignore_patterns("sprites", "tests"))
     return copy
 
 
