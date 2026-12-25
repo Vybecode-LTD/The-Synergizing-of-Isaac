@@ -1,9 +1,9 @@
 ---
 feature: The game's lines in the builder and the search, and three lookup pages
-status: approved     # draft → approved → done, or superseded (link the replacement)
+status: done         # draft → approved → done, or superseded (link the replacement)
 approved: 2026-12-25 # the owner chose "Cheap wins bundle", then "Approve, one PR" with the answers in §8
 plan: dev plans/ideas-2026-12-24.md ("Cheap wins from what PR #39 added": the first, third and fourth)
-pr: 41               # predicted: the highest issue or PR number is 40
+pr: 41               # merged 2026-12-25 as cdbb578; proven on the live site (docs/TESTING.md)
 ---
 
 # Contract: the game's lines in the builder and the search, and three lookup pages

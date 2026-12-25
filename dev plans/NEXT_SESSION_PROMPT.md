@@ -18,27 +18,26 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `59a2941` (PR #40, docs only, on PR #39's code), deployed and healthy: 719 items, 507 synergies,
-  0 Community, AI on.
-- **PR #41** `feat/game-lines-and-lookups` → `main`: open, pushed once, the checkout is on its branch. The
-  game's lines in the builder, search by them, and `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`.
-  **Not merged, not live**: the live `/abyss-locusts` answered 404 when this was written. Local results: web 545
-  tests, API 605, browser test 31 of 31, smoke 14 of 14, 16 of 16 mutations caught. Its CI ran after this.
+- `main` `cdbb578` (PR #41, merged 25 December on the owner's word), live and proven there: 719 items, 507
+  synergies, 0 Community, AI on; the game's lines in the builder, search by them, `/abyss-locusts`,
+  `/book-of-virtues-wisps`, `/birthright`. Live smoke 13 of 13, live browser test 31 of 31, 992 pages crawled.
+- IndexNow: 992 addresses sent 25 December, 17:13 UTC, with the owner's OK. Bing answered "accepted".
+- **PR #42** `docs/close-game-lines` → `main`: docs only (state, handoff, this prompt). Pushed once; the owner
+  said to merge it when green, so expect it merged and `main` one merge commit past `cdbb578`.
 - **PR #30** `test/choices-card-gaps`: another session's draft.
 
 ## 4. First job, then the order
-1. `git fetch origin`, `git log -1 origin/main`, `gh pr view 41`, `gh pr checks 41`, the Codex review on it.
-   Red CI or a real finding: fix with a test, one push. Green: ask the owner to merge.
-2. If #41 is merged: prove it live (`docs/HANDOFF.md`, Next steps 2), then ask whether IndexNow may send the
-   three addresses. Mark the contract done, add #41 to `STATE-HISTORY.md` and fix `CLAUDE.md`'s #41 line in the
-   next PR, not one of their own.
-3. Bing: does Bingbot crawl since the 16 December send? Then measure the SEO work again (both in the handoff).
-4. Ask which idea is next (the owner accepted Chrome and Edge only for the run tracker). Contract first
-   (`C:\DEV\_templates\feature-CONTRACT.md`), the owner's OK, then its PR.
+1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`. If #42 is still open and green,
+   ask the owner to merge it (docs only; a merge redeploys the same code).
+2. Bing: does Bingbot crawl? RailQL, a day at a time (handoff, Next steps 1): the 16 December key-file request
+   must show, then look for one after 25 December, 17:13 UTC. Report what the log shows, not "submitted".
+3. Measure the SEO work again: the last section of `dev plans/seo-2026-12-16.md`.
+4. Ask which idea from `dev plans/ideas-2026-12-24.md` is next (the owner accepted Chrome and Edge only for the
+   run tracker). Contract first (`C:\DEV\_templates\feature-CONTRACT.md`), the owner's OK, then its PR.
 
 ## 5. Waiting on the owner (ask, do not decide)
-The list in `docs/HANDOFF.md`: the merge of #41 first, then IndexNow, the "could not load" line for a list page,
-pages for cards and pills, which idea is next.
+The list in `docs/HANDOFF.md`: a "could not load" line for a list page, which idea is next, pages for cards
+and pills, the SEO report's steps.
 
 ## 6. Environment and traps
 - Suites: `cd web; npm run check`, `cd ../api; .venv\Scripts\python -m pytest --cov`, `ruff format --check .`.
@@ -48,11 +47,12 @@ pages for cards and pills, which idea is next.
 - Restart 8001 after every `npm run build` and wait for 200 before `npm run e2e`.
 - The contrast gate cannot fill a filter and stalls on long lists; a load that times out may be the PC, so
   retry the load, never a failure (handoff, Warnings).
-- Merge with `gh pr merge N --merge --match-head-commit <sha>` (merge commits, as before).
+- Merge with `gh pr merge N --merge --match-head-commit <sha>` (merge commits, as before). GitHub's deployment
+  status for the merge commit says when Railway has it.
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0010` (next `0011`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `fifteenth-` and `sixteenth-session-promotion-candidates`. Next PR: 42 (check
+`dev plans/contracts/`. Memory: `fifteenth-` and `sixteenth-session-promotion-candidates`. Next PR: 43 (check
 `gh pr list --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)

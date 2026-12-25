@@ -6,6 +6,12 @@ the latest session.
 
 ## As of 2026-12-25
 
+- PR #41 (merged and live 2026-12-25 as `cdbb578`): the game's own lines in the builder (the search box's
+  rows, each choice card, and "What each one does", a list under the shelf that opens on request), search
+  by what the game says on `/items`, `/trinkets` and in the builder's box, and three list pages:
+  `/abyss-locusts` (718 rows), `/book-of-virtues-wisps` (166) and `/birthright` (34), each sent with its
+  rows in the head block, which now names its page (`data-path`). The sitemap has 992 pages, 989 before
+  (`dev plans/contracts/game-lines-and-lookups.md`).
 - PR #39 (merged and live 2026-12-25 as `ea0eb37`): "What the game says" on every item page and 181 of 188
   trinket pages: Repentance+'s own description lines (`info_display.xml`, 1.9.7.15), the ones that need
   another copy, another item, a character or a golden trinket, the Abyss locust and the Book of Virtues
