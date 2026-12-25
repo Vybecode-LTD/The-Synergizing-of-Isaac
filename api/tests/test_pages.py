@@ -251,10 +251,8 @@ def test_the_game_files_facts_are_in_the_copy_crawlers_read(client: TestClient) 
     assert "<p>Unlock: Kill Isaac with Blue Baby (achievement 29).</p>" in d6
     assert "Passive item. Familiar. " in client.get("/items/brother-bobby").text
     assert "<p>Unlock: Beat Challenge #15 (achievement 101).</p>" in client.get("/trinkets/swallowed-penny").text
-    # contracts/unlock-checklist.md: where the game's files say nothing checked, the number alone.
-    q = "\N{RIGHT SINGLE QUOTATION MARK}"
-    unknown = f"<p>Unlock: Achievement 282 (the game{q}s files don{q}t say how to earn it).</p>"
-    assert unknown in client.get("/items/d-infinity").text
+    # contracts/game-descriptions.md: where the game's files say nothing checked, the wiki's condition.
+    assert "<p>Unlock: Beat Delirium with Isaac (achievement 282).</p>" in client.get("/items/d-infinity").text
     # Control: an item with nothing in the files says nothing.
     onion = client.get("/items/the-sad-onion").text
     assert "Charge:" not in onion and "Unlock:" not in onion and "Familiar" not in onion

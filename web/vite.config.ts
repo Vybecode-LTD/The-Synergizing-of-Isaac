@@ -9,8 +9,14 @@ import { SITE } from "./src/site";
 
 const data = fileURLToPath(new URL("../data", import.meta.url));
 const dataPrefix = `${data.replaceAll("\\", "/").toLowerCase()}/`;
-/** A JSON file from the repository's data/ folder, however the bundler spells the path. */
-const isGameData = (id: string) => id.endsWith(".json") && id.replaceAll("\\", "/").toLowerCase().startsWith(dataPrefix);
+const inData = (id: string) => id.endsWith(".json") && id.replaceAll("\\", "/").toLowerCase().startsWith(dataPrefix);
+/**
+ * The game's own descriptions (dev plans/contracts/game-descriptions.md): loaded on demand, so in a chunk
+ * of their own. With them the data chunk would pass 500 kB, and the builder opens without them.
+ */
+const isDetails = (id: string) => inData(id) && id.replaceAll("\\", "/").toLowerCase().endsWith("/details.json");
+/** A JSON file from the repository's data/ folder that every page needs, however the bundler spells the path. */
+const isGameData = (id: string) => inData(id) && !isDetails(id);
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 /**
@@ -79,6 +85,7 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: "data", test: isGameData },
+            { name: "details", test: isDetails },
             { name: "vendor", test: /[\\/]node_modules[\\/]/ },
           ],
         },

@@ -307,6 +307,8 @@ def create_app(
         view = community.view()
         described = describe("/" + path, view, domain)
         head = server_copy.render_head(described, view, settings.site_url, domain) + "\n    " + community.inline_tag()
+        if own_lines := server_copy.details_tag(described, view):
+            head += "\n    " + own_lines
         if settings.indexable and path != "admin" and not path.startswith("admin/"):
             head += "\n    " + ANALYTICS_TAG
         body = server_copy.render_copy(described, view, domain)

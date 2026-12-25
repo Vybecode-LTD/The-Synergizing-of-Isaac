@@ -72,8 +72,9 @@ def test_every_title_and_description_is_its_own_and_fits(data: GameData) -> None
         (
             "/characters/tainted-cain",
             "Tainted Cain Starting Items | Binding of Isaac | isaac.toys",
+            # How to unlock them comes before the invitation, and the 160-character limit cuts there.
             "Tainted Cain in The Binding of Isaac: Repentance. Starts with Bag of Crafting. "
-            "Start a build as Tainted Cain to see which synergies apply.",
+            "Unlock: Reach Home with Cain and open its hidden closet (the Red Key opens it)\N{HORIZONTAL ELLIPSIS}",
         ),
     ],
 )
@@ -101,9 +102,12 @@ def test_a_trinket_without_synergies_says_what_it_does_and_how_to_unlock_it(data
     how = data.achievement_by_id[explained["unlock"]]["how"]
     assert page.description.startswith(f"What does {explained['name']}, a trinket, do in The Binding of Isaac")
     assert f" Unlock: {how} (achievement {explained['unlock']})." in page.description
-    # One the game's files give no way to unlock says nothing about it.
-    unexplained = next(t for t in nothing_yet if "unlock" in t and not data.achievement_by_id[t["unlock"]].get("how"))
-    assert "nlock" not in describe(f"/trinkets/{unexplained['slug']}", data, DOMAIN).description
+    # One with no way to unlock it written down says nothing about it. Every achievement has one now
+    # (validate insists), so this takes the words away to reach what a page would fall back to.
+    silent = {k: v for k, v in data.achievement_by_id[explained["unlock"]].items() if k != "how"}
+    bare = replace(data, achievement_by_id={**data.achievement_by_id, explained["unlock"]: silent})
+    unexplained = describe(f"/trinkets/{explained['slug']}", bare, DOMAIN).description
+    assert "Unlock:" not in unexplained and "achievement" not in unexplained
 
 
 def test_a_page_with_synergies_keeps_its_title(data: GameData) -> None:

@@ -15,7 +15,7 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-12-24)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `d9029ce`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `d500791`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
@@ -26,6 +26,10 @@ it reads its own old data and gets no new work unless the owner asks.
   merged PR added: `docs/archive/STATE-HISTORY.md`.
 - PR #35 (live 2026-12-16) is the SEO session: what search and AI engines see, what was fixed and the
   owner's steps are in `dev plans/seo-2026-12-16.md`. Read it before changing a title, description or public page.
+- **PR #39 is open and waits for the owner** (merging it is the yes to decision 0010): "What the game says"
+  on item and trinket pages (Repentance+'s own description lines), Birthright on character pages, and how
+  each of the 641 achievements is earned. Contract: `dev plans/contracts/game-descriptions.md`. What to
+  build after it: `dev plans/ideas-2026-12-24.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -41,7 +45,7 @@ it reads its own old data and gets no new work unless the owner asks.
 | `docs/HANDOFF.md` | The last session: state, next steps, warnings. Read when starting a session |
 | `docs/DEPLOY.md` | Railway ids, every variable (with `GITHUB_FOLD_TOKEN`), the inbox steps. Read before a deploy or a variable |
 | `docs/TESTING.md` | What each suite proves and the last results. Read when writing or running tests |
-| `docs/decisions/` | The owner's decisions (0001 to 0009). Read before re-deciding anything |
+| `docs/decisions/` | The owner's decisions (0001 to 0009; 0010, where page text may come from, is proposed in PR #39). Read before re-deciding anything |
 | `docs/archive/` | `STATE-HISTORY.md` (what each merged PR added), `HANDOFF-ARCHIVE.md`, `desktop-app/` |
 | `dev plans/` | Contracts, the 2026-12-10 assessment and the next session's starting prompt (`README.md` lists them) |
 | `src/`, `*.sln`, `build_mosaic.py` | The frozen desktop app |
@@ -72,7 +76,7 @@ the machine's global Python 3.14 lacks wheels for some packages).
 | Web production build | `npm run build` |
 | API tests, lint, types | `.venv\Scripts\python -m pytest --cov`, `-m ruff check .`, `-m mypy` |
 | Run the built site locally | `.venv\Scripts\python -m uvicorn app.server:app --port 8001` (after `npm run build`) |
-| Rebuild data from sources | `python scripts/gamedata.py build` then `validate` (repo root); `import-game-files` re-reads both games' XML facts (steps in `data/README.md`) |
+| Rebuild data from sources | `python scripts/gamedata.py build` then `validate` (repo root); `import-game-files` re-reads both games' XML facts and Repentance+'s description lines (steps in `data/README.md`) |
 | Refresh the browser/server snapshot | `.venv\Scripts\python -m app.parity` (in `api/`) |
 | Bundle layout (data in its own chunk, nothing over 500 kB) | `npm run bundle:check` (after `npm run build`) |
 | Browser end-to-end test (installed Chrome here; site running) | `npm run e2e` (in `web/`; `SITE=<url>` for another site, e.g. live, at no cost) |
@@ -84,9 +88,10 @@ the machine's global Python 3.14 lacks wheels for some packages).
 
 ## Rules that are specific to this project
 
-1. **Game data has one home.** `data/items.json`, `trinkets.json`, `characters.json` and `meta.json` are
-   generated: change `data/sources/` or `scripts/gamedata.py`, never the output. `data/synergies.json`,
-   `data/transformations.json` and `data/content/*.json` are edited by hand. Community synergies live in
+1. **Game data has one home.** `data/items.json`, `trinkets.json`, `characters.json`, `achievements.json`,
+   `details.json` and `meta.json` are generated: change `data/sources/` or `scripts/gamedata.py`, never the
+   output. `data/synergies.json`, `transformations.json`, `unlock-conditions.json` and `data/content/*.json`
+   are edited by hand (a reworded label in `pages.json` needs `build`). Community synergies live in
    SQLite on top of it (decision 0008) and join it only through `add-submissions`: the weekly fold (checked
    ones, after CI) or by hand and a PR. After a change to
    `transformations.json`, run `build`; run `validate` after any change.
@@ -125,6 +130,8 @@ the machine's global Python 3.14 lacks wheels for some packages).
 - The logo links to `/` with the `EMPTIED` state (home is an empty builder); the Builder link brings the
   remembered build back. Both are tested in `src/app.test.tsx`.
 - React mounts with `createRoot`, not `hydrateRoot`: the server's HTML copy is replaced, not hydrated.
+- `data/details.json` loads on demand in a chunk of its own (with it the data chunk passes 500 kB). The
+  server puts the page's own entry in the head (`page-details`) so the first paint has it and nothing shifts.
 - In the builder the address bar is the build. The store only remembers it for other pages; writing both
   at once races (regression test: "removes a pickup and clears the build").
 - `python -I` hides pytest; run tests with the venv's interpreter. Write patch scripts with the Write tool,

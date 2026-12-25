@@ -200,7 +200,7 @@ def test_the_backup_restores_into_the_curated_list(site: TestClient, store: Stor
     backup.write_text(json.dumps(site.get("/api/community").json()), encoding="utf-8")
     copy = tmp_path / "data"
     repo_data = Path(__file__).resolve().parents[2] / "data"
-    shutil.copytree(repo_data, copy, ignore=shutil.ignore_patterns("sprites", "sources", "tests"))
+    shutil.copytree(repo_data, copy, ignore=shutil.ignore_patterns("sprites", "tests"))
 
     script = load_gamedata_script()
     assert script.add_submissions(backup, copy) == ["the-inner-eye+the-sad-onion", "spoon-bender+the-sad-onion"]
@@ -237,7 +237,7 @@ def test_the_weekly_fold_takes_only_checked_ones_and_records_their_check(
     backup.write_text(json.dumps(site.get("/api/community").json()), encoding="utf-8")
     copy = tmp_path / "data"
     repo_data = Path(__file__).resolve().parents[2] / "data"
-    shutil.copytree(repo_data, copy, ignore=shutil.ignore_patterns("sprites", "sources", "tests"))
+    shutil.copytree(repo_data, copy, ignore=shutil.ignore_patterns("sprites", "tests"))
     before = (copy / "synergy-checks.md").read_text(encoding="utf-8")
 
     script = load_gamedata_script()

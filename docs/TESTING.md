@@ -20,17 +20,17 @@ below says when it last ran.
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 439 passed (2026-12-16, PR #35, which then added one more; 418 at PR #33). Fails under 85% lines |
-| `npm run bundle:check` | `web/`, after `npm run build` | passes, all nine data modules (`achievements.json` since PR #31) in the data chunk: entry 102.5 kB, `vendor` 256.7 kB, `data` 396.3 kB (2026-12-16, PR #35), the inbox's own `AdminPage` chunk 26.6 kB, runtime 0.6 kB (2026-12-12, PR #33); the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 23 of 23 on 8001 (2026-12-16, PR #35; 2026-12-12, PR #33: the report dialog asks for a reason, then for words on "Something else", closes with Escape back to its button, and fits a phone; it never sends); 21 of 21 on 8001 (2026-12-11, PR #31: a tick on `/unlocks` shows on The D6's page and clears its Locked mark in the builder; `/unlocks` at phone width); 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
+| `npm run test:coverage` | `web/` | 489 passed in 31 files, 99.27% of lines (2026-12-24, PR #39); 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 439 passed (2026-12-16, PR #35, which then added one more; 418 at PR #33). Fails under 85% lines |
+| `npm run bundle:check` | `web/`, after `npm run build` | passes (2026-12-24, PR #39): `details.json` in a chunk of its own, 204.5 kB (44.3 kB gzipped), loaded on demand and held out of the data chunk, which is 423.6 kB with the 396 conditions; entry 105.1 kB; the check fails a build with `details.json` in the data chunk, sharing a chunk with code, or preloaded. Before: all nine data modules (`achievements.json` since PR #31) in the data chunk: entry 102.5 kB, `vendor` 256.7 kB, `data` 396.3 kB (2026-12-16, PR #35), the inbox's own `AdminPage` chunk 26.6 kB, runtime 0.6 kB (2026-12-12, PR #33); the single 630.8 kB bundle before the split fails it |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 24 of 24 on 8001, none skipped (2026-12-24, PR #39: an item's page says what the game says, a trinket's what gold changes, a character's what Birthright does; offline, the stored details chunk draws the section on Brimstone). 23 of 23 on 8001 (2026-12-16, PR #35; 2026-12-12, PR #33: the report dialog asks for a reason, then for words on "Something else", closes with Escape back to its button, and fits a phone; it never sends); 21 of 21 on 8001 (2026-12-11, PR #31: a tick on `/unlocks` shows on The D6's page and clears its Locked mark in the builder; `/unlocks` at phone width); 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
-| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 101 files (2026-12-16, PR #35) |
+| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 106 files (2026-12-24, PR #39) |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
 | `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1. PR #27: the builder with four choices seeded (`/?i=118.145.212`: best fit, a finished transformation, a trinket, no synergy), 4 states with `--hover-every-state`, 0 failing, 2026-12-11. The gate has no way to set page state, so a temporary copy added `--init-script` (Playwright's `addInitScript`) to fill the tab's stored choices; a screenshot run with the same script counted the four cards and the best fit, the positive control. PR #31: `/unlocks` with `--click-each ".segmented__option, .unlocks__actions button"` (24 states) and again with `--click-each "#achievement-1 input"` (8 states, a ticked row and "Worth unlocking next"); `/items/the-d6` and `/characters/magdalene` with `--click-each ".unlock-box"`, 8 states each (twice the 4 of no click, so the box was found and ticked); 0 failing in all, self-test ok, 2026-12-11. PR #33: the card and the dialog (open, no reason, needs words, typed, sent) on `/?i=118.38`, 28 states; a Community card on `/items/the-sad-onion`, 4; the Reports tab on a signed-in demo (new, asking to delete, fixed, all, the Live card it opens), 24; 0 failing, self-test ok, 2026-12-12. A scratch copy added `--steps`, where each step must show a named element before it is measured, and kept the hover pass to the new controls |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 546 tests at PR #36 (one more: `app.indexnow` repeats the reason for a refusal); 545 at PR #35 (2026-12-16; CI runs them all, and the files the change touches passed here); 512 passed, 99% of `app/`, all of `reports.py` and `store.py` (2026-12-12, PR #33) |
-| `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 14 of 14 checks pass (2026-12-12, PR #33; 13 before it) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 577 passed, 99% of `app/` (2026-12-24, PR #39: `tests/test_details.py` is new, 31 tests); 546 tests at PR #36 (one more: `app.indexnow` repeats the reason for a refusal); 545 at PR #35 (2026-12-16; CI runs them all, and the files the change touches passed here); 512 passed, 99% of `app/`, all of `reports.py` and `store.py` (2026-12-12, PR #33) |
+| `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 14 of 14 checks pass (2026-12-12, PR #33; 13 before it); `--ai skip` 13 of 13 on the PR #39 build (2026-12-24) |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
 | `SITE=https://isaac.toys npm run e2e` | `web/`, the live site | 13 of 13 on 2026-11-26 after PR #9 deployed (`703fd94`), and again after PR #10 (`7a494aa`, the brandmark checks included). 16 of 16 on 2026-11-29 after PR #19 deployed (`cc9a553`), with PR #20's count (449 curated + 9 Community = 458); before PR #20 the count check failed there (expected 449). 16 of 16 on 2026-12-11 after PRs #24 and #25 deployed (`51551ac`, the `/pools/devil-room` step included). 18 of 18 on 2026-12-11 after PR #27 deployed (`b004563`). 23 of 23 on 2026-12-12 after PR #33 deployed (`5003fac`), with `app.smoke --ai skip --indexable` 13 of 13; 23 of 23 on 2026-12-16 after PR #35 deployed (`5239f7b`), smoke 13 of 13, and `dev plans/tools/seo_crawl.py` 989 of 989 at 200 |
@@ -277,8 +277,42 @@ below says when it last ran.
   first run left three alive (the end of a list, the `HEAD` body, a pool too small), each closed by a test.
   Rendered contrast: 7 pages, 1440 and 390, light and dark, 0 failing.
 
+- **What the game says, and how unlocks are earned** (`api/tests/test_details.py`,
+  `web/src/engine/details.test.ts`, `web/src/components/GameWords.test.tsx`, parity;
+  `dev plans/contracts/game-descriptions.md`): the import reads every section of `info_display.xml` with its
+  conditions, drops colour markup and a line that is markup alone, and stops on a section or attribute it has
+  no words for; `build` files each line under what it needs (another copy, an item, a trinket, a character,
+  golden), joins conditions that say the same lines into one label a reader can tell apart ("or", ", or
+  both", "; or"), keeps the Abyss locust and the Book of Virtues wisp apart, lists Birthright per character,
+  and stops on a condition it cannot say; every achievement says how (641 of 641: 245 from the game's files,
+  396 from `unlock-conditions.json`), a number in both or an empty condition stops the build, and `validate`
+  catches a stale or missing `details.json` and an achievement without `how`. On the pages: the section sits
+  above the synergies with its source note and game version, links the locust to Abyss and the wisp to Book
+  of Virtues but never a page to itself, is absent for a pickup the game gives no line, and the page stands
+  as it was when the file can't be fetched. The server sends a page's own entry in the head
+  (`page-details`), no other page's, none for a page without lines, and no text in it can close its element;
+  the app paints from it at once and ignores anything not that shape. The fallback for an achievement with no
+  condition is still tested, on doctored data, because the shipped data no longer has one.
+
 ## Checks that tests can fail
 
+- What the game says, 2026-12-24 (PR #39): 38 mutations, 38 killed, each by the test it was aimed at, with a
+  comment-only control green on each side and both baselines green first. API and build script, 26: a golden
+  line losing its label, "or both" and "; or" never used, "and" written as "or", a note that repeats the lines
+  kept, the locust read as an ordinary condition, the wisp filed under the locust, another copy named as
+  itself, an unknown item or a golden item line passing, markup kept (two ways), an unknown attribute
+  ignored, a condition with two sources or no words passing, conditions never reaching the achievements,
+  `validate` accepting a stale file, the head block unescaped, on every page, missing for a character or left
+  out of the head, the server copy without its conditional rows, its game version or Birthright, Abyss
+  linking to itself, `detail_texts` without notes. Web, 12: a block with no version or a list for its items
+  accepted, the page's block never read, a failed fetch never retried, notes left out of the plain lines,
+  locust and wisp swapped, Abyss linking to itself, the wisp row linking to Abyss, no conditional rows, no
+  version in the source note, Birthright's label unlinked, a section for a pickup with no entry. A test that
+  timed out would have counted as an error, not a kill; none did. The first API run, on four test files,
+  took about five minutes a mutation on a shared CPU and was stopped mid-mutation, which left
+  `scripts/gamedata.py` mutated: restored from the run's backup (one line differed) and proven by `validate`.
+  Nine pre-existing tests also went red on the new data before they were updated (copies without
+  `sources/`, and assertions that an achievement had no condition).
 - The data validator has a positive control (`test_the_validator_catches_what_it_exists_for`): a copy of the
   data broken in six ways must report all six.
 - Mutation check on the API, 2026-11-24: nine deliberate breaks (refund removed, refund to today instead
@@ -410,6 +444,12 @@ below says when it last ran.
 
 ## Known gaps
 
+- PR #39: rendered contrast was measured on eight pages with the new section (`/items/the-inner-eye`,
+  `/items/the-d6`, `/items/abyss`, `/trinkets/missing-poster`, `/trinkets/black-lipstick`,
+  `/characters/azazel`, `/characters/judas`, `/about`; 4 states each with `--hover-every-state`, 0 failing).
+  `/unlocks` was not: the hover pass over its 641 rows did not finish in 20 minutes and was stopped. Its rows
+  changed words only. The 396 unlock conditions were read from the wiki once and no test re-reads it.
+  The phone-width fit of the section was measured in the page (15 elements, none past 375 px), not by a kept test.
 - The browser test covers the paths above, not every interaction: the AI panel (it would be paid for), the
   own-synergy dialog and the filters are covered in jsdom only. It runs in Chromium; no Firefox or Safari.
 - jsdom does not lay anything out. The browser test measures the phone header and sideways scroll on five

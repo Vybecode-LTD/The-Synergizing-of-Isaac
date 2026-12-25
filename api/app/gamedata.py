@@ -133,6 +133,8 @@ class GameData:
     achievement_by_id: dict[int, dict[str, Any]] = field(default_factory=dict)
     # Where transformations.json's lists were read: the wiki's address.
     transformations_source: str = ""
+    # data/details.json: the game's own description of each pickup (dev plans/contracts/game-descriptions.md).
+    details: dict[str, Any] = field(default_factory=dict)
     # The curated entries by their pickups, sorted, whatever characters they need.
     synergies_by_pieces: dict[tuple[tuple[int, ...], tuple[int, ...]], list[str]] = field(default_factory=dict)
 
@@ -186,6 +188,7 @@ class GameData:
             transformations_source=transformations["source"],
             achievements=achievements,
             achievement_by_id={a["id"]: a for a in achievements},
+            details=read("details.json"),
         )
 
     # ------------------------------------------------------------ pools and transformations
@@ -275,6 +278,30 @@ class GameData:
         parts = [names.get(t, t) for t in record.get("transformations", [])]
         parts += [plus_only.replace("{name}", names.get(t, t)) for t in record.get("transformationsPlus", [])]
         return ", ".join(parts)
+
+    def detail(self, kind: str, pickup: int) -> dict[str, Any] | None:
+        """What the game itself says about an item or trinket, or None where it says nothing."""
+        found: dict[str, Any] | None = self.details.get(f"{kind}s", {}).get(str(pickup))
+        return found
+
+    def detail_texts(self, kind: str, pickup: int) -> list[str]:
+        """A detail as plain lines, in the order the pages show it: the lines, each note as "Label: line",
+        then "Abyss locust: line" and "Book of Virtues wisp: line". Mirrors `detailTexts` in
+        web/src/engine/details.ts."""
+        detail = self.detail(kind, pickup)
+        if not detail:
+            return []
+        words = self.content["pages"]["details"]
+        out: list[str] = list(detail.get("lines", []))
+        for note in detail.get("notes", []):
+            out += [f"{note['label']}: {line}" for line in note["lines"]]
+        out += [f"{words['abyss']}: {line}" for line in detail.get("abyss", [])]
+        out += [f"{words['wisp']}: {line}" for line in detail.get("wisp", [])]
+        return out
+
+    def birthright_lines(self, slug: str) -> list[str]:
+        """What Birthright does for a character, or nothing. Mirrors `birthrightLines` in details.ts."""
+        return list(self.details.get("birthright", {}).get(slug, []))
 
     def unlock_groups(self) -> list[dict[str, Any]]:
         """The checklist's groups in order: an achievement sits in the first of characters, items and trinkets it

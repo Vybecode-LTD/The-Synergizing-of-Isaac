@@ -35,12 +35,13 @@ describe("the unlocks page", () => {
     for (const name of ["Characters", "Items", "Trinkets", "Everything else"]) {
       expect(screen.getByRole("heading", { level: 2, name: new RegExp(`^${name} 0 of \\d+ ticked$`) })).toBeInTheDocument();
     }
-    // A row says how to earn it, or that the files don't say, and links what it unlocks.
+    // A row says how to earn it, from the game's files or else the wiki, and links what it unlocks.
     const cube = row(6);
     expect(within(cube).getByRole("checkbox", { name: "A Cube of Meat #6" })).not.toBeChecked();
     expect(within(cube).getByText("Beat Mom for the 1st time")).toBeInTheDocument();
     expect(within(cube).getByRole("link", { name: "Cube of Meat" })).toHaveAttribute("href", "/items/cube-of-meat");
-    expect(within(row(95)).getByText("The game’s files don’t say how to earn it")).toBeInTheDocument();
+    expect(within(row(95)).getByText("Beat Challenge #20 (Purist)")).toBeInTheDocument();
+    expect(screen.queryByText("The game’s files don’t say how to earn it")).not.toBeInTheDocument();
     expect(within(row(638)).getByText("Repentance+ only")).toBeInTheDocument();
     // Nothing is suggested until the visitor has said what they have.
     expect(screen.queryByRole("region", { name: "Worth unlocking next" })).not.toBeInTheDocument();

@@ -128,6 +128,59 @@ def _segments(segments: list[Any], values: dict[str, Any]) -> str:
     return "".join(out)
 
 
+def _lines(lines: list[str]) -> str:
+    return "<ul>" + "".join(f"<li>{escape(line)}</li>" for line in lines) + "</ul>"
+
+
+def _game_words(data: GameData, kind: str, record: dict[str, Any]) -> str:
+    """ "What the game says": the game's own description of an item or trinket, as the app's `GameWords`
+    shows it (dev plans/contracts/game-descriptions.md). Nothing for a pickup the game gives no line."""
+    detail = data.detail(kind, record["id"])
+    if not detail:
+        return ""
+    words = data.content["pages"]["details"]
+    out = [f"<h2>{escape(words['heading'])}</h2>"]
+    if detail.get("lines"):
+        out.append(_lines(detail["lines"]))
+    rows = [(escape(note["label"]), note["lines"]) for note in detail.get("notes", [])]
+    for key, item_id in (("abyss", 706), ("wisp", 584)):
+        if detail.get(key):
+            other = data.item_by_id.get(item_id)
+            linked = kind == "item" and other is not None and other["id"] != record["id"]
+            label = _a(f"/items/{other['slug']}", words[key]) if linked and other else escape(words[key])
+            rows.append((label, detail[key]))
+    if rows:
+        out.append("<dl>" + "".join(f"<dt>{label}</dt><dd>{_lines(lines)}</dd>" for label, lines in rows) + "</dl>")
+    out.append(f"<p>{escape(fill(words['source'], {'version': data.details['version']}))}</p>")
+    return "".join(out)
+
+
+# The element the app reads its first page's own lines from (web/src/engine/details.ts, PAGE_DETAILS_ELEMENT_ID).
+DETAILS_ELEMENT_ID = "page-details"
+
+
+def details_tag(page: Page, data: GameData) -> str:
+    """This page's own entry of details.json as a JSON data block for the head, in the file's own shape. The
+    app loads the whole file after its first paint; with this the first paint already has the page's lines,
+    so nothing moves when the file arrives. Never executed, so the CSP allows it. Empty for a page with no
+    lines of its own."""
+    own: dict[str, dict[str, Any]] = {"items": {}, "trinkets": {}, "birthright": {}}
+    if page.kind in ("item", "trinket") and page.subject:
+        detail = data.detail(page.kind, page.subject["id"])
+        if detail:
+            own[f"{page.kind}s"][str(page.subject["id"])] = detail
+    elif page.kind == "character" and page.subject:
+        lines = data.birthright_lines(page.subject["slug"])
+        if lines:
+            own["birthright"][page.subject["slug"]] = lines
+    if not any(own.values()):
+        return ""
+    block = {"source": data.details["source"], "version": data.details["version"], **own}
+    # "<" escaped, so no text can close the element or open a comment inside it.
+    body = json.dumps(block, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return f'<script type="application/json" id="{DETAILS_ELEMENT_ID}">{body}</script>'
+
+
 def _achievement_row(data: GameData, a: dict[str, Any]) -> str:
     """One checklist row: "6. A Cube of Meat: unlocks Cube of Meat, Ball of Bandages. Beat Mom for the 1st
     time." Its anchor is what item, trinket and character pages link to."""
@@ -223,6 +276,7 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             links = ", ".join(_a(f"/pools/{pool_slug(name)}", name) for name in data.pool_names(record))
             out.append(f"<p>Found in: {links}.</p>")
         out.append(f"<p>{escape(pages['facts'][f'{page.kind}Id'])}: {record['id']}.</p>")
+        out.append(_game_words(data, page.kind, record))
         key = record["id"]
         synergies = data.synergies_for(page.kind, key)
         heading = _count_heading(len(synergies), f"with {record['name']}", "No synergies written down yet")
@@ -241,6 +295,12 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         if record.get("unlock") is not None:
             label, value = data.unlock_line(record["unlock"])
             out.append(f"<p>{escape(label)}: {escape(value)}.</p>")
+        birthright = data.birthright_lines(record["slug"])
+        if birthright:
+            item = next((i for i in data.items if i["name"] == "Birthright"), None)
+            label = pages["details"]["birthright"]
+            heading = _a(f"/items/{item['slug']}", label) if item else escape(label)
+            out.append(f"<h2>{heading}</h2>{_lines(birthright)}")
         synergies = data.synergies_for("character", record["slug"])
         heading = _count_heading(
             len(synergies), f"only {record['name']} gets", "No character-only synergies written down yet"

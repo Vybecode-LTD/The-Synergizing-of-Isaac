@@ -1,6 +1,8 @@
 // Checks that the built app keeps the game data in a chunk of its own. No JavaScript file may pass Vite's
 // 500 kB warning. Every module from data/ that ships must sit in one `data-*.js` chunk and in no other, and
-// index.html must modulepreload that chunk beside the entry. Which chunk holds which module comes from the
+// index.html must modulepreload that chunk beside the entry. The one exception is data/details.json, the
+// game's own descriptions (dev plans/contracts/game-descriptions.md): pages load it on demand, so it must
+// sit alone in one `details-*.js` chunk that index.html does not preload. Which chunk holds which module comes from the
 // report the build writes (the `chunk-report` plugin in vite.config.ts), not from searching for text:
 // data files share words ("Repentance 1.7.9b" is in both meta.json and about.json), so text can't tell
 // them apart. Run `npm run bundle:check` after `npm run build`; CI runs it.
@@ -10,6 +12,9 @@ import { fileURLToPath } from "node:url";
 
 /** Vite's `chunkSizeWarningLimit` counts kB of 1,000 bytes. */
 export const LIMIT_BYTES = 500 * 1000;
+
+/** The data module pages load on demand, in a chunk of its own. */
+export const ON_DEMAND = "data/details.json";
 
 /** Where the build writes its chunk report, relative to web/. Outside dist/, so the site never serves it. */
 export const REPORT = "node_modules/.cache/isaac-toys/chunks.json";
@@ -55,6 +60,7 @@ export function checkBundle(dist, report) {
   const dataModules = [...new Set(chunks.flatMap((c) => c.modules.filter((m) => m.startsWith("data/"))))].sort();
   if (dataModules.length === 0) problems.push("no module from data/ is in any chunk");
   for (const module of dataModules) {
+    if (module === ON_DEMAND) continue;
     const holders = chunks.filter((c) => c.modules.includes(module)).map((c) => c.name);
     if (holders.includes(entry)) problems.push(`the entry chunk ${entry} holds ${module}`);
     if (holders.length !== 1 || holders[0] !== dataChunks[0]) {
@@ -63,6 +69,19 @@ export function checkBundle(dist, report) {
   }
 
   const tags = links(html);
+  const onDemand = chunks.filter((c) => c.modules.includes(ON_DEMAND));
+  if (onDemand.length > 0) {
+    const [holder] = onDemand;
+    const alone = onDemand.length === 1 && /^details-[\w-]+\.js$/.test(holder.name) && holder.modules.length === 1;
+    if (!alone) {
+      problems.push(`${ON_DEMAND} is in ${onDemand.map((c) => c.name).join(", ")}, not alone in one details chunk`);
+    }
+    for (const { name } of onDemand) {
+      if (tags.some((l) => l.rel.includes("modulepreload") && l.href === `/assets/${name}`)) {
+        problems.push(`index.html modulepreloads ${name}, which pages load on demand`);
+      }
+    }
+  }
   for (const name of dataChunks) {
     if (!tags.some((l) => l.rel.includes("modulepreload") && l.href === `/assets/${name}`)) {
       problems.push(`index.html does not modulepreload ${name}`);
