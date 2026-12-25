@@ -1,21 +1,17 @@
-# Handoff — 2026-12-16 (thirteenth session: SEO)
+# Handoff — 2026-12-24 (fourteenth session: the fold's failing tests)
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (verified 2026-12-16, about 2:50 pm EST / 19:50 UTC)
+## State (verified 2026-12-24)
 
-- **isaac.toys is live from `main` `5239f7b`**: PR #35, the SEO session, merged with the owner's OK at 2:48 pm
-  EST and deployed within a minute. Live health: AI on, 719 items, 490 synergies, 0 Community. Findings,
-  evidence, changes and the owner's steps: `dev plans/seo-2026-12-16.md`.
-- **Checked live after the deploy:** smoke 13 of 13, browser 23 of 23, crawl 989 of 989 at 200 with no page
-  saying "0 known synergies", `HEAD` answers 200 (it was 405), the IndexNow key file is served. CI on `main`
-  passed.
-- **Sent to IndexNow with the owner's OK, 3:59 pm EST (20:59 UTC): all 989 pages, accepted (200).** A first
-  send at 3:57 was refused (403) though Bingbot read the right key file a second later. That read is the
-  first Bingbot request since 26 November. No page had been crawled yet a minute after the second send.
-- **PR #36** (`docs/merged-35`): these docs, and `app.indexnow` now prints the reason when it is refused.
-  Waits for the owner's OK to merge.
+- **isaac.toys is live from `main` `d9029ce`**: AI on, 719 items, 507 synergies, 0 Community waiting. Smoke 13 of 13.
+- **The manual folds work again.** Three failed on 2026-12-22: four tests used The Sad Onion as an item with no
+  synergies, and the batch gave it one. PR #37 fixed the tests (merged with the owner's OK); the owner's next fold
+  added 10 synergies and deployed (run 51147043039).
+- **PR #38** (`docs/close-fold-fix`): these docs. Waits for the owner's OK to merge.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
+- PRs #35 (SEO) and #36 merged on 2026-12-16, and 989 pages were sent to IndexNow and accepted. Whether Bingbot has
+  crawled since has not been checked. Evidence: `dev plans/seo-2026-12-16.md`.
 
 ## What PR #35 changed
 
@@ -44,6 +40,10 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
   description and topics, and whether a session may read Search Console.
 - The assessment's questions: the text source (401 items are still under 100 words without it), a wiki-check
   budget, a Steam key or keyless import, Pillow for share pictures, a Bag of Crafting spike.
+- Reword the 4 live descriptions that say "the excerpts" (the AI naming its source)? Find them with
+  `grep -n excerpts data/synergies.json`.
+- Delete the three branches the failed folds left (`community/fold-2026-12-22-…-1`, runs 51137870870,
+  51139486793, 51140188915)? Their 10 synergies are on `main` now.
 - PR #30: finish, merge or close it? Should the base switch from Repentance to Repentance+?
 - Older: Railway's "Wait for CI", renaming "1UP" and "Number two", check 3's other-network half (paid),
   Google signals in GA4.
@@ -65,7 +65,9 @@ pages, mutations 22 of 22. Lighthouse was not run (the tool was refused), so the
 - CI's API job runs `ruff format --check` as well as `ruff check`. Check `gh pr list --state all` before writing
   a PR number into docs.
 - A test must not name an item as having no synergies: a fold can give it one. The Sad Onion's first one failed
-  three folds on 2026-12-22 (four tests). Pick an unused item from the data instead.
+  three folds on 2026-12-22 (four tests). Pick an unused item from the data instead. Still open:
+  export and fold tests use The Sad Onion with only The Inner Eye, Spoon Bender or Cricket's Head as a new
+  combination, so folding exactly one of those pairs could fail CI.
 - The fold copies descriptions exactly, so read every checked synergy against its wiki pages first. "Run it now"
   merges into `main` and deploys, and it can land in the middle of a session.
 - Railway deploys a merge before CI on `main` finishes ("Wait for CI" is off). Prove a merge's result first.

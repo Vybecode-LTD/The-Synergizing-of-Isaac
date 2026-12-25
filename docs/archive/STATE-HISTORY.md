@@ -6,6 +6,8 @@ the latest session.
 
 ## As of 2026-12-16
 
+- PR #37 (merged and live 2026-12-22 as `665b4ab`): four tests no longer rely on The Sad Onion having no synergies,
+  which had failed three folds. The fold after it added 10 synergies (`d9029ce`, 507 in all).
 - PR #35 (the SEO session, merged and live 2026-12-16 as `5239f7b`): item, trinket and character pages with no known synergies get a title and
   description of their own instead of "0 known synergies"; pages say in words more of what the data holds and
   link six neighbours ("More Treasure Room items"); crawlers are no longer sent to `/?i=…` copies of the
