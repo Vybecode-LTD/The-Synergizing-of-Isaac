@@ -7,6 +7,7 @@ import { AddSynergyDialog } from "../components/builder/AddSynergyDialog";
 import { AiPanel } from "../components/builder/AiPanel";
 import { BuildShelf } from "../components/builder/BuildShelf";
 import { BuildSummary } from "../components/builder/BuildSummary";
+import { BuildWords } from "../components/builder/BuildWords";
 import { CharacterPicker } from "../components/builder/CharacterPicker";
 import { Choices } from "../components/builder/Choices";
 import { Suggestions } from "../components/builder/Suggestions";
@@ -159,6 +160,8 @@ export function BuilderPage() {
           onRemoveTrinket={(id) => update(removeTrinket(build, id))}
           onChooseCharacter={() => setChoosingCharacter(true)}
         />
+
+        <BuildWords build={build} />
 
         <BuildSummary build={build} />
 

@@ -1,7 +1,7 @@
 ---
 feature: The game's lines in the builder and the search, and three lookup pages
-status: draft        # draft → approved → done, or superseded (link the replacement)
-approved: —          # the owner chose "Cheap wins bundle" on 2026-12-25; the goal, the non-goals and §8 wait for their OK
+status: approved     # draft → approved → done, or superseded (link the replacement)
+approved: 2026-12-25 # the owner chose "Cheap wins bundle", then "Approve, one PR" with the answers in §8
 plan: dev plans/ideas-2026-12-24.md ("Cheap wins from what PR #39 added": the first, third and fourth)
 pr: 41               # predicted: the highest issue or PR number is 40
 ---
@@ -117,10 +117,40 @@ returned); the `verify-real-pass` skill (the rendered-contrast gate, both themes
   992 pages at 200 (989 today) and none of the new ones with a single link to it.
 
 ## 8. Open questions
-1. **The shelf.** Drafted: a list under the shelf, closed until pressed. Or the first line inside each tile
-   (taller tiles), or leave the shelf alone?
-2. **The three URLs** are public and stay for good. Drafted: `/abyss-locusts`, `/book-of-virtues-wisps`,
-   `/birthright`. Or shorter (`/locusts`, `/wisps`)?
-3. After the deploy: may `app.indexnow` send the three new URLs to Bing? (Asked then, not now.)
+Answered 2026-12-25:
+1. **The shelf: a list under it, closed until pressed.** Lost: the first line inside each tile (tiles are
+   narrow, the shelf would double in height and jump when the lines arrive); leaving the shelf alone.
+2. **The three URLs: `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`.** Lost: `/locusts` and
+   `/wisps` (they don't name the item); addresses under `/items/…` and `/characters/…` (a new routing shape).
+
+Still open, for after the deploy: may `app.indexnow` send the three new URLs to Bing?
 
 ## Changes after approval
+Built 2026-12-25 on `feat/game-lines-and-lookups`. What differs from the text above, and why:
+1. **No `{locusts}`, `{wisps}` or `{version}` in a title or description** (§2, C). The app fills its head tags
+   before the chunk arrives, so it does not have those counts; the two sides could not agree. The titles use
+   `{characters}` and `{domain}` only ("Every Abyss Locust…", "All Book of Virtues Wisps…", "All 34
+   Birthright Effects…"). The count is on the page ("718 items") and in the crawler copy. `site_values` is
+   unchanged.
+2. **The lede does not link the item; a line under it does**: "More about Abyss" (`copy.lookupMore` in
+   `pages.json`), on both sides. The lede stays plain text, as every other page's.
+3. **Shared classes, not `choice__lines`**: `.game-lines` (a list of the game's lines) and `.name-link` (a
+   pickup's name as a link) in `controls.css`, used by the choice card, the list under the shelf and the
+   three pages. `browse.css` has the pages' rows (`.lookup`), `builder.css` the list under the shelf.
+4. **`readPageDetails(doc, path)`** takes the path (default `location.pathname`, a trailing slash ignored). A
+   block with no `data-path` is still read, so a page cached before this ships still paints its lines.
+5. **`useDetails` shares one copy** (`useSyncExternalStore`): whichever part of a page asks for the chunk,
+   every part that reads the details has them when it arrives. A card, a search box and the list under the
+   shelf never disagree.
+6. **Parity stores ids, not lines**: `detailRows` is `{abyss: [item ids], wisp: [item ids]}` and
+   `birthrightRows` a list of slugs, in page order. The lines themselves are already compared per pickup
+   (`details`, `birthright`), so the snapshot grew by 971 lines, not 40 kB.
+7. **The browser test for "flight" runs on `/items`**, where every match shows. The builder's box shows 8
+   rows and the pickups whose short line says "flight" fill them, so there the test types words only the
+   game's lines answer ("invulnerable dashing", A Pony).
+8. **A new API test file**, `api/tests/test_lookup_pages.py`, beside the two §4 names; and
+   `web/src/components/builder/BuildWords.test.tsx` holds the builder's tests (list, box, choice card).
+9. **Known gap:** if the chunk cannot be fetched and the page was reached by a link inside the app (so no
+   block came with it), a list page shows its heading, lede and filter with no rows and no message, the
+   same way an item page then has no "What the game says". The offline worker stores the chunk, so this
+   needs a first visit that loses its connection mid-way.

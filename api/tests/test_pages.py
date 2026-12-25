@@ -30,6 +30,9 @@ ROUTES = [
     "/transformations",
     "/transformations/guppy",
     "/transformations/necromancer",
+    "/abyss-locusts",
+    "/book-of-virtues-wisps",
+    "/birthright",
     "/about",
 ]
 
@@ -132,8 +135,10 @@ def test_sitemap_lists_every_public_page(client: TestClient, data: GameData) -> 
     root = ET.fromstring(r.text)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    pages = 9 + len(data.items) + len(data.trinkets) + len(data.characters)
+    # 9 lists and single pages, and the three lists of the game's lines (contracts/game-lines-and-lookups.md).
+    pages = 9 + 3 + len(data.items) + len(data.trinkets) + len(data.characters)
     assert len(locs) == pages + 24 + 15 == len(all_paths(data))  # 24 item pools, 15 transformations
+    assert len(locs) == len(set(locs))
     assert "https://isaac.toys/items/brimstone" in locs and "https://isaac.toys/" in locs
     assert all(e.text == data.meta["updated"] for e in root.findall("s:url/s:lastmod", ns))
     # Every listed page really answers.
@@ -143,7 +148,11 @@ def test_sitemap_lists_every_public_page(client: TestClient, data: GameData) -> 
         "https://isaac.toys/pools/moms-chest",
         "https://isaac.toys/transformations/yes-mother",
         "https://isaac.toys/unlocks",
+        "https://isaac.toys/abyss-locusts",
+        "https://isaac.toys/book-of-virtues-wisps",
+        "https://isaac.toys/birthright",
     ):
+        assert loc in locs
         assert client.get(loc.removeprefix("https://isaac.toys")).status_code == 200
 
 
@@ -169,6 +178,7 @@ def test_llms_txt_summarises_the_site(client: TestClient, data: GameData) -> Non
     assert "- [All items](https://isaac.toys/items)" in text
     assert "- [Item pools](https://isaac.toys/pools)" in text
     assert "- [Transformations](https://isaac.toys/transformations)" in text
+    assert "- [Birthright](https://isaac.toys/birthright): what Birthright does for every character" in text
     assert "## Strongest synergies" in text
 
 

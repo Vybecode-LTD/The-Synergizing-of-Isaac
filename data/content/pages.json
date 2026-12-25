@@ -113,6 +113,24 @@
     "h1": "Unlocks checklist",
     "lede": "Tick what you have unlocked. It stays in this browser, and the builder then marks what is still locked."
   },
+  "abyssLocusts": {
+    "titles": ["Every Abyss Locust: Binding of Isaac Repentance | {domain}", "Abyss Locusts: Binding of Isaac | {domain}", "Abyss Locusts | {domain}"],
+    "description": "The locust every item becomes when Abyss consumes it in The Binding of Isaac: Repentance+, with its damage and any special effect, in the game’s own words.",
+    "h1": "Abyss locusts",
+    "lede": "Abyss consumes every pedestal item in the room and turns each one into a locust. This is the locust each item makes, in the game’s own words."
+  },
+  "virtuesWisps": {
+    "titles": ["All Book of Virtues Wisps: Binding of Isaac | {domain}", "Book of Virtues Wisps | {domain}"],
+    "description": "The wisp each active item gives Book of Virtues in The Binding of Isaac: Repentance+: inner, middle or outer, its health, its damage and any special effect.",
+    "h1": "Book of Virtues wisps",
+    "lede": "Book of Virtues combines with one other active item, and some items give its wisps an effect of their own. This is each active item’s wisp, in the game’s own words."
+  },
+  "birthright": {
+    "titles": ["All {characters} Birthright Effects: Binding of Isaac | {domain}", "Birthright Effects | {domain}"],
+    "description": "What Birthright does for each of the {characters} characters in The Binding of Isaac: Repentance+, the tainted ones included, in the game’s own words.",
+    "h1": "Birthright for every character",
+    "lede": "Birthright has a different effect for each character. This is what it does for each one, in the game’s own words."
+  },
   "about": {
     "titles": ["About {domain}: Data Sources, Ratings and AI Analysis"],
     "description": "What {domain} is, where its Binding of Isaac item data comes from, how synergy ratings and the AI analysis work, and what happens to your data.",
@@ -154,6 +172,7 @@
     "poolsLink": "Item pools",
     "transformationsLink": "Transformations",
     "unlocksLink": "Unlocks checklist",
+    "lookupMore": "More about {name}",
     "unlockGroups": { "characters": "Characters", "items": "Items", "trinkets": "Trinkets", "other": "Everything else" },
     "unlocksWord": "unlocks",
     "unlockHowUnknown": "The game’s files don’t say how to earn it",

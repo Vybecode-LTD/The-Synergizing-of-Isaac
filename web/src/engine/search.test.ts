@@ -1,6 +1,19 @@
 import { describe, expect, it } from "vitest";
+import detailsJson from "@data/details.json";
 import { gameData } from "./data";
-import { PHRASES, filterSummary, find, matchScore, matchesQuery, normalize, parseQuery, poolSearch } from "./search";
+import { type Details, searchLines } from "./details";
+import {
+  PHRASES,
+  filterSummary,
+  find,
+  matchScore,
+  matchedFirst,
+  matchesQuery,
+  normalize,
+  parseQuery,
+  poolSearch,
+  textScore,
+} from "./search";
 import { POOL_NAMES } from "./summary";
 
 const names = (found: { results: { name: string }[] }) => found.results.map((e) => e.name);
@@ -220,5 +233,86 @@ describe("filterSummary", () => {
       "found in Angel Room or Devil Room · Quality 4 · Active",
     );
     expect(filterSummary([])).toBe("");
+  });
+});
+
+// dev plans/contracts/game-lines-and-lookups.md, part B
+describe("find by the game's own lines", () => {
+  // Made-up pickups, so no line here passes for a fact about a real one.
+  const pickups = [
+    { name: "Lines Only", lines: ["Grants flight", "Spectral tears"], weight: 9 },
+    { name: "Short Line Too", effect: "Flight", lines: ["Isaac can fly over obstacles"], weight: 1 },
+    { name: "Flight Path", weight: 0 },
+    { name: "Neither", effect: "Tears up", lines: ["+0.7 tears"], weight: 9 },
+  ];
+
+  it("ranks a name first, then the short line, then the game's lines", () => {
+    expect(names(find("flight", pickups))).toEqual(["Flight Path", "Short Line Too", "Lines Only"]);
+    const [byLines, byEffect, byName] = pickups.map((pickup) => textScore("flight", pickup));
+    expect(byLines).toBe(3);
+    expect(byEffect).toBeGreaterThan(byLines!);
+    expect(byName).toBeGreaterThan(byEffect!);
+  });
+
+  it("needs every word to start a word of the lines, in any of them", () => {
+    expect(names(find("spectral flight", pickups))).toEqual(["Lines Only"]);
+    expect(names(find("spectral homing", pickups))).toEqual([]);
+    expect(names(find("obstacle", pickups))).toEqual(["Short Line Too"]);
+  });
+
+  it("needs three letters before it reads the lines", () => {
+    expect(textScore("fl", pickups[0]!)).toBe(0);
+    expect(textScore("fli", pickups[0]!)).toBe(3);
+  });
+
+  it("scores nothing without lines, as before they have loaded", () => {
+    expect(textScore("flight", { name: "Lines Only" })).toBe(0);
+    expect(textScore("flight", { name: "Lines Only", lines: [] })).toBe(0);
+  });
+
+  it("finds every item whose lines say flight, more than the short line alone finds", () => {
+    const details = detailsJson as unknown as Details;
+    const says = (text: string) => normalize(text).split(" ").some((word) => word.startsWith("flight"));
+    const plain = gameData.items;
+    const withLines = plain.map((item) => ({ ...item, lines: searchLines(details, "item", item.id) }));
+    const byLines = withLines.filter((item) => says(item.lines.join(" "))).map((item) => item.name);
+    const before = find("flight", plain, plain.length);
+    const after = find("flight", withLines, plain.length);
+
+    // Not vacuous: the lines add items the short line does not find, and none is lost.
+    expect(byLines.length).toBeGreaterThan(0);
+    expect(after.total).toBeGreaterThan(before.total);
+    expect(names(after)).toEqual(expect.arrayContaining(byLines));
+    expect(names(after)).toEqual(expect.arrayContaining(names(before)));
+    // What the name or the short line found still comes first, in the order it had.
+    expect(names(after).slice(0, before.total)).toEqual(names(before));
+  });
+
+  it("joins a room filter with the lines", () => {
+    const details = detailsJson as unknown as Details;
+    const withLines = gameData.items.map((item) => ({ ...item, lines: searchLines(details, "item", item.id) }));
+    const found = find("angel room flight", withLines, withLines.length);
+    expect(found.total).toBeGreaterThan(0);
+    expect(found.results.every((item) => item.pools?.includes("angel"))).toBe(true);
+  });
+});
+
+describe("matchedFirst", () => {
+  const lines = ["Homing tears", "2.3x damage multiplier", "Fully heals red hearts"];
+
+  it("moves the first line that answers the search to the front and keeps the rest in order", () => {
+    expect(matchedFirst("heal", lines)).toEqual(["Fully heals red hearts", "Homing tears", "2.3x damage multiplier"]);
+    expect(matchedFirst("zzz damage", lines)).toEqual(["2.3x damage multiplier", "Homing tears", "Fully heals red hearts"]);
+  });
+
+  it("leaves the lines as they are when the first answers, when none does, and for no search", () => {
+    expect(matchedFirst("homing", lines)).toEqual(lines);
+    expect(matchedFirst("brimstone", lines)).toEqual(lines);
+    expect(matchedFirst("", lines)).toEqual(lines);
+    expect(matchedFirst("heal", [])).toEqual([]);
+  });
+
+  it("hands back a list of its own", () => {
+    expect(matchedFirst("homing", lines)).not.toBe(lines);
   });
 });

@@ -63,6 +63,55 @@ export function birthrightLines(details: Details, slug: string): string[] {
   return details.birthright[slug] ?? [];
 }
 
+const NO_LINES: readonly string[] = [];
+
+/**
+ * What a search reads of a pickup (dev plans/contracts/game-lines-and-lookups.md): the lines the game
+ * always shows for it, and nothing that holds only with another item, as a character or when golden, and
+ * neither its Abyss locust nor its wisp. Nothing until the details have loaded.
+ */
+export function searchLines(details: Details | null, kind: "item" | "trinket", id: number): readonly string[] {
+  return (details && detailFor(details, kind, id)?.lines) ?? NO_LINES;
+}
+
+/** One row of the Abyss locusts or Book of Virtues wisps page: an item and that part of its detail. */
+export interface DetailRow {
+  id: number;
+  lines: string[];
+}
+
+/**
+ * Every item that has an Abyss locust, or a Book of Virtues wisp, by name: code-point order, as Python's
+ * sorted() has it, so both sides list them the same way. Mirrors `GameData.detail_rows`; checked through
+ * data/tests/parity.json.
+ */
+export function detailRows(
+  details: Details,
+  data: { items: readonly { id: number; name: string }[] },
+  part: "abyss" | "wisp",
+): DetailRow[] {
+  return [...data.items]
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    .flatMap((item) => {
+      const lines = details.items[String(item.id)]?.[part];
+      return lines ? [{ id: item.id, lines }] : [];
+    });
+}
+
+/** One row of the Birthright page. */
+export interface BirthrightRowData {
+  slug: string;
+  lines: string[];
+}
+
+/** What Birthright does for every character, in the roster's order. Mirrors `GameData.birthright_rows`. */
+export function birthrightRows(details: Details, data: { characters: readonly { slug: string }[] }): BirthrightRowData[] {
+  return data.characters.flatMap((character) => {
+    const lines = details.birthright[character.slug];
+    return lines ? [{ slug: character.slug, lines }] : [];
+  });
+}
+
 /** The element the server puts a page's own lines in (api/app/server_copy.py, DETAILS_ELEMENT_ID). */
 export const PAGE_DETAILS_ELEMENT_ID = "page-details";
 
@@ -72,11 +121,20 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 /**
  * The entry of details.json for the page the server sent, in the file's own shape with nothing else in it:
  * enough for the first paint, so nothing moves when the whole file arrives. Null on the dev server, in
- * tests, on a page with no lines of its own, and for anything that is not that shape.
+ * tests, on a page with no lines of its own, and for anything that is not that shape. Null too once the
+ * visitor has moved to another page inside the app: the block says which page it was sent for
+ * (`data-path`), and a list page's block holds one part of every item, which must never be painted as an
+ * item's whole entry.
  */
-export function readPageDetails(doc: Document | undefined = globalThis.document): Details | null {
-  const text = doc?.getElementById(PAGE_DETAILS_ELEMENT_ID)?.textContent;
-  if (!text) return null;
+export function readPageDetails(
+  doc: Document | undefined = globalThis.document,
+  path: string = globalThis.location?.pathname ?? "",
+): Details | null {
+  const element = doc?.getElementById(PAGE_DETAILS_ELEMENT_ID);
+  const text = element?.textContent;
+  if (!element || !text) return null;
+  const sentFor = element.getAttribute("data-path");
+  if (sentFor !== null && sentFor !== (path.replace(/\/+$/, "") || "/")) return null;
   try {
     const found: unknown = JSON.parse(text);
     if (!isRecord(found) || typeof found.version !== "string") return null;

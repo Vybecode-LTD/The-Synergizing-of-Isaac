@@ -476,21 +476,23 @@ def test_an_item_page_says_what_the_game_says(client: TestClient) -> None:
     body = main(client.get("/items/the-inner-eye").text)
     assert "<h2>What the game says</h2><ul><li>Fires 3 tears in a cone shape</li></ul>" in body
     assert "<dt>With another copy</dt><dd><ul><li>Fires 1 additional tear</li></ul></dd>" in body
+    # The label opens the list of every item's locust (dev plans/contracts/game-lines-and-lookups.md).
     assert (
-        '<dt><a href="/items/abyss">Abyss locust</a></dt><dd><ul><li>x3 locusts 1.5x Isaac&#x27;s damage</li></ul></dd>'
-        in body
-    )
+        '<dt><a href="/abyss-locusts">Abyss locust</a></dt>'
+        "<dd><ul><li>x3 locusts 1.5x Isaac&#x27;s damage</li></ul></dd>"
+    ) in body
     assert "as of Repentance+ 1.9.7.15. A number can differ in Repentance.</p>" in body
     # It sits above the synergies, as in the app.
     assert body.index("What the game says") < body.index("with The Inner Eye")
     d6 = main(client.get("/items/the-d6").text)
-    assert '<dt><a href="/items/book-of-virtues">Book of Virtues wisp</a></dt>' in d6
+    assert '<dt><a href="/book-of-virtues-wisps">Book of Virtues wisp</a></dt>' in d6
 
 
-def test_abyss_and_book_of_virtues_do_not_link_to_themselves(client: TestClient) -> None:
+def test_abyss_s_own_page_links_both_lists_and_never_itself(client: TestClient) -> None:
     abyss = main(client.get("/items/abyss").text)
-    assert "<dt>Abyss locust</dt>" in abyss and '<a href="/items/abyss">Abyss locust</a>' not in abyss
-    assert '<a href="/items/book-of-virtues">Book of Virtues wisp</a>' in abyss
+    assert '<dt><a href="/abyss-locusts">Abyss locust</a></dt>' in abyss
+    assert '<dt><a href="/book-of-virtues-wisps">Book of Virtues wisp</a></dt>' in abyss
+    assert 'href="/items/abyss"' not in abyss
 
 
 def test_a_trinket_page_says_what_changes_when_golden(client: TestClient) -> None:
@@ -508,7 +510,7 @@ def test_a_pickup_the_game_gives_no_line_has_no_such_section(client: TestClient,
 def test_a_character_page_says_what_birthright_does_for_them(client: TestClient) -> None:
     body = main(client.get("/characters/azazel").text)
     assert (
-        '<h2><a href="/items/birthright">Birthright</a></h2>'
+        '<h2><a href="/birthright">Birthright</a></h2>'
         "<ul><li>Massively increases the width of Azazel&#x27;s Brimstone beam</li></ul>"
     ) in body
 
@@ -546,17 +548,29 @@ def test_an_achievement_with_no_condition_still_reads_honestly(
 # ---------------------------------------------------------------- the page's own lines, sent with it
 
 
+BLOCK = re.compile(r'<script type="application/json" id="page-details" data-path="([^"]*)">(.*?)</script>', re.S)
+
+
 def own_lines(html: str) -> dict[str, Any] | None:
-    found = re.search(r'<script type="application/json" id="page-details">(.*?)</script>', html, flags=re.S)
+    found = BLOCK.search(html)
+    # No block under any other spelling either: a tag this pattern missed would pass for "no block".
+    assert (found is None) == ('id="page-details"' not in html)
     if found is None:
         return None
-    block: dict[str, Any] = json.loads(found.group(1))
+    block: dict[str, Any] = json.loads(found.group(2))
     return block
+
+
+def sent_for(html: str) -> str | None:
+    """The page the block says it was sent for: the app reads it on that page only."""
+    found = BLOCK.search(html)
+    return found.group(1) if found else None
 
 
 def test_a_page_carries_its_own_lines_and_no_other_page_s(client: TestClient, data: GameData) -> None:
     """The app's first paint reads this block, so nothing moves when the whole file arrives."""
     html = client.get("/items/the-inner-eye").text
+    assert sent_for(html) == "/items/the-inner-eye"
     assert own_lines(html) == {
         "source": data.details["source"],
         "version": data.details["version"],
@@ -592,6 +606,8 @@ def test_the_block_cannot_close_its_own_element(data: GameData) -> None:
     hostile = {**data.details["items"]["2"], "lines": ["</script><script>alert(1)</script>", "<!-- -->"]}
     doctored = replace(data, details={**data.details, "items": {**data.details["items"], "2": hostile}})
     tag = details_tag(describe("/items/the-inner-eye", doctored, "isaac.toys"), doctored)
-    body = tag.removeprefix('<script type="application/json" id="page-details">').removesuffix("</script>")
+    opening = '<script type="application/json" id="page-details" data-path="/items/the-inner-eye">'
+    assert tag.startswith(opening) and tag.endswith("</script>")
+    body = tag.removeprefix(opening).removesuffix("</script>")
     assert "<" not in body
     assert json.loads(body)["items"]["2"]["lines"] == hostile["lines"]

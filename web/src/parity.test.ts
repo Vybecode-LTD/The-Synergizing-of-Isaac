@@ -2,7 +2,7 @@ import parityJson from "@data/tests/parity.json";
 import { describe, expect, it } from "vitest";
 import { mainPools, poolList, related, transformationMembers } from "./engine/browse";
 import { gameData } from "./engine/data";
-import { birthrightLines, detailFor, detailTexts, loadDetails } from "./engine/details";
+import { birthrightLines, birthrightRows, detailFor, detailRows, detailTexts, loadDetails } from "./engine/details";
 import { factLines, transformationNames, unlockLine } from "./engine/summary";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
 import type { Build } from "./engine/types";
@@ -55,6 +55,19 @@ describe("the browser agrees with the server", () => {
 
   it.each(parityJson.birthright.map((b) => [b.slug, b] as const))("writes Birthright for %s the same way", async (slug, expected) => {
     expect(birthrightLines(await loadDetails(), slug)).toEqual(expected.lines);
+  });
+
+  // dev plans/contracts/game-lines-and-lookups.md: the three list pages have the same rows in the same order.
+  it.each(["abyss", "wisp"] as const)("lists the same items on the %s page, in the same order", async (part) => {
+    const ids = detailRows(await loadDetails(), gameData, part).map((row) => row.id);
+    expect(ids.length).toBeGreaterThan(100);
+    expect(ids).toEqual(parityJson.detailRows[part]);
+  });
+
+  it("lists the same characters on the Birthright page, in the same order", async () => {
+    const slugs = birthrightRows(await loadDetails(), gameData).map((row) => row.slug);
+    expect(slugs).toHaveLength(gameData.characters.length);
+    expect(slugs).toEqual(parityJson.birthrightRows);
   });
 
   it("gives every pool the same address and the same lists", () => {

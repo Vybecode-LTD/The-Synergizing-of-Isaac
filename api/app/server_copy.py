@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 from .gamedata import GameData, Synergy, pool_slug, stat_texts
 from .pages import (
+    LOOKUPS,
     Page,
     all_paths,
     fill,
@@ -132,6 +133,10 @@ def _lines(lines: list[str]) -> str:
     return "<ul>" + "".join(f"<li>{escape(line)}</li>" for line in lines) + "</ul>"
 
 
+# The two list pages that show one part of every item's detail: the part, and the item the page is about.
+LOOKUP_PARTS = {"abyssLocusts": ("abyss", 706), "virtuesWisps": ("wisp", 584)}
+
+
 def _game_words(data: GameData, kind: str, record: dict[str, Any]) -> str:
     """ "What the game says": the game's own description of an item or trinket, as the app's `GameWords`
     shows it (dev plans/contracts/game-descriptions.md). Nothing for a pickup the game gives no line."""
@@ -143,15 +148,46 @@ def _game_words(data: GameData, kind: str, record: dict[str, Any]) -> str:
     if detail.get("lines"):
         out.append(_lines(detail["lines"]))
     rows = [(escape(note["label"]), note["lines"]) for note in detail.get("notes", [])]
-    for key, item_id in (("abyss", 706), ("wisp", 584)):
+    for lookup, (key, _item) in LOOKUP_PARTS.items():
         if detail.get(key):
-            other = data.item_by_id.get(item_id)
-            linked = kind == "item" and other is not None and other["id"] != record["id"]
-            label = _a(f"/items/{other['slug']}", words[key]) if linked and other else escape(words[key])
-            rows.append((label, detail[key]))
+            # The label opens the list of every item's locust, or wisp.
+            rows.append((_a(LOOKUPS[lookup], words[key]), detail[key]))
     if rows:
         out.append("<dl>" + "".join(f"<dt>{label}</dt><dd>{_lines(lines)}</dd>" for label, lines in rows) + "</dl>")
     out.append(f"<p>{escape(fill(words['source'], {'version': data.details['version']}))}</p>")
+    return "".join(out)
+
+
+def lookup_item(data: GameData, kind: str) -> dict[str, Any] | None:
+    """The item a list page is about: Abyss, Book of Virtues or Birthright."""
+    if kind in LOOKUP_PARTS:
+        return data.item_by_id.get(LOOKUP_PARTS[kind][1])
+    return next((i for i in data.items if i["name"] == "Birthright"), None)
+
+
+def _lookup(data: GameData, page: Page) -> str:
+    """A list page's own words: its item, where the lines come from, and a row per item or character with
+    the game's lines for it, as the app's `LookupPages` shows them."""
+    pages = data.content["pages"]
+    out = []
+    item = lookup_item(data, page.kind)
+    if item:
+        more = fill(pages["copy"]["lookupMore"], {"name": item["name"]})
+        out.append(f"<p>{_a('/items/' + item['slug'], more)}</p>")
+    out.append(f"<p>{escape(fill(pages['details']['source'], {'version': data.details['version']}))}</p>")
+    if page.kind == "birthright":
+        rows = [
+            (f"/characters/{row['slug']}", data.character_by_slug[row["slug"]]["name"], row["lines"])
+            for row in data.birthright_rows()
+        ]
+        out.append(f"<p>{len(rows)} characters</p>")
+    else:
+        rows = [
+            (f"/items/{data.item_by_id[row['id']]['slug']}", data.item_by_id[row["id"]]["name"], row["lines"])
+            for row in data.detail_rows(LOOKUP_PARTS[page.kind][0])
+        ]
+        out.append(f"<p>{len(rows)} items</p>")
+    out.append("<ul>" + "".join(f"<li>{_a(href, name)}{_lines(lines)}</li>" for href, name, lines in rows) + "</ul>")
     return "".join(out)
 
 
@@ -163,7 +199,9 @@ def details_tag(page: Page, data: GameData) -> str:
     """This page's own entry of details.json as a JSON data block for the head, in the file's own shape. The
     app loads the whole file after its first paint; with this the first paint already has the page's lines,
     so nothing moves when the file arrives. Never executed, so the CSP allows it. Empty for a page with no
-    lines of its own."""
+    lines of its own. A list page's own lines are one part of every item's entry (or every character's
+    Birthright), so the block says which page it was sent for (`data-path`): the app drops it on any other
+    page, and never paints a part as an item's whole entry."""
     own: dict[str, dict[str, Any]] = {"items": {}, "trinkets": {}, "birthright": {}}
     if page.kind in ("item", "trinket") and page.subject:
         detail = data.detail(page.kind, page.subject["id"])
@@ -173,12 +211,18 @@ def details_tag(page: Page, data: GameData) -> str:
         lines = data.birthright_lines(page.subject["slug"])
         if lines:
             own["birthright"][page.subject["slug"]] = lines
+    elif page.kind in LOOKUP_PARTS:
+        part = LOOKUP_PARTS[page.kind][0]
+        own["items"] = {str(row["id"]): {part: row["lines"]} for row in data.detail_rows(part)}
+    elif page.kind == "birthright":
+        own["birthright"] = {row["slug"]: row["lines"] for row in data.birthright_rows()}
     if not any(own.values()):
         return ""
     block = {"source": data.details["source"], "version": data.details["version"], **own}
     # "<" escaped, so no text can close the element or open a comment inside it.
     body = json.dumps(block, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return f'<script type="application/json" id="{DETAILS_ELEMENT_ID}">{body}</script>'
+    sent_for = escape(page.path, quote=True)
+    return f'<script type="application/json" id="{DETAILS_ELEMENT_ID}" data-path="{sent_for}">{body}</script>'
 
 
 def _achievement_row(data: GameData, a: dict[str, Any]) -> str:
@@ -297,9 +341,7 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             out.append(f"<p>{escape(label)}: {escape(value)}.</p>")
         birthright = data.birthright_lines(record["slug"])
         if birthright:
-            item = next((i for i in data.items if i["name"] == "Birthright"), None)
-            label = pages["details"]["birthright"]
-            heading = _a(f"/items/{item['slug']}", label) if item else escape(label)
+            heading = _a(LOOKUPS["birthright"], pages["details"]["birthright"])
             out.append(f"<h2>{heading}</h2>{_lines(birthright)}")
         synergies = data.synergies_for("character", record["slug"])
         heading = _count_heading(
@@ -351,6 +393,9 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
                 listed = "".join(_achievement_row(data, a) for a in group["achievements"])
                 out.append(f"<h2>{escape(heading)}</h2><ul>{listed}</ul>")
 
+    elif page.kind in LOOKUPS:
+        out.append(_lookup(data, page))
+
     elif page.kind == "synergies":
         ordered = sorted(data.synergies, key=lambda s: "SABCD".index(s.rating))
         out.append(f"<p>{len(ordered)} synergies</p><h2>{escape(pages['copy']['synergiesHeading'])}</h2>")
@@ -395,6 +440,9 @@ def _trail(page: Page, data: GameData) -> list[tuple[str, str]]:
     parts = page.path.strip("/").split("/")
     if not page.indexable or page.kind == "home":
         return []
+    if page.kind in LOOKUPS:  # a list of the items' locusts sits under Items; Birthright under Characters
+        parent = "characters" if page.kind == "birthright" else "items"
+        return [("Builder", "/"), (labels[parent], f"/{parent}"), (page.h1, page.path)]
     trail = [("Builder", "/")]
     trail.append((labels[parts[0]], f"/{parts[0]}"))
     if len(parts) == 2:
@@ -528,6 +576,9 @@ def llms_txt(data: GameData, site_url: str, domain: str) -> str:
         f"- [Item pools]({site_url}/pools): every item each pool holds, at /pools/<slug>",
         f"- [Transformations]({site_url}/transformations): what counts toward each, at /transformations/<slug>",
         f"- [Unlocks checklist]({site_url}/unlocks): every achievement, what it unlocks and how to earn it",
+        f"- [Abyss locusts]({site_url}{LOOKUPS['abyssLocusts']}): the locust every item becomes with Abyss",
+        f"- [Book of Virtues wisps]({site_url}{LOOKUPS['virtuesWisps']}): the wisp every active item gives",
+        f"- [Birthright]({site_url}{LOOKUPS['birthright']}): what Birthright does for every character",
         f"- [About]({site_url}/about): data sources, how ratings and the AI analysis work",
         "",
         "## Strongest synergies",

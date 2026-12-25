@@ -49,10 +49,15 @@ PATHS = [
     "/transformations/necromancer",
     "/transformations/stompy",
     "/unlocks",
+    "/abyss-locusts",
+    "/book-of-virtues-wisps",
+    "/birthright",
     "/about",
     "/admin",
     "/pools/devil",
     "/transformations/Guppy",
+    "/Birthright",
+    "/birthright/isaac",
     "/items/no-such-item",
     "/nowhere/at/all",
 ]
@@ -213,6 +218,9 @@ def snapshot(data: GameData) -> dict[str, Any]:
         "characterUnlocks": [{"slug": slug, "line": character_unlock(data, slug)} for slug in CHARACTER_UNLOCKS],
         "details": [{"kind": kind, "id": pickup, "lines": data.detail_texts(kind, pickup)} for kind, pickup in DETAILS],
         "birthright": [{"slug": slug, "lines": data.birthright_lines(slug)} for slug in BIRTHRIGHT],
+        # The list pages' rows, in order. The lines are details.json's own on both sides, so the ids say it all.
+        "detailRows": {part: [row["id"] for row in data.detail_rows(part)] for part in ("abyss", "wisp")},
+        "birthrightRows": [row["slug"] for row in data.birthright_rows()],
     }
 
 

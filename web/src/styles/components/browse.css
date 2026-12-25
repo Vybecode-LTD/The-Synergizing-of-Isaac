@@ -99,6 +99,33 @@
     color: var(--fg-muted);
   }
 
+  /* ---- The list pages of the game's own lines: Abyss locusts, wisps, Birthright ---- */
+  .lookup {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--width-card-min), 100%), 1fr));
+    gap: var(--gap-related);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  .lookup__row {
+    display: flex;
+    gap: var(--gap-related);
+    align-items: flex-start;
+    min-inline-size: 0;
+    padding: var(--pad-block-md) var(--pad-inline-md);
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-xl);
+  }
+
+  .lookup__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-fused);
+    min-inline-size: 0;
+  }
+
   .empty-note {
     max-inline-size: var(--measure-prose);
     padding: var(--pad-card);

@@ -303,6 +303,27 @@ class GameData:
         """What Birthright does for a character, or nothing. Mirrors `birthrightLines` in details.ts."""
         return list(self.details.get("birthright", {}).get(slug, []))
 
+    def detail_rows(self, part: str) -> list[dict[str, Any]]:
+        """Every item that has an Abyss locust ("abyss") or a Book of Virtues wisp ("wisp"), by name, with
+        that part's lines: the rows of the two list pages (dev plans/contracts/game-lines-and-lookups.md).
+        Mirrors `detailRows` in web/src/engine/details.ts."""
+        details = self.details.get("items", {})
+        rows: list[dict[str, Any]] = []
+        for item in sorted(self.items, key=lambda i: i["name"]):
+            lines = details.get(str(item["id"]), {}).get(part)
+            if lines:
+                rows.append({"id": item["id"], "lines": list(lines)})
+        return rows
+
+    def birthright_rows(self) -> list[dict[str, Any]]:
+        """What Birthright does for every character, in the roster's order. Mirrors `birthrightRows`."""
+        birthright = self.details.get("birthright", {})
+        return [
+            {"slug": c["slug"], "lines": list(birthright[c["slug"]])}
+            for c in self.characters
+            if birthright.get(c["slug"])
+        ]
+
     def unlock_groups(self) -> list[dict[str, Any]]:
         """The checklist's groups in order: an achievement sits in the first of characters, items and trinkets it
         unlocks, else in everything else; each group by number. Mirrors `unlockGroups` in web/src/engine/unlocks.ts."""

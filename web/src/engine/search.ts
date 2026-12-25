@@ -137,6 +137,8 @@ export function poolSearch(pool: string): string {
 export interface Findable {
   name: string;
   effect?: string;
+  /** The game's own description lines (engine/details.ts `searchLines`), once their chunk has loaded. */
+  lines?: readonly string[];
   /** Tie-break when two names match equally well: higher first. */
   weight?: number;
   pools?: readonly string[];
@@ -144,14 +146,39 @@ export interface Findable {
   type?: "active" | "passive";
 }
 
-/** A name match scores as `matchScore` does; failing that, 5 when every word starts a word of the effect. */
+/** Every word of a normalized search starts a word of the text. */
+function everyWordStarts(q: string, text: string): boolean {
+  const words = normalize(text).split(" ");
+  return q.split(" ").every((w) => words.some((e) => e.startsWith(w)));
+}
+
+/**
+ * A name match scores as `matchScore` does; failing that, 5 when every word starts a word of the effect,
+ * and failing that, 3 when every word starts a word of the game's own lines
+ * (dev plans/contracts/game-lines-and-lookups.md). So a name comes before the short line, and both before
+ * the game's lines.
+ */
 export function textScore(text: string, entry: Findable): number {
   const byName = matchScore(text, entry.name);
   if (byName > 0) return byName;
   const q = normalize(text);
-  if (q.length < 3 || !entry.effect) return 0;
-  const effectWords = normalize(entry.effect).split(" ");
-  return q.split(" ").every((w) => effectWords.some((e) => e.startsWith(w))) ? 5 : 0;
+  if (q.length < 3) return 0;
+  if (entry.effect && everyWordStarts(q, entry.effect)) return 5;
+  if (entry.lines?.length && everyWordStarts(q, entry.lines.join(" "))) return 3;
+  return 0;
+}
+
+/**
+ * The lines, with the first one in which a word of the search starts a word moved to the front: a row with
+ * room for one line then shows the line that answers the search. Unchanged when none does.
+ */
+export function matchedFirst(text: string, lines: readonly string[]): string[] {
+  const words = normalize(text).split(" ").filter(Boolean);
+  const at = lines.findIndex((line) => {
+    const lineWords = normalize(line).split(" ");
+    return words.some((w) => lineWords.some((e) => e.startsWith(w)));
+  });
+  return at <= 0 ? [...lines] : [lines[at]!, ...lines.slice(0, at), ...lines.slice(at + 1)];
 }
 
 function passes(filter: QueryFilter, entry: Findable): boolean {

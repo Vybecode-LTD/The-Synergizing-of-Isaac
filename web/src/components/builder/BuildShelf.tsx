@@ -11,13 +11,19 @@ interface BuildShelfProps {
   onChooseCharacter: () => void;
 }
 
-/** The build as a row of pedestals: the character first, then every pickup. */
-export function BuildShelf({ build, onRemoveItem, onRemoveTrinket, onChooseCharacter }: BuildShelfProps) {
+/** What the character starts with and the build does not already hold: the shelf's dashed pedestals. */
+export function startingOnShelf(build: Build): number[] {
   const character = build.character ? gameData.characterBySlug.get(build.character) : undefined;
-  const starting = [
+  return [
     ...(character?.startingItems ?? []),
     ...(character?.pocketActive !== undefined ? [character.pocketActive] : []),
   ].filter((id) => !build.items.includes(id));
+}
+
+/** The build as a row of pedestals: the character first, then every pickup. */
+export function BuildShelf({ build, onRemoveItem, onRemoveTrinket, onChooseCharacter }: BuildShelfProps) {
+  const character = build.character ? gameData.characterBySlug.get(build.character) : undefined;
+  const starting = startingOnShelf(build);
 
   return (
     <ul className="shelf" role="list" aria-label="Your build">

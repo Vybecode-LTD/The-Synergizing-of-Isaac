@@ -42,7 +42,8 @@ describe("what the game says, on an item's page", () => {
     expect(within(section).getByText("Fires 3 tears in a cone shape")).toBeInTheDocument();
     expect(within(row(section, "With another copy")).getByText("Fires 1 additional tear")).toBeInTheDocument();
     const locust = row(section, "Abyss locust");
-    expect(within(locust).getByRole("link", { name: "Abyss locust" })).toHaveAttribute("href", "/items/abyss");
+    // The label opens the list of every item's locust (dev plans/contracts/game-lines-and-lookups.md).
+    expect(within(locust).getByRole("link", { name: "Abyss locust" })).toHaveAttribute("href", "/abyss-locusts");
     expect(within(locust).getByText("x3 locusts 1.5x Isaac's damage")).toBeInTheDocument();
     expect(
       within(section).getByText(
@@ -56,22 +57,24 @@ describe("what the game says, on an item's page", () => {
     expect(section.compareDocumentPosition(synergies) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("links an active item's wisp to Book of Virtues", async () => {
+  it("links an active item's wisp to the list of every wisp", async () => {
     open("/items/the-d6");
     const wisp = row(await words(), "Book of Virtues wisp");
     expect(within(wisp).getByRole("link", { name: "Book of Virtues wisp" })).toHaveAttribute(
       "href",
-      "/items/book-of-virtues",
+      "/book-of-virtues-wisps",
     );
     expect(within(wisp).getByText(detailsJson.items["105"].wisp[0]!)).toBeInTheDocument();
   });
 
-  it("does not link Abyss's locust to the page it is on", async () => {
+  it("links both lists from Abyss's own page too", async () => {
     open("/items/abyss");
     const section = await words();
-    const locust = row(section, "Abyss locust");
-    expect(within(locust).queryByRole("link")).not.toBeInTheDocument();
-    expect(within(section).getByRole("link", { name: "Book of Virtues wisp" })).toBeInTheDocument();
+    expect(within(row(section, "Abyss locust")).getByRole("link")).toHaveAttribute("href", "/abyss-locusts");
+    expect(within(section).getByRole("link", { name: "Book of Virtues wisp" })).toHaveAttribute(
+      "href",
+      "/book-of-virtues-wisps",
+    );
   });
 
   it("shows them at once on the next page, without waiting again", async () => {
@@ -100,7 +103,7 @@ describe("what the game says, on an item's page", () => {
     // No waiting: the first render has them, so nothing below moves later.
     const section = screen.getByRole("region", { name: HEADING });
     expect(within(section).getByText("Fires 3 tears in a cone shape")).toBeInTheDocument();
-    expect(within(row(section, "Abyss locust")).getByRole("link")).toHaveAttribute("href", "/items/abyss");
+    expect(within(row(section, "Abyss locust")).getByRole("link")).toHaveAttribute("href", "/abyss-locusts");
     await settle();
     expect(screen.getByRole("region", { name: HEADING })).toBeInTheDocument();
 
@@ -152,11 +155,11 @@ describe("what the game says, on a trinket's page", () => {
 });
 
 describe("Birthright, on a character's page", () => {
-  it("says what Birthright does for that character and links the item", async () => {
+  it("says what Birthright does for that character and links the list for every character", async () => {
     open("/characters/azazel");
     const line = await screen.findByText("Massively increases the width of Azazel's Brimstone beam");
     const birthright = line.closest<HTMLElement>(".facts__row")!;
-    expect(within(birthright).getByRole("link", { name: "Birthright" })).toHaveAttribute("href", "/items/birthright");
+    expect(within(birthright).getByRole("link", { name: "Birthright" })).toHaveAttribute("href", "/birthright");
     // It is a row of the character's own facts, not a section of its own.
     expect(birthright.parentElement?.tagName).toBe("DL");
     expect(screen.queryByRole("region", { name: HEADING })).not.toBeInTheDocument();

@@ -40,6 +40,9 @@ export type PageKind =
   | "transformations"
   | "transformation"
   | "unlocks"
+  | "abyssLocusts"
+  | "virtuesWisps"
+  | "birthright"
   | "about"
   | "admin"
   | "notFound";
@@ -207,6 +210,16 @@ function page(
   };
 }
 
+/**
+ * The three list pages made of the game's own lines (dev plans/contracts/game-lines-and-lookups.md): every
+ * Abyss locust, every Book of Virtues wisp, Birthright for every character. Mirrors LOOKUPS in pages.py.
+ */
+export const LOOKUPS = {
+  abyssLocusts: "/abyss-locusts",
+  virtuesWisps: "/book-of-virtues-wisps",
+  birthright: "/birthright",
+} as const;
+
 const LISTS: Record<string, PageKind> = {
   "/items": "items",
   "/trinkets": "trinkets",
@@ -215,6 +228,9 @@ const LISTS: Record<string, PageKind> = {
   "/pools": "pools",
   "/transformations": "transformations",
   "/unlocks": "unlocks",
+  [LOOKUPS.abyssLocusts]: "abyssLocusts",
+  [LOOKUPS.virtuesWisps]: "virtuesWisps",
+  [LOOKUPS.birthright]: "birthright",
   "/about": "about",
   // The owner's inbox. A page like the others, but never indexed and never in the sitemap.
   "/admin": "admin",

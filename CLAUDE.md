@@ -15,7 +15,7 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-12-25)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `ea0eb37`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `59a2941`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
@@ -28,7 +28,11 @@ it reads its own old data and gets no new work unless the owner asks.
   owner's steps are in `dev plans/seo-2026-12-16.md`. Read it before changing a title, description or public page.
 - PR #39 (live 2026-12-25, decision 0010): "What the game says" on item and trinket pages (Repentance+'s
   own description lines), Birthright on character pages, and how each of the 641 achievements is earned.
-  Contract: `dev plans/contracts/game-descriptions.md`. What to build next: `dev plans/ideas-2026-12-24.md`.
+  Contract: `dev plans/contracts/game-descriptions.md`.
+- **PR #41 (pushed 2026-12-25; live only once the owner merges it: `gh pr view 41`):** the game's lines in
+  the builder (search rows, choice cards, "What each one does" under the shelf), search by what the game
+  says, and three list pages: `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`. Contract:
+  `dev plans/contracts/game-lines-and-lookups.md`. What to build after it: `dev plans/ideas-2026-12-24.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -129,8 +133,8 @@ the machine's global Python 3.14 lacks wheels for some packages).
 - The logo links to `/` with the `EMPTIED` state (home is an empty builder); the Builder link brings the
   remembered build back. Both are tested in `src/app.test.tsx`.
 - React mounts with `createRoot`, not `hydrateRoot`: the server's HTML copy is replaced, not hydrated.
-- `data/details.json` loads on demand in a chunk of its own (with it the data chunk passes 500 kB). The
-  server puts the page's own entry in the head (`page-details`) so the first paint has it and nothing shifts.
+- `data/details.json` loads in a chunk of its own, once something asks (`useDetails(wanted)`). The server
+  puts the page's own part in the head (`page-details`, read only where its `data-path` is the address).
 - In the builder the address bar is the build. The store only remembers it for other pages; writing both
   at once races (regression test: "removes a pickup and clears the build").
 - `python -I` hides pytest; run tests with the venv's interpreter. Write patch scripts with the Write tool,

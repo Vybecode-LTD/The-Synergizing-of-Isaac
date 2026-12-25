@@ -1,12 +1,8 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { birthrightLines, detailFor } from "../engine/details";
-import { gameData } from "../engine/data";
 import { useDetails } from "../hooks/useDetails";
-import { fill, pageContent } from "../seo";
-
-const ABYSS = 706;
-const BOOK_OF_VIRTUES = 584;
+import { LOOKUPS, fill, pageContent } from "../seo";
 
 function Lines({ lines }: { lines: readonly string[] }) {
   return (
@@ -29,12 +25,10 @@ function Row({ label, lines }: { label: ReactNode; lines: readonly string[] }) {
   );
 }
 
-/** "Abyss locust", linked to Abyss's own page, unless this is that page. */
-function ItemLabel({ label, item, own }: { label: string; item: number; own: number }) {
-  const target = gameData.itemById.get(item);
-  if (!target || item === own) return <>{label}</>;
+/** "Abyss locust", linked to the page that lists every item's (dev plans/contracts/game-lines-and-lookups.md). */
+function ListLabel({ label, to }: { label: string; to: string }) {
   return (
-    <Link className="text-link" to={`/items/${target.slug}`}>
+    <Link className="text-link" to={to}>
       {label}
     </Link>
   );
@@ -65,10 +59,10 @@ export function GameWords({ kind, id }: { kind: "item" | "trinket"; id: number }
             <Row key={note.label} label={note.label} lines={note.lines} />
           ))}
           {detail.abyss && (
-            <Row label={<ItemLabel label={words.abyss} item={ABYSS} own={id} />} lines={detail.abyss} />
+            <Row label={<ListLabel label={words.abyss} to={LOOKUPS.abyssLocusts} />} lines={detail.abyss} />
           )}
           {detail.wisp && (
-            <Row label={<ItemLabel label={words.wisp} item={BOOK_OF_VIRTUES} own={id} />} lines={detail.wisp} />
+            <Row label={<ListLabel label={words.wisp} to={LOOKUPS.virtuesWisps} />} lines={detail.wisp} />
           )}
         </dl>
       )}
@@ -81,19 +75,11 @@ export function GameWords({ kind, id }: { kind: "item" | "trinket"; id: number }
 export function BirthrightRow({ slug }: { slug: string }) {
   const details = useDetails();
   const lines = details ? birthrightLines(details, slug) : [];
-  const birthright = gameData.items.find((item) => item.name === "Birthright");
   if (lines.length === 0) return null;
-  const label = pageContent.details.birthright;
   return (
     <div className="facts__row facts__row--wide">
       <dt className="facts__label">
-        {birthright ? (
-          <Link className="text-link" to={`/items/${birthright.slug}`}>
-            {label}
-          </Link>
-        ) : (
-          label
-        )}
+        <ListLabel label={pageContent.details.birthright} to={LOOKUPS.birthright} />
       </dt>
       <dd className="facts__value">
         <Lines lines={lines} />

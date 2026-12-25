@@ -20,10 +20,12 @@ import { SynergyCard } from "../components/SynergyCard";
 import { MAX_ITEMS, addItem } from "../engine/buildCodec";
 import { gameData } from "../engine/data";
 import { poolSlug } from "../engine/browse";
+import { searchLines } from "../engine/details";
 import { filterSummary, matchesQuery, parseQuery } from "../engine/search";
 import { POOL_NAMES, factLines, statLines, transformationNames } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
+import { useDetails } from "../hooks/useDetails";
 import { usePage } from "../hooks/usePage";
 import { pageContent } from "../seo";
 import { UnlockToggle } from "../components/Unlocks";
@@ -44,6 +46,8 @@ export function ItemsPage() {
   const [qualities, setQualities] = useState<ReadonlySet<number>>(new Set());
   const [types, setTypes] = useState<ReadonlySet<"active" | "passive">>(new Set());
   const parsed = useMemo(() => parseQuery(query), [query]);
+  // The game's lines join the search from the first letter typed (or a ?q= link), not before.
+  const details = useDetails(query.trim() !== "");
 
   const shown = useMemo(
     () =>
@@ -51,9 +55,9 @@ export function ItemsPage() {
         (item) =>
           (qualities.size === 0 || qualities.has(item.quality)) &&
           (types.size === 0 || types.has(item.type)) &&
-          matchesQuery(parsed, item),
+          matchesQuery(parsed, details ? { ...item, lines: searchLines(details, "item", item.id) } : item),
       ),
-    [parsed, qualities, types],
+    [parsed, qualities, types, details],
   );
   const summary = filterSummary(parsed.filters);
 

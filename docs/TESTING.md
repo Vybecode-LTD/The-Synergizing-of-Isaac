@@ -20,17 +20,17 @@ below says when it last ran.
 
 | Command | Where | Result |
 |---|---|---|
-| `npm run test:coverage` | `web/` | 489 passed in 31 files, 99.27% of lines (2026-12-24, PR #39); 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 439 passed (2026-12-16, PR #35, which then added one more; 418 at PR #33). Fails under 85% lines |
-| `npm run bundle:check` | `web/`, after `npm run build` | passes (2026-12-24, PR #39): `details.json` in a chunk of its own, 204.5 kB (44.3 kB gzipped), loaded on demand and held out of the data chunk, which is 423.6 kB with the 396 conditions; entry 105.1 kB; the check fails a build with `details.json` in the data chunk, sharing a chunk with code, or preloaded. Before: all nine data modules (`achievements.json` since PR #31) in the data chunk: entry 102.5 kB, `vendor` 256.7 kB, `data` 396.3 kB (2026-12-16, PR #35), the inbox's own `AdminPage` chunk 26.6 kB, runtime 0.6 kB (2026-12-12, PR #33); the single 630.8 kB bundle before the split fails it |
-| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 24 of 24 on 8001, none skipped (2026-12-24, PR #39: an item's page says what the game says, a trinket's what gold changes, a character's what Birthright does; offline, the stored details chunk draws the section on Brimstone). 23 of 23 on 8001 (2026-12-16, PR #35; 2026-12-12, PR #33: the report dialog asks for a reason, then for words on "Something else", closes with Escape back to its button, and fits a phone; it never sends); 21 of 21 on 8001 (2026-12-11, PR #31: a tick on `/unlocks` shows on The D6's page and clears its Locked mark in the builder; `/unlocks` at phone width); 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
+| `npm run test:coverage` | `web/` | `npm run test` 545 passed in 33 files (2026-12-25, PR #41: 56 more; `BuildWords.tsx`, `LookupPages.tsx` and `useDetails.ts` are at 100% of lines from their own tests, and the whole-suite coverage figure for this PR is CI's); 489 passed in 31 files, 99.27% of lines (2026-12-24, PR #39); 265 passed, 99.04% of lines (2026-11-29, PR #21); `npm run test` 439 passed (2026-12-16, PR #35, which then added one more; 418 at PR #33). Fails under 85% lines |
+| `npm run bundle:check` | `web/`, after `npm run build` | passes (2026-12-25, PR #41): the entry is 110.3 kB (30.4 kB gzipped; 105.1 kB before), `details` is still 204.5 kB (44.3 kB gzipped) and still loads on demand, the data chunk is 425.1 kB. Passes (2026-12-24, PR #39): `details.json` in a chunk of its own, 204.5 kB (44.3 kB gzipped), loaded on demand and held out of the data chunk, which is 423.6 kB with the 396 conditions; entry 105.1 kB; the check fails a build with `details.json` in the data chunk, sharing a chunk with code, or preloaded. Before: all nine data modules (`achievements.json` since PR #31) in the data chunk: entry 102.5 kB, `vendor` 256.7 kB, `data` 396.3 kB (2026-12-16, PR #35), the inbox's own `AdminPage` chunk 26.6 kB, runtime 0.6 kB (2026-12-12, PR #33); the single 630.8 kB bundle before the split fails it |
+| `npm run e2e` | `web/`, built site running on 8001 (`SITE=<url>` for another) | 31 of 31 on 8001, none skipped (2026-12-25, PR #41: seven new. Each list page paints its rows before the descriptions chunk arrives; an untouched builder never asks for the chunk and the box asks at first focus; search finds a pickup by the game's lines on `/items` and in the builder's box; the list under the shelf opens and closes; nothing above the choices moves when the chunk lands; the locust list and the list under the shelf fit a phone). 24 of 24 on 8001, none skipped (2026-12-24, PR #39: an item's page says what the game says, a trinket's what gold changes, a character's what Birthright does; offline, the stored details chunk draws the section on Brimstone). 23 of 23 on 8001 (2026-12-16, PR #35; 2026-12-12, PR #33: the report dialog asks for a reason, then for words on "Something else", closes with Escape back to its button, and fits a phone; it never sends); 21 of 21 on 8001 (2026-12-11, PR #31: a tick on `/unlocks` shows on The D6's page and clears its Locked mark in the builder; `/unlocks` at phone width); 19 of 19 against live isaac.toys after PR #28 merged (2026-12-11, the offline check included); 19 of 19 browser checks, none skipped, on 8001 and again on a production-mode copy with Google's tag (8002) (2026-12-11, PR #28: installs, then opens a build, an item and a pool with the network cut); 18 of 18 on 8001 (PR #27: two choices compared and one taken; four choice cards at phone width); 16 of 16 on 2026-12-10 (PR #25); 15 of 15 before it on the local demo with an admin (8011) |
 | `npm run lint`, `npm run typecheck` | `web/` | clean |
-| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 106 files (2026-12-24, PR #39) |
+| `npm run design:audit` | `web/` | clean, Laws 1 to 6 hold across 110 files (2026-12-25, PR #41; 106 at PR #39) |
 | `python scripts/design/check_roles.py web/src/styles/tokens.css` | repo root | 100 of 100 role pairs pass |
 | same, `--pairs scripts/design/toy-box-pairs.json` | repo root | 96 of 96 pass (stickers, feature, spotlight and its light and deep sections, band, ink, tints, outlines; light and dark) |
 | `node rendered_contrast.mjs PAGE` (the `verify-real-pass` skill), on the built site | `/items?q=angel+room` with `--click-each ".search-hints button"`, `/items/brimstone`, `/trinkets?q=angel+room` | 24, 4 and 4 states (1440 and 390, light and dark), 0 elements failing, 2026-11-29. PR #25: `/pools`, `/pools/devil-room`, `/transformations`, `/transformations/necromancer`, `/transformations/guppy`, `/items/seraphim`, `/characters/isaac`, 4 states each, 0 failing, 2026-12-10. The picker's "See all" row, which the gate cannot type into, measured in the page: 13.7:1 at worst, a grey-on-grey control 1.22:1. PR #27: the builder with four choices seeded (`/?i=118.145.212`: best fit, a finished transformation, a trinket, no synergy), 4 states with `--hover-every-state`, 0 failing, 2026-12-11. The gate has no way to set page state, so a temporary copy added `--init-script` (Playwright's `addInitScript`) to fill the tab's stored choices; a screenshot run with the same script counted the four cards and the best fit, the positive control. PR #31: `/unlocks` with `--click-each ".segmented__option, .unlocks__actions button"` (24 states) and again with `--click-each "#achievement-1 input"` (8 states, a ticked row and "Worth unlocking next"); `/items/the-d6` and `/characters/magdalene` with `--click-each ".unlock-box"`, 8 states each (twice the 4 of no click, so the box was found and ticked); 0 failing in all, self-test ok, 2026-12-11. PR #33: the card and the dialog (open, no reason, needs words, typed, sent) on `/?i=118.38`, 28 states; a Community card on `/items/the-sad-onion`, 4; the Reports tab on a signed-in demo (new, asking to delete, fixed, all, the Live card it opens), 24; 0 failing, self-test ok, 2026-12-12. A scratch copy added `--steps`, where each step must show a named element before it is measured, and kept the hover pass to the new controls |
 | `npm run build` | `web/` | builds with no chunk-size warning; the fonts ship as six woff2 files (Latin, Latin-ext, Vietnamese) |
-| `.venv\Scripts\python -m pytest --cov` | `api/` | 577 passed, 99% of `app/` (2026-12-24, PR #39: `tests/test_details.py` is new, 31 tests); 546 tests at PR #36 (one more: `app.indexnow` repeats the reason for a refusal); 545 at PR #35 (2026-12-16; CI runs them all, and the files the change touches passed here); 512 passed, 99% of `app/`, all of `reports.py` and `store.py` (2026-12-12, PR #33) |
-| `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 14 of 14 checks pass (2026-12-12, PR #33; 13 before it); `--ai skip` 13 of 13 on the PR #39 build (2026-12-24) |
+| `.venv\Scripts\python -m pytest --cov` | `api/` | 605 passed, 99% of `app/` (2026-12-25, PR #41: 28 more, 25 of them in the new `tests/test_lookup_pages.py`); 577 passed, 99% of `app/` (2026-12-24, PR #39: `tests/test_details.py` is new, 31 tests); 546 tests at PR #36 (one more: `app.indexnow` repeats the reason for a refusal); 545 at PR #35 (2026-12-16; CI runs them all, and the files the change touches passed here); 512 passed, 99% of `app/`, all of `reports.py` and `store.py` (2026-12-12, PR #33) |
+| `.venv\Scripts\python -m app.smoke http://127.0.0.1:8001 --ai off` | `api/`, built site running | 14 of 14 checks pass (2026-12-12, PR #33; 13 before it); `--ai skip` 13 of 13 on the PR #39 build (2026-12-24); `--ai off` 14 of 14 on the PR #41 build (2026-12-25) |
 | `bash .github/scripts/community-backup.sh <site> <remote>` | a throwaway clone and bare remote | first run commits `community.json` to `backup/community`; a site that is down fails with curl's exit code |
 | CI job `docker`: builds the `Dockerfile`, runs it with `PORT` and a volume at `/data`, then `app.smoke --ai off`, then `npm run e2e` against it | GitHub Actions | smoke 13 of 13 on PR #5 (log read: health answered with 719 items); on PR #9's head, smoke 13 of 13 and browser 13 passed, none skipped |
 | `SITE=https://isaac.toys npm run e2e` | `web/`, the live site | 13 of 13 on 2026-11-26 after PR #9 deployed (`703fd94`), and again after PR #10 (`7a494aa`, the brandmark checks included). 16 of 16 on 2026-11-29 after PR #19 deployed (`cc9a553`), with PR #20's count (449 curated + 9 Community = 458); before PR #20 the count check failed there (expected 449). 16 of 16 on 2026-12-11 after PRs #24 and #25 deployed (`51551ac`, the `/pools/devil-room` step included). 18 of 18 on 2026-12-11 after PR #27 deployed (`b004563`). 23 of 23 on 2026-12-12 after PR #33 deployed (`5003fac`), with `app.smoke --ai skip --indexable` 13 of 13; 23 of 23 on 2026-12-16 after PR #35 deployed (`5239f7b`), smoke 13 of 13, and `dev plans/tools/seo_crawl.py` 989 of 989 at 200; 24 of 24, none skipped, on 2026-12-25 after PR #39 deployed (`ea0eb37`), `app.smoke --ai skip --indexable` 13 of 13, and `/items/the-inner-eye` holds "What the game says" (0 matches before the merge, the control for "the new build is answering") |
@@ -287,15 +287,43 @@ below says when it last ran.
   and stops on a condition it cannot say; every achievement says how (641 of 641: 245 from the game's files,
   396 from `unlock-conditions.json`), a number in both or an empty condition stops the build, and `validate`
   catches a stale or missing `details.json` and an achievement without `how`. On the pages: the section sits
-  above the synergies with its source note and game version, links the locust to Abyss and the wisp to Book
-  of Virtues but never a page to itself, is absent for a pickup the game gives no line, and the page stands
+  above the synergies with its source note and game version, links the locust and the wisp to their list
+  pages (PR #41; to Abyss and Book of Virtues before it), is absent for a pickup the game gives no line, and the page stands
   as it was when the file can't be fetched. The server sends a page's own entry in the head
   (`page-details`), no other page's, none for a page without lines, and no text in it can close its element;
   the app paints from it at once and ignores anything not that shape. The fallback for an achievement with no
   condition is still tested, on doctored data, because the shipped data no longer has one.
+- **The game's lines in the builder and the search, and the three list pages** (PR #41,
+  `dev plans/contracts/game-lines-and-lookups.md`; `search.test.ts`, `details.test.ts`,
+  `builder/BuildWords.test.tsx`, `pages/LookupPages.test.tsx`, `GameWords.test.tsx`, `parity.test.ts`,
+  `api/tests/test_lookup_pages.py`). Search: a match in the game's lines scores below one in the short line
+  and both below the name; every word must start a word of the lines; under three letters reads no lines;
+  on the real roster "flight" finds more items with the lines than without and loses none; a room filter
+  joins with the lines; `matchedFirst` moves the line that answered to the front. Only the lines the game
+  always shows are searched (no conditional, locust or wisp line). The builder: the box asks for the chunk
+  at its first focus and not before, a row found by its lines shows the line that answered first, and
+  without the chunk the box works by name and short line as before; a choice card lists the game's lines,
+  or the short line until they arrive or where the game has none; "What each one does" is closed until
+  pressed, asks for the chunk only then, lists the shelf in the shelf's own order (starting items, items,
+  trinkets), falls back to the short line and then the page's own words, closes again, and is absent for a
+  shelf with no pickup. The pages: each has one `h1`, its own title and description (no other page's), a
+  canonical address and breadcrumbs; a row for every item or character, counted from `data/details.json`
+  apart from the code, in name order (roster order for Birthright) on both sides; the filter narrows by
+  name or line and says "N of M"; the head block carries that page's part alone and names the page it was
+  sent for, and the app drops a block sent for another page; item and character pages link the lists and
+  the lists link back; the sitemap and `llms.txt` list the three; an address near one is a 404.
 
 ## Checks that tests can fail
 
+- The game's lines and the three list pages, 2026-12-25 (PR #41): 16 mutations, 16 killed, both baselines
+  green first. Web, 12: the head block read on any page, the game's lines outranking the short line, lines
+  never searched, `matchedFirst` doing nothing, the search box asking for the chunk before it is focused,
+  the list under the shelf asking before it is opened, that list out of shelf order, its rows drawn while
+  closed, the choice card ignoring the lines, a list page filtering by name only, its rows in file order,
+  the search reading the conditional lines. API, 4: whole entries sent with a list page, rows unsorted on
+  the server, the block naming no page, the sitemap forgetting the three pages. The script stopped at the
+  sixteenth, unable to find its anchor, before it wrote anything; that one was run by hand (3 failed, 78
+  passed) and every mutated line was then counted back in the source. No comment-only control this time.
 - What the game says, 2026-12-24 (PR #39): 38 mutations, 38 killed, each by the test it was aimed at, with a
   comment-only control green on each side and both baselines green first. API and build script, 26: a golden
   line losing its label, "or both" and "; or" never used, "and" written as "or", a note that repeats the lines
@@ -444,6 +472,25 @@ below says when it last ran.
 
 ## Known gaps
 
+- PR #41, rendered contrast: 0 failing in every state reached, light and dark, 1440 and 390 wide. The
+  skill's gate cannot type in a filter or set remembered choices, so a scratch copy (not kept) added a fill,
+  an init script, a wait and a count of what it measured; with `.game-lines li` and `.name-link` forced
+  grey on `/birthright` it failed 105 elements, so it sees them. Measured: `/birthright` (34 rows, every
+  link and button hovered); `/abyss-locusts` and `/book-of-virtues-wisps` whole (718 and 166 rows, **with
+  no hover pass**, which does not finish on lists that long) and narrowed (9 rows for "brimstone" with
+  the hover pass, 1 for "the d6", the empty note for "zzzz"); the builder with the list under the shelf
+  open (`/?i=118.584`, 2 rows, 8 states), with a choice card's game lines (`/?i=118.105` and two remembered
+  choices, 5 lines, 8 states) and with the search box open on "invulnerable dashing" (2 rows); the label
+  links on `/items/abyss`, `/items/the-d6` and `/characters/azazel`. **Not measured:** hover on the list
+  rows outside the narrowed lists (the same component as the 44 that were).
+- PR #41, a stall with no cause found: during those runs the gate's browser sometimes stopped mid-load
+  for 60 seconds while the server answered `curl` in milliseconds (65 of 65 during one stall). Rechecked
+  later: 42 of 42 loads finished in Chrome (0.4 to 7.1 s, on a PC at 99% CPU) and 120 of 120 compressed
+  requests on one connection came back in under 0.2 s. Read as the PC being busy, not the site; the
+  browser test (31 of 31) never hit it. A timed-out load was retried; a contrast result never was.
+- PR #41, behaviour: a visitor who reaches a list page by a link inside the app, with no offline worker
+  yet and the descriptions chunk failing to load, sees the heading and no rows, with no message. A page
+  loaded from the server has its rows in the head block and is not affected.
 - PR #39: rendered contrast was measured on eight pages with the new section (`/items/the-inner-eye`,
   `/items/the-d6`, `/items/abyss`, `/trinkets/missing-poster`, `/trinkets/black-lipstick`,
   `/characters/azazel`, `/characters/judas`, `/about`; 4 states each with `--hover-every-state`, 0 failing).

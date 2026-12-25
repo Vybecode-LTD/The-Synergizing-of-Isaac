@@ -9,10 +9,12 @@ import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_TRINKETS, addTrinket } from "../engine/buildCodec";
 import { gameData } from "../engine/data";
+import { searchLines } from "../engine/details";
 import { filterSummary, matchesQuery, parseQuery } from "../engine/search";
 import { factLines, statLines, transformationNames } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
 import { useBuildStore } from "../hooks/BuildStore";
+import { useDetails } from "../hooks/useDetails";
 import { usePage } from "../hooks/usePage";
 import { pageContent } from "../seo";
 import { UnlockToggle } from "../components/Unlocks";
@@ -22,7 +24,15 @@ export function TrinketsPage() {
   const page = usePage();
   const [query, setQuery] = useUrlSearch();
   const parsed = useMemo(() => parseQuery(query), [query]);
-  const shown = useMemo(() => gameData.trinkets.filter((t) => matchesQuery(parsed, t)), [parsed]);
+  // The game's lines join the search from the first letter typed (or a ?q= link), not before.
+  const details = useDetails(query.trim() !== "");
+  const shown = useMemo(
+    () =>
+      gameData.trinkets.filter((t) =>
+        matchesQuery(parsed, details ? { ...t, lines: searchLines(details, "trinket", t.id) } : t),
+      ),
+    [parsed, details],
+  );
 
   return (
     <div className="page">

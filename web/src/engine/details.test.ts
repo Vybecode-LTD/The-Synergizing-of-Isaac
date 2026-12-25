@@ -7,10 +7,13 @@ import {
   type Details,
   PAGE_DETAILS_ELEMENT_ID,
   birthrightLines,
+  birthrightRows,
   detailFor,
+  detailRows,
   detailTexts,
   loadDetails,
   readPageDetails,
+  searchLines,
 } from "./details";
 
 // dev plans/contracts/game-descriptions.md
@@ -18,10 +21,11 @@ const details = detailsJson as unknown as Details;
 const words = pageContent.details;
 
 /** Put a block in the page as the server does (api/app/server_copy.py, details_tag). */
-function sent(text: string) {
+function sent(text: string, path?: string) {
   const el = document.createElement("script");
   el.type = "application/json";
   el.id = PAGE_DETAILS_ELEMENT_ID;
+  if (path !== undefined) el.setAttribute("data-path", path);
   el.textContent = text;
   document.head.append(el);
 }
@@ -134,6 +138,86 @@ describe("the page's own lines, sent with it", () => {
 
   it("reads nothing where there is no page", () => {
     expect(readPageDetails(new Document())).toBeNull();
+  });
+
+  // dev plans/contracts/game-lines-and-lookups.md: a list page's block is one part of every item's entry.
+  it("reads a block only on the page it was sent for", () => {
+    sent(JSON.stringify(own), "/items/the-inner-eye");
+    expect(readPageDetails(document, "/items/the-inner-eye")).toEqual(own);
+    expect(readPageDetails(document, "/items/the-inner-eye/")).toEqual(own);
+    expect(readPageDetails(document, "/items/the-d6")).toBeNull();
+    expect(readPageDetails(document, "/")).toBeNull();
+  });
+
+  it("reads the home page's own block on the home page", () => {
+    sent(JSON.stringify(own), "/");
+    expect(readPageDetails(document, "/")).toEqual(own);
+    expect(readPageDetails(document, "/items")).toBeNull();
+  });
+
+  it("still reads a block that names no page, as the ones sent before did", () => {
+    sent(JSON.stringify(own));
+    expect(readPageDetails(document, "/anywhere")).toEqual(own);
+  });
+});
+
+// dev plans/contracts/game-lines-and-lookups.md
+describe("what a search reads of a pickup", () => {
+  it("is the lines the game always shows, and nothing conditional", () => {
+    const brimstone = details.items["118"]!;
+    expect(brimstone.notes?.length).toBeGreaterThan(0);
+    expect(searchLines(details, "item", 118)).toEqual(brimstone.lines);
+    const all = searchLines(details, "item", 118).join(" ");
+    for (const note of brimstone.notes!) for (const line of note.lines) expect(all).not.toContain(line);
+    for (const line of brimstone.abyss!) expect(all).not.toContain(line);
+  });
+
+  it("is nothing before the details have loaded, and for a pickup the game gives no line", () => {
+    expect(searchLines(null, "item", 118)).toEqual([]);
+    expect(details.trinkets).not.toHaveProperty("27");
+    expect(searchLines(details, "trinket", 27)).toEqual([]);
+    // An item that has a locust but no line of its own.
+    const silent = Object.entries(details.items).find(([, detail]) => !detail.lines && detail.abyss)!;
+    expect(searchLines(details, "item", Number(silent[0]))).toEqual([]);
+  });
+
+  it("reads a trinket's lines from the trinkets, not the item with the same number", () => {
+    expect(searchLines(details, "trinket", 1)).toEqual(details.trinkets["1"]!.lines);
+    expect(searchLines(details, "trinket", 1)).not.toEqual(searchLines(details, "item", 1));
+  });
+});
+
+describe("the rows of the list pages", () => {
+  const nameOf = (id: number) => gameData.itemById.get(id)!.name;
+
+  it.each(["abyss", "wisp"] as const)("lists every item that has the %s part, with its lines, by name", (part) => {
+    const rows = detailRows(details, gameData, part);
+    const having = Object.entries(details.items).filter(([, detail]) => detail[part]);
+    expect(rows.length).toBe(having.length);
+    expect(rows.length).toBeGreaterThan(100);
+    for (const row of rows) expect(row.lines).toEqual(details.items[String(row.id)]![part]);
+    const listed = rows.map((row) => nameOf(row.id));
+    // Code-point order, as the server sorts: not the order of the file, and not a locale's.
+    expect(listed).toEqual([...listed].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)));
+    expect(listed).not.toEqual(having.map(([id]) => nameOf(Number(id))));
+  });
+
+  it("leaves out the items that have no such part", () => {
+    const actives = new Set(gameData.items.filter((item) => item.type === "active").map((item) => item.id));
+    const wisps = detailRows(details, gameData, "wisp");
+    // Only an active item makes a wisp, and the passive Brimstone has a locust but none.
+    expect(wisps.every((row) => actives.has(row.id))).toBe(true);
+    expect(wisps.some((row) => row.id === 118)).toBe(false);
+    expect(detailRows(details, gameData, "abyss").some((row) => row.id === 118)).toBe(true);
+  });
+
+  it("lists Birthright for every character in the roster's order", () => {
+    const rows = birthrightRows(details, gameData);
+    expect(rows.map((row) => row.slug)).toEqual(gameData.characters.map((character) => character.slug));
+    for (const row of rows) expect(row.lines).toEqual(details.birthright[row.slug]);
+    // A character the file has no line for is left out, not listed empty.
+    const rest = Object.fromEntries(Object.entries(details.birthright).filter(([slug]) => slug !== "isaac"));
+    expect(birthrightRows({ ...details, birthright: rest }, gameData).map((row) => row.slug)).not.toContain("isaac");
   });
 });
 
