@@ -130,3 +130,22 @@ Answered 2026-12-25 ("Pictures first"): picks 1, 2, 3 and 5 stand as written; 4 
 5. **The footer and the item pages are the way in**, not the top menu.
 
 ## Changes after approval
+
+### 2026-12-25: the picture search (§2) found no licence that covers the art; the build is stopped
+
+Asked of the owner the same day. No page, import or data change was made.
+
+- **The tracker's repository** (`Rchardon/RebirthItemTracker`, BSD-2-Clause): no card, rune or pill picture
+  among its 2,852 paths.
+- **The mirror** (`Derugon/TBoIR-resources`, branch `1.9.7.15.J374`): has the art (`gfx/ui/ui_cardfronts.png`,
+  `gfx/ui/ui_cardspills.png`, `gfx/items/pick ups/pickup_soulstones.png`) and an Unlicense file on `master`.
+  The Unlicense gives up its author's own copyright, and the README says the files are the game's
+  resources, so it does not license Nicalis's art.
+- **The wiki** (read in Chrome): the file pages of Holy Card, 0 - The Fool, Black Rune and Soul of Isaac carry
+  the "game" notice: Nicalis or Edmund McMillen hold the copyright. It grants nothing. The wiki's copyright
+  page was not read (a Cloudflare check came up).
+- One web search found no Nicalis fan-content policy; GitHub searches found no other licensed set.
+- **No source can give a pill its own picture:** the art is per colour, and the game deals the colours anew
+  each run (§6). "Every row and page shows one" (§2) cannot hold for the 50 pills with the game's art.
+- The tracker's BSD licence has the same gap for the item sprites: `data/README.md` already says the artwork
+  is the game's, used as an unofficial fan reference.
