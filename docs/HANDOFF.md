@@ -7,7 +7,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **isaac.toys is live from `main` `fdf56b7`** (PR #44): 719 items, 507 synergies, 1,141 pages, AI on.
 - **PR #44** is merged (the owner: "Merge when green") and live: 149 new pages. `/cards` (97 cards, runes and soul stones) and `/pills`
   (50), a page for each, and links to them from the seven items and two trinkets they work with. Smoke and
-  crawl are clean on the live site. The live browser test has no full pass yet: this PC's Chrome hangs on loads.
+  crawl are clean on the live site. All 35 live browser tests have passed at least once, never in one
+  run: this PC's automated Chrome hangs on loads.
 - **IndexNow:** all 1,141 addresses sent once, 2026-12-26 1:29 am EST, with the owner's OK; Bing answered 200,
   accepted. That says it took the list, not that it has crawled or indexed anything.
 - **`docs/pocket-pages-live`**: a local branch, not pushed, docs commits only (these live results). Start the next
@@ -24,8 +25,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Next steps
 
-1. **Finish PR #44's live proof:** `SITE=https://isaac.toys npm run e2e` once this PC loads other sites normally in the
-   automated Chrome (`docs/TESTING.md`, Known gaps). Two of the 35 have not passed live yet.
+1. **One clean run of the live browser test:** `SITE=https://isaac.toys npm run e2e` once this PC loads other sites normally in the
+   automated Chrome (`docs/TESTING.md`, Known gaps). Each of the 35 has passed live, in separate runs.
 2. When the owner has added `isaac.toys` to Search Console: ask to read it (crawl stats, page indexing).
 3. Bing: has Bingbot read `/abyss-locusts`, `/book-of-virtues-wisps` and `/birthright` (PR #41), and later `/cards`?
 4. The next idea is the owner's pick: `dev plans/ideas-2026-12-24.md`.
