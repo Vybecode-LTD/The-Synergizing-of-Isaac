@@ -1,9 +1,9 @@
 ---
 feature: A page for every card, rune and pill
-status: approved     # draft → approved → done, or superseded (link the replacement)
+status: done         # draft → approved → done, or superseded (link the replacement)
 approved: 2026-12-25 # the owner chose the idea, then "Pictures first": §8's picks, and 4 the other way
 plan: dev plans/ideas-2026-12-24.md ("Cheap wins from what PR #39 added": cards, runes and pills)
-pr: 44               # built 2026-12-26 with our own pictures; done once merged and proven live
+pr: 44               # merged 2026-12-26 as fdf56b7; proven on the live site (docs/TESTING.md)
 ---
 
 # Contract: a page for every card, rune and pill

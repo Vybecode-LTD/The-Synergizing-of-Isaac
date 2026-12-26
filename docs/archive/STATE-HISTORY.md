@@ -6,7 +6,7 @@ the latest session.
 
 ## As of 2026-12-26
 
-- PR #44 (built 2026-12-26): `/cards` (97: tarot, reversed, playing and special cards, runes, soul stones,
+- PR #44 (merged and live 2026-12-26 as `fdf56b7`): `/cards` (97: tarot, reversed, playing and special cards, runes, soul stones,
   objects) and `/pills` (50), and a page for each: its type, pickup quote and unlock, what the game says (with
   Tarot Cloth, Blank Card, a horse pill and so on), the items and trinkets it works with, and its
   neighbours. Seven items and two trinkets link back. Names, types and unlocks come from Repentance+'s

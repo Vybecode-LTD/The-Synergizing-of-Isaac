@@ -19,24 +19,22 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `70a4e55` (PR #43, docs; the code is PR #41's), live: 719 items, 507 synergies, 992 pages, AI on.
-- **PR #44** `feat/pocket-pages` → `main`: a page for each of the 97 cards and runes and 50 pills, `/cards` and
-  `/pills`, 1,141 pages in all. Pushed once, complete with docs; waits for the owner's merge.
+- `main` `fdf56b7` (PR #44: a page for each of the 97 cards and runes and 50 pills), live: 719 items, 507 synergies,
+  1,141 pages, AI on. Not sent to IndexNow.
+- Local branch `docs/pocket-pages-live`, not pushed: one docs commit with PR #44's live results. Branch from it.
 - **PR #30** `test/choices-card-gaps`: another session's draft.
 
 ## 4. First job, then the order
-1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`. If #44 is open and green, ask the
-   owner to merge it. If review comments came, answer or fix them in one push first.
-2. **Prove #44 live** once GitHub's deployment status for the merge commit says success: `app.smoke
-   https://isaac.toys --ai skip --indexable`, `SITE=https://isaac.toys npm run e2e` (35), `seo_crawl.py` (1,141 at
-   200). Write the results in `docs/TESTING.md`, mark the contract `done`, and ask about IndexNow. These docs go
-   in with the next feature's PR.
+1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`. Ask about IndexNow
+   if the owner has not answered.
+2. **Finish #44's live browser test:** `SITE=https://isaac.toys npm run e2e` (35). On 26 December this PC's automated
+   Chrome hung on loads of every site; two tests have not passed live. `docs/TESTING.md`, Known gaps, first.
 3. Ask the owner which idea is next (`dev plans/ideas-2026-12-24.md`), and write its contract first.
 4. If the owner has added `isaac.toys` to Search Console, ask to read it (crawl stats, page indexing).
 5. Bing: has Bingbot read PR #41's three list pages? RailQL `http{service=web client_ua=~*bingbot*}`.
 
 ## 5. Waiting on the owner (ask, do not decide)
-The list in `docs/HANDOFF.md`: merge #44, IndexNow, Search Console, the next idea, a "could not load" line on
+The list in `docs/HANDOFF.md`: IndexNow, Search Console, the next idea, a "could not load" line on
 the three older list pages.
 
 ## 6. Environment and traps

@@ -15,7 +15,7 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-12-26)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `cdbb578`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `fdf56b7`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
@@ -33,7 +33,7 @@ it reads its own old data and gets no new work unless the owner asks.
 - PR #41 (live 2026-12-25): the game's lines in the builder (search rows, choice cards, "What each one does"
   under the shelf), search by what the game says, and three list pages: `/abyss-locusts`,
   `/book-of-virtues-wisps`, `/birthright`. Contract: `dev plans/contracts/game-lines-and-lookups.md`.
-- PR #44 (built 2026-12-26): a page for each of the 97 cards, runes and soul stones and the 50 pills, and two
+- PR #44 (live 2026-12-26): a page for each of the 97 cards, runes and soul stones and the 50 pills, and two
   lists, `/cards` and `/pills` (1,141 pages in all), with pictures the site drew itself. Contract:
   `dev plans/contracts/cards-runes-pills-pages.md`. What to build next: `dev plans/ideas-2026-12-24.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.

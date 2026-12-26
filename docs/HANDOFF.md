@@ -2,13 +2,14 @@
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (verified 2026-12-26, about 12:45 am EST)
+## State (verified 2026-12-26, about 1:30 am EST)
 
-- **isaac.toys is live from `main` `70a4e55`** (PR #43, docs; the code is PR #41's, `cdbb578`): 719 items, 507
-  synergies, 992 pages, AI on.
-- **PR #44** (`feat/pocket-pages` → `main`): 149 new pages. `/cards` (97 cards, runes and soul stones) and `/pills`
-  (50), a page for each, and links to them from the seven items and two trinkets they work with. Pushed once,
-  with its docs. **Waits for the owner to merge it**; a merge deploys it.
+- **isaac.toys is live from `main` `fdf56b7`** (PR #44): 719 items, 507 synergies, 1,141 pages, AI on.
+- **PR #44** is merged (the owner: "Merge when green") and live: 149 new pages. `/cards` (97 cards, runes and soul stones) and `/pills`
+  (50), a page for each, and links to them from the seven items and two trinkets they work with. Smoke and
+  crawl are clean on the live site. The live browser test has no full pass yet: this PC's Chrome hangs on loads.
+- **`docs/pocket-pages-live`**: a local branch, not pushed, one docs commit (these live results). Start the next
+  branch from it, so it goes in with the next pull request.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 - What was run, and what was not: `docs/TESTING.md` (the PR #44 entries).
 
@@ -21,9 +22,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Next steps
 
-1. **PR #44:** when CI is green and the owner says so, merge it. Then prove it live: `app.smoke https://isaac.toys
-   --ai skip --indexable`, `SITE=https://isaac.toys npm run e2e`, `seo_crawl.py` (1,141 pages at 200). Then ask about
-   sending the new addresses to IndexNow, mark the contract done, and write the live results in `docs/TESTING.md`.
+1. **Finish PR #44's live proof:** `SITE=https://isaac.toys npm run e2e` once this PC loads other sites normally in the
+   automated Chrome (`docs/TESTING.md`, Known gaps). Two of the 35 have not passed live yet.
 2. When the owner has added `isaac.toys` to Search Console: ask to read it (crawl stats, page indexing).
 3. Bing: has Bingbot read `/abyss-locusts`, `/book-of-virtues-wisps` and `/birthright` (PR #41), and later `/cards`?
 4. The next idea is the owner's pick: `dev plans/ideas-2026-12-24.md`.
@@ -32,7 +32,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Waiting on the owner
 
-- **Merge PR #44?** Then: send its addresses to IndexNow?
+- **Send the new addresses to IndexNow?** It sends the whole sitemap, 1,141 addresses.
 - **Search Console:** Add property, Domain, `isaac.toys`; the TXT record at Spaceship; Verify; send the sitemap;
   URL Inspection on a few retitled pages. It is the only way to tell Google the titles changed.
 - After the cards pages: the run tracker (Chrome and Edge only, accepted), the save-file reader, or the planner?
@@ -65,6 +65,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - To hold the descriptions chunk back in a browser test, block the offline worker (`serviceWorkers: "block"`).
 - The stock contrast gate cannot fill a filter, and its hover pass does not finish on the long lists. The
   `seventeenth-` memory note says how to patch a scratch copy. Retry a timed-out load, never a contrast failure.
+- **A live browser test that times out is not proof against the site.** Load `github.com` in the same Chrome, and read
+  Railway's `http` log: 499s that lasted 1 ms were stuck before they reached it.
 - `npm run e2e` must never press Send with a reason the form accepts: the same test runs against live.
 - On a busy PC Vitest workers time out before a test starts: `--maxWorkers=1 --testTimeout=60000`.
 - CI's API job runs `ruff format --check` as well as `ruff check`. This project has no Prettier: do not run it.
