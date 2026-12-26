@@ -13,7 +13,7 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-12-25)
+## Current state (2026-12-26)
 
 - **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `cdbb578`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
@@ -32,8 +32,10 @@ it reads its own old data and gets no new work unless the owner asks.
   Contract: `dev plans/contracts/game-descriptions.md`.
 - PR #41 (live 2026-12-25): the game's lines in the builder (search rows, choice cards, "What each one does"
   under the shelf), search by what the game says, and three list pages: `/abyss-locusts`,
-  `/book-of-virtues-wisps`, `/birthright`. Contract: `dev plans/contracts/game-lines-and-lookups.md`. What to
-  build next: `dev plans/contracts/cards-runes-pills-pages.md` (approved), then `dev plans/ideas-2026-12-24.md`.
+  `/book-of-virtues-wisps`, `/birthright`. Contract: `dev plans/contracts/game-lines-and-lookups.md`.
+- PR #44 (built 2026-12-26): a page for each of the 97 cards, runes and soul stones and the 50 pills, and two
+  lists, `/cards` and `/pills` (1,141 pages in all), with pictures the site drew itself. Contract:
+  `dev plans/contracts/cards-runes-pills-pages.md`. What to build next: `dev plans/ideas-2026-12-24.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -93,7 +95,7 @@ the machine's global Python 3.14 lacks wheels for some packages).
 ## Rules that are specific to this project
 
 1. **Game data has one home.** `data/items.json`, `trinkets.json`, `characters.json`, `achievements.json`,
-   `details.json` and `meta.json` are generated: change `data/sources/` or `scripts/gamedata.py`, never the
+   `cards.json`, `pills.json`, `details.json` and `meta.json` are generated: change `data/sources/` or `scripts/gamedata.py`, never the
    output. `data/synergies.json`, `transformations.json`, `unlock-conditions.json` and `data/content/*.json`
    are edited by hand (a reworded label in `pages.json` needs `build`). Community synergies live in
    SQLite on top of it (decision 0008) and join it only through `add-submissions`: the weekly fold (checked

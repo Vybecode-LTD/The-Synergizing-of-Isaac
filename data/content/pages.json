@@ -131,6 +131,39 @@
     "h1": "Birthright for every character",
     "lede": "Birthright has a different effect for each character. This is what it does for each one, in the game’s own words."
   },
+  "cards": {
+    "titles": ["All {cards} Cards and Runes: Binding of Isaac | {domain}"],
+    "description": "Every tarot card, playing card, rune and soul stone in The Binding of Isaac: Repentance+ and what each one does, in the game’s own words.",
+    "h1": "Cards and runes",
+    "lede": "What every card, rune and soul stone does, in the game’s own words. Open one to see what changes it and how to unlock it."
+  },
+  "card": {
+    "titles": [
+      "{titleName}: Binding of Isaac {typeTitle} Effect | {domain}",
+      "{titleName}: Binding of Isaac {typeTitle} | {domain}",
+      "{titleName} | Binding of Isaac | {domain}",
+      "{titleName} | {domain}"
+    ],
+    "description": "What does {titleName} do in The Binding of Isaac: Repentance+? This {typeLower}’s effect in the game’s own words{changesText}.{unlockText}",
+    "h1": "{name}",
+    "lede": ""
+  },
+  "pills": {
+    "titles": ["All {pills} Pill Effects: Binding of Isaac | {domain}"],
+    "description": "What each of the {pills} pills does in The Binding of Isaac: Repentance+, in the game’s own words, with what a horse pill, Placebo or False PHD changes.",
+    "h1": "Pills",
+    "lede": "What every pill does, in the game’s own words. Open one to see its horse pill and what else changes it."
+  },
+  "pill": {
+    "titles": [
+      "{titleName}: Binding of Isaac Pill Effect | {domain}",
+      "{titleName} Pill | Binding of Isaac | {domain}",
+      "{titleName} Pill | {domain}"
+    ],
+    "description": "What does the pill {titleName} do in The Binding of Isaac: Repentance+? Its effect in the game’s own words{changesText}.{unlockText}",
+    "h1": "{name}",
+    "lede": ""
+  },
   "about": {
     "titles": ["About {domain}: Data Sources, Ratings and AI Analysis"],
     "description": "What {domain} is, where its Binding of Isaac item data comes from, how synergy ratings and the AI analysis work, and what happens to your data.",
@@ -172,6 +205,8 @@
     "poolsLink": "Item pools",
     "transformationsLink": "Transformations",
     "unlocksLink": "Unlocks checklist",
+    "cardsLink": "Cards and runes",
+    "pillsLink": "Pills",
     "lookupMore": "More about {name}",
     "unlockGroups": { "characters": "Characters", "items": "Items", "trinkets": "Trinkets", "other": "Everything else" },
     "unlocksWord": "unlocks",
@@ -195,13 +230,17 @@
     "relatedPool": "More {pool} items",
     "relatedItems": "More items",
     "relatedTrinkets": "More trinkets",
+    "relatedCards": "More {type}",
+    "relatedPills": "More pills",
     "shareImage": "{domain}: synergy builder for {game}"
   },
   "meta": {
     "itemKind": { "active": "active item", "passive": "passive item" },
     "pools": [" Item pool: {pools}.", " Item pools: {pools}."],
     "startsWith": " Starts with {items}.",
-    "unlock": " {label}: {value}."
+    "unlock": " {label}: {value}.",
+    "reversed": "{name} (reversed)",
+    "changes": ", also with {names}"
   },
   "details": {
     "heading": "What the game says",
@@ -210,6 +249,8 @@
     "with": "with {names}",
     "as": "as {names}",
     "golden": "golden",
+    "horse": "horse pill",
+    "greed": "in Greed Mode",
     "and": "and",
     "or": "or",
     "orBoth": "{first} or {second}, or both",
@@ -235,12 +276,25 @@
     "familiar": "Familiar",
     "itemId": "Item ID",
     "trinketId": "Trinket ID",
+    "cardType": "Type",
+    "quote": "Pickup quote",
+    "quoted": "“{quote}”",
+    "worksWith": "Works with",
     "plus": "In Repentance+",
     "plusQuality": "quality {n}",
     "plusCharge": "{charge}",
     "plusDevilPrice": "devil deal price {hearts}",
     "plusPoolsAdded": "also found in {pools}",
     "plusPoolsRemoved": "no longer found in {pools}"
+  },
+  "cardTypes": {
+    "tarot": { "one": "Tarot card", "many": "Tarot cards", "title": "Tarot Card" },
+    "tarot_reverse": { "one": "Reversed tarot card", "many": "Reversed tarot cards", "title": "Tarot Card" },
+    "suit": { "one": "Playing card", "many": "Playing cards", "title": "Card" },
+    "special": { "one": "Special card", "many": "Special cards", "title": "Card" },
+    "rune": { "one": "Rune", "many": "Runes", "title": "Rune" },
+    "soul": { "one": "Soul stone", "many": "Soul stones", "title": "Soul Stone" },
+    "object": { "one": "Object", "many": "Objects", "title": "Object" }
   },
   "poolNames": {
     "treasure": "Treasure Room",

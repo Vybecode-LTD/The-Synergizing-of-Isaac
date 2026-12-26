@@ -114,6 +114,15 @@ def beside(ids: list[int], own: int) -> list[int]:
     return [i for i in ids[start : start + size] if i != own]
 
 
+def around(ids: list[int], own: int) -> list[int]:
+    """The NEIGHBOURS on each side of `own` in a list that runs round from its end to its start, in the list's
+    order: every link is returned, at the ends too. All the others where the list is that short. Mirrors
+    `around` in web/src/engine/browse.ts."""
+    at, size = ids.index(own), len(ids)
+    near = {(at + step) % size for step in range(-NEIGHBOURS, NEIGHBOURS + 1)} - {at}
+    return [ids[i] for i in sorted(near)]
+
+
 @dataclass
 class GameData:
     items: list[dict[str, Any]]
@@ -135,6 +144,10 @@ class GameData:
     transformations_source: str = ""
     # data/details.json: the game's own description of each pickup (dev plans/contracts/game-descriptions.md).
     details: dict[str, Any] = field(default_factory=dict)
+    # data/cards.json (the cards, runes and soul stones) and data/pills.json, in the game's order
+    # (dev plans/contracts/cards-runes-pills-pages.md).
+    cards: list[dict[str, Any]] = field(default_factory=list)
+    pills: list[dict[str, Any]] = field(default_factory=list)
     # The curated entries by their pickups, sorted, whatever characters they need.
     synergies_by_pieces: dict[tuple[tuple[int, ...], tuple[int, ...]], list[str]] = field(default_factory=dict)
 
@@ -189,6 +202,8 @@ class GameData:
             achievements=achievements,
             achievement_by_id={a["id"]: a for a in achievements},
             details=read("details.json"),
+            cards=read("cards.json"),
+            pills=read("pills.json"),
         )
 
     # ------------------------------------------------------------ pools and transformations
@@ -262,6 +277,29 @@ class GameData:
         pool, ids = next(g for g in self._main_pools if record["id"] in g[1])
         return pool, [self.item_by_id[i] for i in beside(ids, record["id"])]
 
+    # ------------------------------------------------------------ cards, runes and pills
+    # dev plans/contracts/cards-runes-pills-pages.md; mirrors web/src/engine/browse.ts.
+
+    def pocket_by_slug(self, kind: str, slug: str) -> dict[str, Any] | None:
+        """A card, rune or soul stone ("card") or a pill ("pill") by its address."""
+        return next((r for r in (self.cards if kind == "card" else self.pills) if r["slug"] == slug), None)
+
+    def card_groups(self) -> list[dict[str, Any]]:
+        """The cards by type, in the order pages.json names the types: /cards' sections."""
+        types = self.content["pages"]["cardTypes"]
+        return [{"type": t, "cards": [c for c in self.cards if c["type"] == t]} for t in types]
+
+    def pocket_related(self, kind: str, record: dict[str, Any]) -> list[dict[str, Any]]:
+        """What a card's or pill's page offers next: the ones around it among its type, or among the pills."""
+        records = self.pills if kind == "pill" else [c for c in self.cards if c["type"] == record["type"]]
+        by_id = {r["id"]: r for r in records}
+        return [by_id[i] for i in around([r["id"] for r in records], record["id"])]
+
+    def pocket_lists(self, kind: str, pickup: int) -> list[str]:
+        """Which of the two lists has something an item or trinket changes: "cards", "pills", or neither."""
+        lists = {"cards": self.cards, "pills": self.pills}
+        return [name for name, records in lists.items() if any(pickup in r.get(f"{kind}s", []) for r in records)]
+
     def pool_names(self, record: dict[str, Any]) -> list[str]:
         """The pools an item is found in, by the names the pages show, A to Z."""
         names = self.content["pages"]["poolNames"]
@@ -280,7 +318,7 @@ class GameData:
         return ", ".join(parts)
 
     def detail(self, kind: str, pickup: int) -> dict[str, Any] | None:
-        """What the game itself says about an item or trinket, or None where it says nothing."""
+        """What the game itself says about an item, trinket, card or pill, or None where it says nothing."""
         found: dict[str, Any] | None = self.details.get(f"{kind}s", {}).get(str(pickup))
         return found
 

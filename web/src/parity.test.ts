@@ -1,8 +1,24 @@
 import parityJson from "@data/tests/parity.json";
 import { describe, expect, it } from "vitest";
-import { mainPools, poolList, related, transformationMembers } from "./engine/browse";
+import {
+  cardGroups,
+  mainPools,
+  pocketLists,
+  pocketRelated,
+  poolList,
+  related,
+  transformationMembers,
+} from "./engine/browse";
 import { gameData } from "./engine/data";
-import { birthrightLines, birthrightRows, detailFor, detailRows, detailTexts, loadDetails } from "./engine/details";
+import {
+  birthrightLines,
+  birthrightRows,
+  type DetailKind,
+  detailFor,
+  detailRows,
+  detailTexts,
+  loadDetails,
+} from "./engine/details";
 import { factLines, transformationNames, unlockLine } from "./engine/summary";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
 import type { Build } from "./engine/types";
@@ -48,7 +64,7 @@ describe("the browser agrees with the server", () => {
     "writes what the game says about %s the same way",
     async (_name, expected) => {
       const details = await loadDetails();
-      const detail = detailFor(details, expected.kind as "item" | "trinket", expected.id);
+      const detail = detailFor(details, expected.kind as DetailKind, expected.id);
       expect(detailTexts(detail, pageContent.details)).toEqual(expected.lines);
     },
   );
@@ -80,6 +96,25 @@ describe("the browser agrees with the server", () => {
     expect(new Set(parityJson.related.map((r) => r.pool)).size).toBeGreaterThanOrEqual(3);
     for (const { kind, id, pool, ids } of parityJson.related) {
       expect(related(kind as "item" | "trinket", id, groups, gameData.trinkets)).toEqual({ pool, ids });
+    }
+  });
+
+  // dev plans/contracts/cards-runes-pills-pages.md
+  it("puts every card in the same section, and offers the same cards and pills next", () => {
+    expect(cardGroups(gameData).map((g) => ({ type: g.type, cards: g.cards.map((c) => c.id) }))).toEqual(
+      parityJson.cardGroups,
+    );
+    expect(parityJson.pocketRelated.some((r) => r.ids.length < 6)).toBe(true);
+    for (const { kind, id, ids } of parityJson.pocketRelated) {
+      const record = (kind === "card" ? gameData.cards : gameData.pills).find((r) => r.id === id)!;
+      expect(pocketRelated(kind as "card" | "pill", record, gameData).map((r) => r.id)).toEqual(ids);
+    }
+  });
+
+  it("links the same list from the pickups the cards and pills name", () => {
+    expect(new Set(parityJson.pocketLists.map((p) => p.lists.join()))).toEqual(new Set(["cards", "pills", ""]));
+    for (const { kind, id, lists } of parityJson.pocketLists) {
+      expect(pocketLists(kind as "item" | "trinket", id, gameData)).toEqual(lists);
     }
   });
 
@@ -177,6 +212,8 @@ describe("page text rules", () => {
       "/synergies",
       "/pools",
       "/transformations",
+      "/cards",
+      "/pills",
       "/unlocks",
       "/about",
       ...poolList(gameData).map((p) => `/pools/${p.slug}`),
@@ -184,6 +221,8 @@ describe("page text rules", () => {
       ...gameData.items.map((i) => `/items/${i.slug}`),
       ...gameData.trinkets.map((t) => `/trinkets/${t.slug}`),
       ...gameData.characters.map((c) => `/characters/${c.slug}`),
+      ...gameData.cards.map((c) => `/cards/${c.slug}`),
+      ...gameData.pills.map((p) => `/pills/${p.slug}`),
     ];
     const tooLong = paths.map((p) => describePage(p)).filter((p) => p.title.length > 60 || p.description.length > 160);
     expect(tooLong.map((p) => p.path)).toEqual([]);

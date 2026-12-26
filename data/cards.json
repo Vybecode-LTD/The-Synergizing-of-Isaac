@@ -1,0 +1,1062 @@
+[
+ {
+  "id": 1,
+  "name": "0 - The Fool",
+  "slug": "the-fool",
+  "type": "tarot",
+  "quote": "Where journey begins",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 2,
+  "name": "I - The Magician",
+  "slug": "the-magician",
+  "type": "tarot",
+  "quote": "May you never miss your goal",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 3,
+  "name": "II - The High Priestess",
+  "slug": "the-high-priestess",
+  "type": "tarot",
+  "quote": "Mother is watching you",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 4,
+  "name": "III - The Empress",
+  "slug": "the-empress",
+  "type": "tarot",
+  "quote": "May your rage bring power",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 5,
+  "name": "IV - The Emperor",
+  "slug": "the-emperor",
+  "type": "tarot",
+  "quote": "Challenge me!",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 6,
+  "name": "V - The Hierophant",
+  "slug": "the-hierophant",
+  "type": "tarot",
+  "quote": "Two prayers for the lost",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 7,
+  "name": "VI - The Lovers",
+  "slug": "the-lovers",
+  "type": "tarot",
+  "quote": "May you prosper and be in good health",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 8,
+  "name": "VII - The Chariot",
+  "slug": "the-chariot",
+  "type": "tarot",
+  "quote": "May nothing stand before you",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 9,
+  "name": "VIII - Justice",
+  "slug": "justice",
+  "type": "tarot",
+  "quote": "May your future become balanced",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 10,
+  "name": "IX - The Hermit",
+  "slug": "the-hermit",
+  "type": "tarot",
+  "quote": "May you see what life has to offer",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 11,
+  "name": "X - Wheel of Fortune",
+  "slug": "wheel-of-fortune",
+  "type": "tarot",
+  "quote": "Spin the wheel of destiny",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 12,
+  "name": "XI - Strength",
+  "slug": "strength",
+  "type": "tarot",
+  "quote": "May your power bring rage",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 13,
+  "name": "XII - The Hanged Man",
+  "slug": "the-hanged-man",
+  "type": "tarot",
+  "quote": "May you find enlightenment",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 14,
+  "name": "XIII - Death",
+  "slug": "death",
+  "type": "tarot",
+  "quote": "Lay waste to all that oppose you",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 15,
+  "name": "XIV - Temperance",
+  "slug": "temperance",
+  "type": "tarot",
+  "quote": "May you be pure in heart",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 16,
+  "name": "XV - The Devil",
+  "slug": "the-devil",
+  "type": "tarot",
+  "quote": "Revel in the power of darkness",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 17,
+  "name": "XVI - The Tower",
+  "slug": "the-tower",
+  "type": "tarot",
+  "quote": "Destruction brings creation",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 18,
+  "name": "XVII - The Stars",
+  "slug": "the-stars",
+  "type": "tarot",
+  "quote": "May you find what you desire",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 19,
+  "name": "XVIII - The Moon",
+  "slug": "the-moon",
+  "type": "tarot",
+  "quote": "May you find all you have lost",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 20,
+  "name": "XIX - The Sun",
+  "slug": "the-sun",
+  "type": "tarot",
+  "quote": "May the light heal and enlighten you",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 21,
+  "name": "XX - Judgement",
+  "slug": "judgement",
+  "type": "tarot",
+  "quote": "Judge lest ye be judged",
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 22,
+  "name": "XXI - The World",
+  "slug": "the-world",
+  "type": "tarot",
+  "quote": "Open your eyes and see",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 23,
+  "name": "2 of Clubs",
+  "slug": "2-of-clubs",
+  "type": "suit",
+  "quote": "Item multiplier",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 24,
+  "name": "2 of Diamonds",
+  "slug": "2-of-diamonds",
+  "type": "suit",
+  "quote": "Item multiplier",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 25,
+  "name": "2 of Spades",
+  "slug": "2-of-spades",
+  "type": "suit",
+  "quote": "Item multiplier",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 26,
+  "name": "2 of Hearts",
+  "slug": "2-of-hearts",
+  "type": "suit",
+  "quote": "Item multiplier",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 27,
+  "name": "Ace of Clubs",
+  "slug": "ace-of-clubs",
+  "type": "suit",
+  "quote": "Convert all",
+  "unlock": 322,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 28,
+  "name": "Ace of Diamonds",
+  "slug": "ace-of-diamonds",
+  "type": "suit",
+  "quote": "Convert all",
+  "unlock": 326,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 29,
+  "name": "Ace of Spades",
+  "slug": "ace-of-spades",
+  "type": "suit",
+  "quote": "Convert all",
+  "unlock": 327,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 30,
+  "name": "Ace of Hearts",
+  "slug": "ace-of-hearts",
+  "type": "suit",
+  "quote": "Convert all",
+  "unlock": 329,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 31,
+  "name": "Joker",
+  "slug": "joker",
+  "type": "suit",
+  "quote": "???",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 32,
+  "name": "Hagalaz",
+  "slug": "hagalaz",
+  "type": "rune",
+  "quote": "Destruction",
+  "unlock": 89,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 33,
+  "name": "Jera",
+  "slug": "jera",
+  "type": "rune",
+  "quote": "Abundance",
+  "unlock": 90,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 34,
+  "name": "Ehwaz",
+  "slug": "ehwaz",
+  "type": "rune",
+  "quote": "Passage",
+  "unlock": 91,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 35,
+  "name": "Dagaz",
+  "slug": "dagaz",
+  "type": "rune",
+  "quote": "Purity",
+  "unlock": 92,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 36,
+  "name": "Ansuz",
+  "slug": "ansuz",
+  "type": "rune",
+  "quote": "Vision",
+  "unlock": 93,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 37,
+  "name": "Perthro",
+  "slug": "perthro",
+  "type": "rune",
+  "quote": "Change",
+  "unlock": 94,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 38,
+  "name": "Berkano",
+  "slug": "berkano",
+  "type": "rune",
+  "quote": "Companionship",
+  "unlock": 95,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 39,
+  "name": "Algiz",
+  "slug": "algiz",
+  "type": "rune",
+  "quote": "Resistance",
+  "unlock": 96,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 40,
+  "name": "Blank Rune",
+  "slug": "blank-rune",
+  "type": "rune",
+  "quote": "???",
+  "unlock": 233,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 41,
+  "name": "Black Rune",
+  "slug": "black-rune",
+  "type": "rune",
+  "quote": "Void",
+  "unlock": 309,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 42,
+  "name": "Chaos Card",
+  "slug": "chaos-card",
+  "type": "special",
+  "quote": "???",
+  "unlock": 97,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 43,
+  "name": "Credit Card",
+  "slug": "credit-card",
+  "type": "special",
+  "quote": "Charge it!",
+  "unlock": 98,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 44,
+  "name": "Rules Card",
+  "slug": "rules-card",
+  "type": "special",
+  "quote": "???",
+  "unlock": 99,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 45,
+  "name": "A Card Against Humanity",
+  "slug": "a-card-against-humanity",
+  "type": "special",
+  "quote": "Something stinks...",
+  "unlock": 100,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 46,
+  "name": "Suicide King",
+  "slug": "suicide-king",
+  "type": "special",
+  "quote": "A true ending?",
+  "unlock": 120,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 47,
+  "name": "Get Out Of Jail Free Card",
+  "slug": "get-out-of-jail-free-card",
+  "type": "special",
+  "quote": "Open Sesame",
+  "unlock": 225,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 48,
+  "name": "? Card",
+  "slug": "question-mark-card",
+  "type": "special",
+  "quote": "Double active",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 49,
+  "name": "Dice Shard",
+  "slug": "dice-shard",
+  "type": "object",
+  "quote": "D6 + D20"
+ },
+ {
+  "id": 50,
+  "name": "Emergency Contact",
+  "slug": "emergency-contact",
+  "type": "object",
+  "quote": "Help from above"
+ },
+ {
+  "id": 51,
+  "name": "Holy Card",
+  "slug": "holy-card",
+  "type": "special",
+  "quote": "You feel protected",
+  "unlock": 293,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 52,
+  "name": "Huge Growth",
+  "slug": "huge-growth",
+  "type": "special",
+  "quote": "Become immense!",
+  "unlock": 361,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 53,
+  "name": "Ancient Recall",
+  "slug": "ancient-recall",
+  "type": "special",
+  "quote": "Draw 3 cards",
+  "unlock": 362,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 54,
+  "name": "Era Walk",
+  "slug": "era-walk",
+  "type": "special",
+  "quote": "Savor the moment",
+  "unlock": 363,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 55,
+  "name": "Rune Shard",
+  "slug": "rune-shard",
+  "type": "rune",
+  "quote": "It still glows faintly",
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 56,
+  "name": "0 - The Fool?",
+  "slug": "the-fool-reversed",
+  "type": "tarot_reverse",
+  "quote": "Let go and move on",
+  "unlock": 524,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 57,
+  "name": "I - The Magician?",
+  "slug": "the-magician-reversed",
+  "type": "tarot_reverse",
+  "quote": "May no harm come to you",
+  "unlock": 525,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 58,
+  "name": "II - The High Priestess?",
+  "slug": "the-high-priestess-reversed",
+  "type": "tarot_reverse",
+  "quote": "Run",
+  "unlock": 526,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 59,
+  "name": "III - The Empress?",
+  "slug": "the-empress-reversed",
+  "type": "tarot_reverse",
+  "quote": "May your love bring protection",
+  "unlock": 527,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 60,
+  "name": "IV - The Emperor?",
+  "slug": "the-emperor-reversed",
+  "type": "tarot_reverse",
+  "quote": "May you find a worthy opponent",
+  "unlock": 528,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 61,
+  "name": "V - The Hierophant?",
+  "slug": "the-hierophant-reversed",
+  "type": "tarot_reverse",
+  "quote": "Two prayers for the forgotten",
+  "unlock": 529,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 62,
+  "name": "VI - The Lovers?",
+  "slug": "the-lovers-reversed",
+  "type": "tarot_reverse",
+  "quote": "May your heart shatter into pieces",
+  "unlock": 530,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 63,
+  "name": "VII - The Chariot?",
+  "slug": "the-chariot-reversed",
+  "type": "tarot_reverse",
+  "quote": "May nothing walk past you",
+  "unlock": 531,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 64,
+  "name": "VIII - Justice?",
+  "slug": "justice-reversed",
+  "type": "tarot_reverse",
+  "quote": "May your sins come back to torment you",
+  "unlock": 532,
+  "items": [
+   451,
+   286
+  ],
+  "trinkets": [
+   61
+  ]
+ },
+ {
+  "id": 65,
+  "name": "IX - The Hermit?",
+  "slug": "the-hermit-reversed",
+  "type": "tarot_reverse",
+  "quote": "May you see the value of all things in life",
+  "unlock": 533,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 66,
+  "name": "X - Wheel of Fortune?",
+  "slug": "wheel-of-fortune-reversed",
+  "type": "tarot_reverse",
+  "quote": "Throw the dice of fate",
+  "unlock": 534,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 67,
+  "name": "XI - Strength?",
+  "slug": "strength-reversed",
+  "type": "tarot_reverse",
+  "quote": "May you break their resolve",
+  "unlock": 535,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 68,
+  "name": "XII - The Hanged Man?",
+  "slug": "the-hanged-man-reversed",
+  "type": "tarot_reverse",
+  "quote": "May your greed know no bounds",
+  "unlock": 536,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 69,
+  "name": "XIII - Death?",
+  "slug": "death-reversed",
+  "type": "tarot_reverse",
+  "quote": "May life spring forth from the fallen",
+  "unlock": 537,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 70,
+  "name": "XIV - Temperance?",
+  "slug": "temperance-reversed",
+  "type": "tarot_reverse",
+  "quote": "May your hunger be satiated",
+  "unlock": 538,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 71,
+  "name": "XV - The Devil?",
+  "slug": "the-devil-reversed",
+  "type": "tarot_reverse",
+  "quote": "Bask in the light of your mercy",
+  "unlock": 539,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 72,
+  "name": "XVI - The Tower?",
+  "slug": "the-tower-reversed",
+  "type": "tarot_reverse",
+  "quote": "Creation brings destruction",
+  "unlock": 540,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 73,
+  "name": "XVII - The Stars?",
+  "slug": "the-stars-reversed",
+  "type": "tarot_reverse",
+  "quote": "May your loss bring fortune",
+  "unlock": 541,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 74,
+  "name": "XVIII - The Moon?",
+  "slug": "the-moon-reversed",
+  "type": "tarot_reverse",
+  "quote": "May you remember lost memories",
+  "unlock": 542,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 75,
+  "name": "XIX - The Sun?",
+  "slug": "the-sun-reversed",
+  "type": "tarot_reverse",
+  "quote": "May the darkness swallow all around you",
+  "unlock": 542,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 76,
+  "name": "XX - Judgement?",
+  "slug": "judgement-reversed",
+  "type": "tarot_reverse",
+  "quote": "May you redeem those found wanting",
+  "unlock": 543,
+  "items": [
+   451,
+   286
+  ]
+ },
+ {
+  "id": 77,
+  "name": "XXI - The World?",
+  "slug": "the-world-reversed",
+  "type": "tarot_reverse",
+  "quote": "Step into the abyss",
+  "unlock": 544,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 78,
+  "name": "Cracked Key",
+  "slug": "cracked-key",
+  "type": "object",
+  "quote": "???",
+  "unlock": 415
+ },
+ {
+  "id": 79,
+  "name": "Queen of Hearts",
+  "slug": "queen-of-hearts",
+  "type": "suit",
+  "quote": "<3",
+  "unlock": 602,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 80,
+  "name": "Wild Card",
+  "slug": "wild-card",
+  "type": "special",
+  "quote": "Again",
+  "unlock": 610,
+  "items": [
+   286
+  ]
+ },
+ {
+  "id": 81,
+  "name": "Soul of Isaac",
+  "slug": "soul-of-isaac",
+  "type": "soul",
+  "quote": "Reroll... or not",
+  "unlock": 618,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 82,
+  "name": "Soul of Magdalene",
+  "slug": "soul-of-magdalene",
+  "type": "soul",
+  "quote": "Give me your love!",
+  "unlock": 619,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 83,
+  "name": "Soul of Cain",
+  "slug": "soul-of-cain",
+  "type": "soul",
+  "quote": "Opens the unopenable",
+  "unlock": 620,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 84,
+  "name": "Soul of Judas",
+  "slug": "soul-of-judas",
+  "type": "soul",
+  "quote": "Right behind you",
+  "unlock": 621,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 85,
+  "name": "Soul of ???",
+  "slug": "soul-of-blue-baby",
+  "type": "soul",
+  "quote": "Chemical warfare",
+  "unlock": 622,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 86,
+  "name": "Soul of Eve",
+  "slug": "soul-of-eve",
+  "type": "soul",
+  "quote": "Your very own murder",
+  "unlock": 623,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 87,
+  "name": "Soul of Samson",
+  "slug": "soul-of-samson",
+  "type": "soul",
+  "quote": "Slay a thousand",
+  "unlock": 624,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 88,
+  "name": "Soul of Azazel",
+  "slug": "soul-of-azazel",
+  "type": "soul",
+  "quote": "Demon rage!",
+  "unlock": 625,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 89,
+  "name": "Soul of Lazarus",
+  "slug": "soul-of-lazarus",
+  "type": "soul",
+  "quote": "Life after death",
+  "unlock": 626,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 90,
+  "name": "Soul of Eden",
+  "slug": "soul-of-eden",
+  "type": "soul",
+  "quote": "Embrace chaos",
+  "unlock": 627,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 91,
+  "name": "Soul of the Lost",
+  "slug": "soul-of-the-lost",
+  "type": "soul",
+  "quote": "Leave your body behind",
+  "unlock": 628,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 92,
+  "name": "Soul of Lilith",
+  "slug": "soul-of-lilith",
+  "type": "soul",
+  "quote": "Motherhood",
+  "unlock": 629,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 93,
+  "name": "Soul of the Keeper",
+  "slug": "soul-of-the-keeper",
+  "type": "soul",
+  "quote": "$$$",
+  "unlock": 630,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 94,
+  "name": "Soul of Apollyon",
+  "slug": "soul-of-apollyon",
+  "type": "soul",
+  "quote": "Bringer of calamity",
+  "unlock": 631,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 95,
+  "name": "Soul of the Forgotten",
+  "slug": "soul-of-the-forgotten",
+  "type": "soul",
+  "quote": "Skeletal protector",
+  "unlock": 632,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 96,
+  "name": "Soul of Bethany",
+  "slug": "soul-of-bethany",
+  "type": "soul",
+  "quote": "Friends from beyond",
+  "unlock": 633,
+  "items": [
+   263
+  ]
+ },
+ {
+  "id": 97,
+  "name": "Soul of Jacob and Esau",
+  "slug": "soul-of-jacob-and-esau",
+  "type": "soul",
+  "quote": "Bound by blood",
+  "unlock": 634,
+  "items": [
+   263
+  ]
+ }
+]

@@ -4,6 +4,16 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
+## As of 2026-12-26
+
+- PR #44 (built 2026-12-26): `/cards` (97: tarot, reversed, playing and special cards, runes, soul stones,
+  objects) and `/pills` (50), and a page for each: its type, pickup quote and unlock, what the game says (with
+  Tarot Cloth, Blank Card, a horse pill and so on), the items and trinkets it works with, and its
+  neighbours. Seven items and two trinkets link back. Names, types and unlocks come from Repentance+'s
+  `pocketitems.xml`; the eight pictures are the site's own (the owner's choice: no licence covers the
+  game's). 1,141 pages, 992 before (`dev plans/contracts/cards-runes-pills-pages.md`).
+- PR #43 (merged 2026-12-25 as `70a4e55`): docs only: the SEO re-measure and the contract for PR #44.
+
 ## As of 2026-12-25
 
 - PR #41 (merged and live 2026-12-25 as `cdbb578`): the game's own lines in the builder (the search box's

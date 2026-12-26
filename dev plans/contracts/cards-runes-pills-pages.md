@@ -3,7 +3,7 @@ feature: A page for every card, rune and pill
 status: approved     # draft → approved → done, or superseded (link the replacement)
 approved: 2026-12-25 # the owner chose the idea, then "Pictures first": §8's picks, and 4 the other way
 plan: dev plans/ideas-2026-12-24.md ("Cheap wins from what PR #39 added": cards, runes and pills)
-pr: —                # predicted 44
+pr: 44               # built 2026-12-26 with our own pictures; done once merged and proven live
 ---
 
 # Contract: a page for every card, rune and pill
@@ -130,3 +130,42 @@ Answered 2026-12-25 ("Pictures first"): picks 1, 2, 3 and 5 stand as written; 4 
 5. **The footer and the item pages are the way in**, not the top menu.
 
 ## Changes after approval
+
+### 2026-12-25: the picture search (§2) found no licence that covers the art
+
+Asked of the owner before anything else was built; the answer is in the next section.
+
+- **The tracker's repository** (`Rchardon/RebirthItemTracker`, BSD-2-Clause): no card, rune or pill picture
+  among its 2,852 paths.
+- **The mirror** (`Derugon/TBoIR-resources`, branch `1.9.7.15.J374`): has the art (`gfx/ui/ui_cardfronts.png`,
+  `gfx/ui/ui_cardspills.png`, `gfx/items/pick ups/pickup_soulstones.png`) and an Unlicense file on `master`.
+  The Unlicense gives up its author's own copyright, and the README says the files are the game's
+  resources, so it does not license Nicalis's art.
+- **The wiki** (read in Chrome): the file pages of Holy Card, 0 - The Fool, Black Rune and Soul of Isaac carry
+  the "game" notice: Nicalis or Edmund McMillen hold the copyright. It grants nothing. The wiki's copyright
+  page was not read (a Cloudflare check came up).
+- One web search found no Nicalis fan-content policy; GitHub searches found no other licensed set.
+- **No source can give a pill its own picture:** the art is per colour, and the game deals the colours anew
+  each run (§6). "Every row and page shows one" (§2) cannot hold for the 50 pills with the game's art.
+- The tracker's BSD licence has the same gap for the item sprites: `data/README.md` already says the artwork
+  is the game's, used as an unofficial fan reference.
+
+### 2026-12-26: "Draw our own", and what changed while building
+
+1. **The owner chose our own pictures** ("Draw our own", over the mirror's art or none): eight, one per type of
+   card and one for the pill, drawn by `dev plans/tools/draw_pocket_art.py` into `data/sprites/pocket/`. They
+   are not copies of the game's art. `npm run sprites` packs them as `pocket.webp`, in the order `cardTypes`
+   names the types, the pill last.
+2. **Soul stones are a type of their own** (`soul`): `/cards` has 11 runes and 17 soul stones, not 28 runes.
+   `cardTypes` entries are `{one, many, title}`.
+3. **Card 15's two `tag` 1 lines are "In Greed Mode"**: Temperance's wiki page, read in Chrome 2026-12-26. That
+   mark on any other card stops the build.
+4. **`cards.json` and `pills.json` also carry `items` and `trinkets`**, the pickups their lines name, so both
+   sides have the links and the descriptions without the details chunk. The label is "Works with", and two
+   trinkets have it too: The Left Hand (cards) and Safety Scissors (pills).
+5. **Experimental Pill's "With PhD"** is worked out: the file only says which of its lines an item takes away.
+6. Two conditions read "With Tarot Cloth and with The Left Hand", the words the site already had.
+7. "? Card" is `/cards/question-mark-card`: its name leaves `slugify` nothing to tell it by.
+8. Neighbours run round the list (`around`, both sides), so every link is returned at the ends too. The three
+   objects have two each.
+9. A list row stands without its lines: if the chunk never arrives, `/cards` still links all 97.

@@ -1,10 +1,22 @@
 import achievementsJson from "@data/achievements.json";
+import cardsJson from "@data/cards.json";
 import charactersJson from "@data/characters.json";
 import itemsJson from "@data/items.json";
+import pillsJson from "@data/pills.json";
 import synergiesJson from "@data/synergies.json";
 import transformationsJson from "@data/transformations.json";
 import trinketsJson from "@data/trinkets.json";
-import type { Achievement, Character, Item, Synergy, SynergyRecord, Transformation, Trinket } from "./types";
+import type {
+  Achievement,
+  Card,
+  Character,
+  Item,
+  Pill,
+  Synergy,
+  SynergyRecord,
+  Transformation,
+  Trinket,
+} from "./types";
 
 export interface GameData {
   items: Item[];
@@ -21,6 +33,9 @@ export interface GameData {
   trinketBySlug: Map<string, Trinket>;
   trinketIndex: Map<number, number>;
   characterBySlug: Map<string, Character>;
+  /** The cards, runes and soul stones, and the pills, in the game's order. */
+  cards: Card[];
+  pills: Pill[];
 }
 
 /** Turn name-keyed records into id-keyed synergies. Names that match nothing are returned, never dropped silently. */
@@ -73,6 +88,8 @@ export function createGameData(
   records: SynergyRecord[],
   transformations: Transformation[] = [],
   achievements: Achievement[] = [],
+  cards: Card[] = [],
+  pills: Pill[] = [],
 ): GameData {
   const { synergies } = resolveSynergies(records, items, trinkets, characters);
   return {
@@ -90,6 +107,8 @@ export function createGameData(
     trinketBySlug: new Map(trinkets.map((t) => [t.slug, t])),
     trinketIndex: new Map(trinkets.map((t, index) => [t.id, index])),
     characterBySlug: new Map(characters.map((c) => [c.slug, c])),
+    cards,
+    pills,
   };
 }
 
@@ -147,6 +166,8 @@ const curated = createGameData(
   synergiesJson as SynergyRecord[],
   transformationsJson.transformations as Transformation[],
   achievementsJson as Achievement[],
+  cardsJson as Card[],
+  pillsJson as Pill[],
 );
 
 /** The curated list, then the community synergies the owner approved: the same list the server rendered from. */

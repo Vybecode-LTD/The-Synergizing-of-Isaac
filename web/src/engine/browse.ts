@@ -1,7 +1,7 @@
 import pagesJson from "@data/content/pages.json";
 import transformationsJson from "@data/transformations.json";
 import type { GameData } from "./data";
-import type { Item, Transformation, Trinket } from "./types";
+import type { Card, CardType, Item, Pill, Transformation, Trinket } from "./types";
 
 /**
  * Item pools and transformations as pages (dev plans/contracts/pool-and-transformation-pages.md).
@@ -99,6 +99,63 @@ export function related(
   if (kind === "trinket") return { pool: null, ids: beside(trinkets.map((t) => t.id), id) };
   const group = groups.find((g) => g.ids.includes(id))!;
   return { pool: group.pool, ids: beside(group.ids, id) };
+}
+
+/**
+ * The NEIGHBOURS on each side of `own` in a list that runs round from its end to its start, in the list's
+ * order: every link is returned, at the ends too. All the others where the list is that short. Mirrors
+ * `around` in api/app/gamedata.py.
+ */
+export function around(ids: readonly number[], own: number): number[] {
+  const at = ids.indexOf(own);
+  const near = new Set<number>();
+  for (let step = -NEIGHBOURS; step <= NEIGHBOURS; step++) near.add((at + step + NEIGHBOURS * ids.length) % ids.length);
+  return ids.filter((_, index) => near.has(index) && index !== at);
+}
+
+/*
+ * The cards, runes and pills (dev plans/contracts/cards-runes-pills-pages.md). Each mirrors the method of the
+ * same name in api/app/gamedata.py; checked through data/tests/parity.json.
+ */
+
+/** The cards by type, in the order pages.json names the types: the sections of /cards. */
+export function cardGroups(data: Pick<GameData, "cards">): { type: CardType; cards: Card[] }[] {
+  const types = Object.keys(pagesJson.cardTypes) as CardType[];
+  return types.map((type) => ({ type, cards: data.cards.filter((card) => card.type === type) }));
+}
+
+/** What a card's or pill's page offers next: the ones around it among its type, or among the pills. */
+export function pocketRelated(
+  kind: "card" | "pill",
+  record: Card | Pill,
+  data: Pick<GameData, "cards" | "pills">,
+): (Card | Pill)[] {
+  const records: (Card | Pill)[] =
+    kind === "pill" ? data.pills : data.cards.filter((card) => card.type === (record as Card).type);
+  const near = new Set(around(records.map((r) => r.id), record.id));
+  return records.filter((r) => near.has(r.id));
+}
+
+/** Which of the two lists has something an item or trinket changes: "cards", "pills", or neither. */
+export function pocketLists(
+  kind: "item" | "trinket",
+  id: number,
+  data: Pick<GameData, "cards" | "pills">,
+): ("cards" | "pills")[] {
+  return (["cards", "pills"] as const).filter((list) =>
+    data[list].some((record) => (kind === "item" ? record.items : record.trinkets)?.includes(id)),
+  );
+}
+
+/** The items, then the trinkets, that a card's or pill's own lines name. Mirrors `works_with` in api/app/pages.py. */
+export function worksWith(
+  record: Pill,
+  data: Pick<GameData, "itemById" | "trinketById">,
+): { kind: "item" | "trinket"; record: Item | Trinket }[] {
+  return [
+    ...(record.items ?? []).map((id) => ({ kind: "item" as const, record: data.itemById.get(id)! })),
+    ...(record.trinkets ?? []).map((id) => ({ kind: "trinket" as const, record: data.trinketById.get(id)! })),
+  ];
 }
 
 export interface Member {

@@ -10535,5 +10535,2596 @@
   "tainted-jacob": [
    "Splits Dark Esau into two. Both Esaus will chase Jacob and charge in unison, Activating Anima Sola also chains and releases both Esaus simultaneously."
   ]
+ },
+ "cards": {
+  "1": {
+   "lines": [
+    "Teleport to the starting room of the current floor"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "lines": [
+    "For the current room:",
+    "+3 range",
+    "Homing shots"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Book of belial effect"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "lines": [
+    "Mom's foot stomps down"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "A second stomp follows shortly after the first"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "lines": [
+    "For the current room:",
+    "+1.5 damage",
+    "+0.3 speed"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "+4.5 damage",
+      "+0.6 speed"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "lines": [
+    "Teleport to the boss room"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "If the boss room isn't cleared, grants 1 soul heart"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "6": {
+   "lines": [
+    "Spawns 2 soul hearts"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 3 soul hearts"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "7": {
+   "lines": [
+    "Spawns 2 red hearts"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 3 red hearts"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "8": {
+   "lines": [
+    "For 6 seconds:",
+    "Become invincible",
+    "+0.28 speed",
+    "Deal 40 contact damage per second"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "For 12 seconds:"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "9": {
+   "lines": [
+    "Spawns 1 heart, key, bomb, coin"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 2 hearts, keys, bombs, coins"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "10": {
+   "lines": [
+    "Teleport to the shop"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Prevents Greed from appearing"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "11": {
+   "lines": [
+    "Spawns a slot machine 74%, fortune teller 25%, or a crane game 1%"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns an additional machine"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "12": {
+   "lines": [
+    "For the current room:",
+    "+1 health",
+    "+0.3 speed",
+    "+0.3 damage",
+    "+2.5 range"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "+2 health",
+      "+0.6 speed",
+      "+0.6 damage",
+      "+5 range"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "13": {
+   "lines": [
+    "Grants flight for the room"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "14": {
+   "lines": [
+    "Deals 40 damage to enemies in the room"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Deals 80 damage to enemies in the room"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "15": {
+   "lines": [
+    "Spawns a blood donation machine"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 2 blood donation machines"
+     ]
+    },
+    {
+     "label": "In Greed Mode",
+     "lines": [
+      "Spawns a devil beggar"
+     ]
+    },
+    {
+     "label": "In Greed Mode and with Tarot Cloth",
+     "lines": [
+      "Spawns 2 devil beggars"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "16": {
+   "lines": [
+    "+2 damage for the room"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "+4 damage for the room"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "17": {
+   "lines": [
+    "Spawns 6 troll bombs in the room"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 12 troll bombs in the room"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "18": {
+   "lines": [
+    "Teleport to the treasure room",
+    "If there is a planetarium, teleport to it instead"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "If the treasure room is unexplored, choose between 2 item pedestals"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "19": {
+   "lines": [
+    "Teleport to the secret room"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "20": {
+   "lines": [
+    "Deals 100 damage to all enemies",
+    "Fully heals Isaac",
+    "Reveals the map",
+    "Removes curse of darkness"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Deals 400 damage to all enemies"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "21": {
+   "lines": [
+    "Spawns a beggar"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 2 beggars"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "22": {
+   "lines": [
+    "Reveals the map"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "23": {
+   "lines": [
+    "Doubles Isaac's bombs",
+    "If Isaac has no bombs, gives 2"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "24": {
+   "lines": [
+    "Doubles Isaac's coins",
+    "If Isaac has no coins, gives 2"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "25": {
+   "lines": [
+    "Doubles Isaac's keys",
+    "If Isaac has no keys, gives 2"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "26": {
+   "lines": [
+    "Doubles Isaac's red hearts",
+    "If Isaac has only empty heart containers, heals one heart"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "27": {
+   "lines": [
+    "Transform all pickups, chests, trinkets, and enemies into bombs"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "28": {
+   "lines": [
+    "Transform all pickups, chests, trinkets, and enemies into coins"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "29": {
+   "lines": [
+    "Transform all pickups, chests, trinkets, and enemies into keys"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "30": {
+   "lines": [
+    "Transform all pickups, chests, trinkets, and enemies into hearts"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "31": {
+   "lines": [
+    "Teleport to the devil or angel room"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "32": {
+   "lines": [
+    "Destroys all breakable obstacles and turrets in the room",
+    "Kills or removes the armor from many stone enemies"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "33": {
+   "lines": [
+    "Duplicates all chests and pickups",
+    "Cannot duplicate jera or trinkets"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "34": {
+   "lines": [
+    "Creates a trap door to the next floor",
+    "Creates a crawl space if used on top of floor decorations"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "35": {
+   "lines": [
+    "Removes curses and grants 1 soul heart"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "36": {
+   "lines": [
+    "Reveals the entire map"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "37": {
+   "lines": [
+    "Rerolls all item pedestals in the current room"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "38": {
+   "lines": [
+    "Grants 3 abyss locusts for the room"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "39": {
+   "lines": [
+    "Isaac gains an invincibility bubble for 20 seconds"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "40": {
+   "lines": [
+    "Grants a random rune effect",
+    "25% chance to drop another blank rune"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "41": {
+   "lines": [
+    "Deals 40 damage to enemies in the room",
+    "Transforms pickups into blue flies and spiders",
+    "Consumes all item pedestals and grants a random stat bonus for each"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "42": {
+   "lines": [
+    "Throws the card in the direction Isaac is moving, killing anything it hits instantly"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "43": {
+   "lines": [
+    "Makes any purchasable items and pickups in the current room free"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "44": {
+   "lines": [
+    "Receive a gameplay hint"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "45": {
+   "lines": [
+    "Fills every floor tile with poop"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "46": {
+   "lines": [
+    "Kills Isaac and spawns 10 pickups and/or items"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "47": {
+   "lines": [
+    "Opens all doors in the current room"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "48": {
+   "lines": [
+    "Copies the effect of Isaac's active item"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Teleport to the I AM ERROR room",
+      "Destroys the card and blank card"
+     ]
+    }
+   ]
+  },
+  "49": {
+   "lines": [
+    "Rerolls all items and pickups in the room"
+   ]
+  },
+  "50": {
+   "lines": [
+    "Spawns 2 Mom's hands that damage and pin enemies"
+   ]
+  },
+  "51": {
+   "lines": [
+    "Block the next damage Isaac would take"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "52": {
+   "lines": [
+    "For the current room:",
+    "+7 damage",
+    "+3 range",
+    "Size up",
+    "Crush rocks by stepping on them"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "53": {
+   "lines": [
+    "Spawns 3 random cards"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "54": {
+   "lines": [
+    "For the current room:",
+    "+0.5 speed",
+    "-1 shot speed",
+    "Slows all enemies"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "55": {
+   "lines": [
+    "Grants a weaker effect of a random rune"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "56": {
+   "lines": [
+    "Drops all health, pickups, and trinkets Isaac is holding, leaving him with 1/2 heart"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Drops the 6 most recent items Isaac picked up"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "57": {
+   "lines": [
+    "Grants a repelling aura that pushes away enemies and projectiles for 1 minute"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "58": {
+   "lines": [
+    "Mom's feet stomp down on Isaac for 1 minute"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "59": {
+   "lines": [
+    "For 1 minute:",
+    "+2 heart containers",
+    "+1.5 fire rate",
+    "-0.1 speed"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "+3 heart containers"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "60": {
+   "lines": [
+    "Teleport to an extra boss fight with a monster from 2 floors deeper"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "61": {
+   "lines": [
+    "Spawns 2 bone hearts"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 3 bone hearts"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "62": {
+   "lines": [
+    "Spawn an item from the current room's pool",
+    "Converts 1 red heart or 2 soul hearts into a broken heart"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 2 items from the current room's pool",
+      "Converts 2 red hearts or 4 soul hearts into 2 broken hearts"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "63": {
+   "lines": [
+    "Transform into a stationary statue with x4 fire rate for 10 seconds"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "64": {
+   "lines": [
+    "Spawns 2-4 locked chests"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 4-14 locked chests"
+     ]
+    },
+    {
+     "label": "With The Left Hand",
+     "lines": [
+      "Spawns 2-4 red chests"
+     ]
+    },
+    {
+     "label": "With Tarot Cloth and with The Left Hand",
+     "lines": [
+      "Spawns 4-14 red chests"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "65": {
+   "lines": [
+    "Transforms pickups, trinkets, and items in the room into coins based on their purchase value"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns an additional penny"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "66": {
+   "lines": [
+    "Activates a random effect from the dice room"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Activates 2 random effects from the dice room"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "67": {
+   "lines": [
+    "Enemies become slowed and take 2x damage for 30 seconds"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "68": {
+   "lines": [
+    "Transform into the Keeper for 30 seconds",
+    "Enemies drop coins when killed"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Transform into the Keeper for 1 minute"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "69": {
+   "lines": [
+    "Spawns a random Bony familiar or bone orbital for each enemy killed in the current room"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "70": {
+   "lines": [
+    "Isaac takes 5 pills"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Isaac takes 10 pills"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "71": {
+   "lines": [
+    "Grants the bible effect and a seraphim familiar for 30 seconds",
+    "Kills Mom, Mom's Heart, and It Lives",
+    "Kills Isaac if used on Satan"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "72": {
+   "lines": [
+    "Spawns 7 rock clusters in the current room"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 14 rock clusters in the current room"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "73": {
+   "lines": [
+    "Removes Isaac's oldest passive item and spawns 2 items from the current room's pool"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Removes Isaac's 2 oldest passive items and spawns 4 items from the current room's pool"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "74": {
+   "lines": [
+    "Teleport to the ultra secret room"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "75": {
+   "lines": [
+    "For the current floor:",
+    "Grants spirit of the night",
+    "+1.5 damage",
+    "Converts red hearts into bone hearts",
+    "Applies curse of darkness"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "76": {
+   "lines": [
+    "Spawns a restock machine"
+   ],
+   "notes": [
+    {
+     "label": "With Tarot Cloth",
+     "lines": [
+      "Spawns 2 restock machines"
+     ]
+    },
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "77": {
+   "lines": [
+    "Spawn a crawl space"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "78": {
+   "lines": [
+    "Opens a door to a red room when used next to a valid wall"
+   ]
+  },
+  "79": {
+   "lines": [
+    "Spawns 1-20 red hearts"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "80": {
+   "lines": [
+    "Copies the effect of the most recently used active item, pill, card, or rune"
+   ],
+   "notes": [
+    {
+     "label": "With Blank Card",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "81": {
+   "lines": [
+    "Makes item pedestals in the room cycle between a rerolled option and the original item"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "82": {
+   "lines": [
+    "Enemies killed in the current room drop 1/2 red hearts that disappear after 2 seconds"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "83": {
+   "lines": [
+    "Unlocks all doors and creates red rooms where possible"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "84": {
+   "lines": [
+    "Activates dark arts for 3 seconds",
+    "All entities touched during dark arts grant a temporary damage boost"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "85": {
+   "lines": [
+    "Poison fart 8 times",
+    "Leave a trail of creep that grants damage and tears bonuses while standing in it",
+    "Rapidly drops 8 butt bombs"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "86": {
+   "lines": [
+    "Summons 14 dead bird familiars that attack enemies in the current room"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "87": {
+   "lines": [
+    "Become berserk, melee attacking for 10 seconds",
+    "Kills extend the duration by one second"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "88": {
+   "lines": [
+    "Fire a mega Brimstone laser for 7.5 seconds"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "89": {
+   "lines": [
+    "Isaac dies and revives with 1/2 heart",
+    "Automatically used if Isaac dies from other sources"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "90": {
+   "lines": [
+    "Rerolls all items, trinkets, and pickups in the room",
+    "Item rerolls come from random pools"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "91": {
+   "lines": [
+    "Transforms Isaac into the Lost for the room"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "92": {
+   "lines": [
+    "Grants a permanent familiar"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "93": {
+   "lines": [
+    "Spawns 1-25 coins"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "94": {
+   "lines": [
+    "Spawns 15 random locusts"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "95": {
+   "lines": [
+    "Spawns a friendly controllable Forgotten for the room"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "96": {
+   "lines": [
+    "Spawns 6 random book of virtues wisps"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "97": {
+   "lines": [
+    "Spawns a friendly controllable Esau for the room with the same number of items as Isaac"
+   ],
+   "notes": [
+    {
+     "label": "With Clear Rune",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  }
+ },
+ "pills": {
+  "0": {
+   "lines": [
+    "Fart dealing 5 damage and poison to nearby enemies"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Fart dealing 5 damage and poison to all enemies in the room"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "1": {
+   "lines": [
+    "Deals 1 heart of damage to Isaac",
+    "Turns into a full health pill when at 1 health or less"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Deals 2 hearts of damage to Isaac",
+      "If this would kill Isaac, turns into a full health pill"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 2"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Spawns 1 black heart"
+     ]
+    }
+   ]
+  },
+  "2": {
+   "lines": [
+    "Grants 2 soul hearts"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Grants 4 soul hearts"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "3": {
+   "lines": [
+    "Exchanges quantities of bombs and keys"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Exchanges quantities of bombs and keys and increases them by 50%"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 1"
+     ]
+    },
+    {
+     "label": "As Tainted Blue Baby",
+     "lines": [
+      "Exchanges quantities of poops and keys"
+     ]
+    },
+    {
+     "label": "Horse pill and as Tainted Blue Baby",
+     "lines": [
+      "Exchanges quantities of poops and keys and increases them by 50%"
+     ]
+    }
+   ]
+  },
+  "4": {
+   "lines": [
+    "Drops 1 lit bomb per second for 5 seconds"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Drops lit, homing Mr. Mega bombs"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 3"
+     ]
+    },
+    {
+     "label": "With Safety Scissors",
+     "lines": [
+      "Bombs will defuse into pickups"
+     ]
+    }
+   ]
+  },
+  "5": {
+   "lines": [
+    "Fully heals all red hearts"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Fully heals all red hearts and grants 3 soul hearts"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "6": {
+   "lines": [
+    "Decreases max health by 1 heart",
+    "Turns into a health up pill if Isaac has 1 heart or fewer"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Decreases max health by 2 heart",
+      "Turns into a health up pill if Isaac has 2 hearts or fewer"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 4"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "+0.6 damage"
+     ]
+    },
+    {
+     "label": "Horse pill and with False PHD",
+     "lines": [
+      "+1.2 damage"
+     ]
+    }
+   ]
+  },
+  "7": {
+   "lines": [
+    "Increases max health by 1 heart"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Increases max health by 2 hearts"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "8": {
+   "lines": [
+    "No effect"
+   ]
+  },
+  "9": {
+   "lines": [
+    "Taking 3 gives the adult transformation and +1 health"
+   ]
+  },
+  "10": {
+   "lines": [
+    "+1 fly orbital"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "+1 big fan orbital"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "11": {
+   "lines": [
+    "-1 range"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "-2 range"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 4"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "+0.6 damage"
+     ]
+    },
+    {
+     "label": "Horse pill and with False PHD",
+     "lines": [
+      "+1.2 damage"
+     ]
+    }
+   ]
+  },
+  "12": {
+   "lines": [
+    "+1.25 range"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "+2.5 range"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "13": {
+   "lines": [
+    "-0.12 speed"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "-0.24 speed"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 4"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "+0.6 damage"
+     ]
+    },
+    {
+     "label": "Horse pill and with False PHD",
+     "lines": [
+      "+1.2 damage"
+     ]
+    }
+   ]
+  },
+  "14": {
+   "lines": [
+    "+0.15 speed"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "+0.30 speed"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "15": {
+   "lines": [
+    "-0.28 tears"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "-0.56 tears"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 4"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "+0.6 damage"
+     ]
+    },
+    {
+     "label": "Horse pill and with False PHD",
+     "lines": [
+      "+1.2 damage"
+     ]
+    }
+   ]
+  },
+  "16": {
+   "lines": [
+    "+0.35 tears"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "+0.7 tears"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "17": {
+   "lines": [
+    "-1 luck"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "-2 luck"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 4"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "+0.6 damage"
+     ]
+    },
+    {
+     "label": "Horse pill and with False PHD",
+     "lines": [
+      "+1.2 damage"
+     ]
+    }
+   ]
+  },
+  "18": {
+   "lines": [
+    "+1 luck"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "+2 luck"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "19": {
+   "lines": [
+    "Teleport to a random room"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Teleport to a random special room"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "20": {
+   "lines": [
+    "Fully recharge Isaac's active item",
+    "Spawns 1-2 batteries"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Spawns 3-4 batteries"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 12"
+     ]
+    }
+   ]
+  },
+  "21": {
+   "lines": [
+    "Sets Isaac's health to one red heart",
+    "Spawns 1-4 red hearts"
+   ],
+   "notes": [
+    {
+     "label": "As Keeper or as Tainted Keeper",
+     "lines": [
+      "Spawns coins instead of hearts"
+     ]
+    },
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Spawns 4-7 red hearts"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "22": {
+   "lines": [
+    "Freezes Isaac in place for 2 seconds"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Freezes Isaac in place for 4 seconds"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Spawns 1 black heart"
+     ]
+    }
+   ]
+  },
+  "23": {
+   "lines": [
+    "Opens all secret room doors on the floor"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Reveals the entire map and opens all secret doors"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "24": {
+   "lines": [
+    "Charms all enemies in the room"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Permanently charms all enemies in the room"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "25": {
+   "lines": [
+    "Gives Isaac curse of the lost"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Gives Isaac curse of the lost and unidentifies all pills"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Spawns 1 black heart"
+     ]
+    }
+   ]
+  },
+  "26": {
+   "lines": [
+    "Spawns a large puddle of creep"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Spawns a giant puddle of creep"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "27": {
+   "lines": [
+    "Tears fire diagonally for 30 seconds"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Tears fire diagonally for 60 seconds"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "28": {
+   "lines": [
+    "Damage is reduced to 1/2 heart for the room"
+   ],
+   "notes": [
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Spawns 1 black heart"
+     ]
+    },
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Damage is reduced to 1/2 heart for the room and Isaac heals fully"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "29": {
+   "lines": [
+    "All damage deals 1 heart for the room"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "All damage deals 1 heart for the room and Isaac gains 1 broken heart"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Spawns 1 black heart"
+     ]
+    }
+   ]
+  },
+  "30": {
+   "lines": [
+    "Isaac leaves several poops behind as he walks"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Isaac leaves many poops behind as he walks"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 2"
+     ]
+    },
+    {
+     "label": "With Midas Touch",
+     "lines": [
+      "High chance of leaving golden poops"
+     ]
+    }
+   ]
+  },
+  "31": {
+   "lines": [
+    "Gives Isaac curse of the maze"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Gives Isaac curse of the maze and an additional curse"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Spawns 1 black heart"
+     ]
+    }
+   ]
+  },
+  "32": {
+   "lines": [
+    "Isaac gets bigger"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Isaac gets much bigger"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "33": {
+   "lines": [
+    "Isaac gets smaller"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Isaac gets much smaller"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "34": {
+   "lines": [
+    "Destroys all poops in the room and spawns a friendly spider for each"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Destroys all poops in the room and spawns 2 friendly spiders for each"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "35": {
+   "lines": [
+    "Spawns a friendly spider for each enemy in the room or 1-3 if there are no enemies"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Spawns 2 friendly spiders for each enemy in the room or 2-6 if there are no enemies"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 2"
+     ]
+    }
+   ]
+  },
+  "36": {
+   "lines": [
+    "Gain invincibility and contact damage for 6.5 seconds",
+    "Every 2 enemies killed heal Isaac 1/2 heart",
+    "Inflict fear to all enemies",
+    "Isaac can't shoot while effects are active"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Gain size up, +7 damage and +3 range for the room"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "37": {
+   "lines": [
+    "Pixelates the screen 3 times over 30 seconds"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Pixelates the screen for 90 seconds"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Spawns 1 black heart"
+     ]
+    }
+   ]
+  },
+  "38": {
+   "lines": [
+    "Spawns 3 blue flies"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Spawns 12 blue flies"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "39": {
+   "lines": [
+    "Spawns a puddle of slippery creep"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Spawns a long-lasting puddle of slippery creep"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "40": {
+   "lines": [
+    "Spawns a puddle of slowing black creep"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Spawns a long-lasting puddle of slowing black creep"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "41": {
+   "lines": [
+    "Slows everything for the room"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Slows everything for the floor"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 3"
+     ]
+    }
+   ]
+  },
+  "42": {
+   "lines": [
+    "Speeds up everything for the room and 3 additional times"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Speeds up everything for the floor"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Spawns 1 black heart"
+     ]
+    }
+   ]
+  },
+  "43": {
+   "lines": [
+    "Swallows the current trinket and gives its effects permanently"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Swallows the current trinket and gives its golden effects permanently"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 4"
+     ]
+    }
+   ]
+  },
+  "44": {
+   "lines": [
+    "Fires a high damage explosive poison shot"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Fires 6 very high damage explosive poison shots"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "45": {
+   "lines": [
+    "Become invincible and unable to fire for 6 seconds"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Gain invincibility and contact damage for 6.5 seconds",
+      "Every 2 enemies killed heal Isaac 1/2 heart",
+      "Inflict fear to all enemies",
+      "Isaac can't shoot while effects are active"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 1"
+     ]
+    }
+   ]
+  },
+  "46": {
+   "lines": [
+    "Gives a copy of the last pill taken"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "Gives a horse pill copy of the last pill taken"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "47": {
+   "lines": [
+    "-0.15 shot speed"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "-0.30 shot speed"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 4"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "+0.6 damage"
+     ]
+    },
+    {
+     "label": "Horse pill and with False PHD",
+     "lines": [
+      "+1.2 damage"
+     ]
+    }
+   ]
+  },
+  "48": {
+   "lines": [
+    "+0.15 shot speed"
+   ],
+   "notes": [
+    {
+     "label": "Horse pill",
+     "lines": [
+      "+0.30 shot speed"
+     ]
+    },
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 6"
+     ]
+    }
+   ]
+  },
+  "49": {
+   "lines": [
+    "Random stat up",
+    "Random stat down"
+   ],
+   "notes": [
+    {
+     "label": "With Placebo",
+     "lines": [
+      "Recharge 3"
+     ]
+    },
+    {
+     "label": "With False PHD",
+     "lines": [
+      "Random stat down"
+     ]
+    },
+    {
+     "label": "With PhD",
+     "lines": [
+      "Random stat up"
+     ]
+    }
+   ]
+  }
  }
 }

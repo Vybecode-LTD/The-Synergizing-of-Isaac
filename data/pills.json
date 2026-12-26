@@ -1,0 +1,425 @@
+[
+ {
+  "id": 0,
+  "name": "Bad Gas",
+  "slug": "bad-gas",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 1,
+  "name": "Bad Trip",
+  "slug": "bad-trip",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Balls of Steel",
+  "slug": "balls-of-steel",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Bombs are Key",
+  "slug": "bombs-are-key",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 4,
+  "name": "Explosive Diarrhea",
+  "slug": "explosive-diarrhea",
+  "items": [
+   348
+  ],
+  "trinkets": [
+   63
+  ]
+ },
+ {
+  "id": 5,
+  "name": "Full Health",
+  "slug": "full-health",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 6,
+  "name": "Health Down",
+  "slug": "health-down",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 7,
+  "name": "Health Up",
+  "slug": "health-up",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 8,
+  "name": "I Found Pills",
+  "slug": "i-found-pills",
+  "quote": "...and ate them"
+ },
+ {
+  "id": 9,
+  "name": "Puberty",
+  "slug": "puberty"
+ },
+ {
+  "id": 10,
+  "name": "Pretty Fly",
+  "slug": "pretty-fly",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 11,
+  "name": "Range Down",
+  "slug": "range-down",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 12,
+  "name": "Range Up",
+  "slug": "range-up",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 13,
+  "name": "Speed Down",
+  "slug": "speed-down",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 14,
+  "name": "Speed Up",
+  "slug": "speed-up",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 15,
+  "name": "Tears Down",
+  "slug": "tears-down",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 16,
+  "name": "Tears Up",
+  "slug": "tears-up",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 17,
+  "name": "Luck Down",
+  "slug": "luck-down",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 18,
+  "name": "Luck Up",
+  "slug": "luck-up",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 19,
+  "name": "Telepills",
+  "slug": "telepills",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 20,
+  "name": "48 Hour Energy!",
+  "slug": "48-hour-energy",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 21,
+  "name": "Hematemesis",
+  "slug": "hematemesis",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 22,
+  "name": "Paralysis",
+  "slug": "paralysis",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 23,
+  "name": "I can see forever!",
+  "slug": "i-can-see-forever",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 24,
+  "name": "Pheromones",
+  "slug": "pheromones",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 25,
+  "name": "Amnesia",
+  "slug": "amnesia",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 26,
+  "name": "Lemon Party",
+  "slug": "lemon-party",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 27,
+  "name": "R U A Wizard?",
+  "slug": "r-u-a-wizard",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 28,
+  "name": "Percs!",
+  "slug": "percs",
+  "unlock": 227,
+  "items": [
+   654,
+   348
+  ]
+ },
+ {
+  "id": 29,
+  "name": "Addicted!",
+  "slug": "addicted",
+  "unlock": 227,
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 30,
+  "name": "Re-Lax",
+  "slug": "re-lax",
+  "unlock": 228,
+  "items": [
+   348,
+   202
+  ]
+ },
+ {
+  "id": 31,
+  "name": "???",
+  "slug": "question-marks",
+  "unlock": 228,
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 32,
+  "name": "One makes you larger",
+  "slug": "one-makes-you-larger",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 33,
+  "name": "One makes you small",
+  "slug": "one-makes-you-small",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 34,
+  "name": "Infested!",
+  "slug": "infested",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 35,
+  "name": "Infested?",
+  "slug": "infested-question",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 36,
+  "name": "Power Pill!",
+  "slug": "power-pill",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 37,
+  "name": "Retro Vision",
+  "slug": "retro-vision",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 38,
+  "name": "Friends Till The End!",
+  "slug": "friends-till-the-end",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 39,
+  "name": "X-Lax",
+  "slug": "x-lax",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 40,
+  "name": "Something's wrong...",
+  "slug": "somethings-wrong",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 41,
+  "name": "I'm Drowsy...",
+  "slug": "im-drowsy",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 42,
+  "name": "I'm Excited!!!",
+  "slug": "im-excited",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 43,
+  "name": "Gulp!",
+  "slug": "gulp",
+  "unlock": 321,
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 44,
+  "name": "Horf!",
+  "slug": "horf",
+  "unlock": 325,
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 45,
+  "name": "Feels like I'm walking on sunshine!",
+  "slug": "feels-like-im-walking-on-sunshine",
+  "unlock": 324,
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 46,
+  "name": "Vurp!",
+  "slug": "vurp",
+  "unlock": 330,
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 47,
+  "name": "Shot Speed Down",
+  "slug": "shot-speed-down",
+  "items": [
+   348,
+   654
+  ]
+ },
+ {
+  "id": 48,
+  "name": "Shot Speed Up",
+  "slug": "shot-speed-up",
+  "items": [
+   348
+  ]
+ },
+ {
+  "id": 49,
+  "name": "Experimental Pill",
+  "slug": "experimental-pill",
+  "items": [
+   654,
+   75,
+   348
+  ]
+ }
+]

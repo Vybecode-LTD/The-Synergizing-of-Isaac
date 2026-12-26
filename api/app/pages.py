@@ -52,8 +52,8 @@ def long_date(iso: str) -> str:
 @dataclass(frozen=True)
 class Page:
     # home | items | item | trinkets | trinket | characters | character | synergies | pools | pool |
-    # transformations | transformation | unlocks | abyssLocusts | virtuesWisps | birthright | about | admin |
-    # notFound
+    # transformations | transformation | cards | card | pills | pill | unlocks | abyssLocusts | virtuesWisps |
+    # birthright | about | admin | notFound
     kind: str
     path: str
     title: str
@@ -61,7 +61,7 @@ class Page:
     h1: str
     lede: str
     answer: str = ""
-    subject: Any = None  # the item, trinket, character, pool or transformation record
+    subject: Any = None  # the item, trinket, character, pool, transformation, card or pill record
 
     @property
     def found(self) -> bool:
@@ -83,6 +83,8 @@ def site_values(data: GameData, domain: str) -> dict[str, Any]:
         "synergies": len(data.synergies),
         "pools": len(data.content["pages"]["poolNames"]),
         "transformations": len(data.transformations),
+        "cards": len(data.cards),
+        "pills": len(data.pills),
         "achievements": len(data.achievements),
         "achievementsBase": sum(1 for a in data.achievements if not a.get("plus")),
         "achievementsHow": sum(1 for a in data.achievements if a.get("how")),
@@ -102,11 +104,6 @@ def _subject_values(data: GameData, kind: str, record: dict[str, Any]) -> dict[s
     )
     pools = data.pool_names(record)
     start = [data.item_by_id[i]["name"] for i in starting_items(record)]
-    unlock = ""
-    # Only an unlock the game's files explain: "Achievement 476" alone helps nobody in a search result.
-    if data.achievement_by_id.get(record.get("unlock", 0), {}).get("how"):
-        label, value = data.unlock_line(record["unlock"])
-        unlock = fill(words["unlock"], {"label": label, "value": value})
     return {
         "name": record["name"],
         "effect": effect,
@@ -118,8 +115,43 @@ def _subject_values(data: GameData, kind: str, record: dict[str, Any]) -> dict[s
         "itemKind": words["itemKind"].get(record.get("type", ""), ""),
         "poolsText": fill(words["pools"][0 if len(pools) == 1 else 1], {"pools": join_names(pools)}) if pools else "",
         "startsWith": fill(words["startsWith"], {"items": join_names(start)}) if start else "",
-        "unlockText": unlock,
+        "unlockText": _unlock_text(data, record),
     }
+
+
+def _unlock_text(data: GameData, record: dict[str, Any]) -> str:
+    """How to unlock it, for a description: only where the game's files explain it, since "Achievement 476"
+    alone helps nobody in a search result."""
+    if not data.achievement_by_id.get(record.get("unlock", 0), {}).get("how"):
+        return ""
+    label, value = data.unlock_line(record["unlock"])
+    return fill(data.content["pages"]["meta"]["unlock"], {"label": label, "value": value})
+
+
+def _pocket_values(data: GameData, record: dict[str, Any]) -> dict[str, Any]:
+    """A card's or pill's page (dev plans/contracts/cards-runes-pills-pages.md). The game's lines are not in it:
+    the browser fills the same words before it has them."""
+    pages = data.content["pages"]
+    words = pages["meta"]
+    type_words = pages["cardTypes"].get(record.get("type", ""), {"one": "", "title": ""})
+    reverse = record.get("type") == "tarot_reverse"
+    names = [r["name"] for _, r in works_with(data, record)]
+    return {
+        "name": record["name"],
+        # "0 - The Fool" and "0 - The Fool?" are two cards: a title says which.
+        "titleName": fill(words["reversed"], {"name": record["name"]}) if reverse else record["name"],
+        "typeTitle": type_words["title"],
+        "typeLower": type_words["one"].lower(),
+        "changesText": fill(words["changes"], {"names": join_names(names)}) if names else "",
+        "unlockText": _unlock_text(data, record),
+    }
+
+
+def works_with(data: GameData, record: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+    """(kind, record) for each item, then each trinket, that a card's or pill's own lines name."""
+    return [("item", data.item_by_id[i]) for i in record.get("items", [])] + [
+        ("trinket", data.trinket_by_id[t]) for t in record.get("trinkets", [])
+    ]
 
 
 def starting_items(character: dict[str, Any]) -> list[int]:
@@ -168,8 +200,8 @@ def _page(
     record: dict[str, Any] | None = None,
     extra: dict[str, Any] | None = None,
 ) -> Page:
-    """`record` is an item, trinket or character, whose synergies the page answers for; `extra` fills a pool's or
-    a transformation's page, which has no synergy answer."""
+    """`record` is an item, trinket or character, whose synergies the page answers for; `extra` fills a pool's,
+    a transformation's, a card's or a pill's page, which has no synergy answer."""
     template = data.content["pages"][kind]
     values = site_values(data, domain)
     answer = ""
@@ -208,6 +240,8 @@ LISTS = {
     "/synergies": "synergies",
     "/pools": "pools",
     "/transformations": "transformations",
+    "/cards": "cards",
+    "/pills": "pills",
     "/unlocks": "unlocks",
     **{path: kind for kind, path in LOOKUPS.items()},
     "/about": "about",
@@ -215,6 +249,8 @@ LISTS = {
     "/admin": "admin",
 }
 DETAILS = {"items": "item", "trinkets": "trinket", "characters": "character"}
+# The cards, runes and soul stones, and the pills.
+POCKET = {"cards": "card", "pills": "pill"}
 
 
 def describe(path: str, data: GameData, domain: str) -> Page:
@@ -237,13 +273,19 @@ def describe(path: str, data: GameData, domain: str) -> Page:
         t = data.transformation_by_slug(parts[1])
         if t is not None:
             return _page(data, domain, "transformation", clean, t, _transformation_values(data, t))
+    if len(parts) == 2 and parts[0] in POCKET:
+        kind = POCKET[parts[0]]
+        record = data.pocket_by_slug(kind, parts[1])
+        if record is not None:
+            return _page(data, domain, kind, clean, record, _pocket_values(data, record))
     return _page(data, domain, "notFound", clean)
 
 
 def all_paths(data: GameData) -> list[str]:
     """Every public URL, for the sitemap."""
     return (
-        ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations", "/unlocks"]
+        ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations"]
+        + ["/cards", "/pills", "/unlocks"]
         + list(LOOKUPS.values())
         + ["/about"]
         + [f"/items/{i['slug']}" for i in data.items]
@@ -251,4 +293,6 @@ def all_paths(data: GameData) -> list[str]:
         + [f"/characters/{c['slug']}" for c in data.characters]
         + [f"/pools/{p['slug']}" for p in data.pool_list()]
         + [f"/transformations/{t['id']}" for t in data.transformations]
+        + [f"/cards/{c['slug']}" for c in data.cards]
+        + [f"/pills/{pill['slug']}" for pill in data.pills]
     )

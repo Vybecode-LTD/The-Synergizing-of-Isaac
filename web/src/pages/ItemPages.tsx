@@ -9,6 +9,7 @@ import {
   SearchHints,
   ToggleGroup,
   TransformationLinks,
+  WorksWithRow,
   toggled,
   useUrlSearch,
 } from "../components/Browse";
@@ -170,6 +171,7 @@ export function ItemPage() {
                 ))}
               </FactRow>
             )}
+            <WorksWithRow kind="item" id={item.id} />
             <FactRow label={pageContent.facts.itemId}>{item.id}</FactRow>
           </dl>
           <UnlockToggle unlock={item.unlock} />

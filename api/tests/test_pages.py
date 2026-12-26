@@ -135,11 +135,18 @@ def test_sitemap_lists_every_public_page(client: TestClient, data: GameData) -> 
     root = ET.fromstring(r.text)
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in root.findall("s:url/s:loc", ns)]
-    # 9 lists and single pages, and the three lists of the game's lines (contracts/game-lines-and-lookups.md).
-    pages = 9 + 3 + len(data.items) + len(data.trinkets) + len(data.characters)
+    # 9 lists and single pages, the three lists of the game's lines (contracts/game-lines-and-lookups.md), and the
+    # lists of cards and pills with a page for each (contracts/cards-runes-pills-pages.md).
+    pages = 9 + 3 + 2 + len(data.items) + len(data.trinkets) + len(data.characters)
+    pages += len(data.cards) + len(data.pills)
     assert len(locs) == pages + 24 + 15 == len(all_paths(data))  # 24 item pools, 15 transformations
     assert len(locs) == len(set(locs))
     assert "https://isaac.toys/items/brimstone" in locs and "https://isaac.toys/" in locs
+    assert {
+        "https://isaac.toys/cards",
+        "https://isaac.toys/cards/hagalaz",
+        "https://isaac.toys/pills/range-down",
+    } <= set(locs)
     assert all(e.text == data.meta["updated"] for e in root.findall("s:url/s:lastmod", ns))
     # Every listed page really answers.
     for loc in (

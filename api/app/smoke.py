@@ -110,7 +110,7 @@ def check_fonts(fetch: Fetch, options: Options) -> None:
 
 
 def check_sprites(fetch: Fetch, options: Options) -> None:
-    for sheet in ("items", "trinkets"):
+    for sheet in ("items", "trinkets", "pocket"):
         path = f"/sprites/{sheet}.webp"
         reply = get(fetch, path)
         expect(reply.type == "image/webp", f"{path} is {reply.type}, expected image/webp")

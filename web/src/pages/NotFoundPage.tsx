@@ -2,16 +2,18 @@ import { Link } from "react-router";
 import { PageHead } from "../components/Browse";
 import { pageContent } from "../seo";
 
-const LISTS: Record<string, { to: string; label: string }> = {
+const LISTS = {
   item: { to: "/items", label: "all items" },
   trinket: { to: "/trinkets", label: "all trinkets" },
   character: { to: "/characters", label: "all characters" },
   pool: { to: "/pools", label: "all item pools" },
   transformation: { to: "/transformations", label: "all transformations" },
-};
+  card: { to: "/cards", label: "all cards and runes" },
+  pill: { to: "/pills", label: "all pills" },
+} as const;
 
 /** Shown for an address that leads nowhere. The server answers the same address with a real 404. */
-export function NotFoundPage({ what }: { what?: "item" | "trinket" | "character" | "pool" | "transformation" }) {
+export function NotFoundPage({ what }: { what?: keyof typeof LISTS }) {
   const list = what ? LISTS[what] : undefined;
   return (
     <div className="page">

@@ -13,7 +13,10 @@ const inPool = (pool: string) => ITEMS.filter((i) => i.pools?.includes(pool)).le
 const CHARACTERS = data("characters.json").length;
 const DETAILS = JSON.parse(readFileSync(new URL("../../data/details.json", import.meta.url), "utf-8")) as {
   items: Record<string, { lines?: string[]; abyss?: string[]; wisp?: string[] }>;
+  cards: Record<string, { lines?: string[] }>;
 };
+const CARDS = data("cards.json").length;
+const PILLS = data("pills.json").length;
 const LOCUSTS = Object.values(DETAILS.items).filter((detail) => detail.abyss).length;
 const WISPS = Object.values(DETAILS.items).filter((detail) => detail.wisp).length;
 const DETAILS_CHUNK = /\/assets\/details-[\w-]+\.js$/;
@@ -461,6 +464,64 @@ test.describe("the game's lines, before and after their chunk arrives", () => {
     await expect(page.locator(".count")).toHaveText(`1 of ${CHARACTERS} characters`);
   });
 
+  // dev plans/contracts/cards-runes-pills-pages.md
+  test("the cards page has every card's lines before the chunk arrives, and the filter narrows them", async ({ page }) => {
+    const chunk = await holdDetails(page);
+    const response = await page.goto("/cards");
+    expect(response?.status()).toBe(200);
+    await expect(h1(page)).toHaveText("Cards and runes");
+    await expect(page).toHaveTitle(`All ${CARDS} Cards and Runes: Binding of Isaac | isaac.toys`);
+    await chunk.asked;
+    // The chunk is still held back: these lines came with the page.
+    const rows = page.locator(".lookup__row");
+    await expect(rows).toHaveCount(CARDS);
+    await expect(page.locator(".lookup__row:has(.game-lines li)")).toHaveCount(CARDS);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(7);
+    const last = rows.last();
+    const before = await last.boundingBox();
+
+    const arrived = page.waitForResponse((r) => DETAILS_CHUNK.test(r.url()));
+    chunk.release();
+    expect((await arrived).ok()).toBe(true);
+    await expect(rows).toHaveCount(CARDS);
+    expect(await last.boundingBox()).toEqual(before);
+
+    await page.getByRole("searchbox", { name: "Search Cards and runes" }).fill("hagalaz");
+    await expect(rows).toHaveCount(1);
+    await expect(page.locator(".count")).toHaveText(`1 of ${CARDS} cards and runes`);
+    await expect(rows).toContainText(DETAILS.cards["32"]!.lines![0]!);
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Runes"]);
+  });
+
+  test("a card reached inside the app shows its lines, its picture and the way on", async ({ page }) => {
+    await page.goto("/items/tarot-cloth");
+    // The row on an item that changes cards, then a card, then another of its type.
+    await page.locator(".facts").getByRole("link", { name: "Cards and runes" }).click();
+    await expect(page).toHaveURL(/\/cards$/);
+    await page.getByRole("link", { name: "XIV - Temperance", exact: true }).click();
+    await expect(page).toHaveURL(/\/cards\/temperance$/);
+    await expect(page).toHaveTitle("XIV - Temperance: Binding of Isaac Tarot Card | isaac.toys");
+    const said = page.getByRole("region", { name: "What the game says" });
+    await expect(said).toContainText(DETAILS.cards["15"]!.lines![0]!);
+    await expect(said).toContainText("In Greed Mode");
+    // The sheet the pictures are cut from is really served.
+    const sheet = await page.request.get("/sprites/pocket.webp");
+    expect(sheet.headers()["content-type"]).toBe("image/webp");
+    await expect(page.locator('.entity__art .sprite[data-kind="pocket"]')).toHaveCSS("background-image", /pocket\.webp/);
+    await page.getByRole("region", { name: "More tarot cards" }).getByRole("link").first().click();
+    await expect(page).not.toHaveURL(/temperance/);
+    await expect(said).toBeVisible();
+  });
+
+  test("the pills page and a pill's page answer, and an unknown one is a real 404", async ({ page }) => {
+    expect((await page.goto("/pills"))?.status()).toBe(200);
+    await expect(page.locator(".lookup__row")).toHaveCount(PILLS);
+    expect((await page.goto("/pills/range-down"))?.status()).toBe(200);
+    await expect(page.getByRole("region", { name: "What the game says" })).toContainText("Horse pill");
+    expect((await page.request.get("/pills/range-sideways")).status()).toBe(404);
+    expect((await page.request.get("/cards/0-the-fool")).status()).toBe(404);
+  });
+
   test("a builder nobody has touched never asks for the chunk; the box asks at its first focus", async ({ page }) => {
     const chunk = await holdDetails(page);
     await page.goto("/?i=118.38");
@@ -579,6 +640,15 @@ test.describe("phone", () => {
     const list = page.getByRole("list", { name: "What each pickup does" });
     await expect(list.getByText(DETAILS.items["584"]!.lines![0]!)).toBeVisible();
     expect(await scrollWidth()).toBeLessThanOrEqual(PHONE.width);
+  });
+
+  // dev plans/contracts/cards-runes-pills-pages.md: the longest names and lines wrap.
+  test("the cards, the pills and a page of each fit a phone", async ({ page }) => {
+    for (const path of ["/cards", "/cards/get-out-of-jail-free-card", "/pills", "/pills/feels-like-im-walking-on-sunshine"]) {
+      expect((await page.goto(path))?.status(), path).toBe(200);
+      await expect(page.locator(".game-lines li, .entity").first()).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(PHONE.width);
+    }
   });
 
   test("the report dialog fits a phone, and every reason is a full-size target", async ({ page }) => {

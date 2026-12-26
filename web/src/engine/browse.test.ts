@@ -1,10 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { poolList, poolSlug, transformationCount, transformationMembers, transformationNeeds, wikiPageUrl } from "./browse";
+import {
+  around,
+  poolList,
+  poolSlug,
+  transformationCount,
+  transformationMembers,
+  transformationNeeds,
+  wikiPageUrl,
+} from "./browse";
 import { gameData } from "./data";
 import type { Item } from "./types";
 
 const transformation = (id: string) => gameData.transformations.find((t) => t.id === id)!;
 const names = (ids: number[]) => ids.map((id) => gameData.itemById.get(id)!.name);
+
+// dev plans/contracts/cards-runes-pills-pages.md
+describe("the ones around it in a list that runs round", () => {
+  const ten = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+
+  it("is three on each side, in the list's order, and every link is returned", () => {
+    expect(around(ten, 15)).toEqual([12, 13, 14, 16, 17, 18]);
+    expect(around(ten, 11)).toEqual([12, 13, 14, 18, 19, 20]);
+    expect(around(ten, 20)).toEqual([11, 12, 13, 17, 18, 19]);
+    for (const own of ten) for (const other of around(ten, own)) expect(around(ten, other)).toContain(own);
+  });
+
+  it("is all the others when the list is short", () => {
+    expect(around([1, 2, 3], 2)).toEqual([1, 3]);
+    expect(around([1, 2, 3, 4, 5, 6, 7], 1)).toEqual([2, 3, 4, 5, 6, 7]);
+    expect(around([1], 1)).toEqual([]);
+  });
+});
 
 describe("item pools", () => {
   it.each([

@@ -30,7 +30,16 @@ export interface Details {
   trinkets: Record<string, Detail>;
   /** What Birthright does for each character, by slug. */
   birthright: Record<string, string[]>;
+  /**
+   * The cards, runes and soul stones, and the pills, by id: `lines` and `notes` only. The block a page is
+   * sent with has these two only where the page is one of theirs.
+   */
+  cards?: Record<string, Detail>;
+  pills?: Record<string, Detail>;
 }
+
+/** What `details.json` describes by id. */
+export type DetailKind = "item" | "trinket" | "card" | "pill";
 
 /** The words `detailTexts` writes with: part of the `details` block of data/content/pages.json. */
 export interface DetailWords {
@@ -38,8 +47,8 @@ export interface DetailWords {
   wisp: string;
 }
 
-export function detailFor(details: Details, kind: "item" | "trinket", id: number): Detail | undefined {
-  return (kind === "item" ? details.items : details.trinkets)[String(id)];
+export function detailFor(details: Details, kind: DetailKind, id: number): Detail | undefined {
+  return details[`${kind}s`]?.[String(id)];
 }
 
 /**
@@ -138,7 +147,7 @@ export function readPageDetails(
   try {
     const found: unknown = JSON.parse(text);
     if (!isRecord(found) || typeof found.version !== "string") return null;
-    if (![found.items, found.trinkets, found.birthright].every(isRecord)) return null;
+    if (![found.items, found.trinkets, found.birthright, found.cards ?? {}, found.pills ?? {}].every(isRecord)) return null;
     return found as unknown as Details;
   } catch {
     return null;
