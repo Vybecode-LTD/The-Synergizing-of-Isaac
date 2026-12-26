@@ -445,6 +445,50 @@ def extract_achievements(achievements_xml: Path) -> dict[str, dict]:
     return by_game_id(found)
 
 
+def extract_pocket(pocketitems_xml: Path, stringtable: Path) -> dict[str, dict[str, dict]]:
+    """pocketitems.xml (dev plans/contracts/cards-runes-pills-pages.md): each card's, rune's and pill's name,
+    pickup quote, type and achievement. The names and quotes are keys into the game's string table, read here
+    in English. The file writes the soul stones as `card` elements of type rune and every other rune as a
+    `rune` element, so that is what tells them apart."""
+    table = read_game_xml(stringtable)
+    first = next((el for el in table.iter("language") if el.get("index") == "1"), None)
+    if first is None or first.get("name") != "English":
+        raise SystemExit(f"stringtable: the first language is {first.get('name') if first is not None else None}, not English")
+    strings = {
+        key.get("name"): (key.findtext("string") or "").strip()
+        for category in table.iter("category")
+        if category.get("name") == "PocketItems"
+        for key in category.iter("key")
+    }
+
+    def english(el: ElementTree.Element, field: str) -> str:
+        key = el.get(field, "")
+        if not key.startswith("#"):
+            raise SystemExit(f"pocketitems.xml {el.tag} {el.get('id')}: its {field} is not a key ({key!r})")
+        if not strings.get(key[1:]):
+            raise SystemExit(f"pocketitems.xml {el.tag} {el.get('id')}: the string table has no {key[1:]}")
+        return strings[key[1:]]
+
+    cards: dict[str, dict] = {}
+    pills: dict[str, dict] = {}
+    for el in read_game_xml(pocketitems_xml):
+        if el.tag not in ("card", "rune", "pilleffect"):
+            raise SystemExit(f"pocketitems.xml: an element the import has no words for: {el.tag}")
+        if el.tag == "card" and el.get("id") == "0":  # the file's own "NULL", which is no card
+            continue
+        record: dict = {"name": english(el, "name")}
+        if el.get("description"):
+            record["quote"] = english(el, "description")
+        if el.tag != "pilleffect":
+            record["type"] = el.get("type")
+        if el.get("achievement"):
+            record["unlock"] = int(el.get("achievement"))
+        if el.tag == "card" and el.get("type") == "rune":
+            record["soulStone"] = True
+        (pills if el.tag == "pilleffect" else cards)[el.get("id")] = record
+    return {"cards": by_game_id(cards), "pills": by_game_id(pills)}
+
+
 def import_game_files(repentance: Path, repentance_label: str, plus: Path, plus_label: str) -> None:
     """Read both games' files into game-facts.json (dev plans/contracts/repentance-plus-facts.md).
 
@@ -480,6 +524,13 @@ def import_game_files(repentance: Path, repentance_label: str, plus: Path, plus_
         "itemFacts": extract_item_facts(plus / "items.xml"),
         "achievements": {k: {"name": v["name"]} for k, v in plus_achievements.items() if k not in achievements},
     }
+    if (plus / "pocketitems.xml").exists():
+        facts["pocket"] = {
+            "source": f"{plus_label}/pocketitems.xml, stringtable.sta",
+            **extract_pocket(plus / "pocketitems.xml", plus / "stringtable.sta"),
+        }
+    else:
+        print("no pocketitems.xml in the Repentance+ folder: the cards, runes and pills stay as they are")
     write_json(path, facts)
     print(f"imported: Repentance from {repentance_label}, Repentance+ from {plus_label}")
     if (plus / "info_display.xml").exists():
@@ -696,6 +747,11 @@ ABYSS, BOOK_OF_VIRTUES = 706, 584
 # Lazarus's dead half, Tainted Jacob's ghost, Tainted Forgotten's soul). A line for one is the character's.
 PLAYER_FORMS = {11: 8, 12: 3, 17: 16, 20: 19, 38: 29, 39: 37, 40: 35}
 PLUS_VERSION = re.compile(r"\d+\.\d+\.\d+\.\d+")
+# What `tag` 1 on a line means, by what the line is of. On a card the file uses it for card 15 alone, XIV -
+# Temperance ("Spawns a devil beggar"), and never says what it stands for there: the wiki's page of the card
+# does (Greed Mode; read 2026-12-26). Another card with it stops the build until its page has been read.
+TAGGED = {"trinket": "golden", "pill": "horse"}
+TAGGED_CARDS = {15: "greed"}
 
 
 def listed(names: list[str], last: str) -> str:
@@ -718,7 +774,10 @@ def build_details(
 
     Several items in one condition are all needed: A Missing Page's lines go 80, 120, 160, 200 damage as
     golden, Mom's Box and Missing Page 2 add up, and "Mom's Box, Missing Page 2" is the step above either
-    alone. Several characters are alternatives."""
+    alone. Several characters are alternatives.
+
+    `cards` and `pills` get `lines` and `notes` the same way (contracts/cards-runes-pills-pages.md). `tag` 1
+    is a horse pill's line there, and Greed Mode's on one card."""
     item_names = {i["id"]: i["name"] for i in items}
     trinket_names = {t["id"]: t["name"] for t in trinkets}
     character_by_game_id = {c["gameId"]: c for c in characters}
@@ -743,9 +802,10 @@ def build_details(
         """What a line needs, one part per kind of condition; all of them at once. () is the ordinary case."""
         parts: list[str] = []
         if line.get("tag") == 1:
-            if kind != "trinket":
-                raise SystemExit(f"details: {where} has a golden line, which only trinkets have words for")
-            parts.append(words["golden"])
+            word = TAGGED_CARDS.get(own) if kind == "card" else TAGGED.get(kind)
+            if word is None:
+                raise SystemExit(f"details: {where} has a line with tag 1, which the build has no words for")
+            parts.append(words[word])
         held = [n for n in line.get("items", []) if n not in skip_items]
         if kind == "item" and held == [own]:
             parts.append(words["another"])
@@ -803,6 +863,7 @@ def build_details(
         return entry
 
     out: dict = {"source": descriptions["source"], "version": "", "items": {}, "trinkets": {}, "birthright": {}}
+    out.update({"cards": {}, "pills": {}})
     version = PLUS_VERSION.search(descriptions["source"])
     if not version:
         raise SystemExit(f"details: no Repentance+ version in {descriptions['source']!r}")
@@ -817,6 +878,66 @@ def build_details(
             continue
         for character in players(line.get("players", []), "Birthright"):
             out["birthright"].setdefault(character["slug"], []).append(line["text"])
+    for kind in ("card", "pill"):
+        for raw_id, lines in descriptions.get(f"{kind}s", {}).items():
+            out[f"{kind}s"][raw_id] = assemble(kind, int(raw_id), with_what_is_left(lines))
+    return out
+
+
+# ---------------------------------------------------------------- cards, runes and pills
+# dev plans/contracts/cards-runes-pills-pages.md
+
+
+def with_what_is_left(lines: list[dict]) -> list[dict]:
+    """A card's or pill's lines, and what an item leaves of them where the file only says which line it takes
+    away: Experimental Pill's "Random stat down" is "not with PHD", so with PHD it is "Random stat up" alone.
+    A line "with" the same item already says what changes, and then nothing is added."""
+    said = {tuple(line.get("items", [])) for line in lines}
+    takers = [n for line in lines for n in line.get("notItems", [])]
+    left = []
+    for n in dict.fromkeys(takers):
+        if (n,) in said:
+            continue
+        for line in lines:
+            conditional = any(line.get(key) for key in ("items", "trinkets", "players")) or line.get("tag") == 1
+            if not conditional and n not in line.get("notItems", []):
+                left.append({"text": line["text"], "items": [n]})
+    return [*lines, *left]
+
+
+# The upright and the reversed tarot cards are numbered in their names: "0 - The Fool", "XXI - The World?".
+TAROT_NUMERAL = re.compile(r"^(0|[IVXL]+) - ")
+# Names whose address `slugify` would get wrong: "? Card" (it leaves "card"), "Infested?" beside "Infested!",
+# and the pill "???", which is not the character.
+CARD_SLUGS = {48: "question-mark-card"}
+PILL_SLUGS = {31: "question-marks", 35: "infested-question"}
+
+
+def build_pocket(records: dict[str, dict], descriptions: dict[str, list[dict]], kind: str) -> list[dict]:
+    """data/cards.json or data/pills.json, from the game's names and the conditions its lines name. `items` and
+    `trinkets` are the pickups that change it, in the order its lines name them. `kind` is "card" or "pill"."""
+    apart = sorted(set(records) ^ set(descriptions), key=int)
+    if apart:
+        raise SystemExit(f"{kind}s: only one of the two files has {apart}")
+    out = []
+    slugs = dict(CARD_SLUGS if kind == "card" else PILL_SLUGS)
+    for raw_id, raw in records.items():
+        n = int(raw_id)
+        rec: dict = {"id": n, "name": raw["name"], "slug": ""}
+        if kind == "card":
+            rec["type"] = "soul" if raw.get("soulStone") else raw["type"]
+            reversed_ = "-reversed" if rec["type"] == "tarot_reverse" else ""
+            slugs.setdefault(n, slugify(TAROT_NUMERAL.sub("", raw["name"])) + reversed_)
+        for field in ("quote", "unlock"):
+            if field in raw:
+                rec[field] = raw[field]
+        lines = with_what_is_left(descriptions[raw_id])
+        for field in ("items", "trinkets"):
+            named = list(dict.fromkeys(i for line in lines for i in line.get(field, [])))
+            if named:
+                rec[field] = named
+        out.append(rec)
+    assign_slugs(out, slugs)
     return out
 
 
@@ -889,8 +1010,11 @@ def build() -> None:
 
     conditions = read_json(DATA / "unlock-conditions.json")["conditions"]
     achievements = build_achievements(facts, items, trinkets, characters, conditions)
+    descriptions = read_json(SOURCES / "game-descriptions.json")
+    cards = build_pocket(facts["pocket"]["cards"], descriptions["cards"], "card")
+    pills = build_pocket(facts["pocket"]["pills"], descriptions["pills"], "pill")
     details = build_details(
-        read_json(SOURCES / "game-descriptions.json"),
+        descriptions,
         items,
         trinkets,
         characters,
@@ -902,11 +1026,14 @@ def build() -> None:
     write_json(DATA / "characters.json", characters)
     write_json(DATA / "achievements.json", achievements)
     write_json(DATA / "details.json", details)
+    write_json(DATA / "cards.json", cards)
+    write_json(DATA / "pills.json", pills)
     write_meta()
     print(
         f"built: {len(items)} items, {len(trinkets)} trinkets, {len(characters)} characters, "
         f"{len(achievements)} achievements ({sum(1 for a in achievements if 'how' in a)} with how), "
-        f"descriptions for {len(details['items'])} items and {len(details['trinkets'])} trinkets"
+        f"descriptions for {len(details['items'])} items and {len(details['trinkets'])} trinkets, "
+        f"{len(cards)} cards and runes, {len(pills)} pills"
     )
 
 
@@ -1060,6 +1187,47 @@ def validate(data_dir: Path = DATA) -> list[str]:
     problems += validate_unlocks(achievements, items, trinkets, characters)
     problems += [f"achievement {a['id']} {a['name']!r}: no way to earn it is written down" for a in achievements if not a.get("how")]
     problems += validate_details(data_dir, items, trinkets, characters)
+    problems += validate_pocket(data_dir, {a["id"] for a in achievements})
+    return problems
+
+
+def validate_pocket(data_dir: Path, achievement_ids: set[int]) -> list[str]:
+    """cards.json and pills.json are generated: each must be what `build` makes of its sources, with an address
+    of its own, a picture for its type and an `unlock` the checklist has (cards-runes-pills-pages.md)."""
+    problems: list[str] = []
+    facts = read_json(data_dir / "sources" / "game-facts.json")["pocket"]
+    descriptions = read_json(data_dir / "sources" / "game-descriptions.json")
+    words = read_json(data_dir / "content" / "pages.json").get("cardTypes", {})
+    pictures = {"pill"}
+    for kind in ("card", "pill"):
+        name = f"{kind}s.json"
+        if not (data_dir / name).exists():
+            problems.append(f"{name} is missing: run build")
+            continue
+        records = read_json(data_dir / name)
+        slugs = [r.get("slug") for r in records]
+        dupes = sorted({str(s) for s in slugs if slugs.count(s) > 1})
+        if dupes:
+            problems.append(f"{kind}: duplicate slug: {', '.join(dupes)}")
+        for r in records:
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r.get("slug") or ""):
+                problems.append(f"{kind} {r.get('name')!r}: bad slug {r.get('slug')!r}")
+            if "unlock" in r and r["unlock"] not in achievement_ids:
+                problems.append(f"{kind} {r['name']!r}: unlock {r['unlock']} is not an achievement")
+            if kind == "card":
+                pictures.add(r["type"])
+                if r["type"] not in words:
+                    problems.append(f"card {r['name']!r}: content/pages.json has no cardTypes words for {r['type']!r}")
+        try:
+            expected = build_pocket(facts[f"{kind}s"], descriptions[f"{kind}s"], kind)
+        except SystemExit as stopped:
+            problems.append(str(stopped))
+            continue
+        if records != expected:
+            problems.append(f"{name} is not what build makes of its sources: run build")
+    for picture in sorted(pictures):
+        if not (data_dir / "sprites" / "pocket" / f"{picture}.png").exists():
+            problems.append(f"pocket: no sprite for {picture!r}")
     return problems
 
 

@@ -56,7 +56,9 @@ def test_every_title_and_description_is_its_own_and_fits(data: GameData) -> None
     assert len({p.title for p in pages}) == len(pages) == len({p.description for p in pages})
     for p in pages:
         assert "{" not in p.title + p.description, p.path  # every placeholder was filled
-        assert "  " not in p.description and ".." not in p.description, p.description
+        # A pill is called "I'm Drowsy...": its own dots are not two sentences run together.
+        words = p.description.replace(p.h1, "it")
+        assert "  " not in words and ".." not in words, p.description
 
 
 @pytest.mark.parametrize(

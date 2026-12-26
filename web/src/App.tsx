@@ -13,6 +13,7 @@ import { CharacterPage, CharactersPage } from "./pages/CharacterPages";
 import { ItemPage, ItemsPage } from "./pages/ItemPages";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { AbyssLocustsPage, BirthrightPage, VirtuesWispsPage } from "./pages/LookupPages";
+import { CardPage, CardsPage, PillPage, PillsPage } from "./pages/PocketPages";
 import { PoolPage, PoolsPage } from "./pages/PoolPages";
 import { SynergiesPage } from "./pages/SynergiesPage";
 import { TransformationPage, TransformationsPage } from "./pages/TransformationPages";
@@ -121,6 +122,14 @@ function Shell() {
                 {pageContent.copy.transformationsLink}
               </Link>
               {" · "}
+              <Link className="site-footer__link" to="/cards">
+                {pageContent.copy.cardsLink}
+              </Link>
+              {" · "}
+              <Link className="site-footer__link" to="/pills">
+                {pageContent.copy.pillsLink}
+              </Link>
+              {" · "}
               <Link className="site-footer__link" to="/unlocks">
                 {pageContent.copy.unlocksLink}
               </Link>
@@ -154,6 +163,10 @@ export function App() {
           <Route path="pools/:slug" caseSensitive element={<PoolPage />} />
           <Route path="transformations" caseSensitive element={<TransformationsPage />} />
           <Route path="transformations/:slug" caseSensitive element={<TransformationPage />} />
+          <Route path="cards" caseSensitive element={<CardsPage />} />
+          <Route path="cards/:slug" caseSensitive element={<CardPage />} />
+          <Route path="pills" caseSensitive element={<PillsPage />} />
+          <Route path="pills/:slug" caseSensitive element={<PillPage />} />
           <Route path="unlocks" caseSensitive element={<UnlocksPage />} />
           <Route path="abyss-locusts" caseSensitive element={<AbyssLocustsPage />} />
           <Route path="book-of-virtues-wisps" caseSensitive element={<VirtuesWispsPage />} />

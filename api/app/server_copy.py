@@ -15,6 +15,7 @@ from urllib.parse import quote
 from .gamedata import GameData, Synergy, pool_slug, stat_texts
 from .pages import (
     LOOKUPS,
+    POCKET,
     Page,
     all_paths,
     fill,
@@ -22,6 +23,7 @@ from .pages import (
     starting_items,
     transformation_count,
     transformation_needs,
+    works_with,
 )
 
 RATING_MEANING = {
@@ -138,8 +140,8 @@ LOOKUP_PARTS = {"abyssLocusts": ("abyss", 706), "virtuesWisps": ("wisp", 584)}
 
 
 def _game_words(data: GameData, kind: str, record: dict[str, Any]) -> str:
-    """ "What the game says": the game's own description of an item or trinket, as the app's `GameWords`
-    shows it (dev plans/contracts/game-descriptions.md). Nothing for a pickup the game gives no line."""
+    """ "What the game says": the game's own description of an item, trinket, card or pill, as the app's
+    `GameWords` shows it (dev plans/contracts/game-descriptions.md). Nothing for one the game gives no line."""
     detail = data.detail(kind, record["id"])
     if not detail:
         return ""
@@ -155,6 +157,60 @@ def _game_words(data: GameData, kind: str, record: dict[str, Any]) -> str:
     if rows:
         out.append("<dl>" + "".join(f"<dt>{label}</dt><dd>{_lines(lines)}</dd>" for label, lines in rows) + "</dl>")
     out.append(f"<p>{escape(fill(words['source'], {'version': data.details['version']}))}</p>")
+    return "".join(out)
+
+
+def _works_with(data: GameData, links: list[str]) -> str:
+    """ "Works with: Tarot Cloth, Blank Card." on a card's page, and the list on theirs. Nothing with no links."""
+    return f"<p>{escape(data.content['pages']['facts']['worksWith'])}: {', '.join(links)}.</p>" if links else ""
+
+
+def _pocket_list(data: GameData, page: Page) -> str:
+    """/cards, in sections by type, or /pills: a row each, with the lines the game always shows for it."""
+    pages = data.content["pages"]
+    source = f"<p>{escape(fill(pages['details']['source'], {'version': data.details['version']}))}</p>"
+
+    def rows(records: list[dict[str, Any]]) -> str:
+        kind = POCKET[page.kind]
+        return (
+            "<ul>"
+            + "".join(
+                f"<li>{_a(f'/{page.kind}/{r["slug"]}', r['name'])}"
+                f"{_lines((data.detail(kind, r['id']) or {}).get('lines', []))}</li>"
+                for r in records
+            )
+            + "</ul>"
+        )
+
+    if page.kind == "pills":
+        return f"{source}<p>{len(data.pills)} pills</p>{rows(data.pills)}"
+    return f"{source}<p>{len(data.cards)} cards and runes</p>" + "".join(
+        f"<h2>{escape(pages['cardTypes'][group['type']]['many'])}</h2>{rows(group['cards'])}"
+        for group in data.card_groups()
+    )
+
+
+def _pocket_item(data: GameData, page: Page) -> str:
+    """A card's, rune's or pill's page: its type and quote, how to unlock it, the pickups its lines name, the
+    lines themselves, and the ones around it (dev plans/contracts/cards-runes-pills-pages.md)."""
+    pages = data.content["pages"]
+    facts, copy, record = pages["facts"], pages["copy"], page.subject
+    out = []
+    if page.kind == "card":
+        out.append(f"<p>{escape(facts['cardType'])}: {escape(pages['cardTypes'][record['type']]['one'])}.</p>")
+    if record.get("quote"):
+        out.append(f"<p>{escape(facts['quote'])}: {escape(fill(facts['quoted'], {'quote': record['quote']}))}.</p>")
+    if record.get("unlock") is not None:
+        label, value = data.unlock_line(record["unlock"])
+        out.append(f"<p>{escape(label)}: {escape(value)}.</p>")
+    out.append(_works_with(data, [_a(f"/{kind}s/{r['slug']}", r["name"]) for kind, r in works_with(data, record)]))
+    out.append(_game_words(data, page.kind, record))
+    if page.kind == "card":
+        heading = fill(copy["relatedCards"], {"type": pages["cardTypes"][record["type"]]["many"].lower()})
+    else:
+        heading = copy["relatedPills"]
+    links = [_a(f"/{page.kind}s/{r['slug']}", r["name"]) for r in data.pocket_related(page.kind, record)]
+    out.append(f"<h2>{escape(heading)}</h2><ul>" + "".join(f"<li>{link}</li>" for link in links) + "</ul>")
     return "".join(out)
 
 
@@ -216,6 +272,14 @@ def details_tag(page: Page, data: GameData) -> str:
         own["items"] = {str(row["id"]): {part: row["lines"]} for row in data.detail_rows(part)}
     elif page.kind == "birthright":
         own["birthright"] = {row["slug"]: row["lines"] for row in data.birthright_rows()}
+    elif page.kind in (*POCKET, *POCKET.values()):
+        # Two keys no other page's block has: the app reads a block without them as one with none.
+        own.update({"cards": {}, "pills": {}})
+        if page.kind in POCKET:
+            entries = data.details[page.kind]
+            own[page.kind] = {i: {"lines": entry["lines"]} for i, entry in entries.items() if entry.get("lines")}
+        elif detail := data.detail(page.kind, page.subject["id"]):
+            own[f"{page.kind}s"][str(page.subject["id"])] = detail
     if not any(own.values()):
         return ""
     block = {"source": data.details["source"], "version": data.details["version"], **own}
@@ -276,6 +340,8 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             ("/synergies", fill(copy["browseAll"], values)),
             ("/pools", copy["poolsLink"]),
             ("/transformations", copy["transformationsLink"]),
+            ("/cards", copy["cardsLink"]),
+            ("/pills", copy["pillsLink"]),
             ("/unlocks", copy["unlocksLink"]),
             ("/about", "About, sources and credits"),
         ):
@@ -319,6 +385,8 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         if record.get("pools"):
             links = ", ".join(_a(f"/pools/{pool_slug(name)}", name) for name in data.pool_names(record))
             out.append(f"<p>Found in: {links}.</p>")
+        lists = data.pocket_lists(page.kind, record["id"])
+        out.append(_works_with(data, [_a(f"/{name}", pages["copy"][f"{name}Link"]) for name in lists]))
         out.append(f"<p>{escape(pages['facts'][f'{page.kind}Id'])}: {record['id']}.</p>")
         out.append(_game_words(data, page.kind, record))
         key = record["id"]
@@ -396,6 +464,12 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
     elif page.kind in LOOKUPS:
         out.append(_lookup(data, page))
 
+    elif page.kind in POCKET:
+        out.append(_pocket_list(data, page))
+
+    elif page.kind in ("card", "pill"):
+        out.append(_pocket_item(data, page))
+
     elif page.kind == "synergies":
         ordered = sorted(data.synergies, key=lambda s: "SABCD".index(s.rating))
         out.append(f"<p>{len(ordered)} synergies</p><h2>{escape(pages['copy']['synergiesHeading'])}</h2>")
@@ -434,6 +508,8 @@ def _trail(page: Page, data: GameData) -> list[tuple[str, str]]:
         "synergies": "Synergies",
         "pools": data_labels["poolsLink"],
         "transformations": data_labels["transformationsLink"],
+        "cards": data_labels["cardsLink"],
+        "pills": data_labels["pillsLink"],
         "unlocks": data_labels["unlocksLink"],
         "about": "About",
     }
@@ -575,6 +651,8 @@ def llms_txt(data: GameData, site_url: str, domain: str) -> str:
         f"- [All characters]({site_url}/characters): starting items and character-only synergies",
         f"- [Item pools]({site_url}/pools): every item each pool holds, at /pools/<slug>",
         f"- [Transformations]({site_url}/transformations): what counts toward each, at /transformations/<slug>",
+        f"- [Cards and runes]({site_url}/cards): what every card, rune and soul stone does, at /cards/<slug>",
+        f"- [Pills]({site_url}/pills): what every pill does, and its horse pill, at /pills/<slug>",
         f"- [Unlocks checklist]({site_url}/unlocks): every achievement, what it unlocks and how to earn it",
         f"- [Abyss locusts]({site_url}{LOOKUPS['abyssLocusts']}): the locust every item becomes with Abyss",
         f"- [Book of Virtues wisps]({site_url}{LOOKUPS['virtuesWisps']}): the wisp every active item gives",

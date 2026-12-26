@@ -1,7 +1,15 @@
 import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { StatChips, Tag } from "../components/Badges";
-import { Breadcrumb, FactRow, PageHead, SearchField, TransformationLinks, useUrlSearch } from "../components/Browse";
+import {
+  Breadcrumb,
+  FactRow,
+  PageHead,
+  SearchField,
+  TransformationLinks,
+  WorksWithRow,
+  useUrlSearch,
+} from "../components/Browse";
 import { GameWords } from "../components/GameWords";
 import { Icon } from "../components/Icon";
 import { Related } from "../components/Related";
@@ -116,6 +124,7 @@ export function TrinketPage() {
                 <TransformationLinks record={trinket} />
               </FactRow>
             )}
+            <WorksWithRow kind="trinket" id={trinket.id} />
             <FactRow label={pageContent.facts.trinketId}>{trinket.id}</FactRow>
           </dl>
           <UnlockToggle unlock={trinket.unlock} />

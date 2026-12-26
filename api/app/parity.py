@@ -48,6 +48,17 @@ PATHS = [
     "/transformations/guppy",
     "/transformations/necromancer",
     "/transformations/stompy",
+    "/cards",
+    "/cards/the-fool",
+    "/cards/justice-reversed",
+    "/cards/hagalaz",
+    "/cards/question-mark-card",
+    "/cards/soul-of-jacob-and-esau",
+    "/pills",
+    "/pills/question-marks",
+    "/pills/range-down",
+    "/pills/experimental-pill",
+    "/pills/somethings-wrong",
     "/unlocks",
     "/abyss-locusts",
     "/book-of-virtues-wisps",
@@ -55,6 +66,10 @@ PATHS = [
     "/about",
     "/admin",
     "/pools/devil",
+    "/Cards",
+    "/cards/the-fool/x",
+    "/pills/hagalaz",
+    "/runes",
     "/transformations/Guppy",
     "/Birthright",
     "/birthright/isaac",
@@ -124,6 +139,10 @@ DETAILS: list[tuple[str, int]] = [
     ("trinket", 23),  # Missing Poster: golden and Mom's Box
     ("trinket", 48),  # Black Lipstick: three steps
     ("trinket", 27),  # a trinket the game's file has no entry for
+    ("card", 15),  # XIV - Temperance: Tarot Cloth, Greed Mode, both
+    ("card", 64),  # VIII - Justice?: Tarot Cloth and The Left Hand
+    ("pill", 11),  # Range Down: a horse pill, False PHD, both
+    ("pill", 49),  # Experimental Pill: "With PhD" is what is left of its lines
 ]
 BIRTHRIGHT = ["isaac", "judas", "jacob-and-esau", "tainted-lazarus", "tainted-forgotten"]
 
@@ -147,6 +166,34 @@ RELATED: list[tuple[str, int]] = [
     ("trinket", 10),
     ("trinket", 189),
 ]
+
+
+# Cards and pills whose "More tarot cards" both sides must fill the same way: the start, middle and end of a
+# type, the type with too few to fill it, and the pills' two ends. Then pickups that link a list, or neither.
+POCKET_RELATED: list[tuple[str, int]] = [
+    ("card", 1),
+    ("card", 10),
+    ("card", 22),
+    ("card", 32),
+    ("card", 49),
+    ("card", 97),
+    ("pill", 0),
+    ("pill", 49),
+]
+POCKET_LISTS: list[tuple[str, int]] = [
+    ("item", 451),
+    ("item", 348),
+    ("item", 75),
+    ("item", 118),
+    ("trinket", 61),
+    ("trinket", 63),
+    ("trinket", 1),
+]
+
+
+def pocket_related(data: GameData, kind: str, n: int) -> dict[str, Any]:
+    record = next(r for r in (data.cards if kind == "card" else data.pills) if r["id"] == n)
+    return {"kind": kind, "id": n, "ids": [r["id"] for r in data.pocket_related(kind, record)]}
 
 
 def related(data: GameData, kind: str, pickup: int) -> dict[str, Any]:
@@ -221,6 +268,9 @@ def snapshot(data: GameData) -> dict[str, Any]:
         # The list pages' rows, in order. The lines are details.json's own on both sides, so the ids say it all.
         "detailRows": {part: [row["id"] for row in data.detail_rows(part)] for part in ("abyss", "wisp")},
         "birthrightRows": [row["slug"] for row in data.birthright_rows()],
+        "cardGroups": [{"type": g["type"], "cards": [c["id"] for c in g["cards"]]} for g in data.card_groups()],
+        "pocketRelated": [pocket_related(data, kind, n) for kind, n in POCKET_RELATED],
+        "pocketLists": [{"kind": kind, "id": n, "lists": data.pocket_lists(kind, n)} for kind, n in POCKET_LISTS],
     }
 
 

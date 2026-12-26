@@ -1,11 +1,11 @@
 import aboutJson from "@data/content/about.json";
 import pagesJson from "@data/content/pages.json";
 import metaJson from "@data/meta.json";
-import { poolList, transformationCount, transformationNeeds, type Pool } from "./engine/browse";
+import { poolList, transformationCount, transformationNeeds, worksWith, type Pool } from "./engine/browse";
 import { gameData, type GameData } from "./engine/data";
 import { poolNames, statTexts, unlockLine } from "./engine/summary";
 import { synergiesFor, topPartners, type SubjectKind } from "./engine/synergy";
-import type { Character, Item, Transformation, Trinket } from "./engine/types";
+import type { Card, Character, Item, Pill, Transformation, Trinket } from "./engine/types";
 import { SITE } from "./site";
 
 /**
@@ -39,6 +39,10 @@ export type PageKind =
   | "pool"
   | "transformations"
   | "transformation"
+  | "cards"
+  | "card"
+  | "pills"
+  | "pill"
   | "unlocks"
   | "abyssLocusts"
   | "virtuesWisps"
@@ -111,6 +115,8 @@ export function siteValues(data: GameData = gameData, domain: string = SITE.doma
     synergies: data.synergies.length,
     pools: Object.keys(pagesJson.poolNames).length,
     transformations: data.transformations.length,
+    cards: data.cards.length,
+    pills: data.pills.length,
     achievements: data.achievements.length,
     achievementsBase: data.achievements.filter((a) => !a.plus).length,
     achievementsHow: data.achievements.filter((a) => a.how).length,
@@ -129,8 +135,6 @@ function subjectValues(data: GameData, kind: SubjectKind, record: Item | Trinket
     "effect" in record ? record.effect.replace(/\.+$/, "") || statTexts(record.stats).join(", ") || fallback : fallback;
   const pools = poolNames("pools" in record ? record.pools : undefined);
   const start = kind === "character" ? startingItems(record as Character).map((id) => data.itemById.get(id)!.name) : [];
-  // Only an unlock the game's files explain: "Achievement 476" alone helps nobody in a search result.
-  const explained = record.unlock !== undefined && data.achievementById.get(record.unlock)?.how;
   return {
     name: record.name,
     effect,
@@ -142,7 +146,35 @@ function subjectValues(data: GameData, kind: SubjectKind, record: Item | Trinket
     itemKind: "type" in record ? words.itemKind[record.type] : "",
     poolsText: pools.length > 0 ? fill(words.pools[pools.length === 1 ? 0 : 1]!, { pools: joinNames(pools) }) : "",
     startsWith: start.length > 0 ? fill(words.startsWith, { items: joinNames(start) }) : "",
-    unlockText: explained ? fill(words.unlock, { ...unlockLine(record.unlock!, data.achievementById, pagesJson.facts) }) : "",
+    unlockText: unlockText(data, record.unlock),
+  };
+}
+
+/**
+ * How to unlock it, for a description: only where the game's files explain it, since "Achievement 476" alone
+ * helps nobody in a search result.
+ */
+function unlockText(data: GameData, unlock: number | undefined): string {
+  if (unlock === undefined || !data.achievementById.get(unlock)?.how) return "";
+  return fill(pagesJson.meta.unlock, { ...unlockLine(unlock, data.achievementById, pagesJson.facts) });
+}
+
+/**
+ * A card's or pill's page (dev plans/contracts/cards-runes-pills-pages.md). The game's lines are not in it: they
+ * load after the page has its title.
+ */
+function pocketValues(data: GameData, record: Card | Pill): Values {
+  const type = "type" in record ? record.type : undefined;
+  const words = type ? pagesJson.cardTypes[type] : { one: "", title: "" };
+  const names = worksWith(record, data).map((other) => other.record.name);
+  return {
+    name: record.name,
+    // "0 - The Fool" and "0 - The Fool?" are two cards: a title says which.
+    titleName: type === "tarot_reverse" ? fill(pagesJson.meta.reversed, { name: record.name }) : record.name,
+    typeTitle: words.title,
+    typeLower: words.one.toLowerCase(),
+    changesText: names.length > 0 ? fill(pagesJson.meta.changes, { names: joinNames(names) }) : "",
+    unlockText: unlockText(data, record.unlock),
   };
 }
 
@@ -173,8 +205,8 @@ function transformationValues(t: Transformation): Values {
 }
 
 /**
- * `record` is an item, trinket or character, whose synergies the page answers for; `extra` fills a pool's or a
- * transformation's page, which has no synergy answer.
+ * `record` is an item, trinket or character, whose synergies the page answers for; `extra` fills a pool's, a
+ * transformation's, a card's or a pill's page, which has no synergy answer.
  */
 function page(
   data: GameData,
@@ -227,6 +259,8 @@ const LISTS: Record<string, PageKind> = {
   "/synergies": "synergies",
   "/pools": "pools",
   "/transformations": "transformations",
+  "/cards": "cards",
+  "/pills": "pills",
   "/unlocks": "unlocks",
   [LOOKUPS.abyssLocusts]: "abyssLocusts",
   [LOOKUPS.virtuesWisps]: "virtuesWisps",
@@ -262,6 +296,10 @@ export function describePage(path: string, data: GameData = gameData, domain: st
     if (section === "transformations") {
       const t = data.transformations.find((x) => x.id === slug);
       if (t) return { ...page(data, domain, "transformation", clean, undefined, transformationValues(t)), transformation: t };
+    }
+    if (section === "cards" || section === "pills") {
+      const found = data[section].find((r) => r.slug === slug);
+      if (found) return page(data, domain, section === "cards" ? "card" : "pill", clean, undefined, pocketValues(data, found));
     }
   }
   return page(data, domain, "notFound", clean);

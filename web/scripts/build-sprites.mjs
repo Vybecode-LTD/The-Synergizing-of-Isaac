@@ -1,6 +1,8 @@
 // Packs data/sprites/{items,trinkets}/NNN.png into one lossless WebP sheet each,
 // in the same order as data/items.json and data/trinkets.json, so a sprite's
 // position is just its index in the list (see src/components/Sprite.tsx).
+// The site's own pictures of the cards, runes and pills (data/sprites/pocket, one per type) make a third sheet,
+// in the order data/content/pages.json names the types, the pill last (POCKET_CELLS in the same file).
 // Output: public/sprites/ (git-ignored; rebuilt before `dev` and `build`).
 import { mkdir, readFile, copyFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -35,13 +37,19 @@ async function loadCell(file) {
   return { small, lossy };
 }
 
-async function sheet(kind) {
-  const records = JSON.parse(await readFile(path.join(dataDir, `${kind}.json`), "utf8"));
+const readJson = async (name) => JSON.parse(await readFile(path.join(dataDir, name), "utf8"));
+
+/** The records of data/<kind>.json, each with its sprite's file name. */
+async function records(kind) {
+  return (await readJson(`${kind}.json`)).map(({ id, name }) => ({ name, file: `${String(id).padStart(3, "0")}.png` }));
+}
+
+async function sheet(kind, records) {
   const rows = Math.ceil(records.length / columns);
   const composites = [];
   const notDoubled = [];
   for (const [index, record] of records.entries()) {
-    const file = path.join(dataDir, "sprites", kind, `${String(record.id).padStart(3, "0")}.png`);
+    const file = path.join(dataDir, "sprites", kind, record.file);
     const { small, lossy } = await loadCell(file);
     if (lossy) notDoubled.push(record.name);
     composites.push({
@@ -62,7 +70,12 @@ async function sheet(kind) {
 }
 
 await mkdir(path.join(outDir, "characters"), { recursive: true });
-const results = [await sheet("items"), await sheet("trinkets")];
+const types = [...Object.keys((await readJson("content/pages.json")).cardTypes), "pill"];
+const results = [
+  await sheet("items", await records("items")),
+  await sheet("trinkets", await records("trinkets")),
+  await sheet("pocket", types.map((name) => ({ name, file: `${name}.png` }))),
+];
 const characters = await readdir(path.join(dataDir, "sprites", "characters"));
 for (const file of characters) {
   await copyFile(path.join(dataDir, "sprites", "characters", file), path.join(outDir, "characters", file));

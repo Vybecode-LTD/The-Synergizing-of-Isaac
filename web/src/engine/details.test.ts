@@ -91,10 +91,12 @@ describe("the game's own descriptions", () => {
     const trinkets = new Set(gameData.trinkets.map((trinket) => trinket.id));
     expect(Object.keys(details.trinkets).filter((id) => !trinkets.has(Number(id)))).toEqual([]);
     expect(Object.keys(details.birthright).sort()).toEqual(gameData.characters.map((c) => c.slug).sort());
+    expect(Object.keys(details.cards!).map(Number)).toEqual(gameData.cards.map((card) => card.id));
+    expect(Object.keys(details.pills!).map(Number)).toEqual(gameData.pills.map((pill) => pill.id));
     // No markup from the game's file reaches a page.
-    const every = [...Object.values(details.items), ...Object.values(details.trinkets)].flatMap((detail) =>
-      detailTexts(detail, words),
-    );
+    const every = [details.items, details.trinkets, details.cards!, details.pills!]
+      .flatMap((entries) => Object.values(entries))
+      .flatMap((detail) => detailTexts(detail, words));
     expect(every.length).toBeGreaterThan(2500);
     expect(every.filter((line) => /[<>]/.test(line) || line.trim() !== line || line === "")).toEqual([]);
   });
@@ -133,6 +135,17 @@ describe("the page's own lines, sent with it", () => {
     ["an empty block", ""],
   ])("takes %s for no block at all, so the page still opens", (_, text) => {
     sent(text);
+    expect(readPageDetails()).toBeNull();
+  });
+
+  // dev plans/contracts/cards-runes-pills-pages.md: only a card's, a pill's or their lists' block has these two.
+  it("reads a card's lines and a pill's, and takes a block without them for one with none", () => {
+    sent(JSON.stringify({ ...own, cards: { "1": details.cards!["1"] }, pills: {} }));
+    expect(detailFor(readPageDetails()!, "card", 1)).toEqual(details.cards!["1"]);
+    expect(detailFor(readPageDetails()!, "pill", 1)).toBeUndefined();
+    document.getElementById(PAGE_DETAILS_ELEMENT_ID)!.textContent = JSON.stringify(own);
+    expect(detailFor(readPageDetails()!, "card", 1)).toBeUndefined();
+    document.getElementById(PAGE_DETAILS_ELEMENT_ID)!.textContent = JSON.stringify({ ...own, cards: [] });
     expect(readPageDetails()).toBeNull();
   });
 

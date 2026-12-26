@@ -254,6 +254,105 @@
    "answer": ""
   },
   {
+   "path": "/cards",
+   "kind": "cards",
+   "title": "All 97 Cards and Runes: Binding of Isaac | isaac.toys",
+   "description": "Every tarot card, playing card, rune and soul stone in The Binding of Isaac: Repentance+ and what each one does, in the game’s own words.",
+   "h1": "Cards and runes",
+   "lede": "What every card, rune and soul stone does, in the game’s own words. Open one to see what changes it and how to unlock it.",
+   "answer": ""
+  },
+  {
+   "path": "/cards/the-fool",
+   "kind": "card",
+   "title": "0 - The Fool: Binding of Isaac Tarot Card | isaac.toys",
+   "description": "What does 0 - The Fool do in The Binding of Isaac: Repentance+? This tarot card’s effect in the game’s own words, also with Blank Card.",
+   "h1": "0 - The Fool",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/cards/justice-reversed",
+   "kind": "card",
+   "title": "VIII - Justice? (reversed) | Binding of Isaac | isaac.toys",
+   "description": "What does VIII - Justice? (reversed) do in The Binding of Isaac: Repentance+? This reversed tarot card’s effect in the game’s own words, also with Tarot…",
+   "h1": "VIII - Justice?",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/cards/hagalaz",
+   "kind": "card",
+   "title": "Hagalaz: Binding of Isaac Rune Effect | isaac.toys",
+   "description": "What does Hagalaz do in The Binding of Isaac: Repentance+? This rune’s effect in the game’s own words, also with Clear Rune. Unlock: Beat Challenge #1…",
+   "h1": "Hagalaz",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/cards/question-mark-card",
+   "kind": "card",
+   "title": "? Card: Binding of Isaac Card Effect | isaac.toys",
+   "description": "What does ? Card do in The Binding of Isaac: Repentance+? This special card’s effect in the game’s own words, also with Blank Card.",
+   "h1": "? Card",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/cards/soul-of-jacob-and-esau",
+   "kind": "card",
+   "title": "Soul of Jacob and Esau | Binding of Isaac | isaac.toys",
+   "description": "What does Soul of Jacob and Esau do in The Binding of Isaac: Repentance+? This soul stone’s effect in the game’s own words, also with Clear Rune. Unlock: Beat…",
+   "h1": "Soul of Jacob and Esau",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/pills",
+   "kind": "pills",
+   "title": "All 50 Pill Effects: Binding of Isaac | isaac.toys",
+   "description": "What each of the 50 pills does in The Binding of Isaac: Repentance+, in the game’s own words, with what a horse pill, Placebo or False PHD changes.",
+   "h1": "Pills",
+   "lede": "What every pill does, in the game’s own words. Open one to see its horse pill and what else changes it.",
+   "answer": ""
+  },
+  {
+   "path": "/pills/question-marks",
+   "kind": "pill",
+   "title": "???: Binding of Isaac Pill Effect | isaac.toys",
+   "description": "What does the pill ??? do in The Binding of Isaac: Repentance+? Its effect in the game’s own words, also with Placebo and False PHD. Unlock: Beat Challenge 25…",
+   "h1": "???",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/pills/range-down",
+   "kind": "pill",
+   "title": "Range Down: Binding of Isaac Pill Effect | isaac.toys",
+   "description": "What does the pill Range Down do in The Binding of Isaac: Repentance+? Its effect in the game’s own words, also with Placebo and False PHD.",
+   "h1": "Range Down",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/pills/experimental-pill",
+   "kind": "pill",
+   "title": "Experimental Pill: Binding of Isaac Pill Effect | isaac.toys",
+   "description": "What does the pill Experimental Pill do in The Binding of Isaac: Repentance+? Its effect in the game’s own words, also with False PHD, PhD and Placebo.",
+   "h1": "Experimental Pill",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/pills/somethings-wrong",
+   "kind": "pill",
+   "title": "Something's wrong... Pill | Binding of Isaac | isaac.toys",
+   "description": "What does the pill Something's wrong... do in The Binding of Isaac: Repentance+? Its effect in the game’s own words, also with Placebo.",
+   "h1": "Something's wrong...",
+   "lede": "",
+   "answer": ""
+  },
+  {
    "path": "/unlocks",
    "kind": "unlocks",
    "title": "Isaac Unlocks Checklist: 641 Achievements | isaac.toys",
@@ -309,6 +408,42 @@
   },
   {
    "path": "/pools/devil",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/Cards",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/cards/the-fool/x",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/pills/hagalaz",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/runes",
    "kind": "notFound",
    "title": "Page Not Found | isaac.toys",
    "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
@@ -6647,6 +6782,50 @@
    "kind": "trinket",
    "id": 27,
    "lines": []
+  },
+  {
+   "kind": "card",
+   "id": 15,
+   "lines": [
+    "Spawns a blood donation machine",
+    "With Tarot Cloth: Spawns 2 blood donation machines",
+    "In Greed Mode: Spawns a devil beggar",
+    "In Greed Mode and with Tarot Cloth: Spawns 2 devil beggars",
+    "With Blank Card: Recharge 6"
+   ]
+  },
+  {
+   "kind": "card",
+   "id": 64,
+   "lines": [
+    "Spawns 2-4 locked chests",
+    "With Tarot Cloth: Spawns 4-14 locked chests",
+    "With The Left Hand: Spawns 2-4 red chests",
+    "With Tarot Cloth and with The Left Hand: Spawns 4-14 red chests",
+    "With Blank Card: Recharge 12"
+   ]
+  },
+  {
+   "kind": "pill",
+   "id": 11,
+   "lines": [
+    "-1 range",
+    "Horse pill: -2 range",
+    "With Placebo: Recharge 4",
+    "With False PHD: +0.6 damage",
+    "Horse pill and with False PHD: +1.2 damage"
+   ]
+  },
+  {
+   "kind": "pill",
+   "id": 49,
+   "lines": [
+    "Random stat up",
+    "Random stat down",
+    "With Placebo: Recharge 3",
+    "With False PHD: Random stat down",
+    "With PhD: Random stat up"
+   ]
   }
  ],
  "birthright": [
@@ -7608,5 +7787,280 @@
   "tainted-forgotten",
   "tainted-bethany",
   "tainted-jacob"
+ ],
+ "cardGroups": [
+  {
+   "type": "tarot",
+   "cards": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "type": "tarot_reverse",
+   "cards": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ]
+  },
+  {
+   "type": "suit",
+   "cards": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    79
+   ]
+  },
+  {
+   "type": "special",
+   "cards": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    51,
+    52,
+    53,
+    54,
+    80
+   ]
+  },
+  {
+   "type": "rune",
+   "cards": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    55
+   ]
+  },
+  {
+   "type": "soul",
+   "cards": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ]
+  },
+  {
+   "type": "object",
+   "cards": [
+    49,
+    50,
+    78
+   ]
+  }
+ ],
+ "pocketRelated": [
+  {
+   "kind": "card",
+   "id": 1,
+   "ids": [
+    2,
+    3,
+    4,
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "kind": "card",
+   "id": 10,
+   "ids": [
+    7,
+    8,
+    9,
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "kind": "card",
+   "id": 22,
+   "ids": [
+    1,
+    2,
+    3,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "kind": "card",
+   "id": 32,
+   "ids": [
+    33,
+    34,
+    35,
+    40,
+    41,
+    55
+   ]
+  },
+  {
+   "kind": "card",
+   "id": 49,
+   "ids": [
+    50,
+    78
+   ]
+  },
+  {
+   "kind": "card",
+   "id": 97,
+   "ids": [
+    81,
+    82,
+    83,
+    94,
+    95,
+    96
+   ]
+  },
+  {
+   "kind": "pill",
+   "id": 0,
+   "ids": [
+    1,
+    2,
+    3,
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "kind": "pill",
+   "id": 49,
+   "ids": [
+    0,
+    1,
+    2,
+    46,
+    47,
+    48
+   ]
+  }
+ ],
+ "pocketLists": [
+  {
+   "kind": "item",
+   "id": 451,
+   "lists": [
+    "cards"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 348,
+   "lists": [
+    "pills"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 75,
+   "lists": [
+    "pills"
+   ]
+  },
+  {
+   "kind": "item",
+   "id": 118,
+   "lists": []
+  },
+  {
+   "kind": "trinket",
+   "id": 61,
+   "lists": [
+    "cards"
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 63,
+   "lists": [
+    "pills"
+   ]
+  },
+  {
+   "kind": "trinket",
+   "id": 1,
+   "lists": []
+  }
  ]
 }

@@ -1,6 +1,7 @@
 import pagesJson from "@data/content/pages.json";
 import { Fragment, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
+import { pocketLists } from "../engine/browse";
 import { gameData } from "../engine/data";
 import type { Item } from "../engine/types";
 import { Icon } from "./Icon";
@@ -88,6 +89,37 @@ export function FactRow({ label, wide = false, children }: { label: string; wide
       <dt className="facts__label">{label}</dt>
       <dd className="facts__value">{children}</dd>
     </div>
+  );
+}
+
+/** Links in a row of facts: "Tarot Cloth, Blank Card". */
+export function LinkList({ links }: { links: readonly { to: string; label: string }[] }) {
+  return (
+    <>
+      {links.map(({ to, label }, index) => (
+        <Fragment key={to}>
+          {index > 0 && ", "}
+          <Link className="text-link" to={to}>
+            {label}
+          </Link>
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/**
+ * "Works with: Cards and runes", on the page of an item or trinket that a card's or pill's own lines name
+ * (dev plans/contracts/cards-runes-pills-pages.md). Nothing on any other.
+ */
+export function WorksWithRow({ kind, id }: { kind: "item" | "trinket"; id: number }) {
+  const lists = pocketLists(kind, id, gameData);
+  if (lists.length === 0) return null;
+  const links = lists.map((list) => ({ to: `/${list}`, label: pagesJson.copy[`${list}Link`] }));
+  return (
+    <FactRow label={pagesJson.facts.worksWith}>
+      <LinkList links={links} />
+    </FactRow>
   );
 }
 

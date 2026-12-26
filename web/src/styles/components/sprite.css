@@ -24,6 +24,10 @@
     background-image: url("/sprites/trinkets.webp");
   }
 
+  .sprite[data-kind="pocket"] {
+    background-image: url("/sprites/pocket.webp");
+  }
+
   .portrait {
     --portrait-size: calc(var(--sprite-cell) * 2);
 

@@ -110,6 +110,7 @@ TRINKETS = [
     {"id": 10, "name": "Wiggle Worm"},
     {"id": 23, "name": "Missing Poster"},
     {"id": 48, "name": "A Missing Page"},
+    {"id": 63, "name": "Safety Scissors"},
 ]
 CHARACTERS = [
     {"gameId": 0, "slug": "isaac", "name": "Isaac"},
@@ -319,7 +320,7 @@ def test_birthright_is_listed_for_each_character_it_names(script: Any, found: di
 
 def test_a_condition_build_cannot_say_stops_it(script: Any, found: dict[str, Any]) -> None:
     golden_item = {**found, "items": {"2": [{"text": "x", "tag": 1}]}}
-    with pytest.raises(SystemExit, match="item 2 has a golden line"):
+    with pytest.raises(SystemExit, match="item 2 has a line with tag 1"):
         built(script, golden_item)
     with pytest.raises(SystemExit, match=r"item 34 names item \[2\]"):
         built(script, found, items=[i for i in ITEMS if i["id"] != 2])

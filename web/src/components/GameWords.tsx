@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { birthrightLines, detailFor } from "../engine/details";
+import { birthrightLines, type DetailKind, detailFor } from "../engine/details";
 import { useDetails } from "../hooks/useDetails";
 import { LOOKUPS, fill, pageContent } from "../seo";
 
@@ -35,12 +35,12 @@ function ListLabel({ label, to }: { label: string; to: string }) {
 }
 
 /**
- * "What the game says": the description lines Repentance+ itself shows for an item or trinket, the lines
- * that need another item, a character or a golden trinket, and its Abyss locust and Book of Virtues wisp
- * (dev plans/contracts/game-descriptions.md). Nothing until the details have loaded, and nothing for a
- * pickup the game describes with no line. The server's copy has the same lines (`_game_words`).
+ * "What the game says": the description lines Repentance+ itself shows for an item, trinket, card or pill, the
+ * lines that need another item, a character, a golden trinket or a horse pill, and an item's Abyss locust and
+ * Book of Virtues wisp (dev plans/contracts/game-descriptions.md). Nothing until the details have loaded, and
+ * nothing for a pickup the game describes with no line. The server's copy has the same lines (`_game_words`).
  */
-export function GameWords({ kind, id }: { kind: "item" | "trinket"; id: number }) {
+export function GameWords({ kind, id }: { kind: DetailKind; id: number }) {
   const details = useDetails();
   const detail = details ? detailFor(details, kind, id) : undefined;
   if (!details || !detail) return null;

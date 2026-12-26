@@ -1,10 +1,10 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { Breadcrumb, PageHead, SearchField } from "../components/Browse";
+import { filterRows, LookupCount, LookupList, LookupNothing, type LookupRow } from "../components/LookupList";
 import { Portrait, Sprite } from "../components/Sprite";
 import { gameData } from "../engine/data";
 import { birthrightRows, detailRows, type Details } from "../engine/details";
-import { normalize } from "../engine/search";
 import { useDetails } from "../hooks/useDetails";
 import { usePage } from "../hooks/usePage";
 import { fill, pageContent } from "../seo";
@@ -19,15 +19,7 @@ import { fill, pageContent } from "../seo";
 const ABYSS = 706;
 const BOOK_OF_VIRTUES = 584;
 
-interface Row {
-  key: string;
-  href: string;
-  name: string;
-  lines: string[];
-  art: ReactNode;
-}
-
-function itemRows(details: Details, part: "abyss" | "wisp"): Row[] {
+function itemRows(details: Details, part: "abyss" | "wisp"): LookupRow[] {
   return detailRows(details, gameData, part).map(({ id, lines }) => {
     const item = gameData.itemById.get(id)!;
     return {
@@ -40,7 +32,7 @@ function itemRows(details: Details, part: "abyss" | "wisp"): Row[] {
   });
 }
 
-function characterRows(details: Details): Row[] {
+function characterRows(details: Details): LookupRow[] {
   return birthrightRows(details, gameData).map(({ slug, lines }) => ({
     key: slug,
     href: `/characters/${slug}`,
@@ -57,7 +49,7 @@ interface LookupProps {
   about: number | undefined;
   /** What a row is, for the count: "items" or "characters". */
   noun: string;
-  rows: (details: Details) => Row[];
+  rows: (details: Details) => LookupRow[];
 }
 
 function Lookup({ crumb, about, noun, rows }: LookupProps) {
@@ -65,10 +57,7 @@ function Lookup({ crumb, about, noun, rows }: LookupProps) {
   const details = useDetails();
   const [query, setQuery] = useState("");
   const all = useMemo(() => (details ? rows(details) : []), [details, rows]);
-  const shown = useMemo(() => {
-    const q = normalize(query);
-    return q ? all.filter((row) => normalize(`${row.name} ${row.lines.join(" ")}`).includes(q)) : all;
-  }, [all, query]);
+  const shown = useMemo(() => filterRows(all, query), [all, query]);
   const item = about === undefined ? undefined : gameData.itemById.get(about);
   const words = pageContent.details;
 
@@ -93,32 +82,8 @@ function Lookup({ crumb, about, noun, rows }: LookupProps) {
           onChange={setQuery}
         />
       </div>
-      {details && (
-        <p className="count" role="status">
-          {shown.length === all.length ? `${all.length} ${noun}` : `${shown.length} of ${all.length} ${noun}`}
-        </p>
-      )}
-      {details && shown.length === 0 ? (
-        <p className="empty-note">Nothing here matches that. Clear the box to see them all.</p>
-      ) : (
-        <ul className="lookup" role="list" aria-label={page.h1} aria-busy={!details}>
-          {shown.map((row) => (
-            <li key={row.key} className="lookup__row">
-              {row.art}
-              <div className="lookup__text">
-                <Link className="name-link" to={row.href}>
-                  {row.name}
-                </Link>
-                <ul className="game-lines" role="list">
-                  {row.lines.map((line, index) => (
-                    <li key={index}>{line}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+      {details && <LookupCount shown={shown.length} all={all.length} noun={noun} />}
+      {details && shown.length === 0 ? <LookupNothing /> : <LookupList label={page.h1} rows={shown} busy={!details} />}
     </div>
   );
 }

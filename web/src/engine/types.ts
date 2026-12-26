@@ -71,6 +71,28 @@ export interface Trinket {
   unlock?: number;
 }
 
+/** What data/cards.json and data/pills.json have in common (dev plans/contracts/cards-runes-pills-pages.md). */
+export interface Pill {
+  id: number;
+  slug: string;
+  name: string;
+  /** What the game says as it is picked up. Every card has one, and one pill. */
+  quote?: string;
+  /** The achievement that unlocks it. */
+  unlock?: number;
+  /** The items, then the trinkets, its own lines name: Tarot Cloth, Blank Card, The Left Hand. */
+  items?: number[];
+  trinkets?: number[];
+}
+
+/** The game's own types, with the soul stones apart from the other runes. */
+export type CardType = "tarot" | "tarot_reverse" | "suit" | "special" | "rune" | "soul" | "object";
+
+/** A card, a rune or a soul stone: the game's file has them as one list. */
+export interface Card extends Pill {
+  type: CardType;
+}
+
 /** One entry of data/transformations.json: the wiki's Repentance list, with what counts only in Repentance+. */
 export interface Transformation {
   id: string;

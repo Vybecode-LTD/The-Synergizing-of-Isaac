@@ -25102,5 +25102,739 @@
     "name": "Dead God"
    }
   }
+ },
+ "pocket": {
+  "source": "Derugon/TBoIR-resources 1.9.7.15.J374 resources/pocketitems.xml, stringtable.sta",
+  "cards": {
+   "1": {
+    "name": "0 - The Fool",
+    "quote": "Where journey begins",
+    "type": "tarot"
+   },
+   "2": {
+    "name": "I - The Magician",
+    "quote": "May you never miss your goal",
+    "type": "tarot"
+   },
+   "3": {
+    "name": "II - The High Priestess",
+    "quote": "Mother is watching you",
+    "type": "tarot"
+   },
+   "4": {
+    "name": "III - The Empress",
+    "quote": "May your rage bring power",
+    "type": "tarot"
+   },
+   "5": {
+    "name": "IV - The Emperor",
+    "quote": "Challenge me!",
+    "type": "tarot"
+   },
+   "6": {
+    "name": "V - The Hierophant",
+    "quote": "Two prayers for the lost",
+    "type": "tarot"
+   },
+   "7": {
+    "name": "VI - The Lovers",
+    "quote": "May you prosper and be in good health",
+    "type": "tarot"
+   },
+   "8": {
+    "name": "VII - The Chariot",
+    "quote": "May nothing stand before you",
+    "type": "tarot"
+   },
+   "9": {
+    "name": "VIII - Justice",
+    "quote": "May your future become balanced",
+    "type": "tarot"
+   },
+   "10": {
+    "name": "IX - The Hermit",
+    "quote": "May you see what life has to offer",
+    "type": "tarot"
+   },
+   "11": {
+    "name": "X - Wheel of Fortune",
+    "quote": "Spin the wheel of destiny",
+    "type": "tarot"
+   },
+   "12": {
+    "name": "XI - Strength",
+    "quote": "May your power bring rage",
+    "type": "tarot"
+   },
+   "13": {
+    "name": "XII - The Hanged Man",
+    "quote": "May you find enlightenment",
+    "type": "tarot"
+   },
+   "14": {
+    "name": "XIII - Death",
+    "quote": "Lay waste to all that oppose you",
+    "type": "tarot"
+   },
+   "15": {
+    "name": "XIV - Temperance",
+    "quote": "May you be pure in heart",
+    "type": "tarot"
+   },
+   "16": {
+    "name": "XV - The Devil",
+    "quote": "Revel in the power of darkness",
+    "type": "tarot"
+   },
+   "17": {
+    "name": "XVI - The Tower",
+    "quote": "Destruction brings creation",
+    "type": "tarot"
+   },
+   "18": {
+    "name": "XVII - The Stars",
+    "quote": "May you find what you desire",
+    "type": "tarot"
+   },
+   "19": {
+    "name": "XVIII - The Moon",
+    "quote": "May you find all you have lost",
+    "type": "tarot"
+   },
+   "20": {
+    "name": "XIX - The Sun",
+    "quote": "May the light heal and enlighten you",
+    "type": "tarot"
+   },
+   "21": {
+    "name": "XX - Judgement",
+    "quote": "Judge lest ye be judged",
+    "type": "tarot"
+   },
+   "22": {
+    "name": "XXI - The World",
+    "quote": "Open your eyes and see",
+    "type": "tarot"
+   },
+   "23": {
+    "name": "2 of Clubs",
+    "quote": "Item multiplier",
+    "type": "suit"
+   },
+   "24": {
+    "name": "2 of Diamonds",
+    "quote": "Item multiplier",
+    "type": "suit"
+   },
+   "25": {
+    "name": "2 of Spades",
+    "quote": "Item multiplier",
+    "type": "suit"
+   },
+   "26": {
+    "name": "2 of Hearts",
+    "quote": "Item multiplier",
+    "type": "suit"
+   },
+   "27": {
+    "name": "Ace of Clubs",
+    "quote": "Convert all",
+    "type": "suit",
+    "unlock": 322
+   },
+   "28": {
+    "name": "Ace of Diamonds",
+    "quote": "Convert all",
+    "type": "suit",
+    "unlock": 326
+   },
+   "29": {
+    "name": "Ace of Spades",
+    "quote": "Convert all",
+    "type": "suit",
+    "unlock": 327
+   },
+   "30": {
+    "name": "Ace of Hearts",
+    "quote": "Convert all",
+    "type": "suit",
+    "unlock": 329
+   },
+   "31": {
+    "name": "Joker",
+    "quote": "???",
+    "type": "suit"
+   },
+   "32": {
+    "name": "Hagalaz",
+    "quote": "Destruction",
+    "type": "rune",
+    "unlock": 89
+   },
+   "33": {
+    "name": "Jera",
+    "quote": "Abundance",
+    "type": "rune",
+    "unlock": 90
+   },
+   "34": {
+    "name": "Ehwaz",
+    "quote": "Passage",
+    "type": "rune",
+    "unlock": 91
+   },
+   "35": {
+    "name": "Dagaz",
+    "quote": "Purity",
+    "type": "rune",
+    "unlock": 92
+   },
+   "36": {
+    "name": "Ansuz",
+    "quote": "Vision",
+    "type": "rune",
+    "unlock": 93
+   },
+   "37": {
+    "name": "Perthro",
+    "quote": "Change",
+    "type": "rune",
+    "unlock": 94
+   },
+   "38": {
+    "name": "Berkano",
+    "quote": "Companionship",
+    "type": "rune",
+    "unlock": 95
+   },
+   "39": {
+    "name": "Algiz",
+    "quote": "Resistance",
+    "type": "rune",
+    "unlock": 96
+   },
+   "40": {
+    "name": "Blank Rune",
+    "quote": "???",
+    "type": "rune",
+    "unlock": 233
+   },
+   "41": {
+    "name": "Black Rune",
+    "quote": "Void",
+    "type": "rune",
+    "unlock": 309
+   },
+   "42": {
+    "name": "Chaos Card",
+    "quote": "???",
+    "type": "special",
+    "unlock": 97
+   },
+   "43": {
+    "name": "Credit Card",
+    "quote": "Charge it!",
+    "type": "special",
+    "unlock": 98
+   },
+   "44": {
+    "name": "Rules Card",
+    "quote": "???",
+    "type": "special",
+    "unlock": 99
+   },
+   "45": {
+    "name": "A Card Against Humanity",
+    "quote": "Something stinks...",
+    "type": "special",
+    "unlock": 100
+   },
+   "46": {
+    "name": "Suicide King",
+    "quote": "A true ending?",
+    "type": "special",
+    "unlock": 120
+   },
+   "47": {
+    "name": "Get Out Of Jail Free Card",
+    "quote": "Open Sesame",
+    "type": "special",
+    "unlock": 225
+   },
+   "48": {
+    "name": "? Card",
+    "quote": "Double active",
+    "type": "special"
+   },
+   "49": {
+    "name": "Dice Shard",
+    "quote": "D6 + D20",
+    "type": "object"
+   },
+   "50": {
+    "name": "Emergency Contact",
+    "quote": "Help from above",
+    "type": "object"
+   },
+   "51": {
+    "name": "Holy Card",
+    "quote": "You feel protected",
+    "type": "special",
+    "unlock": 293
+   },
+   "52": {
+    "name": "Huge Growth",
+    "quote": "Become immense!",
+    "type": "special",
+    "unlock": 361
+   },
+   "53": {
+    "name": "Ancient Recall",
+    "quote": "Draw 3 cards",
+    "type": "special",
+    "unlock": 362
+   },
+   "54": {
+    "name": "Era Walk",
+    "quote": "Savor the moment",
+    "type": "special",
+    "unlock": 363
+   },
+   "55": {
+    "name": "Rune Shard",
+    "quote": "It still glows faintly",
+    "type": "rune"
+   },
+   "56": {
+    "name": "0 - The Fool?",
+    "quote": "Let go and move on",
+    "type": "tarot_reverse",
+    "unlock": 524
+   },
+   "57": {
+    "name": "I - The Magician?",
+    "quote": "May no harm come to you",
+    "type": "tarot_reverse",
+    "unlock": 525
+   },
+   "58": {
+    "name": "II - The High Priestess?",
+    "quote": "Run",
+    "type": "tarot_reverse",
+    "unlock": 526
+   },
+   "59": {
+    "name": "III - The Empress?",
+    "quote": "May your love bring protection",
+    "type": "tarot_reverse",
+    "unlock": 527
+   },
+   "60": {
+    "name": "IV - The Emperor?",
+    "quote": "May you find a worthy opponent",
+    "type": "tarot_reverse",
+    "unlock": 528
+   },
+   "61": {
+    "name": "V - The Hierophant?",
+    "quote": "Two prayers for the forgotten",
+    "type": "tarot_reverse",
+    "unlock": 529
+   },
+   "62": {
+    "name": "VI - The Lovers?",
+    "quote": "May your heart shatter into pieces",
+    "type": "tarot_reverse",
+    "unlock": 530
+   },
+   "63": {
+    "name": "VII - The Chariot?",
+    "quote": "May nothing walk past you",
+    "type": "tarot_reverse",
+    "unlock": 531
+   },
+   "64": {
+    "name": "VIII - Justice?",
+    "quote": "May your sins come back to torment you",
+    "type": "tarot_reverse",
+    "unlock": 532
+   },
+   "65": {
+    "name": "IX - The Hermit?",
+    "quote": "May you see the value of all things in life",
+    "type": "tarot_reverse",
+    "unlock": 533
+   },
+   "66": {
+    "name": "X - Wheel of Fortune?",
+    "quote": "Throw the dice of fate",
+    "type": "tarot_reverse",
+    "unlock": 534
+   },
+   "67": {
+    "name": "XI - Strength?",
+    "quote": "May you break their resolve",
+    "type": "tarot_reverse",
+    "unlock": 535
+   },
+   "68": {
+    "name": "XII - The Hanged Man?",
+    "quote": "May your greed know no bounds",
+    "type": "tarot_reverse",
+    "unlock": 536
+   },
+   "69": {
+    "name": "XIII - Death?",
+    "quote": "May life spring forth from the fallen",
+    "type": "tarot_reverse",
+    "unlock": 537
+   },
+   "70": {
+    "name": "XIV - Temperance?",
+    "quote": "May your hunger be satiated",
+    "type": "tarot_reverse",
+    "unlock": 538
+   },
+   "71": {
+    "name": "XV - The Devil?",
+    "quote": "Bask in the light of your mercy",
+    "type": "tarot_reverse",
+    "unlock": 539
+   },
+   "72": {
+    "name": "XVI - The Tower?",
+    "quote": "Creation brings destruction",
+    "type": "tarot_reverse",
+    "unlock": 540
+   },
+   "73": {
+    "name": "XVII - The Stars?",
+    "quote": "May your loss bring fortune",
+    "type": "tarot_reverse",
+    "unlock": 541
+   },
+   "74": {
+    "name": "XVIII - The Moon?",
+    "quote": "May you remember lost memories",
+    "type": "tarot_reverse",
+    "unlock": 542
+   },
+   "75": {
+    "name": "XIX - The Sun?",
+    "quote": "May the darkness swallow all around you",
+    "type": "tarot_reverse",
+    "unlock": 542
+   },
+   "76": {
+    "name": "XX - Judgement?",
+    "quote": "May you redeem those found wanting",
+    "type": "tarot_reverse",
+    "unlock": 543
+   },
+   "77": {
+    "name": "XXI - The World?",
+    "quote": "Step into the abyss",
+    "type": "tarot_reverse",
+    "unlock": 544
+   },
+   "78": {
+    "name": "Cracked Key",
+    "quote": "???",
+    "type": "object",
+    "unlock": 415
+   },
+   "79": {
+    "name": "Queen of Hearts",
+    "quote": "<3",
+    "type": "suit",
+    "unlock": 602
+   },
+   "80": {
+    "name": "Wild Card",
+    "quote": "Again",
+    "type": "special",
+    "unlock": 610
+   },
+   "81": {
+    "name": "Soul of Isaac",
+    "quote": "Reroll... or not",
+    "type": "rune",
+    "unlock": 618,
+    "soulStone": true
+   },
+   "82": {
+    "name": "Soul of Magdalene",
+    "quote": "Give me your love!",
+    "type": "rune",
+    "unlock": 619,
+    "soulStone": true
+   },
+   "83": {
+    "name": "Soul of Cain",
+    "quote": "Opens the unopenable",
+    "type": "rune",
+    "unlock": 620,
+    "soulStone": true
+   },
+   "84": {
+    "name": "Soul of Judas",
+    "quote": "Right behind you",
+    "type": "rune",
+    "unlock": 621,
+    "soulStone": true
+   },
+   "85": {
+    "name": "Soul of ???",
+    "quote": "Chemical warfare",
+    "type": "rune",
+    "unlock": 622,
+    "soulStone": true
+   },
+   "86": {
+    "name": "Soul of Eve",
+    "quote": "Your very own murder",
+    "type": "rune",
+    "unlock": 623,
+    "soulStone": true
+   },
+   "87": {
+    "name": "Soul of Samson",
+    "quote": "Slay a thousand",
+    "type": "rune",
+    "unlock": 624,
+    "soulStone": true
+   },
+   "88": {
+    "name": "Soul of Azazel",
+    "quote": "Demon rage!",
+    "type": "rune",
+    "unlock": 625,
+    "soulStone": true
+   },
+   "89": {
+    "name": "Soul of Lazarus",
+    "quote": "Life after death",
+    "type": "rune",
+    "unlock": 626,
+    "soulStone": true
+   },
+   "90": {
+    "name": "Soul of Eden",
+    "quote": "Embrace chaos",
+    "type": "rune",
+    "unlock": 627,
+    "soulStone": true
+   },
+   "91": {
+    "name": "Soul of the Lost",
+    "quote": "Leave your body behind",
+    "type": "rune",
+    "unlock": 628,
+    "soulStone": true
+   },
+   "92": {
+    "name": "Soul of Lilith",
+    "quote": "Motherhood",
+    "type": "rune",
+    "unlock": 629,
+    "soulStone": true
+   },
+   "93": {
+    "name": "Soul of the Keeper",
+    "quote": "$$$",
+    "type": "rune",
+    "unlock": 630,
+    "soulStone": true
+   },
+   "94": {
+    "name": "Soul of Apollyon",
+    "quote": "Bringer of calamity",
+    "type": "rune",
+    "unlock": 631,
+    "soulStone": true
+   },
+   "95": {
+    "name": "Soul of the Forgotten",
+    "quote": "Skeletal protector",
+    "type": "rune",
+    "unlock": 632,
+    "soulStone": true
+   },
+   "96": {
+    "name": "Soul of Bethany",
+    "quote": "Friends from beyond",
+    "type": "rune",
+    "unlock": 633,
+    "soulStone": true
+   },
+   "97": {
+    "name": "Soul of Jacob and Esau",
+    "quote": "Bound by blood",
+    "type": "rune",
+    "unlock": 634,
+    "soulStone": true
+   }
+  },
+  "pills": {
+   "0": {
+    "name": "Bad Gas"
+   },
+   "1": {
+    "name": "Bad Trip"
+   },
+   "2": {
+    "name": "Balls of Steel"
+   },
+   "3": {
+    "name": "Bombs are Key"
+   },
+   "4": {
+    "name": "Explosive Diarrhea"
+   },
+   "5": {
+    "name": "Full Health"
+   },
+   "6": {
+    "name": "Health Down"
+   },
+   "7": {
+    "name": "Health Up"
+   },
+   "8": {
+    "name": "I Found Pills",
+    "quote": "...and ate them"
+   },
+   "9": {
+    "name": "Puberty"
+   },
+   "10": {
+    "name": "Pretty Fly"
+   },
+   "11": {
+    "name": "Range Down"
+   },
+   "12": {
+    "name": "Range Up"
+   },
+   "13": {
+    "name": "Speed Down"
+   },
+   "14": {
+    "name": "Speed Up"
+   },
+   "15": {
+    "name": "Tears Down"
+   },
+   "16": {
+    "name": "Tears Up"
+   },
+   "17": {
+    "name": "Luck Down"
+   },
+   "18": {
+    "name": "Luck Up"
+   },
+   "19": {
+    "name": "Telepills"
+   },
+   "20": {
+    "name": "48 Hour Energy!"
+   },
+   "21": {
+    "name": "Hematemesis"
+   },
+   "22": {
+    "name": "Paralysis"
+   },
+   "23": {
+    "name": "I can see forever!"
+   },
+   "24": {
+    "name": "Pheromones"
+   },
+   "25": {
+    "name": "Amnesia"
+   },
+   "26": {
+    "name": "Lemon Party"
+   },
+   "27": {
+    "name": "R U A Wizard?"
+   },
+   "28": {
+    "name": "Percs!",
+    "unlock": 227
+   },
+   "29": {
+    "name": "Addicted!",
+    "unlock": 227
+   },
+   "30": {
+    "name": "Re-Lax",
+    "unlock": 228
+   },
+   "31": {
+    "name": "???",
+    "unlock": 228
+   },
+   "32": {
+    "name": "One makes you larger"
+   },
+   "33": {
+    "name": "One makes you small"
+   },
+   "34": {
+    "name": "Infested!"
+   },
+   "35": {
+    "name": "Infested?"
+   },
+   "36": {
+    "name": "Power Pill!"
+   },
+   "37": {
+    "name": "Retro Vision"
+   },
+   "38": {
+    "name": "Friends Till The End!"
+   },
+   "39": {
+    "name": "X-Lax"
+   },
+   "40": {
+    "name": "Something's wrong..."
+   },
+   "41": {
+    "name": "I'm Drowsy..."
+   },
+   "42": {
+    "name": "I'm Excited!!!"
+   },
+   "43": {
+    "name": "Gulp!",
+    "unlock": 321
+   },
+   "44": {
+    "name": "Horf!",
+    "unlock": 325
+   },
+   "45": {
+    "name": "Feels like I'm walking on sunshine!",
+    "unlock": 324
+   },
+   "46": {
+    "name": "Vurp!",
+    "unlock": 330
+   },
+   "47": {
+    "name": "Shot Speed Down"
+   },
+   "48": {
+    "name": "Shot Speed Up"
+   },
+   "49": {
+    "name": "Experimental Pill"
+   }
+  }
  }
 }
