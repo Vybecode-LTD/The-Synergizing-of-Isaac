@@ -20,13 +20,12 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 
 ## 3. State when written (verify before trusting)
 - `main` `fdf56b7` (PR #44: a page for each of the 97 cards and runes and 50 pills), live: 719 items, 507 synergies,
-  1,141 pages, AI on. Not sent to IndexNow.
-- Local branch `docs/pocket-pages-live`, not pushed: one docs commit with PR #44's live results. Branch from it.
+  1,141 pages, AI on. All sent to IndexNow on 26 December (accepted); don't resend.
+- Local branch `docs/pocket-pages-live`, not pushed: docs commits only, PR #44's live results. Branch from it.
 - **PR #30** `test/choices-card-gaps`: another session's draft.
 
 ## 4. First job, then the order
-1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`. Ask about IndexNow
-   if the owner has not answered.
+1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`.
 2. **Finish #44's live browser test:** `SITE=https://isaac.toys npm run e2e` (35). On 26 December this PC's automated
    Chrome hung on loads of every site; two tests have not passed live. `docs/TESTING.md`, Known gaps, first.
 3. Ask the owner which idea is next (`dev plans/ideas-2026-12-24.md`), and write its contract first.
@@ -34,7 +33,7 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 5. Bing: has Bingbot read PR #41's three list pages? RailQL `http{service=web client_ua=~*bingbot*}`.
 
 ## 5. Waiting on the owner (ask, do not decide)
-The list in `docs/HANDOFF.md`: IndexNow, Search Console, the next idea, a "could not load" line on
+The list in `docs/HANDOFF.md`: Search Console, the next idea, a "could not load" line on
 the three older list pages.
 
 ## 6. Environment and traps

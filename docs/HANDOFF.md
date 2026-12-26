@@ -8,7 +8,9 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **PR #44** is merged (the owner: "Merge when green") and live: 149 new pages. `/cards` (97 cards, runes and soul stones) and `/pills`
   (50), a page for each, and links to them from the seven items and two trinkets they work with. Smoke and
   crawl are clean on the live site. The live browser test has no full pass yet: this PC's Chrome hangs on loads.
-- **`docs/pocket-pages-live`**: a local branch, not pushed, one docs commit (these live results). Start the next
+- **IndexNow:** all 1,141 addresses sent once, 2026-12-26 1:29 am EST, with the owner's OK; Bing answered 200,
+  accepted. That says it took the list, not that it has crawled or indexed anything.
+- **`docs/pocket-pages-live`**: a local branch, not pushed, docs commits only (these live results). Start the next
   branch from it, so it goes in with the next pull request.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 - What was run, and what was not: `docs/TESTING.md` (the PR #44 entries).
@@ -32,7 +34,6 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Waiting on the owner
 
-- **Send the new addresses to IndexNow?** It sends the whole sitemap, 1,141 addresses.
 - **Search Console:** Add property, Domain, `isaac.toys`; the TXT record at Spaceship; Verify; send the sitemap;
   URL Inspection on a few retitled pages. It is the only way to tell Google the titles changed.
 - After the cards pages: the run tracker (Chrome and Edge only, accepted), the save-file reader, or the planner?
