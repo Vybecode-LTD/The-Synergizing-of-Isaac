@@ -38,17 +38,19 @@ The server builds the prompt from its own data; no free text is accepted from th
 has the anchor `#achievement-<id>`, and the visitor's ticks stay in the browser under `isaac-toys:unlocks:v1`,
 a JSON array of achievement ids), `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright` (PR #41,
 `contracts/game-lines-and-lookups.md`: every item's Abyss locust, every active item's wisp, Birthright for
-every character), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
+every character), `/cards`, `/cards/<slug>`, `/pills`, `/pills/<slug>` (PR #44,
+`contracts/cards-runes-pills-pages.md`: runes and soul stones are under `/cards`), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
 Every `GET` page and file also answers `HEAD`, the same without the body. Production also answers
 `/<IndexNow key>.txt` with the key (`api/app/indexnow.py`). `/favicon.ico` answers 301 to `/favicon.svg`. The installable app's files (PR #28,
 `contracts/offline-app.md`): `/manifest.webmanifest` and `/sw.js`, both sent `no-cache`, and `/icons/*.png`.
 `/items` and `/trinkets` take
 `?q=<search>` (browser only: the server answers the bare page and canonical; `contracts/search-keywords.md`).
 
-**The page's own lines, in the head.** An item, trinket or character page, and each of the three list
-pages, carries `<script type="application/json" id="page-details" data-path="<its path>">`: that page's part
+**The page's own lines, in the head.** An item, trinket, character, card or pill page, and each of the five list
+pages made of the game's lines, carries `<script type="application/json" id="page-details" data-path="<its path>">`: that page's part
 of `data/details.json`, in the file's shape (`contracts/game-descriptions.md`; a list page's part is one key
-of every item's entry, or the whole Birthright map). The app paints it at once and reads it only where
+of every item's entry, every card's or pill's `lines`, or the whole Birthright map; only the card and pill
+pages' blocks have the keys `cards` and `pills`). The app paints it at once and reads it only where
 `data-path` is the address it is on (`readPageDetails`), then loads the whole file in its own chunk when
 something asks for it (`useDetails(wanted)`).
 
