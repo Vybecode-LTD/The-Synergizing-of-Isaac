@@ -25,14 +25,15 @@ it reads its own old data and gets no new work unless the owner asks.
   reports at `/admin`'s Reports tab (decision 0008, point 11). PR #30 is another session's draft. What each
   merged PR added: `docs/archive/STATE-HISTORY.md`.
 - PR #35 (live 2026-12-16) is the SEO session: what search and AI engines see, what was fixed and the
-  owner's steps are in `dev plans/seo-2026-12-16.md`. Read it before changing a title, description or public page.
+  owner's steps are in `dev plans/seo-2026-12-16.md` (measured again 25 December). Read it before changing a
+  title, description or public page.
 - PR #39 (live 2026-12-25, decision 0010): "What the game says" on item and trinket pages (Repentance+'s
   own description lines), Birthright on character pages, and how each of the 641 achievements is earned.
   Contract: `dev plans/contracts/game-descriptions.md`.
 - PR #41 (live 2026-12-25): the game's lines in the builder (search rows, choice cards, "What each one does"
   under the shelf), search by what the game says, and three list pages: `/abyss-locusts`,
   `/book-of-virtues-wisps`, `/birthright`. Contract: `dev plans/contracts/game-lines-and-lookups.md`. What to
-  build next: `dev plans/ideas-2026-12-24.md`.
+  build next: `dev plans/contracts/cards-runes-pills-pages.md` (approved), then `dev plans/ideas-2026-12-24.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
