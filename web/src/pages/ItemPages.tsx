@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { QualityPips, StatChips, Tag } from "../components/Badges";
 import {
   Breadcrumb,
+  Entity,
   FactRow,
   PageHead,
   SearchField,
@@ -16,6 +17,7 @@ import {
 import { GameWords } from "../components/GameWords";
 import { Icon } from "../components/Icon";
 import { Related } from "../components/Related";
+import { Section } from "../components/Section";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_ITEMS, addItem } from "../engine/buildCodec";
@@ -65,43 +67,45 @@ export function ItemsPage() {
   return (
     <div className="page">
       <PageHead title={page.h1} lede={page.lede} />
-      <div className="filters">
-        <SearchField
-          label="Search items"
-          placeholder="Search by name, effect or room…"
-          value={query}
-          onChange={setQuery}
-        />
-        <ToggleGroup
-          label="Quality"
-          options={QUALITIES}
-          selected={qualities}
-          onToggle={(q) => setQualities(toggled(qualities, q))}
-        />
-        <ToggleGroup label="Type" options={TYPES} selected={types} onToggle={(t) => setTypes(toggled(types, t))} />
-        <SearchHints lead="Search where an item is found, or its quality. Try" hints={ITEM_HINTS} onPick={setQuery} />
+      <div className="page__group">
+        <div className="filters">
+          <SearchField
+            label="Search items"
+            placeholder="Search by name, effect or room…"
+            value={query}
+            onChange={setQuery}
+          />
+          <ToggleGroup
+            label="Quality"
+            options={QUALITIES}
+            selected={qualities}
+            onToggle={(q) => setQualities(toggled(qualities, q))}
+          />
+          <ToggleGroup label="Type" options={TYPES} selected={types} onToggle={(t) => setTypes(toggled(types, t))} />
+          <SearchHints lead="Search where an item is found, or its quality. Try" hints={ITEM_HINTS} onPick={setQuery} />
+        </div>
+        <p className="count" role="status">
+          {shown.length === gameData.items.length
+            ? `${shown.length} items`
+            : `${shown.length} of ${gameData.items.length} items`}
+          {summary && ` · ${summary}`}
+        </p>
+        {shown.length === 0 ? (
+          <p className="empty-note">No item matches those filters. Clear one to see more.</p>
+        ) : (
+          <ul className="tile-grid" role="list">
+            {shown.map((item) => (
+              <li key={item.id}>
+                <Link className="tile" to={`/items/${item.slug}`}>
+                  <Sprite kind="item" id={item.id} scale={2} />
+                  <span className="tile__name">{item.name}</span>
+                  <QualityPips quality={item.quality} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      <p className="count" role="status">
-        {shown.length === gameData.items.length
-          ? `${shown.length} items`
-          : `${shown.length} of ${gameData.items.length} items`}
-        {summary && ` · ${summary}`}
-      </p>
-      {shown.length === 0 ? (
-        <p className="empty-note">No item matches those filters. Clear one to see more.</p>
-      ) : (
-        <ul className="tile-grid" role="list">
-          {shown.map((item) => (
-            <li key={item.id}>
-              <Link className="tile" to={`/items/${item.slug}`}>
-                <Sprite kind="item" id={item.id} scale={2} />
-                <span className="tile__name">{item.name}</span>
-                <QualityPips quality={item.quality} />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
@@ -128,53 +132,27 @@ export function ItemPage() {
 
   return (
     <div className="page">
-      <Breadcrumb to="/items" label="Items" current={item.name} />
-      <section className="entity">
-        <div className="entity__art">
-          <Sprite kind="item" id={item.id} scale={4} />
-        </div>
-        <div className="entity__body">
-          <h1 className="page-head__title">{item.name}</h1>
-          <div className="entity__meta">
-            <span className="entity__quality">
-              <QualityPips quality={item.quality} />
-              <span>Quality {item.quality}</span>
-            </span>
-            <Tag>{item.type === "active" ? "Active item" : "Passive item"}</Tag>
-            {item.familiar && <Tag>{pageContent.facts.familiar}</Tag>}
-            <Tag>{item.dlc}</Tag>
-          </div>
+      <div className="page__group">
+        <Breadcrumb to="/items" label="Items" current={item.name} />
+        <Entity
+          art={<Sprite kind="item" id={item.id} scale={4} />}
+          name={item.name}
+          meta={
+            <>
+              <span className="entity__quality">
+                <QualityPips quality={item.quality} />
+                <span>Quality {item.quality}</span>
+              </span>
+              <Tag>{item.type === "active" ? "Active item" : "Passive item"}</Tag>
+              {item.familiar && <Tag>{pageContent.facts.familiar}</Tag>}
+              <Tag>{item.dlc}</Tag>
+            </>
+          }
+        >
           <p className="entity__effect">
             {item.effect || `${pageContent.fallbacks.itemEffect}.`}
           </p>
           <StatChips lines={statLines(item.stats)} />
-          <dl className="facts">
-            {factLines(item, pageContent.facts, gameData.achievementById).map(({ label, value }) => (
-              <FactRow key={label} label={label}>
-                {value}
-              </FactRow>
-            ))}
-            {transformations && (
-              <FactRow label={pageContent.copy.countsToward}>
-                <TransformationLinks record={item} />
-              </FactRow>
-            )}
-            {pools.length > 0 && (
-              <FactRow label="Found in" wide>
-                {pools.map(({ pool, label }, index) => (
-                  <Fragment key={pool}>
-                    {index > 0 && ", "}
-                    <Link className="text-link" to={`/pools/${poolSlug(label)}`}>
-                      {label}
-                    </Link>
-                  </Fragment>
-                ))}
-              </FactRow>
-            )}
-            <WorksWithRow kind="item" id={item.id} />
-            <FactRow label={pageContent.facts.itemId}>{item.id}</FactRow>
-          </dl>
-          <UnlockToggle unlock={item.unlock} />
           <div className="entity__actions">
             {inBuild ? (
               <Link className="button" data-variant="primary" to="/">
@@ -196,24 +174,53 @@ export function ItemPage() {
                 {buildFull ? "Your build is full" : "Add to my build"}
               </button>
             )}
+            <UnlockToggle unlock={item.unlock} />
           </div>
-        </div>
-      </section>
+          <dl className="facts">
+            {factLines(item, pageContent.facts, gameData.achievementById).map(({ label, value }) => (
+              <FactRow key={label} label={label}>
+                {value}
+              </FactRow>
+            ))}
+            {transformations && (
+              <FactRow label={pageContent.copy.countsToward}>
+                <TransformationLinks record={item} />
+              </FactRow>
+            )}
+            {pools.length > 0 && (
+              <FactRow label="Found in">
+                {pools.map(({ pool, label }, index) => (
+                  <Fragment key={pool}>
+                    {index > 0 && ", "}
+                    <Link className="text-link" to={`/pools/${poolSlug(label)}`}>
+                      {label}
+                    </Link>
+                  </Fragment>
+                ))}
+              </FactRow>
+            )}
+            <WorksWithRow kind="item" id={item.id} />
+            <FactRow label={pageContent.facts.itemId}>{item.id}</FactRow>
+          </dl>
+        </Entity>
+      </div>
 
       <GameWords kind="item" id={item.id} />
-      <section className="results__section" aria-labelledby="item-synergies">
-        <h2 id="item-synergies" className="results__title">
-          {synergies.length === 0
+      <Section
+        id="item-synergies"
+        title={
+          synergies.length === 0
             ? "No synergies written down yet"
-            : `${synergies.length} ${synergies.length === 1 ? "synergy" : "synergies"} with ${item.name}`}
-        </h2>
-        <p className="results__lede">{page.answer}</p>
-        <div className="results__cards">
+            : `${synergies.length} ${synergies.length === 1 ? "synergy" : "synergies"} with ${item.name}`
+        }
+        lede={page.answer}
+      >
+        <div className="synergy-grid">
           {synergies.map((s) => (
             <SynergyCard key={s.id} synergy={s} />
           ))}
         </div>
-      </section>
+      </Section>
       <Related kind="item" id={item.id} />
     </div>
   );

@@ -1,4 +1,5 @@
 {
   "cell": 32,
-  "columns": 32
+  "columns": 32,
+  "pictures": ["pill", "locust", "wisp", "coin"]
 }

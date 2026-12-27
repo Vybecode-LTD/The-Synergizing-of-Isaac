@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { Tag } from "../components/Badges";
 import { PageHead } from "../components/Browse";
 import { Dialog } from "../components/Dialog";
+import { Section } from "../components/Section";
 import { Sprite } from "../components/Sprite";
 import { gameData } from "../engine/data";
 import { counted } from "../engine/summary";
@@ -77,13 +78,7 @@ function UnlockRow({ a, ticked, onToggle }: { a: Achievement; ticked: boolean; o
 function WorthUnlocking({ have, reveal }: { have: ReadonlySet<number>; reveal: () => void }) {
   const worth = useMemo(() => worthUnlocking(have, gameData), [have]);
   return (
-    <section className="results__section" aria-labelledby="unlocks-worth">
-      <header className="results__header">
-        <h2 id="unlocks-worth" className="results__title">
-          {copy.worthUnlocking}
-        </h2>
-        <p className="results__lede">{copy.worthUnlockingLede}</p>
-      </header>
+    <Section id="unlocks-worth" title={copy.worthUnlocking} lede={copy.worthUnlockingLede}>
       {worth.length === 0 ? (
         <p className="empty-note">{copy.worthUnlockingNone}</p>
       ) : (
@@ -102,7 +97,7 @@ function WorthUnlocking({ have, reveal }: { have: ReadonlySet<number>; reveal: (
           ))}
         </ol>
       )}
-    </section>
+    </Section>
   );
 }
 
@@ -115,9 +110,10 @@ export function UnlocksPage() {
 
   return (
     <div className="page">
-      <PageHead title={page.h1} lede={page.lede} />
-      <p className="entity__note">{fill(copy.unlocksSource, siteValues())}</p>
-      <div className="unlocks__bar">
+      <PageHead title={page.h1} lede={page.lede}>
+        <p className="entity__note">{fill(copy.unlocksSource, siteValues())}</p>
+      </PageHead>
+      <div className="filters">
         <p className="unlocks__progress" aria-live="polite">
           {fill(copy.unlocksProgress, { have: have.size, n: ALL_IDS.length })}
         </p>
@@ -157,13 +153,14 @@ export function UnlocksPage() {
         const rows = group.achievements.filter(shows);
         const ticked = group.achievements.filter((a) => have.has(a.id)).length;
         return (
-          <section key={group.id} className="results__section" aria-labelledby={`unlocks-${group.id}`}>
-            <h2 id={`unlocks-${group.id}`} className="results__title">
-              {copy.unlockGroups[group.id]}{" "}
-              <span className="count">
-                {fill(copy.unlocksProgress, { have: ticked, n: group.achievements.length })}
-              </span>
-            </h2>
+          <Section
+            key={group.id}
+            id={`unlocks-${group.id}`}
+            title={copy.unlockGroups[group.id]}
+            aside={
+              <p className="count">{fill(copy.unlocksProgress, { have: ticked, n: group.achievements.length })}</p>
+            }
+          >
             {rows.length === 0 ? (
               <p className="empty-note">{copy.unlocksNoneShown}</p>
             ) : (
@@ -173,7 +170,7 @@ export function UnlocksPage() {
                 ))}
               </ul>
             )}
-          </section>
+          </Section>
         );
       })}
       <Dialog open={asking} title={copy.unlocksUntickAll} onClose={() => setAsking(false)}>

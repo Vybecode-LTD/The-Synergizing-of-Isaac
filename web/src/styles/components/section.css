@@ -1,0 +1,78 @@
+/* How a page is divided (dev plans/contracts/layout-polish.md). The page, not the section, decides the space
+   between its parts and draws the rule at the head of each one, so every page has the same rhythm. */
+@layer components {
+  .page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-block);
+  }
+
+  /* Parts that belong together: a breadcrumb and its title, a tray and the list it filters. */
+  .page__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-grouped);
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-separate);
+    min-inline-size: 0;
+  }
+
+  /* The rule: as far from what is above it as from what is below. */
+  .page > * + .section,
+  .page > * + .page {
+    padding-block-start: var(--space-block);
+    border-block-start: var(--stroke-thick) solid var(--border-default);
+  }
+
+  /* ---- The heading: title left, count right, a line underneath -------------------------------- */
+  /* A painted panel (the AI read) gives it the colours of its own ground, --section-fg and --section-fg-muted. */
+  .section__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight) var(--gap-separate);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section__title {
+    font: var(--type-h2);
+    letter-spacing: var(--tracking-tighter);
+    color: var(--section-fg, var(--fg-strong));
+    text-wrap: balance;
+  }
+
+  /* A line of its own under the title, however short it is. */
+  .section__lede {
+    flex-basis: 100%;
+    font: var(--type-lead);
+    color: var(--section-fg-muted, var(--fg-muted));
+  }
+
+  /* ---- Split: heading beside its prose, where there is room ------------------------------------ */
+  @media (min-width: 64rem) {
+    .section--split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--gap-distinct);
+      align-items: start;
+    }
+  }
+
+  /* Its paragraphs sit close: the rule between sections does the dividing. */
+  .section--split > .prose { --flow-gap: var(--gap-grouped); }
+
+  /* Synergy cards in two columns on a wide screen. The row gap leaves room for the sticker that hangs over
+     each card's top edge. */
+  .synergy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--width-card-min), 100%), 1fr));
+    gap: var(--gap-distinct) var(--gap-separate);
+    padding-block-start: var(--gap-grouped);
+  }
+
+  .synergy-grid:empty { display: none; }
+}

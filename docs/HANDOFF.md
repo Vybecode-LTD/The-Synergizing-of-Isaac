@@ -1,43 +1,44 @@
-# Handoff — 2026-12-26 (seventeenth session: the cards, runes and pills pages)
+# Handoff — 2026-12-27 (eighteenth session: one layout for every page)
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (verified 2026-12-26, about 12:45 am EST)
+## State (2026-12-27)
 
-- **isaac.toys is live from `main` `70a4e55`** (PR #43, docs; the code is PR #41's, `cdbb578`): 719 items, 507
-  synergies, 992 pages, AI on.
-- **PR #44** (`feat/pocket-pages` → `main`): 149 new pages. `/cards` (97 cards, runes and soul stones) and `/pills`
-  (50), a page for each, and links to them from the seven items and two trinkets they work with. Pushed once,
-  with its docs. **Waits for the owner to merge it**; a merge deploys it.
+- **isaac.toys is live from `main` `fdf56b7`** (PR #44): 719 items, 507 synergies, 1,141 pages, AI on. Its live browser
+  test passed in one run on 27 December, 35 of 35 (`docs/TESTING.md`).
+- **PR #45** (`feat/layout-polish`): the owner set the ideas list aside and asked for the site to be polished: even spacing,
+  defined sections, the Abyss locust with a picture. Built and tested here. **Not merged: it waits for the owner's OK**
+  after they have seen the pictures. Contract: `dev plans/contracts/layout-polish.md`.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
-- What was run, and what was not: `docs/TESTING.md` (the PR #44 entries).
+- What was run, and what was not: `docs/TESTING.md` (the PR #45 entries).
 
 ## What was decided
 
-- **The pictures are our own** (the owner, 2026-12-26: "Draw our own"). No source gives a licence for the game's
-  card and pill art: the tracker has none, the mirror's licence does not cover it, and the wiki's file pages say
-  Nicalis or McMillen hold it. Eight pictures, one per type, from `dev plans/tools/draw_pocket_art.py`.
-- What else changed from the contract while building: its last section, nine points.
+- **Ideas are on hold** (the owner, 2026-12-27): polish what exists first. `dev plans/ideas-2026-12-24.md` keeps them.
+- The locust, the wisp and the coin are drawn for the site, like the cards and pills (decision 0010's rule on pictures).
+- `/admin` was left alone: only the owner sees it.
 
 ## Next steps
 
-1. **PR #44:** when CI is green and the owner says so, merge it. Then prove it live: `app.smoke https://isaac.toys
-   --ai skip --indexable`, `SITE=https://isaac.toys npm run e2e`, `seo_crawl.py` (1,141 pages at 200). Then ask about
-   sending the new addresses to IndexNow, mark the contract done, and write the live results in `docs/TESTING.md`.
-2. When the owner has added `isaac.toys` to Search Console: ask to read it (crawl stats, page indexing).
-3. Bing: has Bingbot read `/abyss-locusts`, `/book-of-virtues-wisps` and `/birthright` (PR #41), and later `/cards`?
-4. The next idea is the owner's pick: `dev plans/ideas-2026-12-24.md`.
-5. Small: the tests that add The Sad Onion + The Inner Eye, Spoon Bender or Cricket's Head should pick unused pairs.
-   Once the owner has sent and closed a real report, mark `dev plans/contracts/this-looks-wrong.md` done.
+1. The owner looks at PR #45 and says merge or what to change. After a merge: `/api/health`, the smoke test, the live
+   browser test (39 tests), then a look at an item page on a phone.
+2. More polish, if the owner names places. Ask which page before guessing.
+3. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
+   `/cards`, `/pills` or a card's or pill's page (77 requests since PR #41's merge). Look again in a few days.
+4. Small: the tests that add The Sad Onion + The Inner Eye, Spoon Bender or Cricket's Head should pick unused pairs.
+   A deploy deletes the last build's files, so a tab left open across one can miss its data file: reload once by
+   itself, or keep the last build's files? Once the owner has sent and closed a real report, mark
+   `dev plans/contracts/this-looks-wrong.md` done.
 
 ## Waiting on the owner
 
-- **Merge PR #44?** Then: send its addresses to IndexNow?
-- **Search Console:** Add property, Domain, `isaac.toys`; the TXT record at Spaceship; Verify; send the sitemap;
-  URL Inspection on a few retitled pages. It is the only way to tell Google the titles changed.
-- After the cards pages: the run tracker (Chrome and Edge only, accepted), the save-file reader, or the planner?
-- The three older list pages show no rows and no message if a visitor reaches them inside the app and the
-  descriptions fail to load. Add a "could not load, reload" line? (`/cards` and `/pills` keep their names and links.)
+- **PR #45: merge it?**
+- **Search Console** is set up (under another of the owner's accounts; ask which) and was read on 27 December: 291 pages indexed, 697
+  "Discovered - currently not indexed" (`dev plans/seo-2026-12-16.md`). Only the owner can press Request indexing, on a few
+  pages that matter; links from other sites are what moves the rest.
+- When ideas are back on: the run tracker (Chrome and Edge only, accepted), the save-file reader, or the planner?
+- The three older list pages show no rows and no message if the descriptions fail to load inside the app. Add a "could not
+  load, reload" line?
 - From the SEO report: Bing Webmaster Tools, the `issac.toys` redirect, `www`, links from other sites, the GitHub
   repository's website, description and topics.
 - From the assessment: a wiki-check budget, a Steam key or keyless import, Pillow for share pictures, a Bag of
@@ -46,16 +47,21 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - Delete the three branches the failed folds left (`community/fold-2026-12-22-…-1`)?
 - PR #30: finish, merge or close it? Should the base switch from Repentance to Repentance+?
 - Older: Railway's "Wait for CI", renaming "1UP" and "Number two", check 3's other-network half (paid), GA4.
-- Memory notes of promotion candidates wait for a yes or no (`MEMORY.md`; the newest is `seventeenth-`).
+- Memory notes of promotion candidates wait for a yes or no (`MEMORY.md`; the newest is `eighteenth-`).
 
 ## Warnings
 
+- **Layout lives in shared pieces.** `.page`, `Section`, `Entity` and `FactRow` set the spacing; a page that sets its own
+  breaks the browser test "every page divides its parts the same way".
+- **Automated Chrome and Edge can lose their network on this PC** while curl works (26 and 27 December). Load `github.com` in the
+  same browser before blaming the site; `docs/TESTING.md` (PR #45) has the way round it.
+- Sprite sheets are cached for an hour, so for up to an hour after PR #45 goes live a returning visitor may see an empty
+  picture chip beside "Abyss locust".
+- **The picture sheet's order is `cardTypes`' order in `pages.json`, then `pictures` in `web/sprite-config.json`.** A new
+  one needs a file in `data/sprites/pocket/`; `validate` says if one is missing (its list is in `validate_pocket`).
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,
-  `validate` and `python -m app.parity`.
-- **The picture sheet's order is `cardTypes`' order in `pages.json`, the pill last**, in both `build-sprites.mjs` and
-  `Sprite.tsx`. A new type needs a word there and a picture in `data/sprites/pocket/`; `validate` says if one is missing.
+  `validate` and `python -m app.parity`. Never edit `details.json`: its lines are Nicalis's own wording.
 - The data chunk is 442.8 kB of the 500 `bundle:check` allows. The next list of things needs its own chunk.
-- The description lines are Repentance+ 1.9.7.15's, Nicalis's own wording. Never edit `details.json`.
 - Check a recommendation against the vendor's own guide before asking the owner to choose.
 - Railway's edge log (`http`) keeps the path without its query string: count builds in the app's own log.
 - Importing `scripts/gamedata.py` leaves `scripts/__pycache__`: delete it before committing.
@@ -66,7 +72,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - The stock contrast gate cannot fill a filter, and its hover pass does not finish on the long lists. The
   `seventeenth-` memory note says how to patch a scratch copy. Retry a timed-out load, never a contrast failure.
 - `npm run e2e` must never press Send with a reason the form accepts: the same test runs against live.
-- On a busy PC Vitest workers time out before a test starts: `--maxWorkers=1 --testTimeout=60000`.
+- On a busy PC Vitest workers time out before a test starts: `--maxWorkers=3 --testTimeout=60000`, in two shards.
 - CI's API job runs `ruff format --check` as well as `ruff check`. This project has no Prettier: do not run it.
 - A test must not name an item as having no synergies: a fold can give it one. "Run it now" on `/admin` merges
   into `main` and deploys, and can land mid-session. Railway deploys a merge before CI on `main` finishes.

@@ -1,8 +1,13 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { gameData } from "../engine/data";
 import { birthrightLines, type DetailKind, detailFor } from "../engine/details";
+import { notePicture } from "../engine/note-picture";
 import { useDetails } from "../hooks/useDetails";
 import { LOOKUPS, fill, pageContent } from "../seo";
+import { Icon } from "./Icon";
+import { Section } from "./Section";
+import { PocketArt, Portrait, Sprite } from "./Sprite";
 
 function Lines({ lines }: { lines: readonly string[] }) {
   return (
@@ -14,15 +19,40 @@ function Lines({ lines }: { lines: readonly string[] }) {
   );
 }
 
-function Row({ label, lines }: { label: ReactNode; lines: readonly string[] }) {
+interface NoteProps {
+  label: ReactNode;
+  /** Drawn on gold: the line needs a golden trinket. */
+  golden?: boolean;
+  picture: ReactNode;
+  lines: readonly string[];
+}
+
+/** A line that needs something, as a card: its picture at the left, what it needs, and what happens. */
+function Note({ label, golden = false, picture, lines }: NoteProps) {
   return (
-    <div className="facts__row">
-      <dt className="facts__label">{label}</dt>
-      <dd className="facts__value">
+    <div className="game-note">
+      <dt className="game-note__label">
+        <span className="game-note__picture" data-golden={golden || undefined}>
+          {picture}
+        </span>
+        {label}
+      </dt>
+      <dd className="game-note__lines">
         <Lines lines={lines} />
       </dd>
     </div>
   );
+}
+
+/** A condition's own picture: who or what it names (dev plans/contracts/layout-polish.md). */
+function ConditionNote({ kind, id, label, lines }: { kind: DetailKind; id: number; label: string; lines: string[] }) {
+  const found = notePicture(label, { kind, id }, gameData);
+  const golden = found !== undefined && "golden" in found && found.golden;
+  let picture: ReactNode = <Icon name="spark" />;
+  if (found?.kind === "character") picture = <Portrait slug={found.slug} size="sm" />;
+  else if (found?.kind === "own") picture = <PocketArt type={found.picture} />;
+  else if (found) picture = <Sprite kind={found.kind} id={found.id} />;
+  return <Note label={label} golden={golden} picture={picture} lines={lines} />;
 }
 
 /** "Abyss locust", linked to the page that lists every item's (dev plans/contracts/game-lines-and-lookups.md). */
@@ -48,26 +78,33 @@ export function GameWords({ kind, id }: { kind: DetailKind; id: number }) {
   const hasRows = Boolean(detail.notes?.length || detail.abyss || detail.wisp);
 
   return (
-    <section className="results__section game-words" aria-labelledby="game-words">
-      <h2 id="game-words" className="results__title">
-        {words.heading}
-      </h2>
-      {detail.lines && <Lines lines={detail.lines} />}
-      {hasRows && (
-        <dl className="facts">
-          {detail.notes?.map((note) => (
-            <Row key={note.label} label={note.label} lines={note.lines} />
-          ))}
-          {detail.abyss && (
-            <Row label={<ListLabel label={words.abyss} to={LOOKUPS.abyssLocusts} />} lines={detail.abyss} />
-          )}
-          {detail.wisp && (
-            <Row label={<ListLabel label={words.wisp} to={LOOKUPS.virtuesWisps} />} lines={detail.wisp} />
-          )}
-        </dl>
-      )}
-      <p className="entity__note">{fill(words.source, { version: details.version })}</p>
-    </section>
+    <Section id="game-words" title={words.heading}>
+      <div className="game-panel">
+        {detail.lines && <Lines lines={detail.lines} />}
+        {hasRows && (
+          <dl className="game-notes">
+            {detail.notes?.map((note) => (
+              <ConditionNote key={note.label} kind={kind} id={id} label={note.label} lines={note.lines} />
+            ))}
+            {detail.abyss && (
+              <Note
+                label={<ListLabel label={words.abyss} to={LOOKUPS.abyssLocusts} />}
+                picture={<PocketArt type="locust" />}
+                lines={detail.abyss}
+              />
+            )}
+            {detail.wisp && (
+              <Note
+                label={<ListLabel label={words.wisp} to={LOOKUPS.virtuesWisps} />}
+                picture={<PocketArt type="wisp" />}
+                lines={detail.wisp}
+              />
+            )}
+          </dl>
+        )}
+        <p className="game-panel__source">{fill(words.source, { version: details.version })}</p>
+      </div>
+    </Section>
   );
 }
 
@@ -77,7 +114,7 @@ export function BirthrightRow({ slug }: { slug: string }) {
   const lines = details ? birthrightLines(details, slug) : [];
   if (lines.length === 0) return null;
   return (
-    <div className="facts__row facts__row--wide">
+    <div className="facts__row">
       <dt className="facts__label">
         <ListLabel label={pageContent.details.birthright} to={LOOKUPS.birthright} />
       </dt>

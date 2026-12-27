@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import { Tag } from "../components/Badges";
-import { Breadcrumb, FactRow, LinkList, PageHead, SearchField } from "../components/Browse";
+import { Breadcrumb, Entity, FactRow, LinkList, PageHead, SearchField } from "../components/Browse";
 import { GameWords } from "../components/GameWords";
 import { filterRows, LookupCount, LookupList, LookupNothing, type LookupRow } from "../components/LookupList";
+import { Section } from "../components/Section";
 import { PocketArt } from "../components/Sprite";
 import { UnlockToggle } from "../components/Unlocks";
 import { cardGroups, pocketRelated, worksWith } from "../engine/browse";
@@ -41,7 +42,7 @@ function toRows(kind: Kind, records: readonly (Card | Pill)[], details: Details 
 interface ListProps {
   kind: Kind;
   noun: string;
-  groups: readonly { heading?: string; records: readonly (Card | Pill)[] }[];
+  groups: readonly { heading?: string; id: string; records: readonly (Card | Pill)[] }[];
 }
 
 function PocketList({ kind, noun, groups }: ListProps) {
@@ -49,11 +50,11 @@ function PocketList({ kind, noun, groups }: ListProps) {
   const details = useDetails();
   const [query, setQuery] = useState("");
   const all = useMemo(
-    () => groups.map(({ heading, records }) => ({ heading, rows: toRows(kind, records, details) })),
+    () => groups.map(({ records, ...group }) => ({ ...group, rows: toRows(kind, records, details) })),
     [kind, groups, details],
   );
   const shown = useMemo(
-    () => all.map(({ heading, rows }) => ({ heading, rows: filterRows(rows, query) })).filter((g) => g.rows.length > 0),
+    () => all.map((group) => ({ ...group, rows: filterRows(group.rows, query) })).filter((g) => g.rows.length > 0),
     [all, query],
   );
   const size = (list: readonly { rows: readonly LookupRow[] }[]) => list.reduce((sum, { rows }) => sum + rows.length, 0);
@@ -66,25 +67,28 @@ function PocketList({ kind, noun, groups }: ListProps) {
           <p className="entity__note">{fill(pageContent.details.source, { version: details.version })}</p>
         )}
       </PageHead>
-      <div className="filters">
-        <SearchField
-          label={`Search ${page.h1}`}
-          placeholder="Filter by name or by what it says…"
-          value={query}
-          onChange={setQuery}
-        />
+      <div className="page__group">
+        <div className="filters">
+          <SearchField
+            label={`Search ${page.h1}`}
+            placeholder="Filter by name or by what it says…"
+            value={query}
+            onChange={setQuery}
+          />
+        </div>
+        <LookupCount shown={size(shown)} all={size(all)} noun={noun} />
+        {shown.length === 0 && <LookupNothing />}
+        {shown.map(
+          ({ heading, rows }) => !heading && <LookupList key={kind} label={page.h1} rows={rows} busy={busy} />,
+        )}
       </div>
-      <LookupCount shown={size(shown)} all={size(all)} noun={noun} />
-      {shown.length === 0 && <LookupNothing />}
-      {shown.map(({ heading, rows }) =>
-        heading ? (
-          <section key={heading} className="results__section">
-            <h2 className="results__title">{heading}</h2>
-            <LookupList label={heading} rows={rows} busy={busy} />
-          </section>
-        ) : (
-          <LookupList key={kind} label={page.h1} rows={rows} busy={busy} />
-        ),
+      {shown.map(
+        ({ heading, id, rows }) =>
+          heading && (
+            <Section key={heading} id={id} title={heading}>
+              <LookupList label={heading} rows={rows} busy={busy} />
+            </Section>
+          ),
       )}
     </div>
   );
@@ -92,9 +96,10 @@ function PocketList({ kind, noun, groups }: ListProps) {
 
 const CARD_GROUPS = cardGroups(gameData).map(({ type, cards }) => ({
   heading: pageContent.cardTypes[type].many,
+  id: `cards-${type}`,
   records: cards,
 }));
-const PILL_GROUPS = [{ records: gameData.pills }];
+const PILL_GROUPS = [{ id: "pills", records: gameData.pills }];
 
 export function CardsPage() {
   return <PocketList kind="card" noun="cards and runes" groups={CARD_GROUPS} />;
@@ -110,11 +115,8 @@ function MoreLikeIt({ kind, record }: { kind: Kind; record: Card | Pill }) {
   const title =
     "type" in record ? fill(copy.relatedCards, { type: cardTypes[record.type].many.toLowerCase() }) : copy.relatedPills;
   return (
-    <section className="results__section" aria-labelledby="related">
-      <h2 id="related" className="results__title">
-        {title}
-      </h2>
-      <ul className="tile-grid" role="list">
+    <Section id="related" title={title}>
+      <ul className="tile-grid" data-row="six" role="list">
         {pocketRelated(kind, record, gameData).map((other) => (
           <li key={other.id}>
             <Link className="tile" to={`/${kind}s/${other.slug}`}>
@@ -124,7 +126,7 @@ function MoreLikeIt({ kind, record }: { kind: Kind; record: Card | Pill }) {
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
@@ -144,18 +146,13 @@ function PocketPage({ kind, records }: { kind: Kind; records: readonly (Card | P
 
   return (
     <div className="page">
-      <Breadcrumb to={`/${kind}s`} label={copy[`${kind}sLink`]} current={record.name} />
-      <section className="entity">
-        <div className="entity__art">
-          <PocketArt type={artOf(record)} scale={4} />
-        </div>
-        <div className="entity__body">
-          <h1 className="page-head__title">{record.name}</h1>
-          {kind === "pill" && (
-            <div className="entity__meta">
-              <Tag>Pill</Tag>
-            </div>
-          )}
+      <div className="page__group">
+        <Breadcrumb to={`/${kind}s`} label={copy[`${kind}sLink`]} current={record.name} />
+        <Entity
+          art={<PocketArt type={artOf(record)} scale={4} />}
+          name={record.name}
+          meta={kind === "pill" && <Tag>Pill</Tag>}
+        >
           {(type || record.quote || unlock || works.length > 0) && (
             <dl className="facts">
               {type && <FactRow label={facts.cardType}>{type}</FactRow>}
@@ -169,8 +166,8 @@ function PocketPage({ kind, records }: { kind: Kind; records: readonly (Card | P
             </dl>
           )}
           <UnlockToggle unlock={record.unlock} />
-        </div>
-      </section>
+        </Entity>
+      </div>
       <GameWords kind={kind} id={record.id} />
       <MoreLikeIt kind={kind} record={record} />
     </div>

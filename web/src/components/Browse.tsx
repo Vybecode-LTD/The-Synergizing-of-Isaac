@@ -5,6 +5,7 @@ import { pocketLists } from "../engine/browse";
 import { gameData } from "../engine/data";
 import type { Item } from "../engine/types";
 import { Icon } from "./Icon";
+import { Sprite } from "./Sprite";
 
 /** The title block every browse and detail page opens with. */
 export function PageHead({ title, lede, children }: { title: string; lede?: ReactNode; children?: ReactNode }) {
@@ -26,6 +27,17 @@ export function Breadcrumb({ to, label, current }: { to: string; label: string; 
       <span aria-hidden="true">/</span>
       <span aria-current="page">{current}</span>
     </nav>
+  );
+}
+
+/** The first few pickups of what a tile leads to: a pool, a transformation. The tile's name says the rest. */
+export function TilePreview({ pickups }: { pickups: readonly { kind: "item" | "trinket"; id: number }[] }) {
+  return (
+    <span className="tile__preview">
+      {pickups.slice(0, 3).map(({ kind, id }) => (
+        <Sprite key={`${kind}-${id}`} kind={kind} id={id} />
+      ))}
+    </span>
   );
 }
 
@@ -82,10 +94,36 @@ export function TransformationLinks({ record }: { record: Pick<Item, "transforma
   );
 }
 
-/** One card of a detail page's facts grid. `wide` spans the grid: a value that can run long. */
-export function FactRow({ label, wide = false, children }: { label: string; wide?: boolean; children: ReactNode }) {
+interface EntityProps {
+  art: ReactNode;
+  name: string;
+  /** Quality, type and where it comes from, under the name. */
+  meta?: ReactNode;
+  children: ReactNode;
+}
+
+/** Letters in the longest word that fits beside the picture on a 360px phone, at the size a name has there. */
+const LONG_WORD = 9;
+
+/** The top of a detail page: the picture, the name, and what there is to know and do. */
+export function Entity({ art, name, meta, children }: EntityProps) {
+  const long = name.split(/[\s-]+/).some((word) => word.length > LONG_WORD);
   return (
-    <div className={wide ? "facts__row facts__row--wide" : "facts__row"}>
+    <section className="entity">
+      <div className="entity__art">{art}</div>
+      <header className="entity__head">
+        <h1 className="entity__name" data-long={long || undefined}>{name}</h1>
+        {meta && <div className="entity__meta">{meta}</div>}
+      </header>
+      <div className="entity__body">{children}</div>
+    </section>
+  );
+}
+
+/** One row of a detail page's facts: the label at the left, the value at the right. */
+export function FactRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="facts__row">
       <dt className="facts__label">{label}</dt>
       <dd className="facts__value">{children}</dd>
     </div>

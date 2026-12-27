@@ -596,6 +596,69 @@ test.describe("the game's lines, before and after their chunk arrives", () => {
   });
 });
 
+// dev plans/contracts/layout-polish.md, sections 2 and 3
+for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const) {
+  test.describe(`the layout, ${name}`, () => {
+    test.use({ viewport });
+
+    test("every page divides its parts the same way: a rule, with the same space above it as below", async ({ page }) => {
+      const spaces = new Map<string, string[]>();
+      for (const path of [
+        "/", "/?i=118.38", "/items/the-bible", "/trinkets/swallowed-penny", "/characters/cain", "/cards/temperance",
+        "/cards", "/unlocks", "/about",
+      ]) {
+        await page.goto(path);
+        const parts = page.locator(".page > * + :is(.section, .page)");
+        await expect(parts.first(), path).toBeVisible();
+        const found = await parts.evaluateAll((all) =>
+          all.map((part) => {
+            const style = getComputedStyle(part);
+            const above = part.getBoundingClientRect().top - part.previousElementSibling!.getBoundingClientRect().bottom;
+            return [style.borderTopStyle, style.borderTopWidth, Math.round(above), Math.round(parseFloat(style.paddingTop))].join(" ");
+          }),
+        );
+        for (const space of found) spaces.set(space, [...(spaces.get(space) ?? []), path]);
+      }
+      expect([...spaces.keys()], JSON.stringify([...spaces])).toHaveLength(1);
+      const [style, width, above, below] = [...spaces.keys()][0]!.split(" ");
+      expect([style, width]).toEqual(["solid", "2px"]);
+      expect(Number(above)).toBeGreaterThanOrEqual(24);
+      expect(below).toBe(above);
+    });
+  });
+}
+
+test("the Abyss locust and the wisp have pictures of their own beside them", async ({ page }) => {
+  await page.goto("/items/the-bible");
+  const notes = page.locator(".game-note");
+  await expect(notes).toHaveCount(2);
+  const cells = [];
+  for (const label of ["Abyss locust", "Book of Virtues wisp"]) {
+    const note = notes.filter({ has: page.getByRole("link", { name: label }) });
+    const picture = note.locator(".game-note__picture .sprite");
+    const [chip, words] = [(await picture.boundingBox())!, (await note.locator("dd").boundingBox())!];
+    expect(chip.x + chip.width, label).toBeLessThan(words.x);
+    // The picture's own cell is on the sheet the server sends, and it has something drawn in it.
+    cells.push(
+      await picture.evaluate(async (el) => {
+        const style = getComputedStyle(el);
+        const image = new Image();
+        image.src = /url\("(.+?)"\)/.exec(style.backgroundImage)![1]!;
+        await image.decode();
+        const cell = Number(style.getPropertyValue("--sprite-x"));
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 32;
+        const context = canvas.getContext("2d")!;
+        context.drawImage(image, -cell * 32, 0);
+        const inked = context.getImageData(0, 0, 32, 32).data.filter((v, i) => i % 4 === 3 && v > 0).length;
+        return { cell, inked: inked > 100 };
+      }),
+    );
+  }
+  expect(cells.map(({ inked }) => inked)).toEqual([true, true]);
+  expect(cells[0]!.cell).not.toBe(cells[1]!.cell);
+});
+
 test.describe("phone", () => {
   test.use({ viewport: PHONE, colorScheme: "dark" });
 
@@ -614,6 +677,21 @@ test.describe("phone", () => {
 
     await page.getByRole("button", { name: "Switch to light theme" }).click();
     expect(await theme(page)).toBe("light");
+  });
+
+  test("the header shows all five pages at 360 and 390, each a full-size target", async ({ page }) => {
+    for (const width of [360, PHONE.width]) {
+      await page.setViewportSize({ width, height: PHONE.height });
+      await page.goto("/items");
+      const links = await nav(page).getByRole("link").all();
+      expect(links).toHaveLength(5);
+      for (const link of links) {
+        const box = (await link.boundingBox())!;
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+      }
+    }
   });
 
   test("no sideways scroll at phone width with four choices on the builder", async ({ page }) => {

@@ -1,8 +1,9 @@
 // Packs data/sprites/{items,trinkets}/NNN.png into one lossless WebP sheet each,
 // in the same order as data/items.json and data/trinkets.json, so a sprite's
 // position is just its index in the list (see src/components/Sprite.tsx).
-// The site's own pictures of the cards, runes and pills (data/sprites/pocket, one per type) make a third sheet,
-// in the order data/content/pages.json names the types, the pill last (POCKET_CELLS in the same file).
+// The site's own pictures (data/sprites/pocket) make a third sheet: the cards and runes, one per type, in the
+// order data/content/pages.json names the types, then sprite-config.json's `pictures` (POCKET_CELLS in the
+// same file).
 // Output: public/sprites/ (git-ignored; rebuilt before `dev` and `build`).
 import { mkdir, readFile, copyFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ import sharp from "sharp";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.resolve(here, "../../data");
 const outDir = path.resolve(here, "../public/sprites");
-const { cell, columns } = JSON.parse(await readFile(path.resolve(here, "../sprite-config.json"), "utf8"));
+const { cell, columns, pictures } = JSON.parse(await readFile(path.resolve(here, "../sprite-config.json"), "utf8"));
 
 /** The source sprites are 64px: the game's 32px art doubled. Halve them back, and prove it loses nothing. */
 async function loadCell(file) {
@@ -70,7 +71,7 @@ async function sheet(kind, records) {
 }
 
 await mkdir(path.join(outDir, "characters"), { recursive: true });
-const types = [...Object.keys((await readJson("content/pages.json")).cardTypes), "pill"];
+const types = [...Object.keys((await readJson("content/pages.json")).cardTypes), ...pictures];
 const results = [
   await sheet("items", await records("items")),
   await sheet("trinkets", await records("trinkets")),

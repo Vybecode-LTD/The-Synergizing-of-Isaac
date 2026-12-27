@@ -1,4 +1,5 @@
-"""Draws the site's own pictures of a card, rune or pill, one per type: data/sprites/pocket/<type>.png.
+"""Draws the site's own pictures into data/sprites/pocket/: a card, rune or pill, one per type, and the three
+the game's own lines need: an Abyss locust, a Book of Virtues wisp and a coin for Greed Mode.
 
     python -I "dev plans/tools/draw_pocket_art.py"      (repo root; standard library only)
 
@@ -125,6 +126,29 @@ class Grid:
                 if inside:
                     self.dot(x, y, colour)
 
+    def line(self, x1: float, y1: float, x2: float, y2: float, width: float, colour: str) -> None:
+        """Every cell whose middle is within half of `width` of the line."""
+        for y in range(N):
+            for x in range(N):
+                px, py = x + 0.5 - x1, y + 0.5 - y1
+                along = (px * (x2 - x1) + py * (y2 - y1)) / ((x2 - x1) ** 2 + (y2 - y1) ** 2)
+                near = max(0.0, min(1.0, along))
+                if math.hypot(px - near * (x2 - x1), py - near * (y2 - y1)) <= width / 2:
+                    self.dot(x, y, colour)
+
+    def oval(self, cx: float, cy: float, rx: float, ry: float, colour: str) -> None:
+        for y in range(N):
+            for x in range(N):
+                if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1:
+                    self.dot(x, y, colour)
+
+    def stroke(self, points: list[tuple[int, int]]) -> None:
+        """A thin ink line through the cells named, one cell wide."""
+        for (x1, y1), (x2, y2) in zip(points, points[1:], strict=False):
+            steps = max(abs(x2 - x1), abs(y2 - y1))
+            for i in range(steps + 1):
+                self.dot(round(x1 + (x2 - x1) * i / steps), round(y1 + (y2 - y1) * i / steps), "#")
+
     def _spread(self, steps: list[tuple[int, int]]) -> None:
         """Ink every clear cell that has a drawn one at any of `steps` from it."""
         was = [row[:] for row in self.cells]
@@ -138,6 +162,9 @@ class Grid:
         """The ink outline, then the hard shadow one cell down and to the right."""
         self._spread([(1, 0), (-1, 0), (0, 1), (0, -1)])
         self._spread([(-1, -1)])
+        return self.rows()
+
+    def rows(self) -> list[str]:
         return ["".join(row) for row in self.cells]
 
 
@@ -243,7 +270,62 @@ def pill() -> list[str]:
     return g.finish()
 
 
-# By the type data/cards.json gives a card, and "pill".
+def locust() -> list[str]:
+    """Seen from the side, facing right: folded wing, the big jumping leg, and the red of Abyss."""
+    g = Grid()
+    g.polygon([(2, 21), (9, 15), (21, 13), (26, 18), (22, 23), (11, 24)], "r")
+    g.polygon([(2, 21), (11, 24), (22, 23), (25, 19), (13, 21)], "d")
+    g.oval(24.5, 14.5, 5, 5.5, "r")
+    g.polygon([(1, 12), (7, 6), (17, 7), (22, 13), (15, 16), (5, 16)], "#")
+    g.polygon([(2.5, 12), (7.5, 7), (16.5, 8), (20.5, 13), (15, 15), (5.5, 15)], "o")
+    g.line(6, 12.5, 17, 12.5, 1, "c")
+    g.line(8, 10, 15, 10.5, 1, "c")
+    g.oval(26, 13, 2.2, 2.8, "o")
+    g.rect(26, 12, 2, 3, "#")
+    g.line(18, 21, 11, 13, 5.4, "#")
+    g.line(18, 21, 11, 13, 3.2, "r")
+    g.finish()
+    # The thin parts are ink alone, so they are drawn after the outline.
+    g.stroke([(10, 13), (6, 27), (3, 28)])
+    g.stroke([(11, 13), (7, 27)])
+    g.stroke([(16, 24), (14, 28), (12, 28)])
+    g.stroke([(21, 23), (22, 28), (24, 28)])
+    g.stroke([(25, 21), (28, 25), (28, 28)])
+    g.stroke([(25, 8), (26, 4), (30, 2)])
+    g.stroke([(22, 9), (21, 4), (23, 1)])
+    return g.rows()
+
+
+def wisp() -> list[str]:
+    """A blue flame with a face."""
+    g = Grid()
+    g.polygon(
+        [(16, 2), (19, 6), (20, 10), (23, 11), (25, 7), (27, 13), (28, 20), (25, 26), (19, 29), (13, 29), (7, 26),
+         (4, 20), (5, 14), (7, 10), (9, 13), (12, 12), (12, 7)],
+        "b",
+    )
+    g.polygon([(16, 10), (19, 14), (22, 17), (23, 22), (20, 27), (12, 27), (9, 22), (10, 17), (13, 14)], "l")
+    g.polygon([(16, 16), (19, 20), (20, 24), (18, 27), (14, 27), (12, 24), (13, 20)], "o")
+    g.rect(12, 20, 2, 4, "#")
+    g.rect(18, 20, 2, 4, "#")
+    return g.finish()
+
+
+def coin() -> list[str]:
+    """A penny: Greed Mode's own."""
+    g = Grid()
+    g.oval(16, 16, 12, 12.5, "y")
+    g.oval(16, 16, 9.4, 9.9, "#")
+    g.oval(16, 16, 8.4, 8.9, "y")
+    g.line(12, 13, 12, 19, 2.2, "#")
+    g.line(12.5, 12, 19, 12, 2.2, "#")
+    g.line(12.5, 20, 19, 20, 2.2, "#")
+    g.rect(15, 8, 2, 16, "#")
+    g.dots([(7, 11), (6, 12), (6, 13), (8, 9), (9, 8)], "o")
+    return g.finish()
+
+
+# By the type data/cards.json gives a card, then the names of web/sprite-config.json's `pictures`.
 ART = {
     "tarot": tarot,
     "tarot_reverse": tarot_reverse,
@@ -253,6 +335,9 @@ ART = {
     "soul": soul,
     "object": object_,
     "pill": pill,
+    "locust": locust,
+    "wisp": wisp,
+    "coin": coin,
 }
 
 

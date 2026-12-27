@@ -262,6 +262,7 @@
     /* The featured sticker: the character's tile, the item's art frame. Its
        text pair is the same in both themes, because the fill is. */
     --bg-feature:          var(--warning-500);
+    --bg-picture:          var(--neutral-0);  /* behind a small picture: light in both themes, for its ink */
     --fg-on-feature:       var(--neutral-900);
     --fg-on-feature-muted: var(--neutral-600);
 
@@ -443,8 +444,12 @@
     --size-sprite-4x:    calc(var(--sprite-cell) * 4);
     --size-tile:         calc(var(--space-32) + var(--space-3));  /* tray tile: eight across at 1440, two at 390 */
     --size-option:       calc(var(--sprite-cell) * 2.5);  /* character option: three across on a phone */
-    --size-tile-wide:    calc(var(--sprite-cell) * 3.5);  /* browse tile                */
+    --size-tile-wide:    calc(var(--sprite-cell) * 3.75); /* browse tile: ten across at 1440, two at 390 */
     --size-art:          calc(var(--sprite-cell) * 11);   /* detail-page art frame      */
+    --size-art-sm:       calc(var(--sprite-cell) * 3.5);  /* the same on a phone, beside the name */
+    --size-picture:      calc(var(--sprite-cell) * 1.5);  /* a condition's picture, 48px */
+    --size-fact-label:   calc(var(--space-32) + var(--space-4));  /* the label column of a facts panel */
+    --size-fact-label-sm: calc(var(--space-24) + var(--space-2)); /* the same on a phone */
     --size-sticker:      calc(var(--space-20) + var(--space-4));  /* quality sticker, 96px */
     --size-brandmark:    var(--space-32);   /* CarbonDSP brandmark in the footer, 128px */
     --size-brandmark-sm: var(--space-20);   /* the same on a phone, 80px  */
@@ -526,6 +531,7 @@
       --bg-up:          var(--success-900);
       --bg-down:        var(--accent-950);
       --bg-trinket:     var(--success-900);
+      --bg-picture:     var(--neutral-200);
 
       --bg-band:            var(--neutral-1000);
       --fg-on-band:         var(--neutral-0);
@@ -599,6 +605,7 @@
     --bg-up:          var(--success-900);
     --bg-down:        var(--accent-950);
     --bg-trinket:     var(--success-900);
+    --bg-picture:     var(--neutral-200);
 
     --bg-band:            var(--neutral-1000);
     --fg-on-band:         var(--neutral-0);

@@ -2,39 +2,61 @@
    art sits in the featured sticker frame; the item's quality is a sticker that
    wobbles (decision 0005), still under prefers-reduced-motion. */
 @layer components {
+  /* On a phone the picture sits beside the name, and the rest takes the full width under them. */
   .entity {
     display: grid;
-    gap: var(--gap-distinct);
+    grid-template-areas:
+      "art head"
+      "body body";
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--gap-separate) var(--gap-grouped);
     align-items: center;
   }
 
+  /* On a wide screen it stands at the left, level with the name. */
   @media (min-width: 48rem) {
     .entity {
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: var(--space-subsection);
+      grid-template-areas:
+        "art head"
+        "art body";
+      grid-template-rows: auto 1fr;
+      gap: var(--gap-separate) var(--space-subsection);
+      align-items: start;
     }
   }
 
   /* The frame: a sun-yellow toy with a round window cut into it. */
   .entity__art {
-    --sprite-zoom: 2;
+    --sprite-zoom: 0.5;
+    --entity-art-size: var(--size-art-sm);
+    --entity-art-rim: var(--gap-tight);
 
     position: relative;
     display: grid;
+    grid-area: art;
     place-items: center;
-    justify-self: center;
-    inline-size: var(--size-art);
-    max-inline-size: 100%;
+    inline-size: var(--entity-art-size);
     aspect-ratio: 1;
     background: var(--bg-feature);
     border: var(--stroke-ink) solid var(--border-ink);
-    border-radius: var(--radius-3xl);
-    box-shadow: var(--elevation-raised);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--elevation-card);
+  }
+
+  @media (min-width: 48rem) {
+    .entity__art {
+      --sprite-zoom: 2;
+      --entity-art-size: var(--size-art);
+      --entity-art-rim: var(--gap-separate);
+
+      border-radius: var(--radius-3xl);
+      box-shadow: var(--elevation-raised);
+    }
   }
 
   .entity__art::before {
     position: absolute;
-    inset: var(--gap-separate);
+    inset: var(--entity-art-rim);
     content: "";
     background: var(--bg-surface);
     border: var(--stroke-ink) solid var(--border-ink);
@@ -44,17 +66,44 @@
   /* The art itself, above the window. */
   .entity__art > * { position: relative; }
 
+  .entity__head {
+    display: flex;
+    flex-direction: column;
+    grid-area: head;
+    gap: var(--gap-related);
+    min-inline-size: 0;
+  }
+
+  .entity__name {
+    overflow-wrap: anywhere;
+    font: var(--type-h2);
+    letter-spacing: var(--tracking-display);
+    color: var(--fg-strong);
+  }
+
+  /* A word too long to stand beside the picture on a phone is set smaller, not cut in two. */
+  .entity__name[data-long] { font: var(--type-h3); }
+
+  @media (min-width: 48rem) {
+    .entity__name,
+    .entity__name[data-long] { font: var(--type-h1); }
+  }
+
   .entity__body {
     display: flex;
     flex-direction: column;
-    gap: var(--gap-grouped);
+    grid-area: body;
+    gap: var(--gap-separate);
     min-inline-size: 0;
   }
+
+  .entity__body:empty { display: none; }
 
   .entity__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--gap-related);
+    /* Rows far enough apart that the slanted quality sticker clears the tags under it. */
+    gap: var(--gap-grouped) var(--gap-related);
     align-items: center;
   }
 
@@ -97,7 +146,7 @@
   .entity__aka,
   .entity__note {
     max-inline-size: var(--measure-prose);
-    font: var(--type-ui);
+    font: var(--type-small);
     color: var(--fg-muted);
   }
 
@@ -107,38 +156,50 @@
     color: var(--fg-muted);
   }
 
+  /* The button, and beside it the tick box of the unlock checklist. */
   .entity__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--gap-related);
+    gap: var(--gap-related) var(--gap-separate);
     align-items: center;
   }
 
-  /* ---- Facts: label and value cards ------------------------------------------ */
+  /* ---- Facts: one panel, a row to a fact, the values in one line down the page ---- */
   .facts {
+    --facts-label: var(--size-fact-label-sm);
+
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(var(--width-summary-min), 100%), 1fr));
-    gap: var(--gap-related);
+    padding: var(--pad-block-sm) var(--pad-inline-md);
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-2xl);
+  }
+
+  @media (min-width: 48rem) {
+    .facts {
+      --facts-label: var(--size-fact-label);
+
+      padding-inline: var(--pad-card);
+    }
   }
 
   .facts:empty { display: none; }
 
-  /* A value that can run long (the pools an item is found in) takes the whole row. */
-  .facts__row--wide { grid-column: 1 / -1; }
-
   .facts__row {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-fused);
-    padding: var(--pad-block-md) var(--pad-inline-md);
-    background: var(--bg-surface);
-    border: var(--stroke-ink) solid var(--border-ink);
-    border-radius: var(--radius-xl);
+    display: grid;
+    grid-template-columns: var(--facts-label) minmax(0, 1fr);
+    gap: var(--gap-grouped);
+    align-items: baseline;
+    padding-block: var(--pad-block-md);
   }
 
+  .facts__row + .facts__row { border-block-start: var(--stroke-hairline) solid var(--border-default); }
+
+  /* A value with pictures is taller than its label: level them by their middles. */
+  .facts__row:has(.inline-items) { align-items: center; }
+
   .facts__label {
-    font: var(--type-label);
-    font-weight: var(--weight-bold);
+    font: var(--type-ui);
     color: var(--fg-muted);
   }
 
@@ -149,20 +210,98 @@
   }
 
   /* ---- What the game says: the game's own description lines ------------------- */
-  /* Several lines read as separate statements, not one run-on value. Under a label they are that
-     row's value and take its type. */
+  .game-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-separate);
+    padding: var(--pad-well);
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-2xl);
+  }
+
+  @media (min-width: 48rem) {
+    .game-panel { padding: var(--pad-card); }
+  }
+
+  /* Several lines read as separate statements, not one run-on value. */
   .game-words__lines {
     display: grid;
-    gap: var(--gap-tight);
+    gap: var(--gap-fused);
     padding: var(--space-0);
     list-style: none;
   }
 
   /* The lines that always hold are the section's main words: the size of a lede, at full strength. */
-  .game-words > .game-words__lines {
+  .game-panel > .game-words__lines {
+    gap: var(--gap-tight);
     max-inline-size: var(--measure-prose);
+    padding-inline-start: var(--indent-list);
     font: var(--type-lead);
     color: var(--fg-strong);
+    list-style: square;
+  }
+
+  .game-panel > .game-words__lines > ::marker { color: var(--fg-accent); }
+
+  /* A card for each line that needs something. Two to a row; an odd one at the end takes the whole row. */
+  .game-notes {
+    display: grid;
+    gap: var(--gap-related);
+  }
+
+  @media (min-width: 48rem) {
+    .game-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .game-notes > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+
+  /* The picture is part of the label and set in the column kept for it, so the lines keep one left edge. */
+  .game-note {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--size-picture) minmax(0, 1fr);
+    gap: var(--gap-fused) var(--gap-grouped);
+    align-content: start;
+    padding: var(--pad-block-md);
+    background: var(--bg-sunken);
+    border-radius: var(--radius-xl);
+  }
+
+  .game-note__picture {
+    position: absolute;
+    inset-block-start: var(--pad-block-md);
+    inset-inline-start: var(--pad-block-md);
+    display: grid;
+    place-items: center;
+    inline-size: var(--size-picture);
+    block-size: var(--size-picture);
+    color: var(--border-ink);
+    background: var(--bg-picture);
+    border: var(--stroke-thick) solid var(--border-ink);
+    border-radius: var(--radius-lg);
+  }
+
+  /* On gold: the line needs the trinket golden. */
+  .game-note__picture[data-golden] { background: var(--bg-feature); }
+
+  .game-note__label,
+  .game-note__lines { grid-column: 2; }
+
+  .game-note__label {
+    font: var(--type-tile);
+    color: var(--fg-strong);
+  }
+
+  .game-note__lines {
+    padding-inline-start: var(--space-0);
+    font: var(--type-body);
+    color: var(--fg-default);
+  }
+
+  .game-panel__source {
+    font: var(--type-small);
+    color: var(--fg-muted);
   }
 
   .inline-items {

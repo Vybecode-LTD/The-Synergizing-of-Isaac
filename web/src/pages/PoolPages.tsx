@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router";
 import { QualityPips, Tag } from "../components/Badges";
-import { Breadcrumb, PageHead } from "../components/Browse";
+import { Breadcrumb, PageHead, TilePreview } from "../components/Browse";
+import { Section } from "../components/Section";
 import { Sprite } from "../components/Sprite";
 import { poolList } from "../engine/browse";
 import { gameData } from "../engine/data";
@@ -35,10 +36,11 @@ export function PoolsPage() {
   return (
     <div className="page">
       <PageHead title={page.h1} lede={page.lede} />
-      <ul className="tile-grid" role="list" aria-label={page.h1}>
+      <ul className="tile-grid" data-row="six" role="list" aria-label={page.h1}>
         {POOLS.map((pool) => (
           <li key={pool.id}>
             <Link className="tile" to={`/pools/${pool.slug}`}>
+              <TilePreview pickups={pool.items.map((id) => ({ kind: "item", id }))} />
               <span className="tile__name">{pool.name}</span>
               <Tag>{`${pool.items.length} items`}</Tag>
             </Link>
@@ -62,16 +64,15 @@ export function PoolPage() {
 
   return (
     <div className="page">
-      <Breadcrumb to="/pools" label={pageContent.copy.poolsLink} current={pool.name} />
-      <PageHead title={page.h1} lede={page.lede} />
+      <div className="page__group">
+        <Breadcrumb to="/pools" label={pageContent.copy.poolsLink} current={pool.name} />
+        <PageHead title={page.h1} lede={page.lede} />
+      </div>
       <ItemTiles ids={pool.items} label={page.h1} />
       {plus.map((section) => (
-        <section key={section.key} className="results__section" aria-labelledby={`pool-plus-${section.key}`}>
-          <h2 id={`pool-plus-${section.key}`} className="results__title">
-            {section.title}
-          </h2>
+        <Section key={section.key} id={`pool-plus-${section.key}`} title={section.title}>
           <ItemTiles ids={section.ids} label={section.title} />
-        </section>
+        </Section>
       ))}
     </div>
   );

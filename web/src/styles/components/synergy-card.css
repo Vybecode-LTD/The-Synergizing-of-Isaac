@@ -9,8 +9,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--gap-grouped);
-    align-content: start;
-    padding: var(--pad-card) var(--pad-well) var(--pad-well);
+    padding: var(--pad-card) var(--pad-well) var(--pad-block-sm);
     background: var(--bg-surface);
     border: var(--stroke-ink) solid var(--border-ink);
     border-radius: var(--radius-2xl);
@@ -99,12 +98,17 @@
     color: var(--fg-muted);
   }
 
+  /* At the card's foot, so the cards of a row end level whatever their words come to. */
   .synergy-card__footer {
     display: flex;
     flex-wrap: wrap;
     gap: var(--gap-related);
     align-items: center;
+    min-block-size: var(--tap-min);
+    padding-block-start: var(--gap-tight);
+    margin-block-start: auto;
     font: var(--type-ui);
+    border-block-start: var(--stroke-hairline) solid var(--border-default);
   }
 
   /* "This looks wrong": always there, never loud. At the footer's end, and a full-size target. */

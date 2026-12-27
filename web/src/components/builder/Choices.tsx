@@ -11,6 +11,7 @@ import { useDetails } from "../../hooks/useDetails";
 import { QualityPips, RatingBadge, StatChips, Tag } from "../Badges";
 import { EntityPicker } from "../EntityPicker";
 import { Icon } from "../Icon";
+import { Section } from "../Section";
 import { Sprite } from "../Sprite";
 
 /** The first gains a card lists; the rest are counted. */
@@ -48,15 +49,11 @@ export function Choices({ build, synergies, picks, onChange, onTake }: ChoicesPr
   };
 
   return (
-    <section className="results__section" aria-labelledby="choices-title">
-      <header className="results__header">
-        <h2 id="choices-title" className="results__title">
-          Which should I take?
-        </h2>
-        <p className="results__lede">
-          Facing a choice? Add up to {MAX_CHOICES} pickups you could take, and see what each would add to this build.
-        </p>
-      </header>
+    <Section
+      id="choices-title"
+      title="Which should I take?"
+      lede={`Facing a choice? Add up to ${MAX_CHOICES} pickups you could take, and see what each would add to this build.`}
+    >
 
       <EntityPicker
         label="Add a pickup you could take"
@@ -87,7 +84,7 @@ export function Choices({ build, synergies, picks, onChange, onTake }: ChoicesPr
           </p>
         </>
       )}
-    </section>
+    </Section>
   );
 }
 

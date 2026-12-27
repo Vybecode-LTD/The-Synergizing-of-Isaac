@@ -211,6 +211,19 @@ describe("builder", () => {
     expect(header.getByRole("button", { name: "Switch to dark theme" })).toBeInTheDocument();
   });
 
+  it("lists the pages the header has no room for in the footer, each to its address", () => {
+    open("/items");
+    const more = within(within(screen.getByRole("contentinfo")).getByRole("navigation", { name: "More pages" }));
+    expect(more.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+      ["Item pools", "/pools"],
+      ["Transformations", "/transformations"],
+      ["Cards and runes", "/cards"],
+      ["Pills", "/pills"],
+      ["Unlocks checklist", "/unlocks"],
+      ["About, sources and credits", "/about"],
+    ]);
+  });
+
   it("credits CarbonDSP in the footer beside its brandmark, and keeps the unofficial notice", () => {
     open("/items");
     const footer = within(screen.getByRole("contentinfo"));

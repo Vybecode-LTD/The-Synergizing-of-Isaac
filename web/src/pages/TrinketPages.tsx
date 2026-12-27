@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { StatChips, Tag } from "../components/Badges";
 import {
   Breadcrumb,
+  Entity,
   FactRow,
   PageHead,
   SearchField,
@@ -13,6 +14,7 @@ import {
 import { GameWords } from "../components/GameWords";
 import { Icon } from "../components/Icon";
 import { Related } from "../components/Related";
+import { Section } from "../components/Section";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { MAX_TRINKETS, addTrinket } from "../engine/buildCodec";
@@ -45,36 +47,38 @@ export function TrinketsPage() {
   return (
     <div className="page">
       <PageHead title={page.h1} lede={page.lede} />
-      <div className="filters">
-        <SearchField label="Search trinkets" placeholder="Search by name or effect…" value={query} onChange={setQuery} />
-      </div>
-      <p className="count" role="status">
-        {shown.length === gameData.trinkets.length
-          ? `${shown.length} trinkets`
-          : `${shown.length} of ${gameData.trinkets.length} trinkets`}
-      </p>
-      {parsed.filters.length > 0 ? (
-        <p className="empty-note">
-          Trinkets have no room pool, quality or type: those words only narrow down items.{" "}
-          <Link className="text-link" to={`/items?${new URLSearchParams({ q: query.trim() })}`}>
-            See items {filterSummary(parsed.filters)}
-          </Link>
-          .
+      <div className="page__group">
+        <div className="filters">
+          <SearchField label="Search trinkets" placeholder="Search by name or effect…" value={query} onChange={setQuery} />
+        </div>
+        <p className="count" role="status">
+          {shown.length === gameData.trinkets.length
+            ? `${shown.length} trinkets`
+            : `${shown.length} of ${gameData.trinkets.length} trinkets`}
         </p>
-      ) : shown.length === 0 ? (
-        <p className="empty-note">No trinket has that in its name or effect.</p>
-      ) : (
-        <ul className="tile-grid" role="list">
-          {shown.map((trinket) => (
-            <li key={trinket.id}>
-              <Link className="tile" to={`/trinkets/${trinket.slug}`}>
-                <Sprite kind="trinket" id={trinket.id} scale={2} />
-                <span className="tile__name">{trinket.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+        {parsed.filters.length > 0 ? (
+          <p className="empty-note">
+            Trinkets have no room pool, quality or type: those words only narrow down items.{" "}
+            <Link className="text-link" to={`/items?${new URLSearchParams({ q: query.trim() })}`}>
+              See items {filterSummary(parsed.filters)}
+            </Link>
+            .
+          </p>
+        ) : shown.length === 0 ? (
+          <p className="empty-note">No trinket has that in its name or effect.</p>
+        ) : (
+          <ul className="tile-grid" role="list">
+            {shown.map((trinket) => (
+              <li key={trinket.id}>
+                <Link className="tile" to={`/trinkets/${trinket.slug}`}>
+                  <Sprite kind="trinket" id={trinket.id} scale={2} />
+                  <span className="tile__name">{trinket.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }
@@ -98,36 +102,22 @@ export function TrinketPage() {
 
   return (
     <div className="page">
-      <Breadcrumb to="/trinkets" label="Trinkets" current={trinket.name} />
-      <section className="entity">
-        <div className="entity__art">
-          <Sprite kind="trinket" id={trinket.id} scale={4} />
-        </div>
-        <div className="entity__body">
-          <h1 className="page-head__title">{trinket.name}</h1>
-          <div className="entity__meta">
-            <Tag>Trinket</Tag>
-            <Tag>{trinket.dlc}</Tag>
-          </div>
+      <div className="page__group">
+        <Breadcrumb to="/trinkets" label="Trinkets" current={trinket.name} />
+        <Entity
+          art={<Sprite kind="trinket" id={trinket.id} scale={4} />}
+          name={trinket.name}
+          meta={
+            <>
+              <Tag>Trinket</Tag>
+              <Tag>{trinket.dlc}</Tag>
+            </>
+          }
+        >
           <p className="entity__effect">
             {trinket.effect || `${pageContent.fallbacks.trinketEffect}.`}
           </p>
           <StatChips lines={statLines(trinket.stats)} />
-          <dl className="facts">
-            {factLines(trinket, pageContent.facts, gameData.achievementById).map(({ label, value }) => (
-              <FactRow key={label} label={label}>
-                {value}
-              </FactRow>
-            ))}
-            {transformations && (
-              <FactRow label={pageContent.copy.countsToward}>
-                <TransformationLinks record={trinket} />
-              </FactRow>
-            )}
-            <WorksWithRow kind="trinket" id={trinket.id} />
-            <FactRow label={pageContent.facts.trinketId}>{trinket.id}</FactRow>
-          </dl>
-          <UnlockToggle unlock={trinket.unlock} />
           <div className="entity__actions">
             {inBuild ? (
               <Link className="button" data-variant="primary" to="/">
@@ -149,24 +139,41 @@ export function TrinketPage() {
                 {buildFull ? "Your build is full" : "Add to my build"}
               </button>
             )}
+            <UnlockToggle unlock={trinket.unlock} />
           </div>
-        </div>
-      </section>
+          <dl className="facts">
+            {factLines(trinket, pageContent.facts, gameData.achievementById).map(({ label, value }) => (
+              <FactRow key={label} label={label}>
+                {value}
+              </FactRow>
+            ))}
+            {transformations && (
+              <FactRow label={pageContent.copy.countsToward}>
+                <TransformationLinks record={trinket} />
+              </FactRow>
+            )}
+            <WorksWithRow kind="trinket" id={trinket.id} />
+            <FactRow label={pageContent.facts.trinketId}>{trinket.id}</FactRow>
+          </dl>
+        </Entity>
+      </div>
 
       <GameWords kind="trinket" id={trinket.id} />
-      <section className="results__section" aria-labelledby="trinket-synergies">
-        <h2 id="trinket-synergies" className="results__title">
-          {synergies.length === 0
+      <Section
+        id="trinket-synergies"
+        title={
+          synergies.length === 0
             ? "No synergies written down yet"
-            : `${synergies.length} ${synergies.length === 1 ? "synergy" : "synergies"} with ${trinket.name}`}
-        </h2>
-        <p className="results__lede">{page.answer}</p>
-        <div className="results__cards">
+            : `${synergies.length} ${synergies.length === 1 ? "synergy" : "synergies"} with ${trinket.name}`
+        }
+        lede={page.answer}
+      >
+        <div className="synergy-grid">
           {synergies.map((s) => (
             <SynergyCard key={s.id} synergy={s} />
           ))}
         </div>
-      </section>
+      </Section>
       <Related kind="trinket" id={trinket.id} />
     </div>
   );

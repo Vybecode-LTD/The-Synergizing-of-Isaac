@@ -133,7 +133,8 @@ describe("what a page says", () => {
 
   it("names its maker on the About page", () => {
     open("/about");
-    const section = screen.getByRole("heading", { level: 2, name: "Who makes isaac.toys?" }).parentElement!;
+    const section = screen.getByRole("region", { name: "Who makes isaac.toys?" });
+    expect(within(section).getByRole("heading", { level: 2 })).toHaveTextContent("Who makes isaac.toys?");
     expect(within(section).getByRole("link", { name: "CarbonDSP" })).toHaveAttribute("href", "https://carbondsp.com/");
   });
 });

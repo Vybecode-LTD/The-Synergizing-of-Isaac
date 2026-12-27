@@ -27,14 +27,7 @@
     cursor: pointer;
   }
 
-  /* ---- The bar: progress, filter, tick all ----------------------------------------------- */
-  .unlocks__bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gap-related) var(--gap-separate);
-    align-items: center;
-  }
-
+  /* ---- In the tray: progress, filter, tick all -------------------------------------------- */
   .unlocks__progress {
     font: var(--type-subtitle);
     font-variant-numeric: tabular-nums;
@@ -43,8 +36,14 @@
 
   .unlocks__actions {
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
     gap: var(--gap-tight);
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 47.99rem) {
+    .unlocks__actions { justify-content: flex-start; }
   }
 
   /* ---- Rows ------------------------------------------------------------------------------ */
@@ -56,10 +55,12 @@
     list-style: none;
   }
 
+  /* The box in a column of its own, and every line after it under the name. */
   .unlock-row {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-fused);
+    display: grid;
+    grid-template-columns: var(--size-check) minmax(0, 1fr);
+    gap: var(--gap-fused) var(--gap-tight);
+    align-content: start;
     padding: var(--pad-block-md) var(--pad-inline-md);
     background: var(--bg-surface);
     border: var(--stroke-ink) solid var(--border-ink);
@@ -70,6 +71,7 @@
 
   .unlock-row__head {
     display: flex;
+    grid-column: 1 / -1;
     flex-wrap: wrap;
     gap: var(--gap-tight);
     align-items: center;
@@ -86,6 +88,9 @@
     color: var(--fg-muted);
   }
 
+  .unlock-row__how,
+  .unlock-row__unlocks { grid-column: 2; }
+
   .unlock-row__how {
     font: var(--type-ui);
     color: var(--fg-default);
@@ -97,19 +102,28 @@
 
   /* ---- Worth unlocking next -------------------------------------------------------------- */
   .worth-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-tight);
-    padding: var(--space-0);
+    display: grid;
+    padding: var(--pad-block-sm) var(--pad-card);
     list-style: none;
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-2xl);
   }
 
   .worth-list__item {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gap-tight) var(--gap-related);
+    display: grid;
+    gap: var(--gap-fused) var(--gap-separate);
     align-items: center;
+    padding-block: var(--pad-block-md);
     font: var(--type-ui);
+  }
+
+  .worth-list__item + .worth-list__item {
+    border-block-start: var(--stroke-hairline) solid var(--border-default);
+  }
+
+  @media (min-width: 48rem) {
+    .worth-list__item { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 3fr); }
   }
 
   .worth-list__how { color: var(--fg-link); }

@@ -13,6 +13,7 @@ import { Choices } from "../components/builder/Choices";
 import { Suggestions } from "../components/builder/Suggestions";
 import { EntityPicker, type EntityPickerHandle } from "../components/EntityPicker";
 import { Icon } from "../components/Icon";
+import { Section } from "../components/Section";
 import { Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import {
@@ -137,7 +138,7 @@ export function BuilderPage() {
   };
 
   return (
-    <div className="builder">
+    <div className="page">
       <section className="builder__build" aria-labelledby="build-title">
         <header className="builder__intro">
           <h1 id="build-title" className="builder__title">
@@ -161,34 +162,31 @@ export function BuilderPage() {
           onChooseCharacter={() => setChoosingCharacter(true)}
         />
 
-        <BuildWords build={build} />
+        <BuildWords build={build}>
+          {!isEmpty(build) && (
+            <>
+              <button type="button" className="button" data-size="sm" onClick={copyLink}>
+                <Icon name={copied ? "check" : "link"} />
+                {copied ? "Link copied" : "Copy link to this build"}
+              </button>
+              <button type="button" className="button" data-variant="quiet" data-size="sm" onClick={clearAll}>
+                Clear all
+              </button>
+            </>
+          )}
+        </BuildWords>
 
         <BuildSummary build={build} />
 
-        {!isEmpty(build) && (
-          <div className="builder__actions">
-            <button type="button" className="button" data-size="sm" onClick={copyLink}>
-              <Icon name={copied ? "check" : "link"} />
-              {copied ? "Link copied" : "Copy link to this build"}
-            </button>
-            <button type="button" className="button" data-variant="quiet" data-size="sm" onClick={clearAll}>
-              Clear all
-            </button>
-          </div>
-        )}
         <p className="visually-hidden" role="status">
           {copied ? "Link copied to the clipboard" : ""}
         </p>
       </section>
 
-      <div className="builder__results">
+      <div className="page">
         {pickups === 0 && !build.character ? (
           <>
-            <section className="empty" aria-labelledby="empty-title">
-              <h2 id="empty-title" className="results__title">
-                {pageContent.copy.examplesHeading}
-              </h2>
-              <p className="results__lede">{pageContent.copy.examplesLede}</p>
+            <Section id="empty-title" title={pageContent.copy.examplesHeading} lede={pageContent.copy.examplesLede}>
               <ul className="examples" role="list">
                 {EXAMPLES.map((s) => (
                   <li key={s.id}>
@@ -206,26 +204,38 @@ export function BuilderPage() {
                   </li>
                 ))}
               </ul>
-              <h2 className="results__title">{fill(pageContent.intro.heading, siteValues())}</h2>
-              <p className="results__lede">{fill(pageContent.intro.text, siteValues())}</p>
-              <p className="results__lede">
+            </Section>
+            <Section
+              id="intro-title"
+              title={fill(pageContent.intro.heading, siteValues())}
+              lede={fill(pageContent.intro.text, siteValues())}
+            >
+              <p>
                 <Link className="text-link" to="/synergies">
                   {fill(pageContent.copy.browseAll, siteValues())}
                 </Link>
               </p>
-            </section>
+            </Section>
             {choicePanel}
           </>
         ) : (
           <>
-            <section className="results__section" aria-labelledby="synergies-title">
-              <header className="results__header">
-                <h2 id="synergies-title" className="results__title">
-                  {matched.length === 0
-                    ? "No known synergy yet"
-                    : `${matched.length} ${matched.length === 1 ? "synergy" : "synergies"}`}
-                </h2>
-                {counts.length > 0 && (
+            <Section
+              id="synergies-title"
+              title={
+                matched.length === 0
+                  ? "No known synergy yet"
+                  : `${matched.length} ${matched.length === 1 ? "synergy" : "synergies"}`
+              }
+              lede={
+                matched.length > 0
+                  ? undefined
+                  : pickups < 2 && gated.length === 0
+                    ? "Most synergies take two items. Add another and they’ll appear here."
+                    : "Nothing in the list covers this combination. That doesn’t mean the items do nothing together: ask the AI below, or write the interaction down yourself."
+              }
+              aside={
+                counts.length > 0 && (
                   <ul className="tally" role="list" aria-label="By rating">
                     {counts.map((t) => (
                       <li key={t.rating} className="tally__item">
@@ -234,21 +244,14 @@ export function BuilderPage() {
                       </li>
                     ))}
                   </ul>
-                )}
-              </header>
+                )
+              }
+            >
               <p className="visually-hidden" role="status">
                 {matched.length} {matched.length === 1 ? "synergy" : "synergies"} for this build
               </p>
 
-              {matched.length === 0 && (
-                <p className="results__lede">
-                  {pickups < 2 && gated.length === 0
-                    ? "Most synergies take two items. Add another and they’ll appear here."
-                    : "Nothing in the list covers this combination. That doesn’t mean the items do nothing together: ask the AI below, or write the interaction down yourself."}
-                </p>
-              )}
-
-              <div className="results__cards">
+              <div className="synergy-grid">
                 {matched.map((s) => (
                   <SynergyCard
                     key={s.id}
@@ -286,7 +289,7 @@ export function BuilderPage() {
                   </button>
                 </div>
               )}
-            </section>
+            </Section>
 
             {choicePanel}
 

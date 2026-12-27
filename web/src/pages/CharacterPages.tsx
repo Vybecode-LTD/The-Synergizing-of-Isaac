@@ -1,9 +1,10 @@
 import { useMemo } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Tag } from "../components/Badges";
-import { Breadcrumb, FactRow, PageHead } from "../components/Browse";
+import { Breadcrumb, Entity, FactRow, PageHead } from "../components/Browse";
 import { BirthrightRow } from "../components/GameWords";
 import { Icon } from "../components/Icon";
+import { Section } from "../components/Section";
 import { Portrait, Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { gameData } from "../engine/data";
@@ -16,10 +17,9 @@ import { pageContent, startingItems } from "../seo";
 import { NotFoundPage } from "./NotFoundPage";
 import { UnlockToggle } from "../components/Unlocks";
 
-function CharacterGrid({ title, list }: { title: string; list: Character[] }) {
+function CharacterGrid({ id, title, list }: { id: string; title: string; list: Character[] }) {
   return (
-    <section className="results__section" aria-label={title}>
-      <h2 className="results__title">{title}</h2>
+    <Section id={id} title={title}>
       <ul className="tile-grid" role="list">
         {list.map((c) => (
           <li key={c.slug}>
@@ -30,7 +30,7 @@ function CharacterGrid({ title, list }: { title: string; list: Character[] }) {
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
@@ -39,8 +39,8 @@ export function CharactersPage() {
   return (
     <div className="page">
       <PageHead title={page.h1} lede={page.lede} />
-      <CharacterGrid title="Characters" list={gameData.characters.filter((c) => !c.tainted)} />
-      <CharacterGrid title="Tainted" list={gameData.characters.filter((c) => c.tainted)} />
+      <CharacterGrid id="untainted" title="Characters" list={gameData.characters.filter((c) => !c.tainted)} />
+      <CharacterGrid id="tainted" title="Tainted" list={gameData.characters.filter((c) => c.tainted)} />
     </div>
   );
 }
@@ -64,16 +64,39 @@ export function CharacterPage() {
 
   return (
     <div className="page">
-      <Breadcrumb to="/characters" label="Characters" current={character.name} />
-      <section className="entity">
-        <div className="entity__art">
-          <Portrait slug={character.slug} size="lg" />
-        </div>
-        <div className="entity__body">
-          <h1 className="page-head__title">{character.name}</h1>
-          <div className="entity__meta">
-            <Tag>{character.tainted ? "Tainted character" : "Character"}</Tag>
-            {character.gameName && <span className="entity__aka">Shown in the game as {character.gameName}</span>}
+      <div className="page__group">
+        <Breadcrumb to="/characters" label="Characters" current={character.name} />
+        <Entity
+          art={<Portrait slug={character.slug} size="lg" />}
+          name={character.name}
+          meta={
+            <>
+              <Tag>{character.tainted ? "Tainted character" : "Character"}</Tag>
+              {character.gameName && <span className="entity__aka">Shown in the game as {character.gameName}</span>}
+            </>
+          }
+        >
+          <div className="entity__actions">
+            {playing ? (
+              <Link className="button" data-variant="primary" to="/">
+                You&rsquo;re playing {character.name}: open the builder
+                <Icon name="arrow" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="button"
+                data-variant="primary"
+                onClick={() => {
+                  setBuild({ ...build, character: character.slug });
+                  navigate("/");
+                }}
+              >
+                Build as {character.name}
+                <Icon name="arrow" />
+              </button>
+            )}
+            <UnlockToggle unlock={character.unlock} />
           </div>
           <dl className="facts">
             <div className="facts__row">
@@ -99,44 +122,24 @@ export function CharacterPage() {
             <BirthrightRow slug={character.slug} />
           </dl>
           <p className="entity__note">{pageContent.copy.startingItemsNote}</p>
-          <UnlockToggle unlock={character.unlock} />
-          <div className="entity__actions">
-            {playing ? (
-              <Link className="button" data-variant="primary" to="/">
-                You&rsquo;re playing {character.name}: open the builder
-                <Icon name="arrow" />
-              </Link>
-            ) : (
-              <button
-                type="button"
-                className="button"
-                data-variant="primary"
-                onClick={() => {
-                  setBuild({ ...build, character: character.slug });
-                  navigate("/");
-                }}
-              >
-                Build as {character.name}
-                <Icon name="arrow" />
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
+        </Entity>
+      </div>
 
-      <section className="results__section" aria-labelledby="character-synergies">
-        <h2 id="character-synergies" className="results__title">
-          {synergies.length === 0
+      <Section
+        id="character-synergies"
+        title={
+          synergies.length === 0
             ? "No character-only synergies written down yet"
-            : `${synergies.length} ${synergies.length === 1 ? "synergy" : "synergies"} only ${character.name} gets`}
-        </h2>
-        <p className="results__lede">{page.answer}</p>
-        <div className="results__cards">
+            : `${synergies.length} ${synergies.length === 1 ? "synergy" : "synergies"} only ${character.name} gets`
+        }
+        lede={page.answer}
+      >
+        <div className="synergy-grid">
           {synergies.map((s) => (
             <SynergyCard key={s.id} synergy={s} />
           ))}
         </div>
-      </section>
+      </Section>
     </div>
   );
 }

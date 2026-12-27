@@ -33,6 +33,16 @@ const NAV = [
   { to: "/synergies", label: "Synergies" },
 ];
 
+/** The pages the header has no room for. */
+const FOOTER_LINKS = [
+  { to: "/pools", label: pageContent.copy.poolsLink },
+  { to: "/transformations", label: pageContent.copy.transformationsLink },
+  { to: "/cards", label: pageContent.copy.cardsLink },
+  { to: "/pills", label: pageContent.copy.pillsLink },
+  { to: "/unlocks", label: pageContent.copy.unlocksLink },
+  { to: "/about", label: "About, sources and credits" },
+];
+
 function Wordmark() {
   const [name, tld] = wordmarkParts();
   return (
@@ -113,32 +123,18 @@ function Shell() {
               {SITE.domain} is an unofficial fan project, not affiliated with or endorsed by Edmund McMillen or
               Nicalis. The Binding of Isaac and its artwork belong to their owners.
             </p>
-            <p>
-              <Link className="site-footer__link" to="/pools">
-                {pageContent.copy.poolsLink}
-              </Link>
-              {" · "}
-              <Link className="site-footer__link" to="/transformations">
-                {pageContent.copy.transformationsLink}
-              </Link>
-              {" · "}
-              <Link className="site-footer__link" to="/cards">
-                {pageContent.copy.cardsLink}
-              </Link>
-              {" · "}
-              <Link className="site-footer__link" to="/pills">
-                {pageContent.copy.pillsLink}
-              </Link>
-              {" · "}
-              <Link className="site-footer__link" to="/unlocks">
-                {pageContent.copy.unlocksLink}
-              </Link>
-              {" · "}
-              <Link className="site-footer__link" to="/about">
-                About, sources and credits
-              </Link>
-            </p>
           </div>
+          <nav className="site-footer__nav" aria-label="More pages">
+            <ul className="site-footer__links" role="list">
+              {FOOTER_LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <Link className="site-footer__link" to={to}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </footer>
     </>
