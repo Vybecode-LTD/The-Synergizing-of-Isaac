@@ -108,7 +108,19 @@
       padding-block: var(--pad-block-md);
     }
 
-    .site-nav { justify-content: flex-start; }
+    /* All five pages in view at 360 and up: a page off the edge is one nobody knows is there. */
+    .site-nav {
+      gap: var(--space-0);
+      justify-content: space-between;
+      padding-inline: var(--space-0);
+      margin-inline: calc(var(--pad-inline-xs) * -1);
+    }
+
+    .site-nav__link {
+      padding-inline: var(--pad-inline-xs);
+      font: var(--type-label);
+      font-weight: var(--weight-bold);
+    }
   }
 
   /* ---- Main and footer ------------------------------------------------------------ */
@@ -126,11 +138,11 @@
     background: var(--bg-band);
   }
 
-  /* The brandmark on the left, beside the three lines: the credit, the notice, the About link. */
+  /* The brandmark on the left, the credit and the notice beside it, and the other pages at the right. */
   .site-footer__inner {
     display: grid;
-    grid-template-columns: var(--size-brandmark) minmax(0, var(--measure-prose));
-    gap: var(--gap-separate);
+    grid-template-columns: var(--size-brandmark) minmax(0, 1fr) auto;
+    gap: var(--gap-separate) var(--gap-distinct);
     align-items: center;
     max-inline-size: var(--width-page);
     padding: var(--space-block) var(--gutter-page) var(--space-subsection);
@@ -143,15 +155,29 @@
     block-size: auto;
   }
 
+  .site-footer__text { max-inline-size: var(--measure-prose); }
+
+  .site-footer__links {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: var(--gap-related) var(--gap-distinct);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
   /* Who made the site reads first, in the band's full ink; the notice under it stays muted. */
   .site-footer__credit { color: var(--fg-on-band); }
 
   @media (max-width: 47.99rem) {
     .site-footer__inner {
       grid-template-columns: var(--size-brandmark-sm) minmax(0, 1fr);
-      gap: var(--gap-related);
+      gap: var(--gap-separate) var(--gap-grouped);
       align-items: start;
     }
+
+    .site-footer__nav { grid-column: 1 / -1; }
+
+    .site-footer__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   .site-footer__link {

@@ -107,7 +107,8 @@
     font: var(--type-label);
     font-weight: var(--weight-bold);
     color: var(--fg-strong);
-    white-space: nowrap;
+    /* One line, unless what holds it is narrower than its words (a browse tile sets --tag-wrap). */
+    white-space: var(--tag-wrap, nowrap);
     background: var(--bg-surface);
     border: var(--stroke-thick) solid var(--border-ink);
     border-radius: var(--radius-full);

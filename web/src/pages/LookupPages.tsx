@@ -63,27 +63,31 @@ function Lookup({ crumb, about, noun, rows }: LookupProps) {
 
   return (
     <div className="page">
-      <Breadcrumb to={crumb.to} label={crumb.label} current={page.h1} />
-      <PageHead title={page.h1} lede={page.lede}>
-        {item && (
-          <p>
-            <Link className="text-link" to={`/items/${item.slug}`}>
-              {fill(pageContent.copy.lookupMore, { name: item.name })}
-            </Link>
-          </p>
-        )}
-        {details && <p className="entity__note">{fill(words.source, { version: details.version })}</p>}
-      </PageHead>
-      <div className="filters">
-        <SearchField
-          label={`Search ${page.h1}`}
-          placeholder="Filter by name or by what it says…"
-          value={query}
-          onChange={setQuery}
-        />
+      <div className="page__group">
+        <Breadcrumb to={crumb.to} label={crumb.label} current={page.h1} />
+        <PageHead title={page.h1} lede={page.lede}>
+          {item && (
+            <p>
+              <Link className="text-link" to={`/items/${item.slug}`}>
+                {fill(pageContent.copy.lookupMore, { name: item.name })}
+              </Link>
+            </p>
+          )}
+          {details && <p className="entity__note">{fill(words.source, { version: details.version })}</p>}
+        </PageHead>
       </div>
-      {details && <LookupCount shown={shown.length} all={all.length} noun={noun} />}
-      {details && shown.length === 0 ? <LookupNothing /> : <LookupList label={page.h1} rows={shown} busy={!details} />}
+      <div className="page__group">
+        <div className="filters">
+          <SearchField
+            label={`Search ${page.h1}`}
+            placeholder="Filter by name or by what it says…"
+            value={query}
+            onChange={setQuery}
+          />
+        </div>
+        {details && <LookupCount shown={shown.length} all={all.length} noun={noun} />}
+        {details && shown.length === 0 ? <LookupNothing /> : <LookupList label={page.h1} rows={shown} busy={!details} />}
+      </div>
     </div>
   );
 }

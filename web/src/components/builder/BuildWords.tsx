@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { gameData } from "../../engine/data";
 import { searchLines } from "../../engine/details";
@@ -27,17 +27,19 @@ function shelfRows(build: Build): Row[] {
  * pressed, every pickup on it with the game's own description lines. Where the game has no line for a
  * pickup, or the lines have not arrived, its short line; where it has neither, the pages' fallback. The
  * lines are fetched when the list is first opened. Nothing for a shelf with no pickup.
+ *
+ * `children`: what else can be done with the build, in the same row as the button.
  */
-export function BuildWords({ build }: { build: Build }) {
+export function BuildWords({ build, children }: { build: Build; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const details = useDetails(open);
   const listId = useId();
   const rows = shelfRows(build);
-  if (rows.length === 0) return null;
+  if (rows.length === 0) return children ? <div className="builder__actions">{children}</div> : null;
 
   return (
     <div className="build-words">
-      <div>
+      <div className="builder__actions">
         <button
           type="button"
           className="button"
@@ -48,6 +50,7 @@ export function BuildWords({ build }: { build: Build }) {
         >
           {open ? "Hide what each one does" : "What each one does"}
         </button>
+        {children}
       </div>
       <ul id={listId} className="build-words__list" role="list" aria-label="What each pickup does" hidden={!open}>
         {open &&

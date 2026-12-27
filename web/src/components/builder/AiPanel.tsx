@@ -8,6 +8,7 @@ import type { Build } from "../../engine/types";
 import type { NewSynergy } from "../../hooks/useCustomSynergies";
 import { RatingBadge, ratingMeaning } from "../Badges";
 import { Icon, type IconName } from "../Icon";
+import { SectionHead } from "../Section";
 import { Portrait, Sprite } from "../Sprite";
 
 type State =
@@ -89,14 +90,11 @@ export function AiPanel({ build, onSave }: AiPanelProps) {
 
   return (
     <section className="ai-panel" aria-labelledby="ai-title">
-      <header className="results__header">
-        <h2 id="ai-title" className="results__title">
-          AI read on this build
-        </h2>
-        <p className="results__lede">
-          Looks at the whole build at once, including pairs the list above doesn&rsquo;t cover.
-        </p>
-      </header>
+      <SectionHead
+        id="ai-title"
+        title="AI read on this build"
+        lede={<>Looks at the whole build at once, including pairs the list above doesn&rsquo;t cover.</>}
+      />
 
       {(state.status === "idle" || loading || canRetry) && (
         <div>

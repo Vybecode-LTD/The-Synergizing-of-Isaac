@@ -22,6 +22,11 @@ const TOTAL = gameData.achievements.length;
 const stored = () => JSON.parse(localStorage.getItem(UNLOCKS_KEY) ?? "null") as unknown;
 const store = (ids: number[]) => localStorage.setItem(UNLOCKS_KEY, JSON.stringify(ids));
 const progress = () => screen.getByText(/ of \d+ ticked$/, { selector: ".unlocks__progress" });
+/** A group's own count, beside its heading. */
+const groupCount = (name: string) => {
+  const heading = screen.getByRole("heading", { level: 2, name });
+  return within(heading.closest("section")!).getByText(/^\d+ of \d+ ticked$/);
+};
 const row = (id: number) => document.getElementById(`achievement-${id}`)!;
 
 afterEach(() => vi.restoreAllMocks());
@@ -33,7 +38,7 @@ describe("the unlocks page", () => {
     expect(screen.getAllByRole("checkbox")).toHaveLength(TOTAL);
     expect(progress()).toHaveTextContent(`0 of ${TOTAL} ticked`);
     for (const name of ["Characters", "Items", "Trinkets", "Everything else"]) {
-      expect(screen.getByRole("heading", { level: 2, name: new RegExp(`^${name} 0 of \\d+ ticked$`) })).toBeInTheDocument();
+      expect(groupCount(name)).toHaveTextContent(/^0 of \d+ ticked$/);
     }
     // A row says how to earn it, from the game's files or else the wiki, and links what it unlocks.
     const cube = row(6);
@@ -52,7 +57,7 @@ describe("the unlocks page", () => {
     await user.click(screen.getByRole("checkbox", { name: "A Cube of Meat #6" }));
     expect(stored()).toEqual([6]);
     expect(progress()).toHaveTextContent(`1 of ${TOTAL} ticked`);
-    expect(screen.getByRole("heading", { level: 2, name: /^Items 1 of \d+ ticked$/ })).toBeInTheDocument();
+    expect(groupCount("Items")).toHaveTextContent(/^1 of \d+ ticked$/);
     const worth = screen.getByRole("region", { name: "Worth unlocking next" });
     const entries = within(worth).getAllByRole("listitem");
     expect(entries).toHaveLength(10);

@@ -7,6 +7,8 @@ import * as detailsModule from "../engine/details";
 import { PAGE_DETAILS_ELEMENT_ID } from "../engine/details";
 import { gameData } from "../engine/data";
 import { resetDetails } from "../hooks/useDetails";
+import { pageContent } from "../seo";
+import spriteConfig from "../../sprite-config.json";
 
 // dev plans/contracts/game-descriptions.md, section 5
 function open(path: string) {
@@ -20,7 +22,21 @@ function open(path: string) {
 const HEADING = "What the game says";
 const words = () => screen.findByRole("region", { name: HEADING });
 const row = (within_: HTMLElement, label: string) =>
-  within(within_).getByText(label, { selector: "dt, dt *" }).closest<HTMLElement>(".facts__row")!;
+  within(within_).getByText(label, { selector: "dt, dt *" }).closest<HTMLElement>(".game-note")!;
+/** Which picture a row has: its sheet and its cell, a portrait's file, and whether it is on gold. */
+const picture = (row_: HTMLElement) => {
+  const chip = row_.querySelector<HTMLElement>("dt .game-note__picture")!;
+  const sprite = chip.querySelector<HTMLElement>(".sprite");
+  const [x, y] = ["--sprite-x", "--sprite-y"].map((name) => Number(sprite?.style.getPropertyValue(name)));
+  return {
+    sheet: sprite?.dataset.kind,
+    index: sprite ? x! + y! * spriteConfig.columns : undefined,
+    portrait: chip.querySelector("img")?.getAttribute("src"),
+    golden: chip.dataset.golden === "true",
+  };
+};
+/** The site's own pictures come after the types of card on their sheet. */
+const ownPicture = (name: string) => Object.keys(pageContent.cardTypes).length + spriteConfig.pictures.indexOf(name);
 /** Let the details arrive (or fail) and the page settle. */
 const settle = () => act(async () => void (await detailsModule.loadDetails().catch(() => undefined)));
 
@@ -121,6 +137,51 @@ describe("what the game says, on an item's page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "The Inner Eye" })).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: HEADING })).not.toBeInTheDocument();
     expect(document.getElementById("item-synergies")).toBeInTheDocument();
+  });
+});
+
+// dev plans/contracts/layout-polish.md, section 3
+describe("the picture beside each of the game's conditions", () => {
+  it("is a locust for the Abyss locust, a wisp for the wisp, and the item itself for another copy", async () => {
+    const first = open("/items/the-inner-eye");
+    const eye = await words();
+    expect(picture(row(eye, "Abyss locust"))).toMatchObject({ sheet: "pocket", index: ownPicture("locust") });
+    expect(picture(row(eye, "With another copy"))).toMatchObject({
+      sheet: "item",
+      index: gameData.itemIndex.get(2),
+      golden: false,
+    });
+    first.unmount();
+    open("/items/the-d6");
+    expect(picture(row(await words(), "Book of Virtues wisp"))).toMatchObject({
+      sheet: "pocket",
+      index: ownPicture("wisp"),
+    });
+  });
+
+  it("is the trinket on gold when it is golden, and Mom's Box on gold when it takes both", async () => {
+    open("/trinkets/missing-poster");
+    const section = await words();
+    const poster = gameData.trinketBySlug.get("missing-poster")!.id;
+    expect(picture(row(section, "Golden or with Mom's Box"))).toMatchObject({
+      sheet: "trinket",
+      index: gameData.trinketIndex.get(poster),
+      golden: true,
+    });
+    const box = gameData.items.find((item) => item.name === "Mom's Box")!.id;
+    expect(picture(row(section, "Golden and with Mom's Box"))).toMatchObject({
+      sheet: "item",
+      index: gameData.itemIndex.get(box),
+      golden: true,
+    });
+  });
+
+  it("is the character's portrait, and says nothing to a screen reader", async () => {
+    open("/items/birthright");
+    const section = await words();
+    const azazel = row(section, "As Azazel");
+    expect(picture(azazel).portrait).toBe("/sprites/characters/azazel.png");
+    expect(within(section).queryByRole("img")).not.toBeInTheDocument();
   });
 });
 

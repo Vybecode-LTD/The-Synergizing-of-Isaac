@@ -54,48 +54,50 @@ export function SynergiesPage() {
   return (
     <div className="page">
       <PageHead title={page.h1} lede={page.lede} />
-      <div className="filters">
-        <SearchField
-          label="Search synergies"
-          placeholder="Search by item, character or effect…"
-          value={query}
-          onChange={(value) => {
-            setQuery(value);
-            setLimit(PAGE);
-          }}
-        />
-        <ToggleGroup
-          label="Rating"
-          options={RATING_OPTIONS}
-          selected={ratings}
-          onToggle={(r) => {
-            setRatings(toggled(ratings, r));
-            setLimit(PAGE);
-          }}
-        />
-      </div>
-      <p className="count" role="status">
-        {shown.length === total ? `${total} synergies` : `${shown.length} of ${total} synergies`}
-      </p>
-      {shown.length === 0 ? (
-        <p className="empty-note">Nothing in the list matches. Try one item name on its own.</p>
-      ) : (
-        <>
-          <h2 className="visually-hidden">{pageContent.copy.synergiesHeading}</h2>
-          <div className="results__cards">
-            {shown.slice(0, limit).map((s) => (
-              <SynergyCard key={s.id} synergy={s} />
-            ))}
-          </div>
-        </>
-      )}
-      {shown.length > limit && (
-        <div>
-          <button type="button" className="button" onClick={() => setLimit(limit + PAGE)}>
-            Show {Math.min(PAGE, shown.length - limit)} more
-          </button>
+      <div className="page__group">
+        <div className="filters">
+          <SearchField
+            label="Search synergies"
+            placeholder="Search by item, character or effect…"
+            value={query}
+            onChange={(value) => {
+              setQuery(value);
+              setLimit(PAGE);
+            }}
+          />
+          <ToggleGroup
+            label="Rating"
+            options={RATING_OPTIONS}
+            selected={ratings}
+            onToggle={(r) => {
+              setRatings(toggled(ratings, r));
+              setLimit(PAGE);
+            }}
+          />
         </div>
-      )}
+        <p className="count" role="status">
+          {shown.length === total ? `${total} synergies` : `${shown.length} of ${total} synergies`}
+        </p>
+        {shown.length === 0 ? (
+          <p className="empty-note">Nothing in the list matches. Try one item name on its own.</p>
+        ) : (
+          <>
+            <h2 className="visually-hidden">{pageContent.copy.synergiesHeading}</h2>
+            <div className="synergy-grid">
+              {shown.slice(0, limit).map((s) => (
+                <SynergyCard key={s.id} synergy={s} />
+              ))}
+            </div>
+          </>
+        )}
+        {shown.length > limit && (
+          <div>
+            <button type="button" className="button" onClick={() => setLimit(limit + PAGE)}>
+              Show {Math.min(PAGE, shown.length - limit)} more
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

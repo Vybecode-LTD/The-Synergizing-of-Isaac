@@ -1,12 +1,6 @@
 /* Builder page: the title and the search box, the tray of what you hold, then
    what it means. One column, so the tray fits eight tiles on a wide screen. */
 @layer components {
-  .builder {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-subsection);
-  }
-
   /* Title beside the search box on a wide screen; the tray, the actions and
      the summary each take the full width below. The summary comes after the
      actions on screen; it holds nothing to focus, so tab order is unchanged. */
@@ -54,7 +48,7 @@
     display: flex;
     flex-direction: column;
     grid-column: 1 / -1;
-    gap: var(--gap-related);
+    gap: var(--gap-grouped);
   }
 
   .build-words__list {
@@ -79,13 +73,6 @@
     display: flex;
     flex-direction: column;
     gap: var(--gap-fused);
-    min-inline-size: 0;
-  }
-
-  .builder__results {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-subsection);
     min-inline-size: 0;
   }
 
@@ -280,51 +267,6 @@
   }
 
   /* ---- Results ----------------------------------------------------------------- */
-  .results__section,
-  .empty {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-separate);
-  }
-
-  /* The empty builder holds two groups; the second heading starts a new one. */
-  .empty > * + .results__title { padding-block-start: var(--gap-grouped); }
-
-  .results__header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gap-related) var(--gap-separate);
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .results__title {
-    font: var(--type-h2);
-    letter-spacing: var(--tracking-tighter);
-    color: var(--fg-strong);
-  }
-
-  .results__lede {
-    flex-basis: 100%;
-    max-inline-size: var(--measure-prose);
-    font: var(--type-lead);
-    color: var(--fg-muted);
-  }
-
-  /* In a header the lede takes a line of its own, under the title. */
-  .results__header > .results__lede { max-inline-size: none; }
-
-  /* Cards in two columns on a wide screen. The row gap leaves room for the
-     sticker that hangs over each card's top edge. */
-  .results__cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--width-card-min), 100%), 1fr));
-    gap: var(--gap-distinct) var(--gap-separate);
-    padding-block-start: var(--gap-grouped);
-  }
-
-  .results__cards:empty { display: none; }
-
   .tally {
     display: flex;
     flex-wrap: wrap;
@@ -370,10 +312,21 @@
   /* ---- One pickup away: dashed tiles, each with the rating it would bring ------- */
   .suggestions {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--size-tile), 100%), 1fr));
+    grid-template-columns: repeat(var(--suggestions-row), minmax(0, 1fr));
     gap: var(--gap-separate) var(--gap-related);
     padding: var(--gap-grouped) var(--space-0) var(--space-0);
     list-style: none;
+  }
+
+  /* Six are shown at first: whole rows at every width. */
+  .suggestions { --suggestions-row: 2; }
+
+  @media (min-width: 40rem) {
+    .suggestions { --suggestions-row: 3; }
+  }
+
+  @media (min-width: 64rem) {
+    .suggestions { --suggestions-row: 6; }
   }
 
   .suggestion {
@@ -413,6 +366,7 @@
     flex-wrap: wrap;
     gap: var(--gap-tight);
     align-items: center;
+    justify-content: center;
     overflow-wrap: anywhere;
     font: var(--type-tile);
     color: var(--fg-strong);
@@ -572,6 +526,8 @@
   .ai-panel {
     /* The pool-blue focus ring would vanish on the pool panel: ring in white. */
     --border-focus: var(--fg-on-spotlight);
+    --section-fg: var(--fg-on-spotlight);
+    --section-fg-muted: var(--fg-on-spotlight);
 
     display: flex;
     flex-direction: column;
@@ -584,11 +540,7 @@
     box-shadow: var(--elevation-raised);
   }
 
-  .ai-panel .results__title,
-  .ai-panel .results__lede,
-  .ai-panel .eyebrow {
-    color: var(--fg-on-spotlight);
-  }
+  .ai-panel .eyebrow { color: var(--fg-on-spotlight); }
 
   /* ---- The AI read: a stack of stickers on the pool panel, light and deep by turns ---- */
   .ai-read {

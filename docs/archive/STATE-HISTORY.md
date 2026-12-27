@@ -4,6 +4,14 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
+## As of 2026-12-27
+
+- PR #45 (the owner's ask, 2026-12-27): one layout for every page. Sections divided by a rule with even space, the
+  facts in one panel, "What the game says" in one panel with a picture beside each condition (a locust, a wisp and
+  a coin drawn for the site; otherwise the character's, item's or trinket's own), tiles that fill their row, one
+  style of search tray, all five pages in the phone's menu, and list pages in the footer. No page's words, titles
+  or addresses changed (`dev plans/contracts/layout-polish.md`).
+
 ## As of 2026-12-26
 
 - PR #44 (merged and live 2026-12-26 as `fdf56b7`): `/cards` (97: tarot, reversed, playing and special cards, runes, soul stones,

@@ -13,7 +13,7 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-12-26)
+## Current state (2026-12-27)
 
 - **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `fdf56b7`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
@@ -30,12 +30,12 @@ it reads its own old data and gets no new work unless the owner asks.
 - PR #39 (live 2026-12-25, decision 0010): "What the game says" on item and trinket pages (Repentance+'s
   own description lines), Birthright on character pages, and how each of the 641 achievements is earned.
   Contract: `dev plans/contracts/game-descriptions.md`.
-- PR #41 (live 2026-12-25): the game's lines in the builder (search rows, choice cards, "What each one does"
-  under the shelf), search by what the game says, and three list pages: `/abyss-locusts`,
-  `/book-of-virtues-wisps`, `/birthright`. Contract: `dev plans/contracts/game-lines-and-lookups.md`.
-- PR #44 (live 2026-12-26): a page for each of the 97 cards, runes and soul stones and the 50 pills, and two
-  lists, `/cards` and `/pills` (1,141 pages in all), with pictures the site drew itself. Contract:
-  `dev plans/contracts/cards-runes-pills-pages.md`. What to build next: `dev plans/ideas-2026-12-24.md`.
+- PR #41 (live 2026-12-25): the game's lines in the builder, search by what the game says, `/abyss-locusts`,
+  `/book-of-virtues-wisps` and `/birthright`. Contract: `dev plans/contracts/game-lines-and-lookups.md`.
+- PR #44 (live 2026-12-26): a page for each of the 97 cards and runes and 50 pills, and `/cards` and `/pills` (1,141
+  pages in all), with pictures the site drew itself. Contract: `dev plans/contracts/cards-runes-pills-pages.md`.
+- PR #45 (the owner's ask, 2026-12-27; the ideas list is on hold): one layout for every page. Before changing a page's
+  markup or spacing read `dev plans/contracts/layout-polish.md`: `.page`, `Section` and `Entity` set it, not the page.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map

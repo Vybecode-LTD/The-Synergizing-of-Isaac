@@ -3,6 +3,7 @@ import { mainPools, related } from "../engine/browse";
 import { gameData } from "../engine/data";
 import { fill, pageContent } from "../seo";
 import { QualityPips } from "./Badges";
+import { Section } from "./Section";
 import { Sprite } from "./Sprite";
 
 const GROUPS = mainPools(gameData);
@@ -17,11 +18,8 @@ export function Related({ kind, id }: { kind: "item" | "trinket"; id: number }) 
   const title =
     kind === "trinket" ? copy.relatedTrinkets : pool ? fill(copy.relatedPool, { pool }) : copy.relatedItems;
   return (
-    <section className="results__section" aria-labelledby="related">
-      <h2 id="related" className="results__title">
-        {title}
-      </h2>
-      <ul className="tile-grid" role="list">
+    <Section id="related" title={title}>
+      <ul className="tile-grid" data-row="six" role="list">
         {ids.map((other) => {
           const item = kind === "item" ? gameData.itemById.get(other)! : null;
           const record = item ?? gameData.trinketById.get(other)!;
@@ -36,6 +34,6 @@ export function Related({ kind, id }: { kind: "item" | "trinket"; id: number }) 
           );
         })}
       </ul>
-    </section>
+    </Section>
   );
 }

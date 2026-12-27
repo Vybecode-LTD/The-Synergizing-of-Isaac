@@ -82,6 +82,9 @@
     margin: 0;
   }
 
+  /* Browsers give a tick box 3 to 4px of its own on each side, which sets it off the line of what is under it. */
+  :where(input[type="checkbox"], input[type="radio"]) { margin: 0; }
+
   /* Padding is a smaller problem but the same problem: a UA `padding-inline-
      start: 40px` on <ul> is an indent nobody chose. Zero it here and let
      base.css restore a marker gutter it can defend in tokens. */

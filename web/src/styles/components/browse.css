@@ -1,11 +1,5 @@
 /* Browse pages: page head, the filter tray, and the grid of tiles. */
 @layer components {
-  .page {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-separate);
-  }
-
   .page-head {
     display: flex;
     flex-direction: column;
@@ -59,6 +53,9 @@
     border-radius: var(--radius-xl);
   }
 
+  /* A tray with nothing else in it is all search box. */
+  .filters > .search-field:only-child { max-inline-size: none; }
+
   .search-field:focus-within {
     outline: var(--stroke-focus) solid var(--border-focus);
     outline-offset: var(--stroke-focus);
@@ -78,6 +75,9 @@
   }
 
   .search-field__input::placeholder { color: var(--fg-subtle); }
+
+  /* A hint longer than the box ends in an ellipsis, not mid-letter. */
+  .search-field__input:placeholder-shown { text-overflow: ellipsis; }
 
   .toggle-group {
     display: flex;
@@ -145,6 +145,8 @@
   }
 
   .tile {
+    --tag-wrap: normal;
+
     display: flex;
     flex-direction: column;
     gap: var(--gap-tight);
@@ -180,5 +182,45 @@
   .tile__name {
     flex: 1;
     overflow-wrap: anywhere;
+  }
+
+  .tile__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight);
+    justify-content: center;
+  }
+
+  /* What a tile leads to, in three pictures. */
+  .tile__preview {
+    display: flex;
+    gap: var(--gap-fused);
+    justify-content: center;
+  }
+
+  /* ---- Rows that end where the page does: the list is as long as a whole number of rows ---- */
+  .tile-grid[data-row] { grid-template-columns: repeat(var(--tile-row), minmax(0, 1fr)); }
+
+  .tile-grid[data-row="six"]  { --tile-row: 3; }
+  .tile-grid[data-row="five"] { --tile-row: 3; }
+
+  /* A preview needs a wider tile than one picture does. */
+  .tile-grid[data-row]:has(.tile__preview) { --tile-row: 2; }
+
+  @media (min-width: 40rem) {
+    .tile-grid[data-row]:has(.tile__preview) { --tile-row: 3; }
+  }
+
+  @media (min-width: 64rem) {
+    .tile-grid[data-row="six"],
+    .tile-grid[data-row="six"]:has(.tile__preview) { --tile-row: 6; }
+
+    .tile-grid[data-row="five"],
+    .tile-grid[data-row="five"]:has(.tile__preview) { --tile-row: 5; }
+  }
+
+  /* An odd one out at the end of rows of two takes the whole row. */
+  @media (max-width: 39.99rem) {
+    .tile-grid[data-row="five"] > :where(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
   }
 }

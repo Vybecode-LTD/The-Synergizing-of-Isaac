@@ -1198,7 +1198,8 @@ def validate_pocket(data_dir: Path, achievement_ids: set[int]) -> list[str]:
     facts = read_json(data_dir / "sources" / "game-facts.json")["pocket"]
     descriptions = read_json(data_dir / "sources" / "game-descriptions.json")
     words = read_json(data_dir / "content" / "pages.json").get("cardTypes", {})
-    pictures = {"pill"}
+    # Beside the types of card: the pictures web/sprite-config.json names.
+    pictures = {"pill", "locust", "wisp", "coin"}
     for kind in ("card", "pill"):
         name = f"{kind}s.json"
         if not (data_dir / name).exists():

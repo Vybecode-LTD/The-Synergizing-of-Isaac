@@ -29,14 +29,17 @@ export function Sprite({ kind, id, scale = 1, label }: SpriteProps) {
   );
 }
 
-/** The picture each type of card has, and a pill: the sheet's cells, in the order build-sprites.mjs packs them. */
-const POCKET_CELLS = [...Object.keys(pagesJson.cardTypes), "pill"];
+/** The sheet's cells, in the order build-sprites.mjs packs them: a picture per type of card, then the others. */
+const POCKET_CELLS = [...Object.keys(pagesJson.cardTypes), ...spriteConfig.pictures];
+
+export type OwnPicture = CardType | "pill" | "locust" | "wisp" | "coin";
 
 /**
- * The site's own picture of a card, rune or pill, one per type (data/README.md): the game's art for them comes
- * with no licence. Always beside the name, so it is hidden from screen readers.
+ * One of the site's own pictures (data/README.md): a card, rune or pill by type, an Abyss locust, a Book of
+ * Virtues wisp or a coin. The game's art for them comes with no licence. Always beside the words it goes
+ * with, so it is hidden from screen readers.
  */
-export function PocketArt({ type, scale = 1 }: { type: CardType | "pill"; scale?: 1 | 2 | 3 | 4 }) {
+export function PocketArt({ type, scale = 1 }: { type: OwnPicture; scale?: 1 | 2 | 3 | 4 }) {
   const style = {
     "--sprite-x": POCKET_CELLS.indexOf(type),
     "--sprite-y": 0,

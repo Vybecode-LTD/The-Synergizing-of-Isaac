@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { PageHead } from "../components/Browse";
+import { Section } from "../components/Section";
 import { usePage } from "../hooks/usePage";
 import { aboutContent, fill, siteValues } from "../seo";
 
@@ -34,10 +35,9 @@ export function AboutPage() {
   return (
     <div className="page">
       <PageHead title={page.h1} lede={fill(aboutContent.lede, values)} />
-      <div className="prose flow">
-        {aboutContent.sections.map((section) => (
-          <section key={section.heading} className="flow">
-            <h2>{fill(section.heading, values)}</h2>
+      {aboutContent.sections.map((section, n) => (
+        <Section key={section.heading} id={`about-${n + 1}`} title={fill(section.heading, values)} split>
+          <div className="prose">
             {(section.blocks as Block[]).map((block, index) =>
               "p" in block ? (
                 <p key={index}>
@@ -53,9 +53,9 @@ export function AboutPage() {
                 </ul>
               ),
             )}
-          </section>
-        ))}
-      </div>
+          </div>
+        </Section>
+      ))}
     </div>
   );
 }

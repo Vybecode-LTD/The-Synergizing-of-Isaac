@@ -5,6 +5,7 @@ import type { PickupKind, Suggestion } from "../../engine/synergy";
 import { pageContent } from "../../seo";
 import { LockedTag, RatingBadge } from "../Badges";
 import { Icon } from "../Icon";
+import { Section } from "../Section";
 import { Sprite } from "../Sprite";
 import { useIsLocked } from "../Unlocks";
 
@@ -27,13 +28,11 @@ export function Suggestions({ suggestions, onAdd }: SuggestionsProps) {
   const shown = all ? suggestions : suggestions.slice(0, FIRST);
 
   return (
-    <section className="results__section" aria-labelledby="suggestions-title">
-      <header className="results__header">
-        <h2 id="suggestions-title" className="results__title">
-          One pickup away
-        </h2>
-        <p className="results__lede">If you see one of these, it completes a synergy with what you have.</p>
-      </header>
+    <Section
+      id="suggestions-title"
+      title="One pickup away"
+      lede="If you see one of these, it completes a synergy with what you have."
+    >
       <ul className="suggestions" role="list">
         {shown.map((s) => {
           const record = recordOf(s.kind, s.id);
@@ -75,6 +74,6 @@ export function Suggestions({ suggestions, onAdd }: SuggestionsProps) {
           </button>
         </div>
       )}
-    </section>
+    </Section>
   );
 }

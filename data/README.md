@@ -15,7 +15,7 @@ The one copy of the data the site runs on. The web app bundles it, the API reads
 | `synergy-checks.md` | What was checked in `synergies.json`, against what, and what changed | Add a section per check |
 | `transformations.json` | Each transformation's items and trinkets as Repentance counts them, and what counts only in Repentance+ (decision 0006) | **Yes**, by hand, from the wiki page and revision it names. Then `build` copies the tags onto the roster, and `validate` checks both |
 | `sprites/items/NNN.png`, `sprites/trinkets/NNN.png` | 64x64 sprites, named by the game's own ID | Refreshed by `import-sources` |
-| `sprites/pocket/<type>.png` | The site's own pictures of the cards, runes and pills, one per type | Drawn by `dev plans/tools/draw_pocket_art.py`: change it and run it again |
+| `sprites/pocket/<type>.png` | The site's own pictures: the cards, runes and pills, one per type, and the locust, wisp and coin beside the game's conditions (`web/sprite-config.json`, `pictures`). `validate` checks each is there | Drawn by `dev plans/tools/draw_pocket_art.py`: change it and run it again |
 | `sprites/characters/<slug>.png` | Character portraits carried over from the desktop app | By hand |
 | `sources/` | The inputs `build` reads | Refreshed by `import-sources` |
 
