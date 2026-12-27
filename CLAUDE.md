@@ -15,7 +15,7 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-12-27)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `fdf56b7`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `bf541cf`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
@@ -34,7 +34,7 @@ it reads its own old data and gets no new work unless the owner asks.
   `/book-of-virtues-wisps` and `/birthright`. Contract: `dev plans/contracts/game-lines-and-lookups.md`.
 - PR #44 (live 2026-12-26): a page for each of the 97 cards and runes and 50 pills, and `/cards` and `/pills` (1,141
   pages in all), with pictures the site drew itself. Contract: `dev plans/contracts/cards-runes-pills-pages.md`.
-- PR #45 (the owner's ask, 2026-12-27; the ideas list is on hold): one layout for every page. Before changing a page's
+- PR #45 (live 2026-12-27, the owner's ask; the ideas list is on hold): one layout for every page. Before changing a page's
   markup or spacing read `dev plans/contracts/layout-polish.md`: `.page`, `Section` and `Entity` set it, not the page.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 

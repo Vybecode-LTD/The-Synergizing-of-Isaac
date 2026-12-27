@@ -4,11 +4,12 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## State (2026-12-27)
 
-- **isaac.toys is live from `main` `fdf56b7`** (PR #44): 719 items, 507 synergies, 1,141 pages, AI on. Its live browser
-  test passed in one run on 27 December, 35 of 35 (`docs/TESTING.md`).
-- **PR #45** (`feat/layout-polish`): the owner set the ideas list aside and asked for the site to be polished: even spacing,
-  defined sections, the Abyss locust with a picture. Built and tested here. **Not merged: it waits for the owner's OK**
-  after they have seen the pictures. Contract: `dev plans/contracts/layout-polish.md`.
+- **isaac.toys is live from `main` `bf541cf`** (PR #45, merged 12:29 pm EST with the owner's OK): 719 items, 507
+  synergies, 1,141 pages, AI on. Smoke test 13 of 13 and live browser test 39 of 39 in one run (`docs/TESTING.md`).
+- **PR #45**: the owner set the ideas list aside and asked for the site to be polished: even spacing, defined sections, the
+  Abyss locust with a picture. Contract: `dev plans/contracts/layout-polish.md`.
+- **`docs/layout-polish-live`**: a local branch, not pushed, one docs commit (these live results). Start the next branch
+  from it, so it goes in with the next pull request.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 - What was run, and what was not: `docs/TESTING.md` (the PR #45 entries).
 
@@ -20,9 +21,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Next steps
 
-1. The owner looks at PR #45 and says merge or what to change. After a merge: `/api/health`, the smoke test, the live
-   browser test (39 tests), then a look at an item page on a phone.
-2. More polish, if the owner names places. Ask which page before guessing.
+1. More polish, if the owner names places. Ask which page before guessing.
+2. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
 3. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
    `/cards`, `/pills` or a card's or pill's page (77 requests since PR #41's merge). Look again in a few days.
 4. Small: the tests that add The Sad Onion + The Inner Eye, Spoon Bender or Cricket's Head should pick unused pairs.
@@ -32,7 +32,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Waiting on the owner
 
-- **PR #45: merge it?**
+- Does the new layout look right on their own phone and screen, and which places still need work?
 - **Search Console** is set up (under another of the owner's accounts; ask which) and was read on 27 December: 291 pages indexed, 697
   "Discovered - currently not indexed" (`dev plans/seo-2026-12-16.md`). Only the owner can press Request indexing, on a few
   pages that matter; links from other sites are what moves the rest.
@@ -55,8 +55,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   breaks the browser test "every page divides its parts the same way".
 - **Automated Chrome and Edge can lose their network on this PC** while curl works (26 and 27 December). Load `github.com` in the
   same browser before blaming the site; `docs/TESTING.md` (PR #45) has the way round it.
-- Sprite sheets are cached for an hour, so for up to an hour after PR #45 goes live a returning visitor may see an empty
-  picture chip beside "Abyss locust".
+- Sprite sheets are cached for an hour, so for up to an hour after a new picture goes live a returning visitor may see an
+  empty chip where it should be.
 - **The picture sheet's order is `cardTypes`' order in `pages.json`, then `pictures` in `web/sprite-config.json`.** A new
   one needs a file in `data/sprites/pocket/`; `validate` says if one is missing (its list is in `validate_pocket`).
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,

@@ -1,9 +1,9 @@
 ---
 feature: One layout for every page
-status: approved     # draft → approved → done, or superseded (link the replacement)
+status: done         # draft → approved → done, or superseded (link the replacement)
 approved: 2026-12-27 # the owner set the ideas list aside and asked for the polish; the rules below are the build's
 plan: the owner's words, 2026-12-27
-pr: 45               # predicted
+pr: 45               # merged and live 2026-12-27
 ---
 
 # Contract: one layout for every page
