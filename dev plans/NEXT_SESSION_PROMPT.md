@@ -26,11 +26,12 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 
 ## 4. First job, then the order
 1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`.
-2. **One clean run of #44's live browser test:** `SITE=https://isaac.toys npm run e2e` (35). On 26 December this PC's automated
-   Chrome hung on loads of every site; all 35 have passed, never in one run. `docs/TESTING.md`, Known gaps, first.
+2. Done 2026-12-27: #44's live browser test, 35 of 35 in one run (`SITE=https://isaac.toys npm run e2e -- --fully-parallel
+   --workers=4`, 52 s). If it hangs again: `docs/TESTING.md`, Known gaps, first.
 3. Ask the owner which idea is next (`dev plans/ideas-2026-12-24.md`), and write its contract first.
 4. If the owner has added `isaac.toys` to Search Console, ask to read it (crawl stats, page indexing).
-5. Bing: has Bingbot read PR #41's three list pages? RailQL `http{service=web client_ua=~*bingbot*}`.
+5. Bing: by 27 December Bingbot had read none of PR #41's three list pages, nor `/cards` or `/pills`. Look again:
+   RailQL `http{service=web client_ua=~*bingbot*}`.
 
 ## 5. Waiting on the owner (ask, do not decide)
 The list in `docs/HANDOFF.md`: Search Console, the next idea, a "could not load" line on

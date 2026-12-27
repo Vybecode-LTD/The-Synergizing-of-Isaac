@@ -7,8 +7,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **isaac.toys is live from `main` `fdf56b7`** (PR #44): 719 items, 507 synergies, 1,141 pages, AI on.
 - **PR #44** is merged (the owner: "Merge when green") and live: 149 new pages. `/cards` (97 cards, runes and soul stones) and `/pills`
   (50), a page for each, and links to them from the seven items and two trinkets they work with. Smoke and
-  crawl are clean on the live site. All 35 live browser tests have passed at least once, never in one
-  run: this PC's automated Chrome hangs on loads.
+  crawl are clean on the live site, and all 35 live browser tests passed in one run on 2026-12-27 (`docs/TESTING.md`).
 - **IndexNow:** all 1,141 addresses sent once, 2026-12-26 1:29 am EST, with the owner's OK; Bing answered 200,
   accepted. That says it took the list, not that it has crawled or indexed anything.
 - **`docs/pocket-pages-live`**: a local branch, not pushed, docs commits only (these live results). Start the next
@@ -25,12 +24,15 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Next steps
 
-1. **One clean run of the live browser test:** `SITE=https://isaac.toys npm run e2e` once this PC loads other sites normally in the
-   automated Chrome (`docs/TESTING.md`, Known gaps). Each of the 35 has passed live, in separate runs.
+1. ~~One clean run of the live browser test~~: done 2026-12-27, 35 of 35 in 51.5 s with
+   `SITE=https://isaac.toys npm run e2e -- --fully-parallel --workers=4`.
 2. When the owner has added `isaac.toys` to Search Console: ask to read it (crawl stats, page indexing).
-3. Bing: has Bingbot read `/abyss-locusts`, `/book-of-virtues-wisps` and `/birthright` (PR #41), and later `/cards`?
+3. Bing: not yet, on 2026-12-27 at 10:18 am EST. Of Bingbot's 77 requests since PR #41's merge, none was for
+   `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`, `/cards`, `/pills` or a card's or pill's page. Look again in a few days.
 4. The next idea is the owner's pick: `dev plans/ideas-2026-12-24.md`.
 5. Small: the tests that add The Sad Onion + The Inner Eye, Spoon Bender or Cricket's Head should pick unused pairs.
+   A deploy deletes the last build's files, so a tab left open across one can miss its data file (one visitor on
+   26 December, fine after a reload 2 s later; Bingbot once too): reload once by itself, or keep the last build's files?
    Once the owner has sent and closed a real report, mark `dev plans/contracts/this-looks-wrong.md` done.
 
 ## Waiting on the owner
