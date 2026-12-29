@@ -17,8 +17,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   from it, so it goes in with the next pull request.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 - **The weekly backup and fold did not run on Monday 28 December**: GitHub never started the job ("your account is locked due to a
-  billing issue"). Checks ran normally on 28 and 29 December after that, and the live Community list was empty, so nothing was
-  missed. The next one is Monday 4 January, 4:17 am EST: look that it ran.
+  billing issue"). The owner has paid that bill (said 29 December), and every check since then ran. The live Community list was
+  empty, so nothing was missed. The next one is Monday 4 January, 4:17 am EST: look that it ran.
 - What was run, and what was not: `docs/TESTING.md` (the PR #45 and #46 entries).
 
 ## What was decided
