@@ -1,17 +1,22 @@
-# Handoff — 2026-12-28 (eighteenth session: one layout for every page, then the strategies)
+# Handoff — 2026-12-29 (eighteenth session: one layout for every page, the strategies, then their advice checked)
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (2026-12-28)
+## State (2026-12-29)
 
-- **isaac.toys is live from `main` `bf541cf`** (PR #45, merged 12:29 pm EST with the owner's OK): 719 items, 507
-  synergies, 1,141 pages, AI on. Smoke test 13 of 13 and live browser test 39 of 39 in one run (`docs/TESTING.md`).
+- **isaac.toys is live from `main` `2b5fed8`** (PR #46, merged 10:25 am EST with the owner's OK): 719 items, 507
+  synergies, 1,186 pages, AI on. Smoke test 14 of 14 and live browser test 48 of 48 in one run (`docs/TESTING.md`).
 - **PR #45**: the owner set the ideas list aside and asked for the site to be polished: even spacing, defined sections, the
   Abyss locust with a picture. Contract: `dev plans/contracts/layout-polish.md`.
-- **PR #46** (`feat/strategies`, open, waits for the owner's yes): the strategies section they asked for. 45 pages, 1,186 in all, and a
-  menu of six links. Contract: `dev plans/contracts/strategies.md`; how it is sourced: decision 0011. It carries the docs commit
-  with PR #45's live results.
+- **PR #46**: the strategies section the owner asked for. 45 pages, and a menu of six links. Contract:
+  `dev plans/contracts/strategies.md`; how it is sourced: decision 0011.
+- **PR #47** (`fix/strategies-advice`, open, waits for the owner's OK to merge): every pickup the strategies name was read on its
+  own wiki page. 41 pieces of advice corrected, on 18 characters and 6 paths; the rest stood. What was wrong:
+  `docs/TESTING.md`, the PR #47 entry.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
+- **The weekly backup and fold did not run on Monday 28 December**: GitHub never started the job ("your account is locked due to a
+  billing issue"). Checks ran normally on 28 and 29 December after that, and the live Community list was empty, so nothing was
+  missed. The next one is Monday 4 January, 4:17 am EST: look that it ran.
 - What was run, and what was not: `docs/TESTING.md` (the PR #45 and #46 entries).
 
 ## What was decided
@@ -19,12 +24,11 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **Ideas are on hold** (the owner, 2026-12-27): polish what exists first. `dev plans/ideas-2026-12-24.md` keeps them.
 - The locust, the wisp and the coin are drawn for the site, like the cards and pills (decision 0010's rule on pictures).
 - `/admin` was left alone: only the owner sees it.
-- Strategies are the site's own advice, from the wiki's facts with page and revision (decision 0011, theirs to accept by merging).
+- Strategies are the site's own advice, from the wiki's facts with page and revision (decision 0011, accepted by merging).
 
 ## Next steps
 
-1. PR #46: the owner's yes, merge, then the smoke test and `SITE=https://isaac.toys npm run e2e` (48 tests). Mark decision 0011
-   accepted and the contract done.
+1. Merge PR #47 on the owner's OK, then smoke-test and run the live browser test. Then ask about IndexNow for the 45 new pages.
 2. More polish, if the owner names places. Ask which page before guessing.
 3. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
 4. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
@@ -36,7 +40,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Waiting on the owner
 
-- **PR #46**: is the advice right for how they play, and do the menu's new rows suit them on a phone?
+- **Strategies**: is the advice right for how they play, and do the menu's new rows suit them on a phone? May the 45 new
+  addresses go to IndexNow (`app.indexnow`; it sends the whole sitemap)?
 - Does the new layout look right on their own phone and screen, and which places still need work?
 - **Search Console** is set up (under another of the owner's accounts; ask which) and was read on 27 December: 291 pages indexed, 697
   "Discovered - currently not indexed" (`dev plans/seo-2026-12-16.md`). Only the owner can press Request indexing, on a few
@@ -70,6 +75,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - A character on a path's page has only its notes for that path: ask `characterStrategy()`, never the record itself.
 - Two breakpoints shape the header (`shell.css`, 60rem and 42rem): a seventh link needs both looked at again.
 - Check a recommendation against the vendor's own guide before asking the owner to choose.
+- **Item advice needs the item's own wiki page as well as the character's or boss's, in the raw source** (`action=raw`, read
+  in Chrome): the rendered page drops the version marks (`{{dlc|nr}}` is "not Repentance"), and a long one is cut off.
 - Railway's edge log (`http`) keeps the path without its query string: count builds in the app's own log.
 - Importing `scripts/gamedata.py` leaves `scripts/__pycache__`: delete it before committing.
 - `app.indexnow` sends the whole sitemap, never a few addresses. Sending needs the owner's OK each time.

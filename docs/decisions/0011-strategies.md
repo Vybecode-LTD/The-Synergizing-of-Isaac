@@ -1,7 +1,7 @@
 # 0011 — Strategies are the site's own advice, written from sourced facts
 
-**Date:** 2026-12-28 · **Status: proposed** (the owner asked for the section in chat; merging PR #46 is their
-yes to how it is sourced).
+**Date:** 2026-12-28 · **Status: accepted 2026-12-29** (the owner asked for the section in chat, was told the
+advice is the site's own reasoning, and said to merge PR #46).
 
 **Decision.**
 1. **The facts are the wiki's.** How a path opens, what a boss does, what a character starts with and which

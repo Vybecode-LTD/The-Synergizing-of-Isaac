@@ -1,4 +1,4 @@
-# Starting prompt — isaac.toys (written 2026-12-28, eighteenth session)
+# Starting prompt — isaac.toys (written 2026-12-29, eighteenth session)
 
 Work in `C:\DEV\The-Synergizing-of-Isaac`. Read `CLAUDE.md`, then `docs/HANDOFF.md` (what exists).
 
@@ -18,17 +18,15 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `bf541cf` (PR #45: one layout for every page, the owner's ask of 27 December), live: 719 items, 507 synergies,
-  1,141 pages, AI on. Live browser test 39 of 39. Contract: `dev plans/contracts/layout-polish.md`.
-- PR #46 (`feat/strategies`): `/strategies`, 45 new pages (1,186), the owner's ask of 28 December. Open when this was written: check
-  whether it is merged. Contract: `dev plans/contracts/strategies.md`; decision 0011.
+- `main` `2b5fed8` (PR #46: `/strategies`, the owner's ask of 28 December), live: 719 items, 507 synergies, 1,186 pages, AI on.
+  Live browser test 48 of 48. Contract: `dev plans/contracts/strategies.md`; decision 0011.
+- PR #47 (`fix/strategies-advice`): the strategies' advice corrected from each pickup's own wiki page. Open, or merged by now.
 - **The ideas list is on hold** (the owner: polish what exists first).
 
 ## 4. First job, then the order
 1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`.
-2. If PR #46 is open, ask the owner about it first. If it is merged, step 3, then mark decision 0011 accepted. Then ask
-   which places on the site still need polish: which page, and what looks wrong. Don't guess, and don't
-   start an idea unless they bring the list back. Before-and-after pictures go to them before a merge.
+2. If PR #47 is open, ask to merge it. Then ask what's next: if polish, which page, and what looks wrong. Don't guess,
+   and don't start an idea unless they bring the list back. Before-and-after pictures go to them before a merge.
 3. After a merge (`gh pr merge N --merge --match-head-commit <sha>`): smoke test, then `SITE=https://isaac.toys npm run
    e2e -- --fully-parallel --workers=4` (48 tests, about a minute).
 4. Bing: has Bingbot read `/abyss-locusts`, `/cards`, `/pills` yet? RailQL `http{service=web client_ua=~*bingbot*}`.
@@ -47,7 +45,7 @@ list pages.
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0011` (next `0012`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `seventeenth-` and `eighteenth-session-promotion-candidates`. Next PR: 47 (check
+`dev plans/contracts/`. Memory: `seventeenth-` and `eighteenth-session-promotion-candidates`. Next PR: 48 (check
 `gh pr list --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
@@ -55,4 +53,4 @@ Decisions `docs/decisions/0001`–`0011` (next `0012`). Evidence: `docs/TESTING.
 2. Test a spacing rule by collecting every page's value into one set and asserting it has one member.
 3. Run a new layout test against the old live site: a fail-before that costs nothing.
 4. An invalid CSS value (`safe space-between`) fails silently and the older rule wins: measure positions, not styles.
-5. Look in every signed-in account before writing "not set up".
+5. Read an item's own wiki page raw before advising it: the rendered page hides which version a line is for.

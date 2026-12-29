@@ -13,7 +13,8 @@
       ],
       "tips": [
         "The Bible or XV - The Devil? ends it in one use. Both work on Mom too.",
-        "Shots that pierce, home or hit the whole room keep hurting the heart while its helpers crowd in."
+        "Shots that pierce, home or hit the whole room keep hurting the heart while its helpers crowd in.",
+        "We Need To Go Deeper! on the second Depths floor digs into the Womb without fighting Mom. Don't use it on the second Womb floor: there it always leads to Sheol, past the heart."
       ],
       "items": [
         "The Bible",
@@ -34,6 +35,10 @@
         {
           "page": "Sheol",
           "revision": 262059
+        },
+        {
+          "page": "We Need To Go Deeper!",
+          "revision": 267621
         }
       ]
     },
@@ -53,7 +58,7 @@
         "Kill Carrion Queen quickly.",
         "Bosses that fire Brimstone hurt each other. Stand so that The Gate's beam crosses its partner.",
         "Too weak to finish? Take an item and teleport out: you keep it without the fight. You don't earn the mark.",
-        "Dark Bum turns the hearts the bosses drop into Black Hearts."
+        "Dark Bum eats the red hearts the bosses drop. For every one and a half he gives back a Black Heart, a pill or card, or a spider, and not every spider is on your side."
       ],
       "items": [
         "Mama Mega!",
@@ -63,6 +68,10 @@
         {
           "page": "Boss Rush",
           "revision": 274391
+        },
+        {
+          "page": "Dark Bum",
+          "revision": 271438
         }
       ]
     },
@@ -81,8 +90,8 @@
       ],
       "tips": [
         "Anything that eats bullets is worth more here than another damage up.",
-        "Emergency Contact lowers its armour for about five seconds: spend your burst then.",
-        "Eraser on the first form skips the second. Chaos Card kills only the form it hits.",
+        "Emergency Contact grabs Hush for about five seconds, and the first form doesn't fire back while it is held: spend your burst then.",
+        "Eraser does only 15 damage to a boss. If that is what finishes the first form, the second never comes. Chaos Card kills only the form it hits.",
         "Leave the pill I'm Drowsy alone in this fight.",
         "The first win ever ends the run. After that you can go on to Sheol, the Cathedral or The Void from here."
       ],
@@ -114,6 +123,18 @@
         {
           "page": "Hush",
           "revision": 274541
+        },
+        {
+          "page": "Emergency Contact",
+          "revision": 264515
+        },
+        {
+          "page": "Eraser",
+          "revision": 275910
+        },
+        {
+          "page": "Chaos Card",
+          "revision": 274132
         }
       ]
     },
@@ -130,7 +151,7 @@
         "??? is the same fight, faster. Some shots home in, flies soak up your tears, and at the end it teleports on top of anyone who stands still."
       ],
       "tips": [
-        "Neither boss moves before your first hit, so make it a big one. Stack Anti-Gravity tears, or lay bombs and set them all off with Remote Detonator.",
+        "Neither boss moves before your first hit, so make it a big one. Stack Anti-Gravity tears, wait until Kidney Stone is ready to fire, or lay bombs and set them all off with Remote Detonator.",
         "Watch the floor, not the boss, once the beams start.",
         "Keep moving through ???'s last form."
       ],
@@ -174,7 +195,7 @@
       ],
       "tips": [
         "Never use The Bible or XV - The Devil? on Satan. It kills you.",
-        "Satan's feet hurt the leeches, and the leeches' blasts hurt Satan. Let them meet.",
+        "Satan's feet hurt the leeches, and the leeches' blasts hurt Satan. Let them meet. Pyromaniac or Host Hat saves you from the blasts, but not the stomps.",
         "Kill The Lamb's head first and the body fills the room with flies. Kill the body first and the room goes dark.",
         "Bombs don't open doors in the Dark Room, and most rooms hold a boss. Keep some health back."
       ],
@@ -206,6 +227,14 @@
         {
           "page": "The Lamb",
           "revision": 269815
+        },
+        {
+          "page": "Pyromaniac",
+          "revision": 261189
+        },
+        {
+          "page": "Host Hat",
+          "revision": 261877
         }
       ]
     },
@@ -383,7 +412,8 @@
         "On the climb hits cost a full heart, and there are no Devil or Angel Rooms. Heal before Mom.",
         "Anything that lasts for one room lasts the whole Beast fight. Era Walk and I'm Drowsy are superb.",
         "Your active gains two charges for each Harbinger.",
-        "Chaos Card doesn't work. Plan C does, but only after the fourth Harbinger, and never after I'm Drowsy: The Beast dies too slowly and you go first.",
+        "Chaos Card skips one form of Dogma. It does nothing to The Beast: carry it in and it turns into a Full Health pill.",
+        "Plan C works on The Beast, but only after the fourth Harbinger, and never after I'm Drowsy: The Beast dies too slowly and you go first.",
         "Arcing shots and familiars that walk are poor here. Bombs hurt The Beast well."
       ],
       "items": [
@@ -434,6 +464,10 @@
         {
           "page": "The Beast",
           "revision": 276137
+        },
+        {
+          "page": "Chaos Card",
+          "revision": 274132
         }
       ]
     },
@@ -532,7 +566,7 @@
         "hush": "Bring a charged D6 to the Blue Womb. Its two Treasure Rooms hold a pair each, so one reroll shows you two more items.",
         "cathedral-and-chest": "The best floor in the game for The D6: every chest on the last floor is a Treasure Room item, and any of them can be rerolled.",
         "sheol-and-dark-room": "Open all four Red Chests first, then use The D6 once. You reroll four Devil Room items for one charge.",
-        "mega-satan": "Skip the deals from the start and hunt Angel Rooms. Bomb the statue for its key half, and use The D6 on whatever item stands beside it.",
+        "mega-satan": "Skip the deals from the start and hunt Angel Rooms. Bomb the statue, beat the angel and pick up its key half. Only then use The D6 on the item in the room: a key half still on the floor is rerolled with it.",
         "delirium": "Go by way of Hush. Use the boss items you win in The Void with The D6 until one of them slows or pierces.",
         "mother": "Each extra Treasure Room on the side route offers a pair, so The D6 gets twice as much from it as on the main path.",
         "the-beast": "Leave a Treasure Room or two unopened on the way down. You can take them on the climb, with The D6 charged and nothing left to save it for.",
@@ -542,6 +576,10 @@
         {
           "page": "Isaac",
           "revision": 271504
+        },
+        {
+          "page": "Key Piece 1",
+          "revision": 265018
         }
       ]
     },
@@ -558,12 +596,11 @@
       "approaches": [
         {
           "name": "Spend the hearts",
-          "text": "Buy devil deals from the first floor, then refill with Yum Heart. Any battery makes the refill faster than the loss.",
+          "text": "Buy devil deals from the first floor, then refill with Yum Heart. AAA Battery fills it a room sooner, 9 Volt gives back a bar each time you use it, and Habit adds a bar whenever you are hit.",
           "items": [
             "Yum Heart",
             "Habit",
-            "9 Volt",
-            "Sharp Plug"
+            "9 Volt"
           ],
           "trinkets": [
             "AAA Battery"
@@ -596,7 +633,7 @@
       ],
       "paths": {
         "moms-heart": "Your health does the work. Get one damage item from the health you spend on the early floors and the fight looks after itself.",
-        "boss-rush": "The 20 minute door is the hard part. Take The Belt or any speed up over damage, and swallow her Speed Up pill at the start if you have unlocked it.",
+        "boss-rush": "The 20 minute door is the hard part, because she starts slow. Take The Belt or any speed up over damage. The pill she can unlock is Full Health: save it for the waves.",
         "hush": "You will survive the bullets but may miss the door. Decide by the Depths: if the clock is past 20 minutes, look for Mama Mega! instead.",
         "cathedral-and-chest": "Yum Heart between rooms means you can reach the Chest full. Isaac's beams do little to four hearts and a refill.",
         "sheol-and-dark-room": "Hits cost a full heart here, and nobody has more to give. Buy deals all run, then take the four free ones at the start.",
@@ -614,6 +651,14 @@
         {
           "page": "Magdalene",
           "revision": 274175
+        },
+        {
+          "page": "Habit",
+          "revision": 261866
+        },
+        {
+          "page": "9 Volt",
+          "revision": 274252
         }
       ]
     },
@@ -744,7 +789,7 @@
       "approaches": [
         {
           "name": "Black and blue hearts",
-          "text": "Take anything that makes soul or black hearts. Each one is both health and the price of the next deal.",
+          "text": "Take anything that makes soul or black hearts. Each one is both health and the price of the next deal. Daemon's Tail turns most heart drops into keys and the rest into Black Hearts, so it does nothing for Mitre.",
           "items": [
             "The Relic",
             "Mitre",
@@ -784,7 +829,7 @@
       ],
       "paths": {
         "moms-heart": "Leave some poop unbroken in the room before. The blue flies are good against the helpers, which come in crowds.",
-        "boss-rush": "Red hearts the bosses drop are wasted on you, unless Dark Bum or Daemon's Tail turns them into black ones.",
+        "boss-rush": "Red hearts the bosses drop are wasted on you unless Dark Bum eats them. Daemon's Tail turns most of them into keys and the rest into Black Hearts.",
         "hush": "If the Blue Womb's shop has soul hearts, buy them before anything that adds damage. You can't heal in the fight.",
         "cathedral-and-chest": "The Polaroid is a good item for him as well as the ticket down. Bring keys, and pick the chest items that come with soul hearts.",
         "sheol-and-dark-room": "Four free Devil Room items, and you have been paying for them in soul hearts all run. Take the ones that give black hearts first.",
@@ -801,6 +846,10 @@
         {
           "page": "??? (Character)",
           "revision": 274359
+        },
+        {
+          "page": "Daemon's Tail",
+          "revision": 275936
         }
       ]
     },
@@ -855,7 +904,7 @@
         "mega-satan": "Angels only come if you refuse the deals she lives on. Use Razor Blade or a blood machine to get low, and keep the Devil Rooms shut.",
         "delirium": "Dead Bird keeps chasing when Delirium teleports. Go in low, with every soul heart you can carry.",
         "mother": "The Mausoleum door wants two full hearts, which you have spent. Arrive with soul hearts to spare, or something that opens it free.",
-        "the-beast": "Dead Bird flies, and once awake it stays for the room. In the last fight that means all four riders and The Beast.",
+        "the-beast": "Dead Bird flies, and once awake it stays for the room. In the last fight that means all four riders and The Beast. Be down to one red container before Home: beating Dogma refills red hearts, and two full ones switch Whore of Babylon off.",
         "greed-mode": "The button takes half a heart, so it helps you down to one. Then stay there: leave the shop's red heart alone and put the coins into items."
       },
       "suits": [
@@ -868,6 +917,10 @@
         {
           "page": "Eve",
           "revision": 274150
+        },
+        {
+          "page": "Whore of Babylon",
+          "revision": 265364
         }
       ]
     },
@@ -960,13 +1013,11 @@
       "approaches": [
         {
           "name": "Make it longer",
-          "text": "Range ups, Tiny Planet, My Reflection and The Ludovico Technique change where the beam can reach. Fix this before you add damage.",
+          "text": "Range ups, Tape Worm and Tiny Planet change where the beam can reach. My Reflection does too, but the beam comes back and lands behind you. The Ludovico Technique makes it a ring you steer, at half the damage. Fix this before you add damage.",
           "items": [
-            "Number One",
-            "My Reflection",
             "Tiny Planet",
-            "The Ludovico Technique",
-            "Mom's Eye"
+            "My Reflection",
+            "The Ludovico Technique"
           ],
           "trinkets": [
             "Tape Worm"
@@ -974,20 +1025,21 @@
         },
         {
           "name": "Make it wider",
-          "text": "Brimstone, 20/20 and Tech X all build on a beam that already pierces. Birthright doubles its width.",
+          "text": "20/20 doubles the beam and Birthright doubles its width. Brimstone gives him the full-length one, Technology adds half again to its damage, and Proptosis hits hardest up close. Tech X swaps the beam for a ring that does about a third less damage, unless you have Brimstone too.",
           "items": [
             "Brimstone",
             "20/20",
-            "Technology",
-            "Tech X",
             "Birthright",
-            "Proptosis"
+            "Technology",
+            "Proptosis",
+            "Tech X"
           ]
         },
         {
           "name": "Burst from up close",
-          "text": "Fly in, unload, fly out. Tammy's Head turns one use into a ring of beams, and Chocolate Milk pays you for waiting.",
+          "text": "Fly in, unload, fly out. Number One shortens the beam a little and charges it much faster. Tammy's Head turns one use into a ring of beams, and Chocolate Milk pays you for waiting.",
           "items": [
+            "Number One",
             "Tammy's Head",
             "Chocolate Milk",
             "Monstro's Lung",
@@ -1017,6 +1069,14 @@
         {
           "page": "Azazel",
           "revision": 263233
+        },
+        {
+          "page": "My Reflection",
+          "revision": 269004
+        },
+        {
+          "page": "Tech X",
+          "revision": 269007
         }
       ]
     },
@@ -1152,7 +1212,7 @@
       "approaches": [
         {
           "name": "Stand still and let them work",
-          "text": "Gnawed Leaf makes you untouchable while you don't move. Add familiars that attack by themselves and most rooms clear on their own. It is very safe and very slow, so leave timed doors alone.",
+          "text": "Gnawed Leaf makes you untouchable while you neither move nor shoot. Add familiars that attack by themselves, not ones that wait for you to fire, and most rooms clear on their own. It is very safe and very slow, so leave timed doors alone.",
           "items": [
             "Gnawed Leaf",
             "7 Seals",
@@ -1160,7 +1220,6 @@
             "Lil' Haunt",
             "The Peeper",
             "Succubus",
-            "Rotten Baby",
             "Robo-Baby 2.0"
           ]
         },
@@ -1179,7 +1238,7 @@
         },
         {
           "name": "Fight from far away",
-          "text": "Steer the damage and keep the body in a corner. The Ludovico Technique with Lost Contact clears shots as it goes; a second familiar you control does the same job.",
+          "text": "Steer the damage and keep the body in a corner. The Ludovico Technique with Lost Contact clears shots as it goes; a second familiar you control does the same job. Spoon Bender is a good find by itself, but don't pair it with Ludovico: homing fights your steering.",
           "items": [
             "The Ludovico Technique",
             "Lost Contact",
@@ -1223,6 +1282,14 @@
         {
           "page": "The Lost (Strategy)",
           "revision": 276794
+        },
+        {
+          "page": "Gnawed Leaf",
+          "revision": 267237
+        },
+        {
+          "page": "Spoon Bender",
+          "revision": 267216
         }
       ]
     },
@@ -1310,7 +1377,7 @@
       "approaches": [
         {
           "name": "Leave change on the floor",
-          "text": "Don't pick up coins at full health. Leave them, clear the floor, and come back hurt. The same trick makes Curse Rooms free: keep a coin by the door.",
+          "text": "Don't pick up coins at full health. Leave them, clear the floor, and come back hurt. The same trick makes Curse Rooms free: keep a coin by the door. Gimpy and Old Bandage are for the flies: each heart they drop turns into blue flies for him.",
           "items": [
             "Wooden Nickel",
             "Gimpy",
@@ -1448,7 +1515,7 @@
       "approaches": [
         {
           "name": "Swing as a skeleton",
-          "text": "Range and size make the club reach further. Fight as The Forgotten, swap to The Soul to get out, swap back to hit.",
+          "text": "Range and size make the club reach further. Polyphemus makes it huge. Polyphemus, Mutant Spider and The Inner Eye all slow the swings, so mix in throws. Almond Milk keeps it swinging for as long as you hold the button. Swap to The Soul to get out, swap back to hit.",
           "items": [
             "Polyphemus",
             "Almond Milk",
@@ -1602,7 +1669,7 @@
         },
         {
           "name": "One strong, one safe",
-          "text": "Give Esau the damage and Jacob the health and speed. Birthright then hands whoever takes it copies of the other's last three.",
+          "text": "Give Esau the damage and Jacob the health and speed. Birthright then hands whoever takes it copies of the other's last three. Luna works for the pair: either brother can stand in its beams of light.",
           "items": [
             "Birthright",
             "Dead Cat",
@@ -1629,6 +1696,10 @@
         {
           "page": "Jacob & Esau",
           "revision": 276263
+        },
+        {
+          "page": "Luna",
+          "revision": 263690
         }
       ]
     },
@@ -1733,7 +1804,7 @@
         },
         {
           "name": "Money and blood",
-          "text": "You lose hearts anyway, so be paid for them. Items that drop something when you are hit or healed turn the leak into an income.",
+          "text": "Hugging gets you hit, so be paid for it. Fanny Pack and Piggy Bank drop something when you are hit, and Gimpy adds half hearts that don't vanish. Habit charges Yum Heart as you hug. Bozo's rainbow poop breaks on a hug and refills your red hearts, and Yuck Heart gives rotten ones.",
           "items": [
             "Gimpy",
             "Fanny Pack",
@@ -1784,29 +1855,29 @@
       "approaches": [
         {
           "name": "Cheap in, dear out",
-          "text": "Spend common pickups on small items and save rare ones for the item that makes the run. Leave drops where they fall and collect them when you have a full bag planned.",
+          "text": "Spend common pickups on small items and save rare ones for the item that makes the run. With Libra, each cheap stat up raises every stat a little. Genesis trades a pile of poor items for much better ones. Leave drops where they fall and collect them when you have a full bag planned.",
           "items": [
             "Bag of Crafting",
-            "Mitre",
-            "Duality"
-          ]
-        },
-        {
-          "name": "Shop by room",
-          "text": "Each room pays in its own currency: Curse Rooms in rotten hearts, Secret Rooms in bone hearts, Planetariums in runes, Angel Rooms in eternal hearts. Decide what you want to craft, then visit that room.",
-          "items": [
             "Libra",
             "Genesis"
           ]
         },
         {
+          "name": "Shop by room",
+          "text": "Each room pays in its own currency: Curse Rooms in rotten hearts, Secret Rooms in bone hearts, Planetariums in runes, Angel Rooms in eternal hearts. Decide what you want to craft, then visit that room. Duality opens both deal rooms, and Mitre finds you more soul hearts.",
+          "items": [
+            "Duality",
+            "Mitre"
+          ]
+        },
+        {
           "name": "Break everything twice",
-          "text": "Birthright doubles what a broken pedestal gives. D20 and D100 change pickups you can't use into ones you can.",
+          "text": "Birthright doubles what a broken pedestal gives. D20 rerolls pickups you can't use into ones you can. D4 and D100 reroll the items you have crafted, so make plenty of cheap ones first.",
           "items": [
             "Birthright",
             "D20",
-            "D100",
             "D4",
+            "D100",
             "Death Certificate"
           ],
           "trinkets": [
@@ -1833,6 +1904,10 @@
         {
           "page": "Tainted Cain",
           "revision": 274216
+        },
+        {
+          "page": "D100",
+          "revision": 266547
         }
       ]
     },
@@ -1851,34 +1926,33 @@
       "approaches": [
         {
           "name": "Attack the bullets",
-          "text": "Wait for the ring of shots, dash through it, and come out behind the boss with a damage boost. The more on the screen, the harder you hit.",
+          "text": "Wait for the ring of shots, dash through it, and come out behind the boss with a damage boost. The more on the screen, the harder you hit. Friend Finder adds monsters on your side to dash through: they count, and come to no harm.",
           "items": [
             "Dark Arts",
             "Birthright",
             "Rock Bottom",
-            "Black Hole"
+            "Black Hole",
+            "Friend Finder",
+            "Dead Eye"
           ]
         },
         {
           "name": "Free rooms first",
-          "text": "Each floor, dash through the Curse Room door and any spikes. Other characters pay for those items. You don't.",
-          "items": [
-            "Friend Finder"
-          ],
-          "trinkets": [
-            "A Missing Page"
-          ]
+          "text": "Each floor, dash through the Curse Room door and any spikes. Other characters pay for those items. You don't."
         },
         {
           "name": "Safe between dashes",
-          "text": "The danger is the pause while it recharges. Blockers and shields cover that. Ipecac is good on him, and Host Hat makes it safe.",
+          "text": "The danger is the pause while it recharges. Blockers and shields cover that. Ipecac is good on him, and Host Hat makes it safe. Converter swaps a Black Heart for a new one and sets off its blast, and A Missing Page and Missing Page 2 each add 40 damage to it.",
           "items": [
             "Host Hat",
             "Infamy",
             "Holy Mantle",
             "Ipecac",
-            "Dead Eye",
+            "Converter",
             "Missing Page 2"
+          ],
+          "trinkets": [
+            "A Missing Page"
           ]
         }
       ],
@@ -1918,35 +1992,35 @@
       "approaches": [
         {
           "name": "Save the good pair",
-          "text": "Use Hold to carry a White Poop to the boss. Put it down with brown creep beside it, stand in both, and fire.",
+          "text": "Use Hold to carry a White Poop to the boss. Put it down with brown creep beside it, stand in both, and fire. Mom's Bracelet moves one you have already placed. His tears are slow, so Torn Photo helps him most here.",
           "items": [
             "Hold",
+            "Mom's Bracelet",
             "Torn Photo"
           ]
         },
         {
           "name": "Throw it all",
-          "text": "Everything else is ammunition, so use it in every room. Gas next to fire explodes. Hold a bomb poop when you are looking for a Secret Room.",
+          "text": "Everything else is ammunition, so use it in every room. Gas next to fire explodes, and Gigante Bean makes the clouds bigger. Hold a bomb poop for Secret Rooms, unless Bob's Rotten Head, Mr. Boom or Notched Axe can open them. Petrified Poop pays out only on normal and corny poops.",
           "items": [
             "Bob's Rotten Head",
+            "Mr. Boom",
+            "Notched Axe",
             "The Candle",
             "Red Candle",
             "Dirty Mind"
           ],
           "trinkets": [
             "Butt Penny",
-            "Petrified Poop",
-            "Gigante Bean"
+            "Gigante Bean",
+            "Petrified Poop"
           ]
         },
         {
           "name": "A shelf of twenty-nine",
           "text": "Birthright raises the limit from nine poops to twenty-nine. Then you can carry a whole floor's worth into one fight.",
           "items": [
-            "Birthright",
-            "Mr. Boom",
-            "Notched Axe",
-            "Mom's Bracelet"
+            "Birthright"
           ]
         }
       ],
@@ -2121,11 +2195,11 @@
       "approaches": [
         {
           "name": "Sneeze, step back, fire",
-          "text": "The sneeze does 1.5 times your damage, and landing it halves the charge you still need. Do it first, every time, then beam from range until the curse runs out.",
+          "text": "The sneeze does 1.5 times your damage, and landing it halves the charge you still need. Do it first, every time, then beam from range until the curse runs out. With Ipecac the sneeze explodes without hurting you, and Notched Axe knocks back whatever it missed.",
           "items": [
-            "Notched Axe",
             "Birthright",
-            "Ipecac"
+            "Ipecac",
+            "Notched Axe"
           ]
         },
         {
@@ -2241,7 +2315,7 @@
       ],
       "dangers": [
         "A good build is one hit away from gone.",
-        "The new items come from the pool of the last item that appeared, which can be a poor one."
+        "In Repentance the new items come from the pool of the last item that appeared, which can be a poor one."
       ],
       "approaches": [
         {
@@ -2253,11 +2327,7 @@
         },
         {
           "name": "Choose the pool",
-          "text": "Rolls draw from the pool of the last item that appeared. Visit the Angel Room or Planetarium last, and the next hit turns everything into items like those.",
-          "items": [
-            "Mercurius",
-            "Venus"
-          ]
+          "text": "In Repentance, rolls draw from the pool of the last item that appeared. Visit the Angel Room or Planetarium last, and the next hit turns everything into items like those. Don't count on it in Repentance+."
         },
         {
           "name": "Keep what can't be rolled",
@@ -2456,13 +2526,18 @@
       "approaches": [
         {
           "name": "Chase the change",
-          "text": "Speed is income. Fight close, sweep the coins up before they go, and take Birthright if you see it, since it pulls them in.",
+          "text": "Speed is income. Fight close, sweep the coins up before they go, and take Birthright if you see it, since it pulls them in. Boomerang and Jaw Bone fetch coins from over a pit. With Door Stop or Mercurius, leave one enemy alive, walk out and come back: the room pays again, less each time.",
           "items": [
             "Birthright",
-            "The Belt"
+            "The Belt",
+            "The Virus",
+            "Boomerang",
+            "Jaw Bone",
+            "Mercurius"
           ],
           "trinkets": [
             "Broken Magnet",
+            "Door Stop",
             "Burnt Penny",
             "Charged Penny",
             "Counterfeit Penny",
@@ -2471,24 +2546,15 @@
         },
         {
           "name": "Spend it in the right room",
-          "text": "Devil deals cost him coins, and he can buy several. They are better value than Angel Rooms. Skip Treasure Rooms and you improve your chance of a Planetarium.",
+          "text": "Devil deals cost him coins, and he can buy several. They are better value than Angel Rooms. Skip Treasure Rooms and you improve your chance of a Planetarium. Venus or 2Spooky is worth buying: his shots are slow, and either one keeps chasers off him.",
           "items": [
-            "Mercurius",
             "Venus",
-            "Jaw Bone"
+            "2Spooky"
           ]
         },
         {
           "name": "Take what is free",
-          "text": "Mini-boss drops, chests, beggars and quest items cost nothing. So do boss items taken as a ghost in Downpour, after you touch the white fire.",
-          "items": [
-            "Boomerang",
-            "The Virus",
-            "2Spooky"
-          ],
-          "trinkets": [
-            "Door Stop"
-          ]
+          "text": "Mini-boss drops, chests, beggars and quest items cost nothing. In Repentance+, neither do boss items taken as a ghost in Downpour, after you touch the white fire."
         }
       ],
       "paths": {
@@ -2499,7 +2565,7 @@
         "sheol-and-dark-room": "Buy more than one item in each Devil Room on the way. In the Dark Room, chests are free and the bosses pay.",
         "mega-satan": "Key Pieces are free, but the angels need you to stay away from the deals you do best with. Sacrifice Rooms are the way round it.",
         "delirium": "Boss items in The Void cost nothing. Clear as many of its boss rooms as you can stand before the real one.",
-        "mother": "White fire in Downpour makes boss items free. The Mausoleum door is the problem: two full hearts is all you have.",
+        "mother": "In Repentance+, white fire in Downpour makes boss items free. The Mausoleum door is the problem: two full hearts is all you have.",
         "the-beast": "Long fights pay little, and the end of this path is two of them. Leave buyable items alone late on and go into Home with coins to pick up.",
         "greed-mode": "Crowds pay well and the shop never closes. Buy fire rate first: four slow shots become four quick ones."
       },
@@ -2511,6 +2577,14 @@
         {
           "page": "Tainted Keeper",
           "revision": 276774
+        },
+        {
+          "page": "Mercurius",
+          "revision": 261957
+        },
+        {
+          "page": "Door Stop",
+          "revision": 270199
         }
       ]
     },
@@ -2546,7 +2620,7 @@
         },
         {
           "name": "Find a Library",
-          "text": "Every book in it can be eaten. Anything you may only buy can be bought and eaten while you hold it up.",
+          "text": "Every book in it can be eaten. Anything you may only buy can be bought and eaten while you hold it up. Hive Mind or BFFS! makes your locusts hit a quarter harder, but they don't stack, so keep one and eat the other.",
           "items": [
             "Hive Mind",
             "BFFS!",
@@ -2660,7 +2734,7 @@
       "approaches": [
         {
           "name": "Use it where the items are",
-          "text": "In an Angel, Devil, Secret, Curse or Shop room, or a Planetarium, a quarter of her wisps come from that room's own pool. Save charges and spend them there, not in the corridor.",
+          "text": "In an Angel, Devil, Secret, Curse or Shop room, or a Planetarium, a quarter of her wisps come from that room's own pool. Save charges and spend them there, not in the corridor. 4.5 Volt fills the active in your hands first, and Lemegeton after that.",
           "items": [
             "Lemegeton",
             "Car Battery",
@@ -2670,7 +2744,7 @@
         },
         {
           "name": "Turn hearts into items",
-          "text": "Every red heart is a charge, so anything that drops hearts is a stream of items. 2 of Hearts with Blank Card never runs out.",
+          "text": "Every red heart is a charge, so anything that drops hearts is a stream of items. 2 of Hearts with Blank Card never runs out, as long as you hold more than 12 charges when you use it.",
           "items": [
             "Blank Card",
             "Little C.H.A.D.",
@@ -2686,7 +2760,7 @@
         },
         {
           "name": "Four that last",
-          "text": "Birthright gives four big wisps of good items at once. They have a lot of health, so they can carry the rest of the run.",
+          "text": "Birthright gives four big wisps of good items at once. They have a lot of health, so they can carry the rest of the run. Her charges run Red Key too, so she can open red special rooms and use Lemegeton in them.",
           "items": [
             "Birthright",
             "Red Key"

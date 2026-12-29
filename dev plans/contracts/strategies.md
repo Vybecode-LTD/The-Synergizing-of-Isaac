@@ -1,9 +1,9 @@
 ---
 feature: Strategies, for every character on every path
-status: built        # the goal is the owner's own ask (2026-12-28); §8's picks are theirs to change at the merge
-approved: —
+status: done         # merged and live 2026-12-29; §8's picks stand until the owner turns one round
+approved: 2026-12-29 (the owner: "Merge when green")
 plan: the owner's message of 2026-12-28; decision 0011
-pr: 46               # predicted
+pr: 46
 ---
 
 # Contract: strategies for every character on every path
@@ -77,5 +77,6 @@ and comes back at the top, or when it or the theme switch takes keyboard focus.
 None. Each is a pick the owner can turn round at the merge:
 1. **"Strategies" goes in the main menu**, not only the footer.
 2. **"Good match" and "Hard going" are the site's view**, shown only where the wiki's facts back it.
-3. **The advice is written for the site from the wiki's facts** (decision 0011), checked against the pages listed.
+3. **The advice is written for the site from the wiki's facts** (decision 0011), checked against the pages listed, and since
+   PR #47 against each pickup's own page. A new pickup is read there, in raw source, before it is listed.
 4. **The header's new shape** on phones and tablets (§5).
