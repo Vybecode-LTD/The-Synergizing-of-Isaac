@@ -148,6 +148,10 @@ class GameData:
     # (dev plans/contracts/cards-runes-pills-pages.md).
     cards: list[dict[str, Any]] = field(default_factory=list)
     pills: list[dict[str, Any]] = field(default_factory=list)
+    # data/paths.json: the ten ways a run can end, and data/strategies.json: how to play each of them, and each
+    # character, on them (dev plans/contracts/strategies.md).
+    paths: list[dict[str, Any]] = field(default_factory=list)
+    strategies: dict[str, Any] = field(default_factory=dict)
     # The curated entries by their pickups, sorted, whatever characters they need.
     synergies_by_pieces: dict[tuple[tuple[int, ...], tuple[int, ...]], list[str]] = field(default_factory=dict)
 
@@ -204,6 +208,8 @@ class GameData:
             details=read("details.json"),
             cards=read("cards.json"),
             pills=read("pills.json"),
+            paths=read("paths.json"),
+            strategies=read("strategies.json"),
         )
 
     # ------------------------------------------------------------ pools and transformations
@@ -299,6 +305,32 @@ class GameData:
         """Which of the two lists has something an item or trinket changes: "cards", "pills", or neither."""
         lists = {"cards": self.cards, "pills": self.pills}
         return [name for name, records in lists.items() if any(pickup in r.get(f"{kind}s", []) for r in records)]
+
+    # ------------------------------------------------------------ strategies
+    # dev plans/contracts/strategies.md; mirrors web/src/engine/strategies.ts.
+
+    def path_by_slug(self, slug: str) -> dict[str, Any] | None:
+        return next((p for p in self.paths if p["slug"] == slug), None)
+
+    def path_rewards(self, character: dict[str, Any], path: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+        """(what it is for, achievement) for each unlock a character earns on a path: "Isaac" and "???" on one
+        path, or one for both where the character is tainted. "" where it would only repeat the path's name.
+        None where the game gives none."""
+        numbers = character["marks"].get(path["slug"], [])
+        labels = [path["taintedMark"]] if character["tainted"] and numbers else path["marks"]
+        return [
+            ("" if label == path["name"] else label, self.achievement_by_id[n])
+            for label, n in zip(labels, numbers, strict=False)
+        ]
+
+    @cached_property
+    def _by_name(self) -> dict[str, dict[str, dict[str, Any]]]:
+        lists = {"items": self.items, "trinkets": self.trinkets, "cards": self.cards, "pills": self.pills}
+        return {kind: {r["name"]: r for r in records} for kind, records in lists.items()}
+
+    def strategy_pickups(self, record: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
+        """(list, record) for every pickup a strategy names: its items, trinkets, cards, then pills."""
+        return [(kind, known[name]) for kind, known in self._by_name.items() for name in record.get(kind, [])]
 
     def pool_names(self, record: dict[str, Any]) -> list[str]:
         """The pools an item is found in, by the names the pages show, A to Z."""

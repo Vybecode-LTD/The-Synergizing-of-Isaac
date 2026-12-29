@@ -1,37 +1,42 @@
-# Handoff — 2026-12-27 (eighteenth session: one layout for every page)
+# Handoff — 2026-12-28 (eighteenth session: one layout for every page, then the strategies)
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (2026-12-27)
+## State (2026-12-28)
 
 - **isaac.toys is live from `main` `bf541cf`** (PR #45, merged 12:29 pm EST with the owner's OK): 719 items, 507
   synergies, 1,141 pages, AI on. Smoke test 13 of 13 and live browser test 39 of 39 in one run (`docs/TESTING.md`).
 - **PR #45**: the owner set the ideas list aside and asked for the site to be polished: even spacing, defined sections, the
   Abyss locust with a picture. Contract: `dev plans/contracts/layout-polish.md`.
-- **`docs/layout-polish-live`**: a local branch, not pushed, one docs commit (these live results). Start the next branch
-  from it, so it goes in with the next pull request.
+- **PR #46** (`feat/strategies`, open, waits for the owner's yes): the strategies section they asked for. 45 pages, 1,186 in all, and a
+  menu of six links. Contract: `dev plans/contracts/strategies.md`; how it is sourced: decision 0011. It carries the docs commit
+  with PR #45's live results.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
-- What was run, and what was not: `docs/TESTING.md` (the PR #45 entries).
+- What was run, and what was not: `docs/TESTING.md` (the PR #45 and #46 entries).
 
 ## What was decided
 
 - **Ideas are on hold** (the owner, 2026-12-27): polish what exists first. `dev plans/ideas-2026-12-24.md` keeps them.
 - The locust, the wisp and the coin are drawn for the site, like the cards and pills (decision 0010's rule on pictures).
 - `/admin` was left alone: only the owner sees it.
+- Strategies are the site's own advice, from the wiki's facts with page and revision (decision 0011, theirs to accept by merging).
 
 ## Next steps
 
-1. More polish, if the owner names places. Ask which page before guessing.
-2. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
-3. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
+1. PR #46: the owner's yes, merge, then the smoke test and `SITE=https://isaac.toys npm run e2e` (48 tests). Mark decision 0011
+   accepted and the contract done.
+2. More polish, if the owner names places. Ask which page before guessing.
+3. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
+4. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
    `/cards`, `/pills` or a card's or pill's page (77 requests since PR #41's merge). Look again in a few days.
-4. Small: the tests that add The Sad Onion + The Inner Eye, Spoon Bender or Cricket's Head should pick unused pairs.
+5. Small: the tests that add The Sad Onion + The Inner Eye, Spoon Bender or Cricket's Head should pick unused pairs.
    A deploy deletes the last build's files, so a tab left open across one can miss its data file: reload once by
    itself, or keep the last build's files? Once the owner has sent and closed a real report, mark
    `dev plans/contracts/this-looks-wrong.md` done.
 
 ## Waiting on the owner
 
+- **PR #46**: is the advice right for how they play, and do the menu's new rows suit them on a phone?
 - Does the new layout look right on their own phone and screen, and which places still need work?
 - **Search Console** is set up (under another of the owner's accounts; ask which) and was read on 27 December: 291 pages indexed, 697
   "Discovered - currently not indexed" (`dev plans/seo-2026-12-16.md`). Only the owner can press Request indexing, on a few
@@ -61,7 +66,9 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   one needs a file in `data/sprites/pocket/`; `validate` says if one is missing (its list is in `validate_pocket`).
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,
   `validate` and `python -m app.parity`. Never edit `details.json`: its lines are Nicalis's own wording.
-- The data chunk is 442.8 kB of the 500 `bundle:check` allows. The next list of things needs its own chunk.
+- The data chunk is 454.3 kB of the 500 `bundle:check` allows. The next list of things needs its own chunk.
+- A character on a path's page has only its notes for that path: ask `characterStrategy()`, never the record itself.
+- Two breakpoints shape the header (`shell.css`, 60rem and 42rem): a seventh link needs both looked at again.
 - Check a recommendation against the vendor's own guide before asking the owner to choose.
 - Railway's edge log (`http`) keeps the path without its query string: count builds in the app's own log.
 - Importing `scripts/gamedata.py` leaves `scripts/__pycache__`: delete it before committing.

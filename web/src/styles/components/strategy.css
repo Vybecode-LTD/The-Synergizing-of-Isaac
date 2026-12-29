@@ -1,0 +1,165 @@
+/* The strategy pages (dev plans/contracts/strategies.md): what goes well and wrong, the ways to play a
+   character, and a note for each character on each path. */
+@layer components {
+  .strategy-lines {
+    display: grid;
+    gap: var(--gap-tight);
+    max-inline-size: var(--measure-prose);
+    padding-inline-start: var(--indent-list);
+    font: var(--type-body);
+    color: var(--fg-default);
+    list-style: square;
+  }
+
+  .strategy-lines > ::marker { color: var(--fg-accent); }
+
+  /* Beside their heading they are the section's main words, as the game's own lines are on an item's page. */
+  .strategy-lines[data-size="lead"] {
+    font: var(--type-lead);
+    color: var(--fg-strong);
+  }
+
+  /* ---- What goes well, and what goes wrong ------------------------------------------------- */
+  .strategy-sides {
+    display: grid;
+    gap: var(--gap-related);
+  }
+
+  @media (min-width: 64rem) {
+    .strategy-sides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .strategy-side {
+    --strategy-side-bg: var(--bg-up);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-related);
+    padding: var(--pad-well);
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-2xl);
+  }
+
+  .strategy-side[data-tone="down"] { --strategy-side-bg: var(--bg-down); }
+
+  /* The title is a sticker: mint for what goes well, tomato for what doesn't. Its words say which. */
+  .strategy-side__title {
+    display: inline-flex;
+    gap: var(--gap-tight);
+    align-items: center;
+    align-self: flex-start;
+    padding: var(--pad-block-xs) var(--pad-inline-sm);
+    font: var(--type-ui);
+    color: var(--fg-strong);
+    background: var(--strategy-side-bg);
+    border: var(--stroke-thick) solid var(--border-ink);
+    border-radius: var(--radius-full);
+  }
+
+  /* ---- Cards in two columns: an odd one at the end takes the whole row ----------------------- */
+  .strategy-grid {
+    display: grid;
+    gap: var(--gap-related);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  @media (min-width: 56rem) {
+    .strategy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .strategy-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+
+  /* Three ways to play fill one row. */
+  @media (min-width: 72rem) {
+    .strategy-grid:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .strategy-grid > :nth-child(3):last-child { grid-column: auto; }
+  }
+
+  .strategy-card,
+  .strategy-note {
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-radius: var(--radius-2xl);
+  }
+
+  /* Its name, words and pickups share their rows with the card beside it, so all three stand level. */
+  .strategy-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-content: start;
+    padding: var(--pad-well);
+  }
+
+  .strategy-card__name {
+    font: var(--type-h3);
+    color: var(--fg-strong);
+  }
+
+  .strategy-card__text {
+    max-inline-size: var(--measure-prose);
+    font: var(--type-body);
+    color: var(--fg-default);
+  }
+
+  .strategy-card__pickups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-tight);
+    padding-block-start: var(--gap-related);
+    font: var(--type-ui);
+    border-block-start: var(--stroke-hairline) solid var(--border-default);
+  }
+
+  /* ---- One character on one path --------------------------------------------------------------- */
+  .strategy-note {
+    display: grid;
+    grid-template-columns: var(--size-picture) minmax(0, 1fr);
+    gap: var(--gap-tight) var(--gap-grouped);
+    align-content: start;
+    padding: var(--pad-block-md) var(--pad-inline-md);
+  }
+
+  .strategy-note__art {
+    display: grid;
+    grid-row: 1 / span 3;
+    place-items: center;
+    align-self: start;
+    inline-size: var(--size-picture);
+    block-size: var(--size-picture);
+    background: var(--bg-picture);
+    border: var(--stroke-thick) solid var(--border-ink);
+    border-radius: var(--radius-lg);
+  }
+
+  .strategy-note__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-fused) var(--gap-related);
+    align-items: center;
+    justify-content: space-between;
+    /* As tall with no tag as with one, so the words of two notes side by side stand level. */
+    min-block-size: var(--size-seal-sm);
+  }
+
+  .strategy-note__name { font: var(--type-tile); }
+
+  .strategy-note__text,
+  .strategy-note__unlocks {
+    grid-column: 2;
+    max-inline-size: var(--measure-prose);
+  }
+
+  .strategy-note__text {
+    font: var(--type-body);
+    color: var(--fg-default);
+  }
+
+  .strategy-note__unlocks {
+    font: var(--type-small);
+    color: var(--fg-muted);
+  }
+}

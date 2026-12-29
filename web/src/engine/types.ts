@@ -118,6 +118,28 @@ export interface Character {
   pocketActive?: number;
   /** The achievement that unlocks it; Isaac needs none. */
   unlock?: number;
+  /**
+   * What beating each path as them unlocks, by the path's slug: achievements, in the order of the path's
+   * marks. Paths that unlock nothing are left out.
+   */
+  marks: Record<string, number[]>;
+}
+
+/** One of the ten ways a run can end (data/paths.json, dev plans/contracts/strategies.md). */
+export interface RunPath {
+  slug: string;
+  name: string;
+  /** Where it goes: "Downpour to the Corpse". */
+  place: string;
+  /** What to beat there: "Dogma and The Beast". */
+  beat: string;
+  /** The pickups that stand for it, by name: its picture. */
+  items: string[];
+  trinkets: string[];
+  /** What each unlock on it is for. */
+  marks: string[];
+  /** The same for a tainted character, who earns one unlock where the others earn several. */
+  taintedMark?: string;
 }
 
 /**

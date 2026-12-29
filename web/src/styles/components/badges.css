@@ -119,6 +119,9 @@
     background: var(--bg-accent);
   }
 
+  .tag[data-tone="up"] { background: var(--bg-up); }
+  .tag[data-tone="down"] { background: var(--bg-down); }
+
   /* Locked reads by its word; the dashed edge only repeats it. */
   .tag[data-tone="locked"] { border-style: dashed; }
 }

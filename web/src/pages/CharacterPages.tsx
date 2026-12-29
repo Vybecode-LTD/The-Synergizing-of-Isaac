@@ -1,46 +1,28 @@
 import { useMemo } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { Tag } from "../components/Badges";
 import { Breadcrumb, Entity, FactRow, PageHead } from "../components/Browse";
+import { BuildAs } from "../components/BuildAs";
+import { CharacterGrid } from "../components/CharacterGrid";
 import { BirthrightRow } from "../components/GameWords";
-import { Icon } from "../components/Icon";
 import { Section } from "../components/Section";
 import { Portrait, Sprite } from "../components/Sprite";
 import { SynergyCard } from "../components/SynergyCard";
 import { gameData } from "../engine/data";
 import { unlockLine } from "../engine/summary";
 import { synergiesFor } from "../engine/synergy";
-import type { Character } from "../engine/types";
-import { useBuildStore } from "../hooks/BuildStore";
 import { usePage } from "../hooks/usePage";
-import { pageContent, startingItems } from "../seo";
+import { fill, pageContent, startingItems } from "../seo";
 import { NotFoundPage } from "./NotFoundPage";
 import { UnlockToggle } from "../components/Unlocks";
-
-function CharacterGrid({ id, title, list }: { id: string; title: string; list: Character[] }) {
-  return (
-    <Section id={id} title={title}>
-      <ul className="tile-grid" role="list">
-        {list.map((c) => (
-          <li key={c.slug}>
-            <Link className="tile" to={`/characters/${c.slug}`}>
-              <Portrait slug={c.slug} />
-              <span className="tile__name">{c.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
 
 export function CharactersPage() {
   const page = usePage();
   return (
     <div className="page">
       <PageHead title={page.h1} lede={page.lede} />
-      <CharacterGrid id="untainted" title="Characters" list={gameData.characters.filter((c) => !c.tainted)} />
-      <CharacterGrid id="tainted" title="Tainted" list={gameData.characters.filter((c) => c.tainted)} />
+      <CharacterGrid id="untainted" title="Characters" list={gameData.characters.filter((c) => !c.tainted)} to="/characters" />
+      <CharacterGrid id="tainted" title="Tainted" list={gameData.characters.filter((c) => c.tainted)} to="/characters" />
     </div>
   );
 }
@@ -48,8 +30,6 @@ export function CharactersPage() {
 export function CharacterPage() {
   const { slug = "" } = useParams();
   const character = gameData.characterBySlug.get(slug);
-  const { build, setBuild } = useBuildStore();
-  const navigate = useNavigate();
   const synergies = useMemo(
     () => (character ? synergiesFor("character", character.slug, gameData.synergies) : []),
     [character],
@@ -58,7 +38,6 @@ export function CharacterPage() {
   if (!character) return <NotFoundPage what="character" />;
 
   const starting = startingItems(character).map((id) => gameData.itemById.get(id)!);
-  const playing = build.character === character.slug;
   const unlock =
     character.unlock === undefined ? null : unlockLine(character.unlock, gameData.achievementById, pageContent.facts);
 
@@ -77,25 +56,10 @@ export function CharacterPage() {
           }
         >
           <div className="entity__actions">
-            {playing ? (
-              <Link className="button" data-variant="primary" to="/">
-                You&rsquo;re playing {character.name}: open the builder
-                <Icon name="arrow" />
-              </Link>
-            ) : (
-              <button
-                type="button"
-                className="button"
-                data-variant="primary"
-                onClick={() => {
-                  setBuild({ ...build, character: character.slug });
-                  navigate("/");
-                }}
-              >
-                Build as {character.name}
-                <Icon name="arrow" />
-              </button>
-            )}
+            <BuildAs character={character} />
+            <Link className="button" to={`/strategies/${character.slug}`}>
+              {fill(pageContent.strategyWords.characterStrategy, { name: character.name })}
+            </Link>
             <UnlockToggle unlock={character.unlock} />
           </div>
           <dl className="facts">

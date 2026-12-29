@@ -31,9 +31,9 @@ export const TRINKETS: Trinket[] = [
 ];
 
 export const CHARACTERS: Character[] = [
-  { slug: "zed", name: "Zed", tainted: false, gameId: 0 },
-  { slug: "lil", name: "Lil", tainted: false, gameId: 1, startingItems: [7] },
-  { slug: "tainted-zed", name: "Tainted Zed", tainted: true, gameId: 2, pocketActive: 2 },
+  { slug: "zed", name: "Zed", tainted: false, gameId: 0, marks: {} },
+  { slug: "lil", name: "Lil", tainted: false, gameId: 1, startingItems: [7], marks: {} },
+  { slug: "tainted-zed", name: "Tainted Zed", tainted: true, gameId: 2, pocketActive: 2, marks: {} },
 ];
 
 export const RECORDS: SynergyRecord[] = [

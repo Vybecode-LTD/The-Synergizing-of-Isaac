@@ -1,28 +1,7 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
 import { type Details, loadDetails, readPageDetails } from "../engine/details";
+import { onDemand } from "./onDemand";
 
-let loaded: Details | null = null;
-const listeners = new Set<() => void>();
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-const current = (): Details | null => loaded;
-
-function request(): void {
-  loadDetails()
-    .then((found) => {
-      loaded = found;
-      for (const listener of listeners) listener();
-    })
-    .catch(() => {
-      // Offline before the chunk was ever stored: the rest of the page stands without it.
-    });
-}
+const details = onDemand<Details>(() => loadDetails(), readPageDetails);
 
 /**
  * The game's own descriptions. Until their chunk has arrived this is what the server sent with the page:
@@ -31,18 +10,11 @@ function request(): void {
  *
  * The chunk is fetched only once something wants it (dev plans/contracts/game-lines-and-lookups.md): a
  * search box asks at its first focus and a list at its first letter, so an empty builder loads no more
- * than it did. Whoever asks, everything that reads the details has them when they arrive.
+ * than it did.
  */
 export function useDetails(wanted = true): Details | null {
-  const all = useSyncExternalStore(subscribe, current, current);
-  const [own] = useState<Details | null>(() => (loaded ? null : readPageDetails()));
-  useEffect(() => {
-    if (wanted && !loaded) request();
-  }, [wanted]);
-  return all ?? own;
+  return details.useOnDemand(wanted).value;
 }
 
 /** For tests: forget what was loaded, so each starts as a first visit. */
-export function resetDetails(): void {
-  loaded = null;
-}
+export const resetDetails = details.reset;

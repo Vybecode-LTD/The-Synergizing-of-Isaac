@@ -15,6 +15,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { AbyssLocustsPage, BirthrightPage, VirtuesWispsPage } from "./pages/LookupPages";
 import { CardPage, CardsPage, PillPage, PillsPage } from "./pages/PocketPages";
 import { PoolPage, PoolsPage } from "./pages/PoolPages";
+import { StrategiesPage, StrategyPage } from "./pages/StrategyPages";
 import { SynergiesPage } from "./pages/SynergiesPage";
 import { TransformationPage, TransformationsPage } from "./pages/TransformationPages";
 import { TrinketPage, TrinketsPage } from "./pages/TrinketPages";
@@ -31,6 +32,7 @@ const NAV = [
   { to: "/trinkets", label: "Trinkets" },
   { to: "/characters", label: "Characters" },
   { to: "/synergies", label: "Synergies" },
+  { to: "/strategies", label: pageContent.copy.strategiesLink },
 ];
 
 /** The pages the header has no room for. */
@@ -167,6 +169,8 @@ export function App() {
           <Route path="abyss-locusts" caseSensitive element={<AbyssLocustsPage />} />
           <Route path="book-of-virtues-wisps" caseSensitive element={<VirtuesWispsPage />} />
           <Route path="birthright" caseSensitive element={<BirthrightPage />} />
+          <Route path="strategies" caseSensitive element={<StrategiesPage />} />
+          <Route path="strategies/:slug" caseSensitive element={<StrategyPage />} />
           <Route path="about" caseSensitive element={<AboutPage />} />
           <Route
             path="admin"

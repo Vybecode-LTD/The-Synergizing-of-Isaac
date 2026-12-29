@@ -19,6 +19,7 @@ from .pages import (
     Page,
     all_paths,
     fill,
+    join_names,
     site_values,
     starting_items,
     transformation_count,
@@ -247,6 +248,129 @@ def _lookup(data: GameData, page: Page) -> str:
     return "".join(out)
 
 
+# ---------------------------------------------------------------- strategies (dev plans/contracts/strategies.md)
+
+
+def _strategy_pickups(data: GameData, record: dict[str, Any], label: str = "") -> str:
+    """ "Look for: Brimstone, Tammy's Head.", each a link. Nothing where a strategy names no pickup."""
+    links = [_a(f"/{kind}/{r['slug']}", r["name"]) for kind, r in data.strategy_pickups(record)]
+    lead = f"{escape(label)}: " if label else ""
+    return f"<p>{lead}{', '.join(links)}.</p>" if links else ""
+
+
+def _strategy_note(data: GameData, character: dict[str, Any], path: dict[str, Any], href: str, name: str) -> str:
+    """One character on one path: what to do, whether it suits them, and what it unlocks. The same row on the
+    character's page, under the path's name, and on the path's, under the character's."""
+    words = data.content["pages"]["strategyWords"]
+    strategy = data.strategies["characters"][character["slug"]]
+    out = [f"<h3>{_a(href, name)}</h3>"]
+    out += [f"<p>{escape(words[tag])}</p>" for tag in ("suits", "hard") if path["slug"] in strategy.get(tag, [])]
+    out.append(f"<p>{escape(strategy['paths'][path['slug']])}</p>")
+    rewards = [
+        _a(f"/unlocks#achievement-{a['id']}", a["name"]) + (f" ({escape(label)})" if label else "")
+        for label, a in data.path_rewards(character, path)
+    ]
+    if rewards:
+        out.append(f"<p>{escape(words['unlocks'])}: {', '.join(rewards)}.</p>")
+    return "<li>" + "".join(out) + "</li>"
+
+
+def _strategy_sources(data: GameData, strategy: dict[str, Any]) -> str:
+    words = data.content["pages"]["strategyWords"]
+    links = [_a(wiki_page_url(data, s["page"]), fill(words["source"], s)) for s in strategy["sources"]]
+    return f"<p>{escape(words['advice'])} {escape(words['sources'])}: {', '.join(links)}.</p>"
+
+
+def _strategies_hub(data: GameData, values: dict[str, Any]) -> str:
+    words = data.content["pages"]["strategyWords"]
+    paths = "".join(f"<li>{_a(f'/strategies/{p["slug"]}', p['name'])}: {escape(p['place'])}</li>" for p in data.paths)
+    out = [f"<h2>{escape(words['paths'])}</h2><p>{escape(words['pathsLede'])}</p><ul>{paths}</ul>"]
+    for heading, tainted in (("characters", False), ("tainted", True)):
+        rows = "".join(
+            f"<li>{_a(f'/strategies/{c["slug"]}', c['name'])}</li>" for c in data.characters if c["tainted"] == tainted
+        )
+        lede = "" if tainted else f"<p>{escape(fill(words['charactersLede'], values))}</p>"
+        out.append(f"<h2>{escape(words[heading])}</h2>{lede}<ul>{rows}</ul>")
+    return "".join(out)
+
+
+def _character_strategy(data: GameData, character: dict[str, Any]) -> str:
+    words, named = data.content["pages"]["strategyWords"], {"name": character["name"]}
+    strategy = data.strategies["characters"][character["slug"]]
+    link = _a(f"/characters/{character['slug']}", fill(words["characterPage"], named))
+    out = [f"<p>{escape(strategy['short'])}</p><p>{link}</p>"]
+    out += [f"<h2>{escape(words[key])}</h2>{_lines(strategy[key])}" for key in ("strengths", "dangers")]
+    out.append(f"<h2>{escape(fill(words['approaches'], named))}</h2>")
+    for approach in strategy["approaches"]:
+        out.append(f"<h3>{escape(approach['name'])}</h3><p>{escape(approach['text'])}</p>")
+        out.append(_strategy_pickups(data, approach, words["lookFor"]))
+    rows = [_strategy_note(data, character, p, f"/strategies/{p['slug']}", p["name"]) for p in data.paths]
+    out.append(
+        f"<h2>{escape(fill(words['everyPath'], named))}</h2><p>{escape(fill(words['everyPathLede'], named))}</p>"
+    )
+    out.append("<ul>" + "".join(rows) + "</ul>" + _strategy_sources(data, strategy))
+    return "".join(out)
+
+
+def _path_strategy(data: GameData, path: dict[str, Any]) -> str:
+    words, named = data.content["pages"]["strategyWords"], {"path": path["name"]}
+    strategy = data.strategies["paths"][path["slug"]]
+    out = [
+        f"<p>{escape(strategy['short'])}</p>",
+        f"<p>{escape(words['where'])}: {escape(path['place'])}.</p>",
+        f"<p>{escape(words['marks'])}: {escape(join_names(path['marks']))}.</p>",
+    ]
+    out += [f"<h2>{escape(words[key])}</h2>{_lines(strategy[key])}" for key in ("reach", "fight", "tips")]
+    out.append(f"<h2>{escape(words['helps'])}</h2>{_strategy_pickups(data, strategy)}")
+    if strategy.get("avoid"):
+        out.append(f"<h2>{escape(words['avoid'])}</h2>{_strategy_pickups(data, {'items': strategy['avoid']})}")
+    for heading, tainted in (("asCharacter", False), ("asTainted", True)):
+        rows = [
+            _strategy_note(data, c, path, f"/strategies/{c['slug']}", c["name"])
+            for c in data.characters
+            if c["tainted"] == tainted
+        ]
+        out.append(f"<h2>{escape(fill(words[heading], named))}</h2><ul>" + "".join(rows) + "</ul>")
+    out.append(_strategy_sources(data, strategy))
+    return "".join(out)
+
+
+def _data_block(element_id: str, page: Page, block: dict[str, Any]) -> str:
+    """Data for the app's first paint, as a JSON element in the head. Never executed, so the CSP allows it."""
+    # "<" escaped, so no text can close the element or open a comment inside it.
+    body = json.dumps(block, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    sent_for = escape(page.path, quote=True)
+    return f'<script type="application/json" id="{element_id}" data-path="{sent_for}">{body}</script>'
+
+
+# The element the app reads its first page's strategy from (web/src/engine/strategies.ts).
+STRATEGIES_ELEMENT_ID = "page-strategies"
+
+
+def strategies_tag(page: Page, data: GameData) -> str:
+    """This page's part of strategies.json, in the file's own shape: a character's whole entry, or a path's with
+    each character's note for that path alone. Sent for the same reason as `details_tag`, and read only on the
+    page it was sent for. Empty for every other page, the hub included: it shows nothing from the file."""
+    if page.kind == "strategy":
+        slug = page.subject["slug"]
+        block = {"paths": {}, "characters": {slug: data.strategies["characters"][slug]}}
+    elif page.kind == "path":
+        slug = page.subject["slug"]
+        block = {
+            "paths": {slug: data.strategies["paths"][slug]},
+            "characters": {
+                c: {
+                    "paths": {slug: entry["paths"][slug]},
+                    **{tag: [slug] for tag in ("suits", "hard") if slug in entry.get(tag, [])},
+                }
+                for c, entry in data.strategies["characters"].items()
+            },
+        }
+    else:
+        return ""
+    return _data_block(STRATEGIES_ELEMENT_ID, page, block)
+
+
 # The element the app reads its first page's own lines from (web/src/engine/details.ts, PAGE_DETAILS_ELEMENT_ID).
 DETAILS_ELEMENT_ID = "page-details"
 
@@ -282,11 +406,9 @@ def details_tag(page: Page, data: GameData) -> str:
             own[f"{page.kind}s"][str(page.subject["id"])] = detail
     if not any(own.values()):
         return ""
-    block = {"source": data.details["source"], "version": data.details["version"], **own}
-    # "<" escaped, so no text can close the element or open a comment inside it.
-    body = json.dumps(block, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    sent_for = escape(page.path, quote=True)
-    return f'<script type="application/json" id="{DETAILS_ELEMENT_ID}" data-path="{sent_for}">{body}</script>'
+    return _data_block(
+        DETAILS_ELEMENT_ID, page, {"source": data.details["source"], "version": data.details["version"], **own}
+    )
 
 
 def _achievement_row(data: GameData, a: dict[str, Any]) -> str:
@@ -334,6 +456,7 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         out += [f"<li>{_pieces(data, s)}</li>" for s in examples]
         out.append("</ul><ul>")
         for href, text in (
+            ("/strategies", copy["strategiesLink"]),
             ("/items", "All items"),
             ("/trinkets", "All trinkets"),
             ("/characters", "All characters"),
@@ -411,6 +534,8 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         if birthright:
             heading = _a(LOOKUPS["birthright"], pages["details"]["birthright"])
             out.append(f"<h2>{heading}</h2>{_lines(birthright)}")
+        how_to_win = fill(pages["strategyWords"]["characterStrategy"], {"name": record["name"]})
+        out.append(f"<p>{_a('/strategies/' + record['slug'], how_to_win)}</p>")
         synergies = data.synergies_for("character", record["slug"])
         heading = _count_heading(
             len(synergies), f"only {record['name']} gets", "No character-only synergies written down yet"
@@ -470,6 +595,15 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
     elif page.kind in ("card", "pill"):
         out.append(_pocket_item(data, page))
 
+    elif page.kind == "strategies":
+        out.append(_strategies_hub(data, values))
+
+    elif page.kind == "strategy":
+        out.append(_character_strategy(data, page.subject))
+
+    elif page.kind == "path":
+        out.append(_path_strategy(data, page.subject))
+
     elif page.kind == "synergies":
         ordered = sorted(data.synergies, key=lambda s: "SABCD".index(s.rating))
         out.append(f"<p>{len(ordered)} synergies</p><h2>{escape(pages['copy']['synergiesHeading'])}</h2>")
@@ -511,6 +645,7 @@ def _trail(page: Page, data: GameData) -> list[tuple[str, str]]:
         "cards": data_labels["cardsLink"],
         "pills": data_labels["pillsLink"],
         "unlocks": data_labels["unlocksLink"],
+        "strategies": data_labels["strategiesLink"],
         "about": "About",
     }
     parts = page.path.strip("/").split("/")
@@ -649,6 +784,7 @@ def llms_txt(data: GameData, site_url: str, domain: str) -> str:
         f"- [All items]({site_url}/items): every item, with one page each at /items/<slug>",
         f"- [All trinkets]({site_url}/trinkets): every trinket, with one page each at /trinkets/<slug>",
         f"- [All characters]({site_url}/characters): starting items and character-only synergies",
+        f"- [Strategies]({site_url}/strategies): how to beat every path with every character, at /strategies/<slug>",
         f"- [Item pools]({site_url}/pools): every item each pool holds, at /pools/<slug>",
         f"- [Transformations]({site_url}/transformations): what counts toward each, at /transformations/<slug>",
         f"- [Cards and runes]({site_url}/cards): what every card, rune and soul stone does, at /cards/<slug>",

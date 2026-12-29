@@ -217,7 +217,7 @@ def test_no_page_has_a_single_link_to_it(client: TestClient, data: GameData) -> 
 def test_the_sitemap_and_llms_txt_list_them(client: TestClient, data: GameData) -> None:
     sitemap = client.get("/sitemap.xml").text
     llms = client.get("/llms.txt").text
-    assert sitemap.count("<loc>") == len(all_paths(data)) == 1141
+    assert sitemap.count("<loc>") == len(all_paths(data)) == 1186
     for kind, r in EVERY:
         assert f"<loc>https://isaac.toys/{kind}/{r['slug']}</loc>" in sitemap
     assert "- [Cards and runes](https://isaac.toys/cards): " in llms

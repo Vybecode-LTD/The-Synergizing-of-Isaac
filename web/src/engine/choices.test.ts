@@ -33,7 +33,7 @@ const PLUS: Item = {
   type: "passive",
   transformationsPlus: ["leviathan"],
 };
-const PACT_KID = { slug: "pact-kid", name: "Pact Kid", tainted: false, gameId: 3, startingItems: [8] };
+const PACT_KID = { slug: "pact-kid", name: "Pact Kid", tainted: false, gameId: 3, startingItems: [8], marks: {} };
 const tworld = createGameData([...ITEMS, PLUS], TRINKETS, [...CHARACTERS, PACT_KID], RECORDS, [LEVIATHAN]);
 
 describe("compareChoices", () => {

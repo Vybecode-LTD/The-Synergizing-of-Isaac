@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "moms-heart",
+    "name": "Mom's Heart",
+    "place": "The Womb",
+    "beat": "Mom's Heart and It Lives!",
+    "items": ["The Bible", "We Need To Go Deeper!"],
+    "trinkets": [],
+    "marks": ["Mom's Heart, on Hard"]
+  },
+  {
+    "slug": "boss-rush",
+    "name": "Boss Rush",
+    "place": "The Depths, inside 20 minutes",
+    "beat": "Boss Rush",
+    "items": ["Mama Mega!", "Dark Bum"],
+    "trinkets": [],
+    "marks": ["Boss Rush"],
+    "taintedMark": "Boss Rush and Hush"
+  },
+  {
+    "slug": "hush",
+    "name": "Hush",
+    "place": "The Blue Womb, inside 30 minutes",
+    "beat": "Hush",
+    "items": ["Stop Watch", "Trinity Shield"],
+    "trinkets": ["Strange Key"],
+    "marks": ["Hush"],
+    "taintedMark": "Boss Rush and Hush"
+  },
+  {
+    "slug": "cathedral-and-chest",
+    "name": "Cathedral and the Chest",
+    "place": "Up, with The Polaroid",
+    "beat": "Isaac and ???",
+    "items": ["The Polaroid", "Anti-Gravity"],
+    "trinkets": [],
+    "marks": ["Isaac", "???"],
+    "taintedMark": "Isaac, ???, Satan and The Lamb"
+  },
+  {
+    "slug": "sheol-and-dark-room",
+    "name": "Sheol and the Dark Room",
+    "place": "Down, with The Negative",
+    "beat": "Satan and The Lamb",
+    "items": ["The Negative", "Pyromaniac"],
+    "trinkets": [],
+    "marks": ["Satan", "The Lamb"],
+    "taintedMark": "Isaac, ???, Satan and The Lamb"
+  },
+  {
+    "slug": "mega-satan",
+    "name": "Mega Satan",
+    "place": "The golden gate",
+    "beat": "Mega Satan",
+    "items": ["Key Piece #1", "Key Piece #2", "Dad's Key"],
+    "trinkets": [],
+    "marks": ["Mega Satan"],
+    "taintedMark": "Mega Satan"
+  },
+  {
+    "slug": "delirium",
+    "name": "Delirium",
+    "place": "The Void",
+    "beat": "Delirium",
+    "items": ["Stop Watch", "Broken Modem", "Mom's Contacts"],
+    "trinkets": [],
+    "marks": ["Delirium"],
+    "taintedMark": "Delirium"
+  },
+  {
+    "slug": "mother",
+    "name": "Mother",
+    "place": "Downpour to the Corpse",
+    "beat": "Mother",
+    "items": ["Knife Piece 1", "Knife Piece 2"],
+    "trinkets": [],
+    "marks": ["Mother"],
+    "taintedMark": "Mother"
+  },
+  {
+    "slug": "the-beast",
+    "name": "The Beast",
+    "place": "The way back up, to Home",
+    "beat": "Dogma and The Beast",
+    "items": ["Dad's Note", "Dogma"],
+    "trinkets": [],
+    "marks": ["The Beast"],
+    "taintedMark": "The Beast"
+  },
+  {
+    "slug": "greed-mode",
+    "name": "Greed Mode",
+    "place": "A mode of its own",
+    "beat": "Ultra Greed and Ultra Greedier",
+    "items": ["Steam Sale", "Keeper's Sack", "Charm of the Vampire"],
+    "trinkets": [],
+    "marks": ["Ultra Greed", "Ultra Greedier"],
+    "taintedMark": "Ultra Greedier"
+  }
+]

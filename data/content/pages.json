@@ -164,6 +164,32 @@
     "h1": "{name}",
     "lede": ""
   },
+  "strategies": {
+    "titles": ["Binding of Isaac Strategies: All {characters} Characters | {domain}", "Binding of Isaac Strategies | {domain}"],
+    "description": "How to beat every path with every character in The Binding of Isaac: Repentance: builds to aim for, how each boss fights, and what to do about it.",
+    "h1": "Strategies",
+    "lede": "How to beat every path with every character. Start from who you’re playing, or from what you want to beat."
+  },
+  "strategy": {
+    "titles": [
+      "How to Win as {name}: Binding of Isaac Strategy | {domain}",
+      "{name} Strategy: Binding of Isaac | {domain}",
+      "{name} Strategy | {domain}"
+    ],
+    "description": "{name} strategy for The Binding of Isaac: Repentance: builds to aim for, what goes wrong, and how to beat all {routes} paths.",
+    "h1": "How to win as {name}",
+    "lede": ""
+  },
+  "path": {
+    "titles": [
+      "How to Beat {beat}: Binding of Isaac Strategy | {domain}",
+      "How to Beat {beat}: Binding of Isaac | {domain}",
+      "How to Beat {beat} | {domain}"
+    ],
+    "description": "How to reach and beat {beat} in The Binding of Isaac: Repentance: the way in, the fight, what helps, and advice for all {characters} characters.",
+    "h1": "How to beat {beat}",
+    "lede": ""
+  },
   "about": {
     "titles": ["About {domain}: Data Sources, Ratings and AI Analysis"],
     "description": "What {domain} is, where its Binding of Isaac item data comes from, how synergy ratings and the AI analysis work, and what happens to your data.",
@@ -207,6 +233,7 @@
     "unlocksLink": "Unlocks checklist",
     "cardsLink": "Cards and runes",
     "pillsLink": "Pills",
+    "strategiesLink": "Strategies",
     "lookupMore": "More about {name}",
     "unlockGroups": { "characters": "Characters", "items": "Items", "trinkets": "Trinkets", "other": "Everything else" },
     "unlocksWord": "unlocks",
@@ -257,6 +284,38 @@
     "abyss": "Abyss locust",
     "wisp": "Book of Virtues wisp",
     "birthright": "Birthright"
+  },
+  "strategyWords": {
+    "paths": "Pick a path",
+    "pathsLede": "How to get there, how the fight goes, and what each character should do about it.",
+    "characters": "Pick a character",
+    "charactersLede": "What they do well, builds to aim for, and a way through all {routes} paths.",
+    "tainted": "Pick a tainted character",
+    "strengths": "What goes well",
+    "dangers": "What goes wrong",
+    "approaches": "Ways to play {name}",
+    "lookFor": "Look for",
+    "everyPath": "{name} on every path",
+    "everyPathLede": "What to do on each path as {name}, and what beating it unlocks.",
+    "suits": "Good match",
+    "hard": "Hard going",
+    "unlocks": "Unlocks",
+    "where": "Where",
+    "marks": "Completion marks",
+    "reach": "Getting there",
+    "fight": "The fight",
+    "tips": "Worth knowing",
+    "helps": "What helps",
+    "avoid": "What to leave alone",
+    "asCharacter": "{path} as each character",
+    "asTainted": "{path} as each tainted character",
+    "advice": "The advice is this site’s own, worked out from what the wiki says about Repentance.",
+    "sources": "Facts read on the wiki",
+    "source": "{page} (revision {revision})",
+    "characterPage": "About {name}",
+    "characterStrategy": "How to win as {name}",
+    "loading": "Loading the strategy…",
+    "failed": "The strategy didn’t load. Check your connection, then open this page again."
   },
   "facts": {
     "charge": "Charge",

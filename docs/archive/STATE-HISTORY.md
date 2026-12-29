@@ -4,6 +4,14 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
+## As of 2026-12-28
+
+- PR #46 (the owner's ask): `/strategies`, how to beat every path with every character. A page for each of the 34 characters (what
+  goes well and wrong, ways to play them with the pickups to look for, and a way through all ten paths with what each
+  unlocks) and for each path (getting there, the fight, what helps, and every character's note). The advice is the
+  site's own, from the wiki's facts with page and revision (decision 0011). 1,186 pages, 1,141 before. The menu has
+  six links, so on phones and tablets it has rows of its own (`dev plans/contracts/strategies.md`).
+
 ## As of 2026-12-27
 
 - PR #45 (merged and live 2026-12-27 as `bf541cf`, the owner's ask): one layout for every page. Sections divided by a rule with even space, the

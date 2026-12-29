@@ -121,6 +121,21 @@ describe("bundle check", () => {
     ]);
   });
 
+  it("holds the strategies to the same rule, in a chunk of their own", () => {
+    const files = { ...SPLIT, "strategies-e5.js": "strategies" };
+    const chunks = (more) => report({ "index-a1.js": APP, "data-b2.js": DATA, "vendor-c3.js": VENDOR, ...more });
+    const alone = { "strategies-e5.js": ["data/strategies.json"] };
+    expect(checkBundle(fakeDist(files, preload("data-b2.js")), chunks(alone))).toEqual([]);
+    expect(checkBundle(fakeDist(files, preload("data-b2.js", "strategies-e5.js")), chunks(alone))).toEqual([
+      "index.html modulepreloads strategies-e5.js, which pages load on demand",
+    ]);
+    const both = { "strategies-e5.js": ["data/strategies.json", "data/details.json"] };
+    expect(checkBundle(fakeDist(files, preload("data-b2.js")), chunks(both))).toEqual([
+      "data/details.json is in strategies-e5.js, not alone in one details chunk",
+      "data/strategies.json is in strategies-e5.js, not alone in one strategies chunk",
+    ]);
+  });
+
   it("fails a page with no entry script", () => {
     const dist = fakeDist({ "data-b2.js": "data" });
     writeFileSync(path.join(dist, "index.html"), "<head></head>");

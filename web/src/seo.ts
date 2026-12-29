@@ -47,6 +47,9 @@ export type PageKind =
   | "abyssLocusts"
   | "virtuesWisps"
   | "birthright"
+  | "strategies"
+  | "strategy"
+  | "path"
   | "about"
   | "admin"
   | "notFound";
@@ -117,6 +120,7 @@ export function siteValues(data: GameData = gameData, domain: string = SITE.doma
     transformations: data.transformations.length,
     cards: data.cards.length,
     pills: data.pills.length,
+    routes: data.paths.length,
     achievements: data.achievements.length,
     achievementsBase: data.achievements.filter((a) => !a.plus).length,
     achievementsHow: data.achievements.filter((a) => a.how).length,
@@ -265,6 +269,7 @@ const LISTS: Record<string, PageKind> = {
   [LOOKUPS.abyssLocusts]: "abyssLocusts",
   [LOOKUPS.virtuesWisps]: "virtuesWisps",
   [LOOKUPS.birthright]: "birthright",
+  "/strategies": "strategies",
   "/about": "about",
   // The owner's inbox. A page like the others, but never indexed and never in the sitemap.
   "/admin": "admin",
@@ -300,6 +305,13 @@ export function describePage(path: string, data: GameData = gameData, domain: st
     if (section === "cards" || section === "pills") {
       const found = data[section].find((r) => r.slug === slug);
       if (found) return page(data, domain, section === "cards" ? "card" : "pill", clean, undefined, pocketValues(data, found));
+    }
+    // A character's strategy and a path's share one address family: `validate` keeps their names apart.
+    if (section === "strategies") {
+      const character = data.characterBySlug.get(slug);
+      if (character) return page(data, domain, "strategy", clean, undefined, { name: character.name });
+      const path = data.paths.find((p) => p.slug === slug);
+      if (path) return page(data, domain, "path", clean, undefined, { beat: path.beat });
     }
   }
   return page(data, domain, "notFound", clean);

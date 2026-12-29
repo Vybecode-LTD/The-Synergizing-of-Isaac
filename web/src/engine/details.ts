@@ -5,6 +5,8 @@
  * pass 500 kB, and the builder opens without it.
  */
 
+import { isRecord, readPageBlock } from "./page-block";
+
 export interface DetailNote {
   /** The condition, ready to print: "With another copy", "As Keeper or Tainted Keeper", "Golden". */
   label: string;
@@ -124,9 +126,6 @@ export function birthrightRows(details: Details, data: { characters: readonly { 
 /** The element the server puts a page's own lines in (api/app/server_copy.py, DETAILS_ELEMENT_ID). */
 export const PAGE_DETAILS_ELEMENT_ID = "page-details";
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
 /**
  * The entry of details.json for the page the server sent, in the file's own shape with nothing else in it:
  * enough for the first paint, so nothing moves when the whole file arrives. Null on the dev server, in
@@ -135,23 +134,11 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
  * (`data-path`), and a list page's block holds one part of every item, which must never be painted as an
  * item's whole entry.
  */
-export function readPageDetails(
-  doc: Document | undefined = globalThis.document,
-  path: string = globalThis.location?.pathname ?? "",
-): Details | null {
-  const element = doc?.getElementById(PAGE_DETAILS_ELEMENT_ID);
-  const text = element?.textContent;
-  if (!element || !text) return null;
-  const sentFor = element.getAttribute("data-path");
-  if (sentFor !== null && sentFor !== (path.replace(/\/+$/, "") || "/")) return null;
-  try {
-    const found: unknown = JSON.parse(text);
-    if (!isRecord(found) || typeof found.version !== "string") return null;
-    if (![found.items, found.trinkets, found.birthright, found.cards ?? {}, found.pills ?? {}].every(isRecord)) return null;
-    return found as unknown as Details;
-  } catch {
-    return null;
-  }
+export function readPageDetails(doc?: Document, path?: string): Details | null {
+  const found = readPageBlock<Details>(PAGE_DETAILS_ELEMENT_ID, ["items", "trinkets", "birthright"], doc, path);
+  if (!found || typeof found.version !== "string") return null;
+  // Only the block of a card's or pill's page has these two.
+  return [found.cards, found.pills].every((part) => part === undefined || isRecord(part)) ? found : null;
 }
 
 let pending: Promise<Details> | undefined;
