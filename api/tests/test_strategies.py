@@ -302,3 +302,13 @@ def test_a_path_s_page_carries_the_path_and_each_character_s_note_for_it_alone(c
 @pytest.mark.parametrize("path", ["/strategies", "/characters/azazel", "/", "/strategies/the-void"])
 def test_no_other_page_carries_one(client: TestClient, path: str) -> None:
     assert sent(client.get(path).text) is None
+
+
+def test_plan_c_comes_with_what_makes_it_lose_the_run() -> None:
+    """Plan C kills the player seconds later: before Delirium's win counts, and before a slowed Beast's."""
+    paths = STRATEGIES["paths"]
+    tips = {slug: " ".join(tip for tip in paths[slug]["tips"] if "Plan C" in tip) for slug in paths}
+    assert "come back in the same room" in tips["delirium"]
+    assert "I'm Drowsy" in tips["the-beast"]
+    lazarus = STRATEGIES["characters"]["lazarus"]["paths"]["delirium"]
+    assert "Plan C" in lazarus and "same room" in lazarus

@@ -273,14 +273,19 @@
       "tips": [
         "Slow it down or hold it still: Stop Watch, Broken Modem, Mom's Contacts or the pill I'm Drowsy.",
         "Changing shape shrugs off status effects, so put them on again.",
-        "Chaos Card does nothing here. Plan C works, if you have an extra life to come back on.",
+        "Chaos Card does nothing here. Plan C kills it, but you die before the win counts unless you come back in the same room. Lazarus, Inner Child and Soul of Lazarus do that. A life that puts you back outside the room means fighting it again.",
+        "Lazarus' Rags work with Plan C too, but the mark goes to Lazarus. In Repentance+, Plan C waits long enough to count for anyone.",
         "Don't settle in one spot. It won't."
       ],
       "items": [
         "Stop Watch",
         "Broken Modem",
         "Mom's Contacts",
-        "Plan C"
+        "Plan C",
+        "Inner Child"
+      ],
+      "cards": [
+        "Soul of Lazarus"
       ],
       "pills": [
         "I'm Drowsy..."
@@ -289,6 +294,10 @@
         {
           "page": "The Void",
           "revision": 275691
+        },
+        {
+          "page": "Plan C",
+          "revision": 276450
         },
         {
           "page": "Delirium",
@@ -374,7 +383,7 @@
         "On the climb hits cost a full heart, and there are no Devil or Angel Rooms. Heal before Mom.",
         "Anything that lasts for one room lasts the whole Beast fight. Era Walk and I'm Drowsy are superb.",
         "Your active gains two charges for each Harbinger.",
-        "Chaos Card doesn't work. Plan C does, but only after the fourth Harbinger.",
+        "Chaos Card doesn't work. Plan C does, but only after the fourth Harbinger, and never after I'm Drowsy: The Beast dies too slowly and you go first.",
         "Arcing shots and familiars that walk are poor here. Bombs hurt The Beast well."
       ],
       "items": [
@@ -1060,7 +1069,7 @@
         "cathedral-and-chest": "The Chest is a new floor, so you get a new life at the top of it. Spend the Cathedral's on Isaac if you need to.",
         "sheol-and-dark-room": "Two floors, two revivals, against bosses that take full hearts. Keep both for the boss doors, not the rooms before them.",
         "mega-satan": "Skip deals, since you need the containers. Mega Satan is on the same floor as the last boss, so arrive with that floor's life unspent.",
-        "delirium": "Plan C with a life in hand works here. Without it, die early in the fight if you must: Risen is the better form for the rest.",
+        "delirium": "With this floor's life unspent, Plan C works: you stand up in the same room and the win counts. Without it, die early in the fight if you must: Risen is the better form for the rest.",
         "mother": "A life per floor covers one mistake in the chase and another against Mother. Heal after each death: the Mausoleum still wants two full hearts.",
         "the-beast": "A new floor means a new life, and the climb is a long run of floors. Home is a single one, so keep its life for The Beast.",
         "greed-mode": "One life per floor over seven floors is generous. Use it on the extra wave that opens the Devil or Angel Room."
@@ -1072,6 +1081,10 @@
         {
           "page": "Lazarus",
           "revision": 276744
+        },
+        {
+          "page": "Plan C",
+          "revision": 276450
         }
       ]
     },
