@@ -4,15 +4,17 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## State (2026-12-29)
 
-- **isaac.toys is live from `main` `2b5fed8`** (PR #46, merged 10:25 am EST with the owner's OK): 719 items, 507
+- **isaac.toys is live from `main` `ab5bba0`** (PR #47, merged 11:23 am EST with the owner's OK): 719 items, 507
   synergies, 1,186 pages, AI on. Smoke test 14 of 14 and live browser test 48 of 48 in one run (`docs/TESTING.md`).
 - **PR #45**: the owner set the ideas list aside and asked for the site to be polished: even spacing, defined sections, the
   Abyss locust with a picture. Contract: `dev plans/contracts/layout-polish.md`.
 - **PR #46**: the strategies section the owner asked for. 45 pages, and a menu of six links. Contract:
   `dev plans/contracts/strategies.md`; how it is sourced: decision 0011.
-- **PR #47** (`fix/strategies-advice`, open, waits for the owner's OK to merge): every pickup the strategies name was read on its
+- **PR #47** (merged and live): every pickup the strategies name was read on its
   own wiki page. 41 pieces of advice corrected, on 18 characters and 6 paths; the rest stood. What was wrong:
   `docs/TESTING.md`, the PR #47 entry.
+- **`docs/strategies-advice-live`**: a local branch, not pushed, one docs commit (PR #47's live results). Start the next branch
+  from it, so it goes in with the next pull request.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 - **The weekly backup and fold did not run on Monday 28 December**: GitHub never started the job ("your account is locked due to a
   billing issue"). Checks ran normally on 28 and 29 December after that, and the live Community list was empty, so nothing was
@@ -28,7 +30,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Next steps
 
-1. Merge PR #47 on the owner's OK, then smoke-test and run the live browser test. Then ask about IndexNow for the 45 new pages.
+1. Ask the owner about IndexNow for the 45 strategy pages: their advice is checked now, so nothing holds it back.
 2. More polish, if the owner names places. Ask which page before guessing.
 3. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
 4. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,

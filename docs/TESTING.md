@@ -507,7 +507,9 @@ below says when it last ran.
   or not in it (Tainted Eden's pools); a pickup that doesn't do what it was listed for (Number One and Mom's Eye for a longer
   beam, Rotten Baby beside Gnawed Leaf); a missing condition (2 of Hearts needs more than 12 charges); and one with no reason
   given. 36 tests in `test_strategies.py` hold them, all seen red on the old advice. Run here: 324 API tests (strategies,
-  pages, smoke, parity) and 220 web tests (the engine, the strategy pages, titles). How strong the advice is stays the
+  pages, smoke, parity) and 220 web tests (the engine, the strategy pages, titles). Live from `ab5bba0` (11:24 am EST): smoke
+  test 14 of 14 (`--ai skip --indexable`), browser test 48 of 48 in one run, and all 764 texts of the 44 path and character
+  pages read back from the live site; the 23 fully replaced ones are gone. How strong the advice is stays the
   site's view: nobody has played it.
 - **Passed 2026-12-27: 35 of 35 in one run.** Just before it a probe loaded `github.com` 5 of 6 times, Wikipedia 6 of 6
   and two isaac.toys pages 12 of 12. The hang went away by itself and its cause is still not found, so it can come back:

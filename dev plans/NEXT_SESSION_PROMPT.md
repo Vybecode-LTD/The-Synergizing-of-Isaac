@@ -18,14 +18,15 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `2b5fed8` (PR #46: `/strategies`, the owner's ask of 28 December), live: 719 items, 507 synergies, 1,186 pages, AI on.
+- `main` `ab5bba0` (PR #47; #46 added `/strategies`, the owner's ask of 28 December), live: 719 items, 507 synergies, 1,186 pages, AI on.
   Live browser test 48 of 48. Contract: `dev plans/contracts/strategies.md`; decision 0011.
-- PR #47 (`fix/strategies-advice`): the strategies' advice corrected from each pickup's own wiki page. Open, or merged by now.
+- PR #47 corrected the strategies' advice from each pickup's own wiki page. Its live results are one docs commit on the
+  local branch `docs/strategies-advice-live`, not pushed: branch from it.
 - **The ideas list is on hold** (the owner: polish what exists first).
 
 ## 4. First job, then the order
 1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`.
-2. If PR #47 is open, ask to merge it. Then ask what's next: if polish, which page, and what looks wrong. Don't guess,
+2. Ask about IndexNow for the 45 strategy pages, and what's next: if polish, which page, and what looks wrong. Don't guess,
    and don't start an idea unless they bring the list back. Before-and-after pictures go to them before a merge.
 3. After a merge (`gh pr merge N --merge --match-head-commit <sha>`): smoke test, then `SITE=https://isaac.toys npm run
    e2e -- --fully-parallel --workers=4` (48 tests, about a minute).
