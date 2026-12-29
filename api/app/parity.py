@@ -63,6 +63,13 @@ PATHS = [
     "/abyss-locusts",
     "/book-of-virtues-wisps",
     "/birthright",
+    "/strategies",
+    "/strategies/azazel",
+    "/strategies/jacob-and-esau",
+    "/strategies/tainted-blue-baby",
+    "/strategies/moms-heart",
+    "/strategies/cathedral-and-chest",
+    "/strategies/greed-mode",
     "/about",
     "/admin",
     "/pools/devil",
@@ -73,6 +80,9 @@ PATHS = [
     "/transformations/Guppy",
     "/Birthright",
     "/birthright/isaac",
+    "/Strategies",
+    "/strategies/azazel/mother",
+    "/strategies/the-void",
     "/items/no-such-item",
     "/nowhere/at/all",
 ]
@@ -191,6 +201,27 @@ POCKET_LISTS: list[tuple[str, int]] = [
 ]
 
 
+# Characters whose unlocks on every path both sides must name the same way (contracts/strategies.md): one per
+# mark, the character whose first mark the sources word differently, and a tainted one, who earns fewer.
+REWARDS = ["isaac", "keeper", "tainted-isaac"]
+
+
+def strategy_rewards(data: GameData, slug: str) -> dict[str, Any]:
+    character = data.character_by_slug[slug]
+    return {
+        "slug": slug,
+        "paths": {p["slug"]: [[label, a["id"]] for label, a in data.path_rewards(character, p)] for p in data.paths},
+    }
+
+
+def strategy_pickups(data: GameData) -> dict[str, list[str]]:
+    """The addresses each path's "What helps" links, in order."""
+    return {
+        slug: [f"/{kind}/{r['slug']}" for kind, r in data.strategy_pickups(entry)]
+        for slug, entry in data.strategies["paths"].items()
+    }
+
+
 def pocket_related(data: GameData, kind: str, n: int) -> dict[str, Any]:
     record = next(r for r in (data.cards if kind == "card" else data.pills) if r["id"] == n)
     return {"kind": kind, "id": n, "ids": [r["id"] for r in data.pocket_related(kind, record)]}
@@ -271,6 +302,8 @@ def snapshot(data: GameData) -> dict[str, Any]:
         "cardGroups": [{"type": g["type"], "cards": [c["id"] for c in g["cards"]]} for g in data.card_groups()],
         "pocketRelated": [pocket_related(data, kind, n) for kind, n in POCKET_RELATED],
         "pocketLists": [{"kind": kind, "id": n, "lists": data.pocket_lists(kind, n)} for kind, n in POCKET_LISTS],
+        "strategyRewards": [strategy_rewards(data, slug) for slug in REWARDS],
+        "strategyPickups": strategy_pickups(data),
     }
 
 

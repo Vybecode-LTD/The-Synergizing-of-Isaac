@@ -1,0 +1,2776 @@
+{
+  "paths": {
+    "moms-heart": {
+      "short": "The end of the Womb, and the way into everything after it. Mom's Heart waits here until you have beaten her eleven times. From then on it is It Lives!, which always opens both ways on.",
+      "reach": [
+        "Beat Mom and go down through both Womb floors. Nothing special is needed.",
+        "After Mom's Heart, the way up is only in an Angel Room and the way down only in a Devil Room. After It Lives! both are always open.",
+        "Finish inside 30 minutes if you also want the Blue Womb. Its door opens for nobody after that."
+      ],
+      "fight": [
+        "It Lives! has 950 health and calls in help, in three waves.",
+        "First come Eyes, Flesh Mobile Hosts, Polycephalus and Fistula. Then Knights, Walking Boils, Teratoma and Chub. Last come Lumps, Globins, Tumors and Hearts."
+      ],
+      "tips": [
+        "The Bible or XV - The Devil? ends it in one use. Both work on Mom too.",
+        "Shots that pierce, home or hit the whole room keep hurting the heart while its helpers crowd in."
+      ],
+      "items": [
+        "The Bible",
+        "We Need To Go Deeper!"
+      ],
+      "cards": [
+        "XV - The Devil?"
+      ],
+      "sources": [
+        {
+          "page": "It Lives!",
+          "revision": 270201
+        },
+        {
+          "page": "Cathedral",
+          "revision": 266962
+        },
+        {
+          "page": "Sheol",
+          "revision": 262059
+        }
+      ]
+    },
+    "boss-rush": {
+      "short": "Thirty bosses, two at a time, behind a door that only opens for quick runs. Getting there is a race; winning is about lasting.",
+      "reach": [
+        "Beat Mom inside 20 minutes on the clock in the Depths, the Necropolis or the Dank Depths. In the Mausoleum or Gehenna you have 25.",
+        "Mom's room then has a second door. If you visit the Devil Room first, be back before the limit.",
+        "Mama Mega! opens the door after the limit has passed."
+      ],
+      "fight": [
+        "Four Treasure Room items stand in the middle. Take one and the 15 waves begin, two bosses to a wave.",
+        "Another item is the reward for the last wave.",
+        "The bosses drop hearts as they die: always on Normal, sometimes on Hard."
+      ],
+      "tips": [
+        "Kill Carrion Queen quickly.",
+        "Bosses that fire Brimstone hurt each other. Stand so that The Gate's beam crosses its partner.",
+        "Too weak to finish? Take an item and teleport out: you keep it without the fight. You don't earn the mark.",
+        "Dark Bum turns the hearts the bosses drop into Black Hearts."
+      ],
+      "items": [
+        "Mama Mega!",
+        "Dark Bum"
+      ],
+      "sources": [
+        {
+          "page": "Boss Rush",
+          "revision": 274391
+        }
+      ]
+    },
+    "hush": {
+      "short": "A huge bullet fight behind a 30 minute door. Beat it once and The Void opens up, which makes this the surest way to Delirium.",
+      "reach": [
+        "Beat Mom's Heart ten times to unlock the floor.",
+        "After that, beat Mom's Heart or It Lives! inside 30 minutes and its door opens in that room. Don't leave first: coming back after the limit finds it shut.",
+        "Mama Mega! or Strange Key opens it late.",
+        "The floor has four Locked Chests, two locked Treasure Rooms with a choice of two each, and a shop with six goods. Arrive with keys and coins."
+      ],
+      "fight": [
+        "6,666 health over two forms. The first fights like ???.",
+        "Stop hurting it for too long and it heals. Below 40% its attacks speed up.",
+        "Its armour grows against very high damage, so steady fire is worth more than one huge hit."
+      ],
+      "tips": [
+        "Anything that eats bullets is worth more here than another damage up.",
+        "Emergency Contact lowers its armour for about five seconds: spend your burst then.",
+        "Eraser on the first form skips the second. Chaos Card kills only the form it hits.",
+        "Leave the pill I'm Drowsy alone in this fight.",
+        "The first win ever ends the run. After that you can go on to Sheol, the Cathedral or The Void from here."
+      ],
+      "items": [
+        "Stop Watch",
+        "Trinity Shield",
+        "Circle of Protection",
+        "Host Hat",
+        "Infamy",
+        "Dry Baby",
+        "Farting Baby",
+        "Psy Fly",
+        "Saturnus",
+        "Eraser",
+        "Mama Mega!"
+      ],
+      "trinkets": [
+        "Strange Key"
+      ],
+      "cards": [
+        "Emergency Contact",
+        "Chaos Card"
+      ],
+      "sources": [
+        {
+          "page": "??? (Floor)",
+          "revision": 270070
+        },
+        {
+          "page": "Hush",
+          "revision": 274541
+        }
+      ]
+    },
+    "cathedral-and-chest": {
+      "short": "Up into the light: Isaac first, then his chest, then ??? at the bottom of it. The kinder of the two endings, with free items on the last floor.",
+      "reach": [
+        "Take the beam of light after It Lives!. After Mom's Heart, only an Angel Room has it.",
+        "Pick up The Polaroid from Mom, and Isaac's chest takes you on to the Chest. Mom starts dropping it once you have beaten Isaac five times.",
+        "Without The Polaroid, a teleport to an I AM ERROR room or a Black Market in the Cathedral can still get you down.",
+        "The Chest starts with four Locked Chests, and every chest on the floor holds a Treasure Room item. Bring keys."
+      ],
+      "fight": [
+        "Isaac stands still and does nothing until you hurt him. Next come small angels and beams of light. Then he flies and fills the room with beams, each marked by a shadow first.",
+        "??? is the same fight, faster. Some shots home in, flies soak up your tears, and at the end it teleports on top of anyone who stands still."
+      ],
+      "tips": [
+        "Neither boss moves before your first hit, so make it a big one. Stack Anti-Gravity tears, or lay bombs and set them all off with Remote Detonator.",
+        "Watch the floor, not the boss, once the beams start.",
+        "Keep moving through ???'s last form."
+      ],
+      "items": [
+        "The Polaroid",
+        "Anti-Gravity",
+        "Remote Detonator",
+        "Kidney Stone"
+      ],
+      "sources": [
+        {
+          "page": "Cathedral",
+          "revision": 266962
+        },
+        {
+          "page": "Isaac (Boss)",
+          "revision": 267022
+        },
+        {
+          "page": "Chest (Floor)",
+          "revision": 274004
+        },
+        {
+          "page": "??? (Boss)",
+          "revision": 273799
+        }
+      ]
+    },
+    "sheol-and-dark-room": {
+      "short": "Down into the dark: Satan, then The Lamb in the Dark Room. It hits harder than the way up, and starts you with four free Devil Room items.",
+      "reach": [
+        "Take the trapdoor after It Lives!. After Mom's Heart, only a Devil Room has it.",
+        "We Need To Go Deeper! or the rune Ehwaz digs a way down from the second Womb floor.",
+        "Pick up The Negative from Mom, and Satan's chest takes you on to the Dark Room. That needs five wins over Satan first.",
+        "A Black Market or I AM ERROR room in Sheol can reach it too, and so can a Sacrifice Room from the twelfth sacrifice on, half the time.",
+        "The Dark Room starts with four Red Chests holding Devil Room items. Taking them doesn't stop Angel Rooms."
+      ],
+      "fight": [
+        "Satan sends The Fallen and two Kamikaze Leeches first. Then come spreads of shots, curved beams from his hands with a gap in the middle, and one beam straight down. Last, two feet stomp in turn. Hits cost a full heart. He has 1,200 health.",
+        "The Lamb has 2,600. Rings, turning sprays and homing lines come first. At half health its head comes off: the head charges and fires four turning beams, while the body keeps shooting."
+      ],
+      "tips": [
+        "Never use The Bible or XV - The Devil? on Satan. It kills you.",
+        "Satan's feet hurt the leeches, and the leeches' blasts hurt Satan. Let them meet.",
+        "Kill The Lamb's head first and the body fills the room with flies. Kill the body first and the room goes dark.",
+        "Bombs don't open doors in the Dark Room, and most rooms hold a boss. Keep some health back."
+      ],
+      "items": [
+        "The Negative",
+        "We Need To Go Deeper!",
+        "Pyromaniac",
+        "Host Hat"
+      ],
+      "cards": [
+        "Ehwaz"
+      ],
+      "avoid": [
+        "The Bible"
+      ],
+      "sources": [
+        {
+          "page": "Sheol",
+          "revision": 262059
+        },
+        {
+          "page": "Satan",
+          "revision": 275699
+        },
+        {
+          "page": "Dark Room",
+          "revision": 274246
+        },
+        {
+          "page": "The Lamb",
+          "revision": 269815
+        }
+      ]
+    },
+    "mega-satan": {
+      "short": "Behind the golden gate in the first room of the Chest or the Dark Room. The hard part is the key: it comes in two halves, and two angels have them.",
+      "reach": [
+        "The two halves come from Uriel and Gabriel. Bomb the statue in an Angel Room to fight one. That works once you have beaten the Chest or the Dark Room.",
+        "For Angel Rooms, take no devil deals. A Devil Room door has to have appeared on an earlier floor too. Red Chest items don't count against you.",
+        "Holding one half makes the next Angel Room likelier. A beggar that pays out helps as well.",
+        "In a Sacrifice Room, the third and fifth sacrifices often bless you, and the sixth can take you to the Angel Room itself.",
+        "Dad's Key, Get Out Of Jail Free Card or Mr. Me! opens the gate with no key at all."
+      ],
+      "fight": [
+        "5,000 health and no health bar. Two hands with 600 each guard him: breaking one takes 100 off him, and it is back in 30 seconds.",
+        "In between he sends the Horsemen, the Super Sins, then Fallen Uriel and Fallen Gabriel.",
+        "After 3,000 damage the second form is nothing but bullet patterns."
+      ],
+      "tips": [
+        "Clear each wave before you go back to him.",
+        "Chaos Card skips only the first form.",
+        "In Repentance the Void portal appears half the time afterwards. In Repentance+ it always does."
+      ],
+      "items": [
+        "Key Piece #1",
+        "Key Piece #2",
+        "Dad's Key",
+        "Mr. Me!",
+        "Book of Virtues"
+      ],
+      "cards": [
+        "Get Out Of Jail Free Card",
+        "Chaos Card"
+      ],
+      "sources": [
+        {
+          "page": "Mega Satan",
+          "revision": 273862
+        },
+        {
+          "page": "Angel Room",
+          "revision": 275056
+        },
+        {
+          "page": "Key Piece 1",
+          "revision": 265018
+        },
+        {
+          "page": "Key Piece 2",
+          "revision": 265019
+        }
+      ]
+    },
+    "delirium": {
+      "short": "Somewhere in The Void, among a floor full of boss rooms, is a boss with 10,000 health that turns into the others. Hush always opens the way.",
+      "reach": [
+        "Beat Hush once to unlock The Void.",
+        "Hush always leaves a portal. It Lives! has a 10% chance of one, Isaac and Satan 15%, ??? and The Lamb 20%, Mega Satan 50%.",
+        "In Repentance+, ???, The Lamb, Mega Satan and Mother always leave one.",
+        "The floor is very large and has several boss rooms. Delirium is in one of them, so expect to fight your way round."
+      ],
+      "fight": [
+        "Delirium teleports about and turns into bosses you met on this run. The lower its health, the faster it changes.",
+        "It has armour only while it is something else."
+      ],
+      "tips": [
+        "Slow it down or hold it still: Stop Watch, Broken Modem, Mom's Contacts or the pill I'm Drowsy.",
+        "Changing shape shrugs off status effects, so put them on again.",
+        "Chaos Card does nothing here. Plan C kills it, but you die before the win counts unless you come back in the same room. Lazarus, Inner Child and Soul of Lazarus do that. A life that puts you back outside the room means fighting it again.",
+        "Lazarus' Rags work with Plan C too, but the mark goes to Lazarus. In Repentance+, Plan C waits long enough to count for anyone.",
+        "Don't settle in one spot. It won't."
+      ],
+      "items": [
+        "Stop Watch",
+        "Broken Modem",
+        "Mom's Contacts",
+        "Plan C",
+        "Inner Child"
+      ],
+      "cards": [
+        "Soul of Lazarus"
+      ],
+      "pills": [
+        "I'm Drowsy..."
+      ],
+      "sources": [
+        {
+          "page": "The Void",
+          "revision": 275691
+        },
+        {
+          "page": "Plan C",
+          "revision": 276450
+        },
+        {
+          "page": "Delirium",
+          "revision": 269961
+        }
+      ]
+    },
+    "mother": {
+      "short": "The long side route: Downpour, the Mines, the Mausoleum, then the Corpse. Each door has a price, and you have to build a knife on the way.",
+      "reach": [
+        "Beat Hush three times to unlock the route. After a Basement boss, a key opens the door to Downpour or Dross.",
+        "On the second Downpour floor, the white fire turns you into a ghost with one hit to live. Walk through the mirror and find Knife Piece 1 on the other side.",
+        "After the next boss, two bombs open the Mines or Ashpit. On their second floor, press three rail plates, or fly to the end with two bombs. Take Knife Piece 2, then run from Mother's Shadow with your items switched off.",
+        "The Mausoleum or Gehenna door takes two full hearts. At the bottom waits a stronger Mom. Use the knife on the door of flesh, beat a harder Mom's Heart, and go down to the Corpse."
+      ],
+      "fight": [
+        "The Corpse has no shops or item rooms, and every hit there costs a full heart.",
+        "Mother has 4,222 health over two forms, and no health bar."
+      ],
+      "tips": [
+        "Save bombs for Mother: each does 100 and ignores her armour. One in her path stalls the second form's charge.",
+        "Keep Chaos Card for the second form. It kills only one.",
+        "Ace of Hearts, used during her dead Isaacs attack, gives about ten hearts.",
+        "Go round her to dodge the ball that splits.",
+        "Dad's Key, Mr. Me! or Sharp Key opens the Mausoleum door for nothing. Sharp Key or Cracked Orb opens the flesh door without the knife."
+      ],
+      "items": [
+        "Knife Piece 1",
+        "Knife Piece 2",
+        "Sharp Key",
+        "Cracked Orb",
+        "Anarchist Cookbook",
+        "Curse of the Tower",
+        "Rotten Tomato",
+        "Gnawed Leaf",
+        "Dad's Key",
+        "Mr. Me!"
+      ],
+      "trinkets": [
+        "Broken Padlock",
+        "Crow Heart"
+      ],
+      "cards": [
+        "Ace of Hearts",
+        "Chaos Card"
+      ],
+      "sources": [
+        {
+          "page": "Downpour",
+          "revision": 266984
+        },
+        {
+          "page": "Mines",
+          "revision": 276079
+        },
+        {
+          "page": "Mausoleum",
+          "revision": 276609
+        },
+        {
+          "page": "Corpse",
+          "revision": 265534
+        },
+        {
+          "page": "Mother",
+          "revision": 276718
+        }
+      ]
+    },
+    "the-beast": {
+      "short": "Turn back at the Depths and climb all the way home with what you have. Then Dogma, four riders and The Beast, one after another.",
+      "reach": [
+        "Beat Mother once. From then on, the first room of the second Depths floor has a strange door. The Mausoleum doesn't have it.",
+        "Beat Mom, take The Polaroid or The Negative, and teleport out of her room. The Marked Skull on that floor always drops 0 - The Fool for this.",
+        "The door takes the photo. Sharp Key, Cracked Orb, Soul of Cain or Broken Padlock opens it too.",
+        "Find Dad's Note, then climb. Treasure and boss rooms are as you left them, so a Treasure Room you skipped is still full. Trinkets you left there have become Cracked Keys."
+      ],
+      "fight": [
+        "Dogma has 2,400 health. First hurt the television, not the figure beside it. Then it grows wings: spreads of feathers, a ball of beams and six charges.",
+        "Four Ultra Harbingers follow, one after another, then The Beast with 10,000 health. Everyone flies, and there is no way out once it starts."
+      ],
+      "tips": [
+        "On the climb hits cost a full heart, and there are no Devil or Angel Rooms. Heal before Mom.",
+        "Anything that lasts for one room lasts the whole Beast fight. Era Walk and I'm Drowsy are superb.",
+        "Your active gains two charges for each Harbinger.",
+        "Chaos Card doesn't work. Plan C does, but only after the fourth Harbinger, and never after I'm Drowsy: The Beast dies too slowly and you go first.",
+        "Arcing shots and familiars that walk are poor here. Bombs hurt The Beast well."
+      ],
+      "items": [
+        "Dad's Note",
+        "Sharp Key",
+        "Cracked Orb",
+        "Sprinkler",
+        "Box of Friends",
+        "The Book of Belial",
+        "Plan C"
+      ],
+      "trinkets": [
+        "Faded Polaroid",
+        "Broken Padlock"
+      ],
+      "cards": [
+        "Era Walk",
+        "0 - The Fool",
+        "Soul of Cain"
+      ],
+      "pills": [
+        "I'm Drowsy..."
+      ],
+      "avoid": [
+        "Ipecac",
+        "Haemolacria",
+        "Dr. Fetus",
+        "Censer",
+        "Night Light"
+      ],
+      "sources": [
+        {
+          "page": "Dad's Note",
+          "revision": 268977
+        },
+        {
+          "page": "Ascent",
+          "revision": 268735
+        },
+        {
+          "page": "Home",
+          "revision": 273959
+        },
+        {
+          "page": "Dogma",
+          "revision": 269828
+        },
+        {
+          "page": "The Beast",
+          "revision": 276137
+        }
+      ]
+    },
+    "greed-mode": {
+      "short": "Seven floors, one arena each, and a shop that always restocks. You win or lose it on how you spend your coins.",
+      "reach": [
+        "Choose Greed Mode, or Greedier once you have it, on the character screen.",
+        "Each floor pays up to 27 coins, or 22 in Greedier. Killing faster pays no more.",
+        "The shop always sells a key, a heart, a shop item and a boss item. The silver Treasure Room gives Boss pool items.",
+        "The Devil or Angel Room opens only after the extra wave at the end of a floor."
+      ],
+      "fight": [
+        "Greedier has shorter timers and a second form for the last boss. Winning it also gives the Greed mark.",
+        "Ultra Greed has 3,500 health. Each hit costs a full heart and scatters your coins, and any coin he walks over heals him. With many coins or monsters about he blocks, so shoot the coins.",
+        "Ultra Greedier's second form has 2,500: coins that explode, fists that send gold lasers from the doors, and jumps that send out waves of rock."
+      ],
+      "tips": [
+        "Stay near the middle of the arena, and do all the waves in one go: room-long effects last through every wave.",
+        "Each wave charges your active like a cleared room.",
+        "Homing shots are excellent. So is anything that makes the shop cheaper.",
+        "Spend before the last fight. Ultra Greed scatters whatever you kept.",
+        "Eraser on Ultra Greed at the very end of his health skips the Greedier form."
+      ],
+      "items": [
+        "Steam Sale",
+        "Keeper's Sack",
+        "Charm of the Vampire",
+        "Leech",
+        "Sack of Pennies",
+        "A Quarter",
+        "A Dollar",
+        "Mystery Sack",
+        "Sack of Sacks",
+        "Bomb Bag",
+        "Crooked Penny",
+        "Linger Bean",
+        "Brown Nugget",
+        "Eraser"
+      ],
+      "sources": [
+        {
+          "page": "Greed Mode",
+          "revision": 276559
+        },
+        {
+          "page": "Ultra Greed",
+          "revision": 276754
+        }
+      ]
+    }
+  },
+  "characters": {
+    "isaac": {
+      "short": "The all-rounder. Nothing about him is special except The D6, and The D6 is enough: it turns every bad item into another try.",
+      "strengths": [
+        "The D6 rerolls every pedestal in the room, so a poor Treasure Room is never the end of it.",
+        "Three red hearts and average stats: any item fits, and he can pay for an early devil deal."
+      ],
+      "dangers": [
+        "He starts without The D6 until you have beaten Isaac with Blue Baby.",
+        "Nothing carries him if the items don't come. No damage by the Depths is the usual way his runs end."
+      ],
+      "approaches": [
+        {
+          "name": "Reroll for one big item",
+          "text": "Clear rooms until The D6 is charged, then open the Treasure Room. Spend rerolls on finding one item that changes how you shoot, and take health and speed as they come.",
+          "items": [
+            "The D6",
+            "The Battery",
+            "9 Volt",
+            "Brimstone",
+            "Polyphemus"
+          ]
+        },
+        {
+          "name": "Pay the devil early",
+          "text": "Three hearts cover one good deal on the first floors with something left over. Reroll a Devil Room you don't like before you give up on it, then live on soul hearts.",
+          "items": [
+            "The Pact",
+            "The Mark",
+            "The Relic"
+          ]
+        },
+        {
+          "name": "Two choices a pedestal",
+          "text": "With Birthright, each new pedestal switches between two items. Add The D6 and one room shows you four. Look for it whenever a shop or Treasure Room can be rerolled.",
+          "items": [
+            "Birthright",
+            "The D6"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Nothing special to do. If you reach the Womb with no damage item, use The D6 on every pedestal you pass, even good ones.",
+        "boss-rush": "Your stats are average, so save time on the route: Treasure Room, shop, boss, out. Reroll the four items if none of them adds damage.",
+        "hush": "Bring a charged D6 to the Blue Womb. Its two Treasure Rooms hold a pair each, so one reroll shows you two more items.",
+        "cathedral-and-chest": "The best floor in the game for The D6: every chest on the last floor is a Treasure Room item, and any of them can be rerolled.",
+        "sheol-and-dark-room": "Open all four Red Chests first, then use The D6 once. You reroll four Devil Room items for one charge.",
+        "mega-satan": "Skip the deals from the start and hunt Angel Rooms. Bomb the statue for its key half, and use The D6 on whatever item stands beside it.",
+        "delirium": "Go by way of Hush. Use the boss items you win in The Void with The D6 until one of them slows or pierces.",
+        "mother": "Each extra Treasure Room on the side route offers a pair, so The D6 gets twice as much from it as on the main path.",
+        "the-beast": "Leave a Treasure Room or two unopened on the way down. You can take them on the climb, with The D6 charged and nothing left to save it for.",
+        "greed-mode": "Every wave charges The D6. Use it on the silver Treasure Room between waves, not on the shop's hearts and keys."
+      },
+      "sources": [
+        {
+          "page": "Isaac",
+          "revision": 271504
+        }
+      ]
+    },
+    "magdalene": {
+      "short": "Slow, sturdy, and able to heal herself. She trades a poor first two floors for a health bar you can spend all run.",
+      "strengths": [
+        "Four red hearts and Yum Heart, so mistakes are cheap.",
+        "Health is money. She can afford devil deals, blood machines and Sacrifice Rooms that would end anyone else."
+      ],
+      "dangers": [
+        "Speed 0.85 makes the start slow, and slow is what timed doors punish.",
+        "Speed downs, Abaddon and an early Dead Cat throw away the health she is built on."
+      ],
+      "approaches": [
+        {
+          "name": "Spend the hearts",
+          "text": "Buy devil deals from the first floor, then refill with Yum Heart. Any battery makes the refill faster than the loss.",
+          "items": [
+            "Yum Heart",
+            "Habit",
+            "9 Volt",
+            "Sharp Plug"
+          ],
+          "trinkets": [
+            "AAA Battery"
+          ]
+        },
+        {
+          "name": "Bleed for rewards",
+          "text": "Use a Sacrifice Room on the first floor up to seven times, healing between hits. Blood machines and an IV Bag work the same way: health in, items and coins out.",
+          "items": [
+            "IV Bag",
+            "Gimpy",
+            "Old Bandage",
+            "Razor Blade",
+            "Piggy Bank"
+          ]
+        },
+        {
+          "name": "Never run dry",
+          "text": "Stack slow healing and smaller hits. With The Wafer and one steady healer, Yum Heart covers almost anything.",
+          "items": [
+            "The Wafer",
+            "Placenta",
+            "Charm of the Vampire",
+            "Leech",
+            "Little C.H.A.D.",
+            "Infamy",
+            "Holy Mantle"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Your health does the work. Get one damage item from the health you spend on the early floors and the fight looks after itself.",
+        "boss-rush": "The 20 minute door is the hard part. Take The Belt or any speed up over damage, and swallow her Speed Up pill at the start if you have unlocked it.",
+        "hush": "You will survive the bullets but may miss the door. Decide by the Depths: if the clock is past 20 minutes, look for Mama Mega! instead.",
+        "cathedral-and-chest": "Yum Heart between rooms means you can reach the Chest full. Isaac's beams do little to four hearts and a refill.",
+        "sheol-and-dark-room": "Hits cost a full heart here, and nobody has more to give. Buy deals all run, then take the four free ones at the start.",
+        "mega-satan": "Sacrifice Rooms are your way in. You can pay for the third, fifth and sixth sacrifices, which bless you or take you to an angel.",
+        "delirium": "A long fight suits a healer. Charge Yum Heart in the rooms around The Void and walk in with full hearts.",
+        "mother": "The two hearts for the Mausoleum door are cheap for you. The chase in the Mines isn't: find a speed up before you start it.",
+        "the-beast": "The climb hits for full hearts, but Yum Heart recharges all the way up. Go into Home full and keep the last charge for Dogma.",
+        "greed-mode": "Each wave charges Yum Heart. Stay in the arena for the whole floor and the button's half heart costs you nothing."
+      },
+      "hard": [
+        "boss-rush",
+        "hush"
+      ],
+      "sources": [
+        {
+          "page": "Magdalene",
+          "revision": 274175
+        }
+      ]
+    },
+    "cain": {
+      "short": "Fast, a little stronger than average, and lucky. He is happiest gambling: Lucky Foot makes pills safe and machines generous.",
+      "strengths": [
+        "Damage ×1.2 and speed 1.3 from the first room.",
+        "Lucky Foot turns bad pills into good ones, and pays out more from rooms, beggars and arcade machines."
+      ],
+      "dangers": [
+        "Two red hearts make early devil deals a poor trade.",
+        "Range is short, so you fight closer than you may be used to."
+      ],
+      "approaches": [
+        {
+          "name": "Work the arcade",
+          "text": "Take every pill, play every machine, pay every beggar. With Lucky Foot they come out ahead. Birthright puts an arcade with more machines on every floor that can have one.",
+          "items": [
+            "Lucky Foot",
+            "Birthright"
+          ],
+          "trinkets": [
+            "Paper Clip"
+          ]
+        },
+        {
+          "name": "Stay clean for the angels",
+          "text": "Leave the deals alone and give your spare coins to beggars. You are giving up very little, since two hearts buy almost nothing, and Angel Rooms are worth more to you.",
+          "items": [
+            "The Relic",
+            "Holy Mantle",
+            "Book of Virtues"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Speed 1.3 lets you walk round It Lives! and its helpers. Clear the small ones first; your range is too short to shoot past them.",
+        "boss-rush": "One of the easiest characters to get there in time. Skip the arcade on this run, since machines eat the minutes you gained.",
+        "hush": "You will make the door. Swallow every pill on the way: with Lucky Foot each one is a small upgrade for a very long fight.",
+        "cathedral-and-chest": "Paper Clip opens the locked chests on the last floor without a key. If you have it, hold on to it until the Chest is empty.",
+        "sheol-and-dark-room": "Skip deals until the Dark Room, then take the four free ones. Two hearts and full-heart hits don't mix, so bring soul hearts.",
+        "mega-satan": "You want Angel Rooms anyway. Pay beggars, bomb shopkeepers for coins to donate, and the two keys tend to follow.",
+        "delirium": "Use your speed. Stay moving, hit what it turns into, and let the lucky drops from The Void's rooms top you up.",
+        "mother": "You start with the key for Downpour, and speed 1.3 makes the chase in the Mines comfortable. Find two spare hearts before the Mausoleum.",
+        "the-beast": "Pills with Lucky Foot are free stats on the way down. Keep one I'm Drowsy if you find it: it lasts the whole last fight.",
+        "greed-mode": "Greed pays in coins and pickups, and luck adds to both. Move fast round the middle and make up for short range with speed."
+      },
+      "suits": [
+        "boss-rush",
+        "mega-satan"
+      ],
+      "sources": [
+        {
+          "page": "Cain",
+          "revision": 274128
+        }
+      ]
+    },
+    "judas": {
+      "short": "One heart and a lot of damage. Get through the first two floors without being hit and few characters hit harder.",
+      "strengths": [
+        "Damage ×1.35, and more for a room whenever you use The Book of Belial.",
+        "Holding the book makes a Devil or Angel Room 12.5% more likely."
+      ],
+      "dangers": [
+        "One red heart. Any mistake before the first health up can end the run.",
+        "Paying for a deal with that heart leaves you nothing, so soul hearts come first."
+      ],
+      "approaches": [
+        {
+          "name": "Health first, then deals",
+          "text": "Take soul hearts and health ups over damage for two floors. You already hit hard. Once you have a cushion, buy from the devil.",
+          "items": [
+            "The Relic",
+            "The Pact",
+            "Holy Mantle"
+          ]
+        },
+        {
+          "name": "Book on every boss",
+          "text": "Keep The Book of Belial and use it as a boss fight starts. Batteries give you two uses. With Blood of the Martyr the boost is bigger still.",
+          "items": [
+            "The Book of Belial",
+            "Blood of the Martyr",
+            "9 Volt",
+            "The Battery",
+            "Birthright"
+          ]
+        },
+        {
+          "name": "Nothing to lose",
+          "text": "Dead Cat cuts you to one red heart, which you had anyway, and gives nine lives. Judas' Shadow brings you back as Dark Judas with double damage, and marks still count for Judas.",
+          "items": [
+            "Dead Cat",
+            "Judas' Shadow"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Use the book as the heart appears. With 950 health in front of ×1.35 damage, the fight can be over before the last wave of helpers.",
+        "boss-rush": "Your damage makes the time easy. The danger is fifteen waves on one heart, so collect the hearts bosses drop between them.",
+        "hush": "Burst counts for less against its armour. Bring something that blocks bullets, because you can't afford to trade hits.",
+        "cathedral-and-chest": "Isaac waits for your first hit. Stand close, use the book, then open fire: his first form can vanish before he moves.",
+        "sheol-and-dark-room": "The book makes Devil Rooms likelier all the way down. Take soul hearts over damage, since one full-heart hit is all you have.",
+        "mega-satan": "The book raises Angel Room chances too. Refuse every deal, and refuse them early, when they tempt you most.",
+        "delirium": "Use the book the moment you find it, and again if you can recharge. The shorter this fight is, the better for one heart.",
+        "mother": "The Mausoleum door asks for two full hearts. Plan for it from the first floor, or carry Sharp Key or Broken Padlock.",
+        "the-beast": "The Book of Belial lasts a whole room, and the last fight is one room. Use it as the riders start and it covers The Beast too.",
+        "greed-mode": "The book lasts through every wave if you never leave the arena. Use it on the first wave of each floor."
+      },
+      "sources": [
+        {
+          "page": "Judas",
+          "revision": 274491
+        }
+      ]
+    },
+    "blue-baby": {
+      "short": "No red hearts, ever. He lives on soul hearts, buys deals with them, and breaks poop for a living.",
+      "strengths": [
+        "A Devil or Angel Room opens after every boss that can have one.",
+        "Whore of Babylon is always on for him, because he never has a red heart."
+      ],
+      "dangers": [
+        "Healing items for red hearts do nothing.",
+        "Soul hearts are the only health there is, and a two-heart deal takes two of your three."
+      ],
+      "approaches": [
+        {
+          "name": "Black and blue hearts",
+          "text": "Take anything that makes soul or black hearts. Each one is both health and the price of the next deal.",
+          "items": [
+            "The Relic",
+            "Mitre",
+            "Dark Bum",
+            "The Satanic Bible",
+            "Book of Revelations",
+            "Gimpy"
+          ],
+          "trinkets": [
+            "Daemon's Tail"
+          ]
+        },
+        {
+          "name": "Devil Room shopping",
+          "text": "Items that give black hearts pay part of their own price back. Abaddon, Ceremonial Robes, The Mark and The Pact are all better on him than on anyone with red hearts.",
+          "items": [
+            "Abaddon",
+            "Ceremonial Robes",
+            "The Pact",
+            "The Mark",
+            "Empty Vessel",
+            "Whore of Babylon"
+          ]
+        },
+        {
+          "name": "Poop for pickups",
+          "text": "Use The Poop whenever it is ready and break what it makes. Break some just before a boss: each gives you blue flies. Petrified Poop turns them into coins and hearts.",
+          "items": [
+            "The Poop",
+            "Midas Touch",
+            "Hallowed Ground"
+          ],
+          "trinkets": [
+            "Petrified Poop"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Leave some poop unbroken in the room before. The blue flies are good against the helpers, which come in crowds.",
+        "boss-rush": "Red hearts the bosses drop are wasted on you, unless Dark Bum or Daemon's Tail turns them into black ones.",
+        "hush": "If the Blue Womb's shop has soul hearts, buy them before anything that adds damage. You can't heal in the fight.",
+        "cathedral-and-chest": "The Polaroid is a good item for him as well as the ticket down. Bring keys, and pick the chest items that come with soul hearts.",
+        "sheol-and-dark-room": "Four free Devil Room items, and you have been paying for them in soul hearts all run. Take the ones that give black hearts first.",
+        "mega-satan": "The door is guaranteed for you, so the only question is whose it is. Say no to every deal and the angels should come early.",
+        "delirium": "You can't recover here, so arrive rich. Clear The Void's other rooms for soul hearts before you open the boss doors.",
+        "mother": "The Mausoleum door takes two soul hearts from you. Have five or more when you get there, or something that opens it free.",
+        "the-beast": "Red hearts on the climb are no use to you, so carry your health up with you. Store soul hearts before you fight Mom.",
+        "greed-mode": "The heart the shop always stocks is a red one you can't use. Spend on items, and let The Relic or Mitre keep you alive."
+      },
+      "hard": [
+        "mother"
+      ],
+      "sources": [
+        {
+          "page": "??? (Character)",
+          "revision": 274359
+        }
+      ]
+    },
+    "eve": {
+      "short": "Weak at full health, dangerous at one heart. Playing her well means getting down there on purpose and staying.",
+      "strengths": [
+        "At one red heart both Whore of Babylon and Dead Bird switch on, earlier than for anyone else.",
+        "With her red hearts out of use, she can sell the containers in Devil Rooms."
+      ],
+      "dangers": [
+        "Damage ×0.75 until the demon form is on.",
+        "Red healing turns her off. Placenta, Charm of the Vampire and Child's Heart all work against her."
+      ],
+      "approaches": [
+        {
+          "name": "Go down early",
+          "text": "On the first floors, use Curse Rooms, blood machines or devil beggars to reach one red heart. Then cover it with soul and black hearts, which don't switch the form off.",
+          "items": [
+            "Razor Blade",
+            "The Satanic Bible",
+            "Book of Revelations",
+            "Mitre",
+            "Dark Bum"
+          ]
+        },
+        {
+          "name": "Sell the containers",
+          "text": "You don't want the hearts, and the devil does. Dead Cat, Abaddon and Guppy's Paw go further: each gets rid of red health and pays you for it.",
+          "items": [
+            "Dead Cat",
+            "Abaddon",
+            "Guppy's Paw",
+            "The Pact"
+          ]
+        },
+        {
+          "name": "Always on",
+          "text": "Birthright keeps both effects running at any health. Then you may heal, and red hearts are worth picking up again.",
+          "items": [
+            "Birthright",
+            "Whore of Babylon",
+            "Dead Bird"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Be at one red heart before you go in. Dead Bird hunts the helpers while the demon form hurts the heart.",
+        "boss-rush": "Being at one heart early is also the fast way to play her. Leave the hearts the bosses drop on the floor.",
+        "hush": "The Blue Womb's shop and chests are your chance to pile up soul hearts. Dead Bird keeps attacking while you dodge.",
+        "cathedral-and-chest": "Don't heal before Isaac. If a chest on the last floor gives you a healing item, leave it on its pedestal.",
+        "sheol-and-dark-room": "Her best ending. You buy deals with hearts you don't want, and the Dark Room gives four more items for nothing.",
+        "mega-satan": "Angels only come if you refuse the deals she lives on. Use Razor Blade or a blood machine to get low, and keep the Devil Rooms shut.",
+        "delirium": "Dead Bird keeps chasing when Delirium teleports. Go in low, with every soul heart you can carry.",
+        "mother": "The Mausoleum door wants two full hearts, which you have spent. Arrive with soul hearts to spare, or something that opens it free.",
+        "the-beast": "Dead Bird flies, and once awake it stays for the room. In the last fight that means all four riders and The Beast.",
+        "greed-mode": "The button takes half a heart, so it helps you down to one. Then stay there: leave the shop's red heart alone and put the coins into items."
+      },
+      "suits": [
+        "sheol-and-dark-room"
+      ],
+      "hard": [
+        "mega-satan"
+      ],
+      "sources": [
+        {
+          "page": "Eve",
+          "revision": 274150
+        }
+      ]
+    },
+    "samson": {
+      "short": "Every hit makes him stronger until the next floor. Take six early on each floor, somewhere safe, and spend the floor strong.",
+      "strengths": [
+        "Bloody Lust adds up to 6 damage over six hits, or 14 over ten with Birthright.",
+        "Each hit counts once, half a heart or a full one, so cheap damage is best."
+      ],
+      "dangers": [
+        "The bonus is gone on the next floor, so each one starts weak again.",
+        "Floors that hit for full hearts make every point of damage cost twice as much."
+      ],
+      "approaches": [
+        {
+          "name": "Hurt yourself first",
+          "text": "Begin each floor at a blood machine, a Curse Room, spikes or a Sacrifice Room. Items that cut you on demand do it anywhere.",
+          "items": [
+            "Bloody Lust",
+            "Razor Blade",
+            "Dull Razor",
+            "IV Bag",
+            "Blood Rights",
+            "Blood Oath",
+            "Sharp Plug"
+          ]
+        },
+        {
+          "name": "Get paid for it",
+          "text": "Gimpy, Fanny Pack and Old Bandage drop hearts and pickups when you are hit. With one of them your six hits heal themselves.",
+          "items": [
+            "Gimpy",
+            "Fanny Pack",
+            "Old Bandage",
+            "The Wafer",
+            "Placenta",
+            "Yum Heart"
+          ],
+          "trinkets": [
+            "Cancer"
+          ]
+        },
+        {
+          "name": "Fast, small shots",
+          "text": "Flat damage is worth most on things that hit often. Look for tears ups, blue flies and contact damage, and let Bloody Lust supply the punch.",
+          "items": [
+            "The Virus",
+            "E. Coli",
+            "Birthright"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Take your six hits on the second Womb floor before the boss door, while there are still rooms to heal in.",
+        "boss-rush": "Hits you take here count for the same floor as Mom. You arrive strong if you were careless with her, and the bosses drop the hearts back.",
+        "hush": "It lasts long enough that you'll reach full strength by accident. Come with health, not damage.",
+        "cathedral-and-chest": "Build up in the first rooms of the Chest, then heal. Isaac and ??? both wait for your first shot, so there is no hurry.",
+        "sheol-and-dark-room": "Satan's hits cost a full heart each, so six of them is not a plan. Take two or three before his door and let items do the rest.",
+        "mega-satan": "Angel Rooms suit him, because he needs the hearts a deal would take. Sacrifice Rooms build Bloody Lust and bring the angels.",
+        "delirium": "The Void has plenty of rooms to get hurt in before the last door. Ten hits with Birthright makes a real dent in 10,000 health.",
+        "mother": "The Mausoleum door takes two full hearts before the floor even starts. Heal, go in, and build up in the rooms inside.",
+        "the-beast": "Bloody Lust resets on every floor of the climb. Don't rebuild it until Home, where one floor holds Dogma and The Beast.",
+        "greed-mode": "The button hurts you half a heart a time. That is Bloody Lust at the lowest price in the game, once per press."
+      },
+      "suits": [
+        "mega-satan"
+      ],
+      "hard": [
+        "sheol-and-dark-room"
+      ],
+      "sources": [
+        {
+          "page": "Samson",
+          "revision": 274831
+        }
+      ]
+    },
+    "azazel": {
+      "short": "Flight, a piercing beam and three black hearts from the first room. An easy early game; the later floors ask for range.",
+      "strengths": [
+        "His short Brimstone beam goes through everything, at damage ×1.5.",
+        "He flies, at speed 1.25, so spikes and pits don't matter.",
+        "A charge carries over to the next room, so you can fire as you walk in."
+      ],
+      "dangers": [
+        "The beam is short. Bosses that keep their distance or shoot rings make you go to them.",
+        "Several items do nothing for a beam, among them Cupid's Arrow, Trisagion and Neptunus.",
+        "Dr. Fetus, Epic Fetus, Mom's Knife and Spirit Sword replace it altogether."
+      ],
+      "approaches": [
+        {
+          "name": "Make it longer",
+          "text": "Range ups, Tiny Planet, My Reflection and The Ludovico Technique change where the beam can reach. Fix this before you add damage.",
+          "items": [
+            "Number One",
+            "My Reflection",
+            "Tiny Planet",
+            "The Ludovico Technique",
+            "Mom's Eye"
+          ],
+          "trinkets": [
+            "Tape Worm"
+          ]
+        },
+        {
+          "name": "Make it wider",
+          "text": "Brimstone, 20/20 and Tech X all build on a beam that already pierces. Birthright doubles its width.",
+          "items": [
+            "Brimstone",
+            "20/20",
+            "Technology",
+            "Tech X",
+            "Birthright",
+            "Proptosis"
+          ]
+        },
+        {
+          "name": "Burst from up close",
+          "text": "Fly in, unload, fly out. Tammy's Head turns one use into a ring of beams, and Chocolate Milk pays you for waiting.",
+          "items": [
+            "Tammy's Head",
+            "Chocolate Milk",
+            "Monstro's Lung",
+            "Hemoptysis",
+            "Circle of Protection"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Sit under the heart and hold the beam through it. The helpers fly into the same line.",
+        "boss-rush": "You start strong enough to be early every time. Two bosses at once is what a piercing beam is for: line them up.",
+        "hush": "Range is the trouble. Its patterns push you away, so bring Circle of Protection or a longer beam, or expect to fight up close.",
+        "cathedral-and-chest": "Isaac lets you stand next to him with a full charge. Take it, then back off when the angels come.",
+        "sheol-and-dark-room": "Curved beams from Satan's hands leave a gap in the middle, which is where your short beam wants you. Watch for the one straight down.",
+        "mega-satan": "The beam reaches a hand and his face together if you hover close. Keep your black hearts by refusing deals for the angels.",
+        "delirium": "It teleports out of a short beam's reach all the time. Hold a charge, wait for it to land, then fire.",
+        "mother": "Flight does half the work: you cross the Mines' tracks without the plates, so save two bombs for the end of the line.",
+        "the-beast": "Everyone flies here, so you lose an edge, not a tool. The Fool you start with is the teleport out of Mom's room: don't spend it.",
+        "greed-mode": "Hover near the middle and sweep. Waves come to you, so the short beam costs you least here."
+      },
+      "suits": [
+        "boss-rush",
+        "mother",
+        "the-beast"
+      ],
+      "sources": [
+        {
+          "page": "Azazel",
+          "revision": 263233
+        }
+      ]
+    },
+    "lazarus": {
+      "short": "He gets up again. Once on every floor he comes back as Lazarus Risen, stronger than before, so a death is something to plan rather than fear.",
+      "strengths": [
+        "One free revival per floor, and it comes back when you go down.",
+        "Risen, he has damage ×1.4 with more speed, range and luck, and each death adds half a point of damage for good."
+      ],
+      "dangers": [
+        "Each revival takes a heart container, down to one.",
+        "Range downs hurt him more than most."
+      ],
+      "approaches": [
+        {
+          "name": "Risk one life a floor",
+          "text": "Open the Curse Room, fight the hard room, take the greedy line. If it goes wrong, you stand up again. Then play the rest of the floor carefully.",
+          "items": [
+            "Anemic"
+          ],
+          "trinkets": [
+            "Lost Cork"
+          ]
+        },
+        {
+          "name": "Die on purpose",
+          "text": "Suicide King and Plan C kill you and pay for it: one with items, one with an empty room. He is one of the few who walks away from both.",
+          "items": [
+            "Plan C",
+            "Damocles"
+          ],
+          "cards": [
+            "Suicide King"
+          ]
+        },
+        {
+          "name": "Build back the hearts",
+          "text": "Every death costs a container, so health ups are worth more to him than to most. Angel Rooms suit him for the same reason. Birthright adds a burst of 7.2 damage after each revival.",
+          "items": [
+            "Prayer Card",
+            "Birthright",
+            "Holy Mantle"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "If you still have this floor's life, trade it: Plan C clears the heart and its helpers, and you stand up afterwards.",
+        "boss-rush": "It shares a floor with Mom, so there is one revival for both. Beat her without dying and take it into the waves.",
+        "hush": "Save the floor's life for the second form. Risen Lazarus hits harder, just as Hush starts to speed up.",
+        "cathedral-and-chest": "The Chest is a new floor, so you get a new life at the top of it. Spend the Cathedral's on Isaac if you need to.",
+        "sheol-and-dark-room": "Two floors, two revivals, against bosses that take full hearts. Keep both for the boss doors, not the rooms before them.",
+        "mega-satan": "Skip deals, since you need the containers. Mega Satan is on the same floor as the last boss, so arrive with that floor's life unspent.",
+        "delirium": "With this floor's life unspent, Plan C works: you stand up in the same room and the win counts. Without it, die early in the fight if you must: Risen is the better form for the rest.",
+        "mother": "A life per floor covers one mistake in the chase and another against Mother. Heal after each death: the Mausoleum still wants two full hearts.",
+        "the-beast": "A new floor means a new life, and the climb is a long run of floors. Home is a single one, so keep its life for The Beast.",
+        "greed-mode": "One life per floor over seven floors is generous. Use it on the extra wave that opens the Devil or Angel Room."
+      },
+      "suits": [
+        "the-beast"
+      ],
+      "sources": [
+        {
+          "page": "Lazarus",
+          "revision": 276744
+        },
+        {
+          "page": "Plan C",
+          "revision": 276450
+        }
+      ]
+    },
+    "eden": {
+      "short": "A different character every time: random stats, one random active, one random passive. There is no plan until you have seen what you got.",
+      "strengths": [
+        "Two free items from the first room, and either can carry a run.",
+        "The hearts are a mix of kinds, which can make an early deal cheap."
+      ],
+      "dangers": [
+        "Stats can start well below average.",
+        "Each run costs an Eden Token. You earn those from Mom's Heart, It Lives!, Ultra Greed and The Beast."
+      ],
+      "approaches": [
+        {
+          "name": "Read the hand",
+          "text": "Before you open a door, look at damage, fire rate and speed. Whichever is worst decides what you buy and what you leave for the first two floors.",
+          "items": [
+            "Birthright"
+          ]
+        },
+        {
+          "name": "Build on the free pair",
+          "text": "Put your two starting items into the builder on this site and see what completes them. A synergy you already own half of is the shortest way to a strong run."
+        },
+        {
+          "name": "Deal a new hand",
+          "text": "Genesis trades everything you own for fresh choices, and Birthright lays out three items for one pick. Either can rescue a weak start.",
+          "items": [
+            "Genesis",
+            "Birthright"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Worth doing with every Eden you start: it pays back the token the run cost.",
+        "boss-rush": "Decide at the first boss. If you got damage or speed, race for it. If you got neither, spend the time on more items instead.",
+        "hush": "Check your active item. If it blocks shots or slows time, this is the run for Hush. If not, trade it before the Womb.",
+        "cathedral-and-chest": "A safe target for an average Eden. The last floor hands out Treasure Room items, which covers whatever stat you are short of.",
+        "sheol-and-dark-room": "Good when you start with soul or black hearts, since you can buy deals with the red ones. The Dark Room adds four more items.",
+        "mega-satan": "Two Key Pieces take a whole run to collect, so commit at the first Devil Room door: no deals from there on.",
+        "delirium": "Save this for a run that is already winning. You need the damage for 10,000 health, and that depends on the start.",
+        "mother": "Look at your health first. The route costs two full hearts at the Mausoleum and hits for full hearts in the Corpse.",
+        "the-beast": "Winning gives back a token. It asks for steady damage in open air, so pass if your start was bombs or arcing shots.",
+        "greed-mode": "A kind mode for a bad start: a shop and a Treasure Room on every floor can rebuild any Eden. It pays a token as well."
+      },
+      "sources": [
+        {
+          "page": "Eden",
+          "revision": 268660
+        }
+      ]
+    },
+    "the-lost": {
+      "short": "One hit ends the run. In return he flies, shoots through obstacles and takes a deal from every Devil Room for nothing.",
+      "strengths": [
+        "One free devil deal in each room. With Credit Card or Coupon, all of them.",
+        "Flight and spectral tears from the start, and an Eternal D6.",
+        "Once you have unlocked it, he starts with Holy Mantle: one hit forgiven in each room."
+      ],
+      "dangers": [
+        "No health at all. IV Bag, blood machines and devil beggars kill him.",
+        "A free deal still counts as a deal, so it lowers your chance of an Angel Room."
+      ],
+      "approaches": [
+        {
+          "name": "Stand still and let them work",
+          "text": "Gnawed Leaf makes you untouchable while you don't move. Add familiars that attack by themselves and most rooms clear on their own. It is very safe and very slow, so leave timed doors alone.",
+          "items": [
+            "Gnawed Leaf",
+            "7 Seals",
+            "Daddy Longlegs",
+            "Lil' Haunt",
+            "The Peeper",
+            "Succubus",
+            "Rotten Baby",
+            "Robo-Baby 2.0"
+          ]
+        },
+        {
+          "name": "Hit first",
+          "text": "Nothing hurts you if it is dead. Take one huge weapon from your free deals and one piece of defence, and keep the tempo up. This is the build for Boss Rush and Hush.",
+          "items": [
+            "Brimstone",
+            "Mom's Knife",
+            "Polyphemus",
+            "Glass Cannon",
+            "Dead Cat",
+            "Infamy",
+            "Host Hat"
+          ]
+        },
+        {
+          "name": "Fight from far away",
+          "text": "Steer the damage and keep the body in a corner. The Ludovico Technique with Lost Contact clears shots as it goes; a second familiar you control does the same job.",
+          "items": [
+            "The Ludovico Technique",
+            "Lost Contact",
+            "Strange Attractor",
+            "???'s Only Friend",
+            "Spoon Bender"
+          ]
+        },
+        {
+          "name": "Borrow another life",
+          "text": "Carry Missing Poster as an easier character and die on purpose late in the run. You come back as The Lost with everything you built, and marks from then on are his.",
+          "trinkets": [
+            "Missing Poster"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Spectral shots and flight keep you at the edge of the room. Clear each wave of helpers before you hit the heart again.",
+        "boss-rush": "Play \"Hit first\". Dead Cat is risky here: a revival puts you outside the room and the fight is over.",
+        "hush": "Three orbitals or Psy Fly stop most of what it throws. \"Stand still\" is too slow for the 30 minute door, so decide early.",
+        "cathedral-and-chest": "\"Fight from far away\" suits both bosses. Neither moves until you hit it, so pick your spot first, and leave it when a shadow marks a beam.",
+        "sheol-and-dark-room": "Your best route: free deals all the way down. In the Dark Room open all four Red Chests before you take the one you want.",
+        "mega-satan": "The free deals end your Angel Rooms. Decide on the first floor whether this run is for power or for keys.",
+        "delirium": "Keep a panic button for when it lands on you: Book of Shadows, Unicorn Stump, The Gamekid or a teleport.",
+        "mother": "The side route is kinder to him than to most. He goes through the mirror as he is, the Mausoleum door is free, and full-heart hits change nothing.",
+        "the-beast": "\"Stand still\" works even here, with patience, as long as your familiars chase. Extra lives put you straight back into the fight, so save them for it.",
+        "greed-mode": "The button takes a penny from you, not health, so keep a few back when you shop."
+      },
+      "suits": [
+        "sheol-and-dark-room",
+        "mother"
+      ],
+      "hard": [
+        "mega-satan"
+      ],
+      "sources": [
+        {
+          "page": "The Lost",
+          "revision": 276056
+        },
+        {
+          "page": "The Lost (Strategy)",
+          "revision": 276794
+        }
+      ]
+    },
+    "lilith": {
+      "short": "She can't shoot. Her Incubus does it for her, at full damage, and Box of Friends makes two of everything that follows her.",
+      "strengths": [
+        "Incubus copies her tear effects at 100% of her damage, not the usual 75%.",
+        "Box of Friends doubles every familiar for the room, and she starts with it."
+      ],
+      "dangers": [
+        "Shots come from beside or behind her, so lining them up takes practice.",
+        "King Baby works against her. Leave it."
+      ],
+      "approaches": [
+        {
+          "name": "Two of everything",
+          "text": "Keep Box of Friends all run and feed it. Each battery is another copy of your whole team, and BFFS! doubles what the copies do.",
+          "items": [
+            "Box of Friends",
+            "BFFS!",
+            "9 Volt",
+            "Car Battery",
+            "4.5 Volt"
+          ],
+          "trinkets": [
+            "Forgotten Lullaby",
+            "Baby-Bender"
+          ]
+        },
+        {
+          "name": "One good shot, copied",
+          "text": "Anything that changes your tears changes Incubus's. One strong effect with two or three demons firing it is a finished build.",
+          "items": [
+            "Brimstone",
+            "Incubus",
+            "Gello",
+            "Twisted Pair"
+          ]
+        },
+        {
+          "name": "Bleed for demons",
+          "text": "Cambion Conception gives a demon after 15 hits, a second after 15 more, and two more at 30 each. Cheap ways to be hurt speed it up, and familiars that drop hearts pay for them. Box of Friends copies those too.",
+          "items": [
+            "Cambion Conception",
+            "Hypercoagulation",
+            "The Relic",
+            "Little C.H.A.D."
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Use Box of Friends at the door. Several familiars spread their fire, which suits a boss that hides behind helpers.",
+        "boss-rush": "Each wave charges your box like a room, so it is ready again and again. With a battery the copies hardly stop.",
+        "hush": "One use lasts the whole fight. Use it at the first form, keep firing so it can't heal, and use it again if a battery allows.",
+        "cathedral-and-chest": "Charge the box outside and use it before you fire. Isaac takes the first volley from your whole team standing still.",
+        "sheol-and-dark-room": "Her demons come from Devil Rooms, and one red heart won't buy many. Take a health up over a stat, and spend it on one.",
+        "mega-satan": "Familiars keep firing while you dodge patterns, which is what the second form asks. Leave Devil Rooms shut until you have both keys.",
+        "delirium": "It moves too much to aim beside it. Baby-Bender makes every familiar's tears home in, and that solves the fight.",
+        "mother": "The chase in the Mines takes your items away, familiars too. Learn that run first; the rest of the route is normal.",
+        "the-beast": "Familiars that walk are bad here and flying ones are fine, so yours are. Box of Friends lasts through the riders and The Beast.",
+        "greed-mode": "Her best mode. Waves charge the box, and its copies last for as long as you stay in the arena."
+      },
+      "suits": [
+        "boss-rush",
+        "greed-mode"
+      ],
+      "sources": [
+        {
+          "page": "Lilith",
+          "revision": 268661
+        }
+      ]
+    },
+    "keeper": {
+      "short": "Three shots at a time and coins for blood. He can't use hearts, so every run is about where your next penny lies.",
+      "strengths": [
+        "Triple shot from the first room.",
+        "Coins heal him. A room full of loose change is a room full of health.",
+        "Being hit doesn't lower his chance of a deal."
+      ],
+      "dangers": [
+        "Two coin hearts to start, and every hit takes a whole one.",
+        "Slow fire. The first few tears ups do little for him; items that raise the fire rate directly do more."
+      ],
+      "approaches": [
+        {
+          "name": "Leave change on the floor",
+          "text": "Don't pick up coins at full health. Leave them, clear the floor, and come back hurt. The same trick makes Curse Rooms free: keep a coin by the door.",
+          "items": [
+            "Wooden Nickel",
+            "Gimpy",
+            "Old Bandage",
+            "Charm of the Vampire"
+          ],
+          "trinkets": [
+            "Swallowed Penny"
+          ],
+          "cards": [
+            "X - Wheel of Fortune"
+          ]
+        },
+        {
+          "name": "Pay for it",
+          "text": "His deals cost 15 or 30 cents, not hearts. Turn coins into damage in Devil Rooms and shops, and never spend the last few.",
+          "items": [
+            "Keeper's Sack",
+            "Deep Pockets"
+          ],
+          "trinkets": [
+            "Store Key",
+            "Rib of Greed"
+          ]
+        },
+        {
+          "name": "Unlock him first",
+          "text": "Three marks make him a different character. Beat Isaac for Wooden Nickel before anything else, Satan for Store Key, and Hush for a third coin heart.",
+          "items": [
+            "Wooden Nickel"
+          ],
+          "trinkets": [
+            "Store Key"
+          ]
+        },
+        {
+          "name": "Sacrifice for coins",
+          "text": "Sacrifice Rooms work very well for him. Leave the pennies they give on the floor and pick them up between hits."
+        }
+      ],
+      "paths": {
+        "moms-heart": "Do this and Greed Mode while you learn him. Leave coins in the room before the boss and step back for them between tries.",
+        "boss-rush": "The hearts the bosses drop turn into blue flies for you. Use Wooden Nickel between waves for the health you really need.",
+        "hush": "High on your list: it unlocks the third coin heart. Hush doesn't attack until you near the middle, so X - Wheel of Fortune here gives you a machine to win healing coins from.",
+        "cathedral-and-chest": "Isaac comes first of all, because he unlocks Wooden Nickel. He doesn't attack until your first shot, so any coins you can drop in the room beforehand are health for later.",
+        "sheol-and-dark-room": "Satan unlocks Store Key. Deals cost you coins, so buy them all run and still arrive with full health.",
+        "mega-satan": "Sacrifice Rooms are kind to him, and they bless you on the way to the angels. Mega Satan waits until you near the middle, so X - Wheel of Fortune works here as it does on Hush.",
+        "delirium": "There is no way to heal in this fight unless you drop coins. Use Wooden Nickel in every room of The Void on the way, and once more at the door.",
+        "mother": "Plan for the Mausoleum door, because it takes two whole coin hearts. The Corpse has no shops, so spend before you go down and heal with Wooden Nickel.",
+        "the-beast": "Hits always cost him a full coin, so the climb's bigger hits are nothing new. Leave coins in Treasure and boss rooms on the way down: they are still there on the way up.",
+        "greed-mode": "Made for him. The coins of each wave heal you, and Ultra Greed's own hits scatter coins you can pick up again."
+      },
+      "suits": [
+        "greed-mode"
+      ],
+      "hard": [
+        "mother"
+      ],
+      "sources": [
+        {
+          "page": "Keeper",
+          "revision": 276591
+        }
+      ]
+    },
+    "apollyon": {
+      "short": "Nothing goes to waste. Void eats the items you don't want, turns passives into stats and keeps the powers of actives.",
+      "strengths": [
+        "Every bad pedestal is a permanent stat up.",
+        "Void remembers each active it eats and uses them all at once."
+      ],
+      "dangers": [
+        "Two red hearts and average stats until he has eaten something.",
+        "It is easy to eat the wrong thing. The Bible inside Void kills you if you use it on Satan."
+      ],
+      "approaches": [
+        {
+          "name": "Eat the spares",
+          "text": "Take the item that makes the run, and Void the rest. Where a room offers a choice, the pair counts as one: take or eat, not both.",
+          "items": [
+            "Void",
+            "The Battery",
+            "Sharp Plug",
+            "Charged Baby"
+          ]
+        },
+        {
+          "name": "One button, many actives",
+          "text": "Feed Void every useful active. A Library is the best room in the game for it, but touch three books before you eat them if you want Bookworm.",
+          "items": [
+            "Book of Shadows",
+            "Book of Revelations",
+            "The Satanic Bible"
+          ]
+        },
+        {
+          "name": "Eat it, then get it back",
+          "text": "With Birthright, each use of Void has a chance to put a passive it ate back on a pedestal. By then you have had the stats already.",
+          "items": [
+            "Birthright",
+            "Void"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Never let Void eat The Bible if you are going on to Satan. If you are not, it ends this fight for you.",
+        "boss-rush": "Eating an item in the middle starts the waves as taking it does. Choose which of the four you want whole first.",
+        "hush": "Its two Treasure Rooms have two items each, but a pair is one choice. Take one, or eat one, and move on to the shop.",
+        "cathedral-and-chest": "Every chest on the last floor is an item, so every chest is at least a stat up. Open them all, keep the best, eat the rest.",
+        "sheol-and-dark-room": "Check what Void has eaten before Satan. If The Bible is in there, don't press the button until he is dead.",
+        "mega-satan": "You can eat a spare Key Piece and it doesn't stop the other appearing. Refuse deals and Void the Angel items you can't use.",
+        "delirium": "Stats matter more than tricks against 10,000 health. Eat everything The Void's boss rooms give you on the way round.",
+        "mother": "Don't eat Knife Piece 1. It is easy to do by habit in Downpour, and it closes this route.",
+        "the-beast": "Skip Treasure Rooms going down and eat them coming back up, when you know what the build still needs.",
+        "greed-mode": "Shop, boss item and Treasure Room on every floor, and nothing you dislike is wasted. Waves recharge Void between them."
+      },
+      "sources": [
+        {
+          "page": "Apollyon",
+          "revision": 270203
+        }
+      ]
+    },
+    "the-forgotten": {
+      "short": "Two bodies, one button. The skeleton swings a bone for heavy damage up close; The Soul flies, shoots and has hearts of its own.",
+      "strengths": [
+        "The bone club does three times his damage, which is already ×1.5.",
+        "The Soul flies at speed 1.3, and the skeleton he leaves behind blocks shots.",
+        "Two kinds of health, up to six hearts of each."
+      ],
+      "dangers": [
+        "If either body dies, the run ends.",
+        "The club means standing next to what you are fighting."
+      ],
+      "approaches": [
+        {
+          "name": "Swing as a skeleton",
+          "text": "Range and size make the club reach further. Fight as The Forgotten, swap to The Soul to get out, swap back to hit.",
+          "items": [
+            "Polyphemus",
+            "Almond Milk",
+            "Mutant Spider",
+            "The Inner Eye"
+          ]
+        },
+        {
+          "name": "Pay with the other half",
+          "text": "Only the body you are in pays. As The Soul, a deal worth three hearts costs one soul heart, so swap before you buy.",
+          "items": [
+            "The Pact",
+            "The Mark"
+          ]
+        },
+        {
+          "name": "Hearts you can refill",
+          "text": "A filled bone heart doesn't break, it empties. In a Sacrifice Room, refill with half red hearts between hits and go again.",
+          "items": [
+            "Marrow",
+            "Old Bandage"
+          ]
+        },
+        {
+          "name": "Two weapons",
+          "text": "Items that change tears change both bodies, each in its own way. Brimstone, Anti-Gravity and C Section are good on the pair. Birthright breaks the chain, so The Soul can roam.",
+          "items": [
+            "Brimstone",
+            "Anti-Gravity",
+            "C Section",
+            "Birthright"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Swing at the heart, and swap to The Soul as a new wave lands. The body you leave behind soaks up shots.",
+        "boss-rush": "The club makes short work of anything that comes to you. Between waves, share the dropped hearts: red ones fill bones.",
+        "hush": "Bullets stop on the skeleton. Park him between Hush and you, shoot as The Soul, and swing only when it is quiet.",
+        "cathedral-and-chest": "Isaac lets you walk up and land the first swing, the hardest one you have. The club opens the chests afterwards too.",
+        "sheol-and-dark-room": "Buy deals as The Soul all the way down. Against Satan's full-heart hits, change to whichever body has more left.",
+        "mega-satan": "Sacrifice Rooms are cheap with bone hearts, and they lead to angels. Swing at the hands, fly as the patterns start.",
+        "delirium": "It lands next to you often enough to use the club. Swing when it does, then leave as The Soul before it changes.",
+        "mother": "The Soul's flight crosses the Mines. At the Mausoleum door, check which body has two hearts to lose before you touch it.",
+        "the-beast": "Everyone flies in the last fight. The Soul can drag the skeleton anywhere through the air, only slower, so bring the club to her instead of waiting.",
+        "greed-mode": "Enemies come to you, which is all the club asks. Stand in the middle and swing, and let the skeleton cover your back."
+      },
+      "suits": [
+        "hush"
+      ],
+      "sources": [
+        {
+          "page": "The Forgotten",
+          "revision": 274091
+        }
+      ]
+    },
+    "bethany": {
+      "short": "She turns soul hearts into charges and charges into wisps. No other character finds so many angels, and none has less to hide behind.",
+      "strengths": [
+        "Her first deal room is always an Angel Room, and devil deals don't stop more from coming.",
+        "Soul and black hearts become charges, so her active is nearly always ready."
+      ],
+      "dangers": [
+        "Soul hearts never protect her. Three red hearts take every hit.",
+        "Being hit on red hearts lowers the chance of a deal room, so clean floors matter."
+      ],
+      "approaches": [
+        {
+          "name": "A ring of wisps",
+          "text": "Every use of Book of Virtues adds a wisp that shoots and blocks. Use it often on quiet floors and walk into bosses with a full ring.",
+          "items": [
+            "Book of Virtues",
+            "Birthright",
+            "Hypercoagulation"
+          ],
+          "trinkets": [
+            "Vibrant Bulb"
+          ]
+        },
+        {
+          "name": "A second book",
+          "text": "Pick up another active and it joins Book of Virtues. With soul charges you can use a slow, strong one far more often than anyone else.",
+          "items": [
+            "Book of Shadows",
+            "Unicorn Stump",
+            "Glass Cannon",
+            "Tear Detonator",
+            "Glyph of Balance",
+            "Eraser"
+          ]
+        },
+        {
+          "name": "Other kinds of health",
+          "text": "Bone, rotten and eternal hearts do protect her. Look for items that give those, and for steady healing.",
+          "items": [
+            "Marrow",
+            "Brittle Bones",
+            "Prayer Card",
+            "Charm of the Vampire"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Fill the ring on the first Womb floor. Wisps fire where you fire, so the helpers fall while you aim at the heart.",
+        "boss-rush": "Wisps die quickly to two bosses at once. Save soul charges for between waves and rebuild the ring each time.",
+        "hush": "Wisps block bullets, and Hush is all bullets. Buy soul hearts in the shop here: each is another handful of wisps.",
+        "cathedral-and-chest": "Take The Polaroid only if you want ???. Isaac lets you set up, so build the whole ring before the first shot.",
+        "sheol-and-dark-room": "The Negative suits her better than The Polaroid. Devil deals don't cost her the angels, so take the good ones on the way.",
+        "mega-satan": "The best character for this. The first door is an Angel Room, and more follow whatever you buy. Bomb both statues and go.",
+        "delirium": "Wisps don't last long against something this strong. Keep soul charges back so you can rebuild the ring during the fight.",
+        "mother": "Your two full hearts at the Mausoleum come from the only three you have. Bring bone hearts, or something that opens it free.",
+        "the-beast": "There are no Angel Rooms on the climb. Store soul charges on the way down and keep them for Dogma.",
+        "greed-mode": "Tear Detonator is excellent here with charges to feed it. Don't use D20 together with the book."
+      },
+      "suits": [
+        "mega-satan"
+      ],
+      "sources": [
+        {
+          "page": "Bethany",
+          "revision": 265162
+        }
+      ]
+    },
+    "jacob-and-esau": {
+      "short": "Two brothers on one stick. They share money and nothing else, so you build two characters and keep both alive.",
+      "strengths": [
+        "Two people shooting. Esau hits for 3.75 with long range, Jacob for 2.75.",
+        "With care they can each take an item where a room means to give one."
+      ],
+      "dangers": [
+        "If either dies, the run is over.",
+        "They take up twice the room, so shots that miss one find the other."
+      ],
+      "approaches": [
+        {
+          "name": "Park Esau",
+          "text": "Hold the Drop button and Esau stays put while Jacob moves. Use it to dodge, or to line both up on a boss. With Gnawed Leaf, Esau can take spikes and Curse Room doors for free.",
+          "items": [
+            "Gnawed Leaf"
+          ]
+        },
+        {
+          "name": "Two items for one",
+          "text": "Where a room offers a choice, stand a brother at each pedestal and touch them together. It works on side-route Treasure Rooms and on The Polaroid with The Negative.",
+          "items": [
+            "The Polaroid",
+            "The Negative",
+            "Death Certificate"
+          ]
+        },
+        {
+          "name": "One strong, one safe",
+          "text": "Give Esau the damage and Jacob the health and speed. Birthright then hands whoever takes it copies of the other's last three.",
+          "items": [
+            "Birthright",
+            "Dead Cat",
+            "Luna"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Aim both at the heart from below and move as one. Split them only when a wave of helpers comes down between you.",
+        "boss-rush": "Double fire gets you there in time. Inside, two bosses against two bodies is crowded: pin Esau in a corner when it gets bad.",
+        "hush": "The hardest of the lot for them, because the patterns leave room for one body. Shot blockers on both brothers come before damage.",
+        "cathedral-and-chest": "Take both photos if you can. Before the first shot, park Esau where the beams of light will be easy to leave.",
+        "sheol-and-dark-room": "If you took both photos from Mom, choose here. The curved beams leave one gap in the middle, so keep the brothers close.",
+        "mega-satan": "Key Pieces count for both, whoever holds them. One brother can pay for a deal, but that still puts the angels off.",
+        "delirium": "It can land between you. Keep them together and moving, and spend shields on whichever brother is lower.",
+        "mother": "Only one brother has to become a ghost for the mirror, and the knife counts for both. One bomb places two, and a bomb in front of Mother stops her charge.",
+        "the-beast": "Everyone flies in the last fight, but there are still two of you to steer. Heal both before Mom, not only the one you watch.",
+        "greed-mode": "Coins are shared and items aren't, so plan which brother stands where before you buy. Double fire handles the waves."
+      },
+      "hard": [
+        "hush"
+      ],
+      "sources": [
+        {
+          "page": "Jacob & Esau",
+          "revision": 276263
+        }
+      ]
+    },
+    "tainted-isaac": {
+      "short": "Every pedestal offers him two items, but he can hold only eight passives. You are choosing a set, not collecting a pile.",
+      "strengths": [
+        "Two choices on nearly every pedestal, shop item and deal.",
+        "Actives, quest items, swallowed trinkets and Birthright don't use a slot.",
+        "Transformations stay once you have them, even if you drop the items."
+      ],
+      "dangers": [
+        "Eight passives fill up by the Depths. After that every new item costs an old one.",
+        "Small stat items are a waste of a slot late in the run."
+      ],
+      "approaches": [
+        {
+          "name": "Eight that fit together",
+          "text": "Choose for combinations, not for numbers. Two or three items that work together beat eight that each add a little. The builder on this site shows which.",
+          "items": [
+            "Birthright"
+          ]
+        },
+        {
+          "name": "Take it, use it, drop it",
+          "text": "Health ups and items that drop pickups have done their work once you hold them. Take them freely, and let them be the ones you drop.",
+          "items": [
+            "Abyss",
+            "Void"
+          ]
+        },
+        {
+          "name": "Power that needs no slot",
+          "text": "Put strength where the limit doesn't look: swallowed trinkets, pills, and actives that eat items.",
+          "items": [
+            "Mom's Box",
+            "Marbles",
+            "Smelter",
+            "Void",
+            "Abyss"
+          ],
+          "pills": [
+            "Gulp!"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Your eight should be settled by here. If a slot is still a plain stat up, swap it before the boss door.",
+        "boss-rush": "You see eight items where others see four. Come with a free slot, or know which passive you will drop.",
+        "hush": "Its two Treasure Rooms show you more choices than any floor before it. Look for something that blocks shots, and make room for it.",
+        "cathedral-and-chest": "The Chest is full of items you have no room for. Trade up one slot at a time, and don't open what you wouldn't keep.",
+        "sheol-and-dark-room": "Four Red Chests with two choices each. Keep Abyss or Void for this floor and nothing you turn down is wasted.",
+        "mega-satan": "Key Pieces are quest items, so they cost no slot. Angel items cycle too: refuse the deals and enjoy the choice.",
+        "delirium": "A set that works together counts most here. If one of the eight does nothing for boss damage, The Void has replacements.",
+        "mother": "Knife pieces don't take a slot. The side route's Treasure Rooms already offer pairs, so you choose from more than usual.",
+        "the-beast": "Skip a Treasure Room on the way down, then swap on the climb once you know which passive you can lose.",
+        "greed-mode": "With so many items for sale, eight slots can fill by the third floor. Buy for the set you want, then put coins into health."
+      },
+      "sources": [
+        {
+          "page": "Tainted Isaac",
+          "revision": 276630
+        }
+      ]
+    },
+    "tainted-magdalene": {
+      "short": "She bleeds all the time and hugs things to death. Hearts pour out of what she kills by hand, so stopping is what kills her.",
+      "strengths": [
+        "Touching an enemy does six times her damage.",
+        "Anything she kills that way always drops half a heart.",
+        "Healing counts double, and the hearts that leak away don't hurt her deal chance."
+      ],
+      "dangers": [
+        "Every heart above two leaks away, half a heart each ten seconds.",
+        "The hearts she makes vanish after two seconds, so you have to be on top of them.",
+        "Damage ×0.75, and long fights with nothing small to kill starve her."
+      ],
+      "approaches": [
+        {
+          "name": "Hug everything",
+          "text": "Walk into enemies, grab the heart, walk into the next. Damage ups count six times over this way, so take them before anything else.",
+          "items": [
+            "Aries",
+            "Candy Heart",
+            "Blood Oath",
+            "Adrenaline"
+          ],
+          "trinkets": [
+            "Blind Rage"
+          ]
+        },
+        {
+          "name": "Get in safely",
+          "text": "A shield turns a hug into a free kill. Gnawed Leaf and anything that makes you untouchable for a few seconds are worth more than health.",
+          "items": [
+            "Gnawed Leaf",
+            "Book of Shadows",
+            "Unicorn Stump",
+            "4.5 Volt",
+            "Cube of Meat",
+            "Sacrificial Dagger"
+          ]
+        },
+        {
+          "name": "Money and blood",
+          "text": "You lose hearts anyway, so be paid for them. Items that drop something when you are hit or healed turn the leak into an income.",
+          "items": [
+            "Gimpy",
+            "Fanny Pack",
+            "Piggy Bank",
+            "Habit",
+            "Yuck Heart",
+            "Bozo"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "The waves of helpers are food. Hug them, take the hearts, and hit the heart in between.",
+        "boss-rush": "Thirty bosses to hug and few small enemies. Bring a shield for the big ones and finish pairs quickly.",
+        "hush": "Few things to heal from, for a long time. Use invulnerability to stand on Hush itself, where your six times damage lands.",
+        "cathedral-and-chest": "Neither boss moves until you touch it, so your opening hug is free. Small angels and flies feed you after that.",
+        "sheol-and-dark-room": "Leeches are worth hugging only behind a shield: they explode. Red Chest items at the start are your best chance at damage.",
+        "mega-satan": "His waves are your heart supply. Kill them by hand, and save shields for the second form, which sends nothing.",
+        "delirium": "Her worst fight. It keeps moving, sends little to feed on, and has 10,000 health. Bring damage or leave it for another character.",
+        "mother": "Heal just before the Mausoleum door, because what you store leaks out while you walk. In the Corpse, keep killing.",
+        "the-beast": "Everyone flies in the last fight, which is hard on hugs. Bring a shot worth firing, and heal as late as you can, because it leaks.",
+        "greed-mode": "Waves of small enemies in one room, which is everything she wants. Stay in the crowd and the leak never catches up."
+      },
+      "suits": [
+        "greed-mode"
+      ],
+      "hard": [
+        "delirium"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Magdalene",
+          "revision": 265587
+        }
+      ]
+    },
+    "tainted-cain": {
+      "short": "Pedestals fall apart in his hands. He builds his items instead, eight pickups at a time, from the Bag of Crafting.",
+      "strengths": [
+        "He can choose his items, if he knows a recipe and has the pickups.",
+        "Damage ×1.2 and speed 1.3, as Cain has.",
+        "The bag reaches things he can't: across gaps, and off a shop's shelf."
+      ],
+      "dangers": [
+        "No item can simply be picked up, except the ones a path needs.",
+        "Recipes change with the seed, so one from last run may not work in this one.",
+        "Crafting takes time, and he starts with two hearts."
+      ],
+      "approaches": [
+        {
+          "name": "Cheap in, dear out",
+          "text": "Spend common pickups on small items and save rare ones for the item that makes the run. Leave drops where they fall and collect them when you have a full bag planned.",
+          "items": [
+            "Bag of Crafting",
+            "Mitre",
+            "Duality"
+          ]
+        },
+        {
+          "name": "Shop by room",
+          "text": "Each room pays in its own currency: Curse Rooms in rotten hearts, Secret Rooms in bone hearts, Planetariums in runes, Angel Rooms in eternal hearts. Decide what you want to craft, then visit that room.",
+          "items": [
+            "Libra",
+            "Genesis"
+          ]
+        },
+        {
+          "name": "Break everything twice",
+          "text": "Birthright doubles what a broken pedestal gives. D20 and D100 change pickups you can't use into ones you can.",
+          "items": [
+            "Birthright",
+            "D20",
+            "D100",
+            "D4",
+            "Death Certificate"
+          ],
+          "trinkets": [
+            "Safety Scissors"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Craft one real damage item by the Depths and this is easy. If you are saving for a better one, stop saving here.",
+        "boss-rush": "The clock punishes going back for pickups. On this run craft early, with what you have, and break the four items for parts.",
+        "hush": "Empty the bag before the 30 minute door, not after. Its shop and Treasure Rooms then give you parts for one more item.",
+        "cathedral-and-chest": "Every chest on the last floor becomes a heap of pickups. Bring keys and you can craft two or three items on the spot.",
+        "sheol-and-dark-room": "Break the four Red Chest items first and craft before you open another door: the rooms here are mostly bosses.",
+        "mega-satan": "He takes Key Pieces as anyone does. Skip the first Devil Room so Angel Rooms come, which also pay you eternal hearts to craft with.",
+        "delirium": "The Void's boss rooms each leave something to break. Go round them, craft as you go, and meet Delirium last.",
+        "mother": "Knife pieces work as they do for anyone. Craft health before the Mausoleum door, since you began with two hearts.",
+        "the-beast": "The Polaroid and Dad's Note can be picked up as usual. Leave Treasure Rooms shut on the way down for parts on the way up.",
+        "greed-mode": "The shop never runs out of keys and hearts, so buy those to feed the bag. The items it sells break into pickups too."
+      },
+      "hard": [
+        "boss-rush"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Cain",
+          "revision": 274216
+        }
+      ]
+    },
+    "tainted-judas": {
+      "short": "A second of not existing. Dark Arts walks him through enemies and bullets untouched, then hurts everything he passed.",
+      "strengths": [
+        "While Dark Arts is on he can't be hurt, moves faster and freezes what he touches.",
+        "Each enemy and bullet he passes through adds damage for a while.",
+        "Curse Rooms and spiked rooms are free, on every floor."
+      ],
+      "dangers": [
+        "No red hearts, only two black ones to begin with.",
+        "End the dash inside an enemy and it hits you.",
+        "A card or pill in his pocket can come up instead of Dark Arts. Don't pick them up by accident."
+      ],
+      "approaches": [
+        {
+          "name": "Attack the bullets",
+          "text": "Wait for the ring of shots, dash through it, and come out behind the boss with a damage boost. The more on the screen, the harder you hit.",
+          "items": [
+            "Dark Arts",
+            "Birthright",
+            "Rock Bottom",
+            "Black Hole"
+          ]
+        },
+        {
+          "name": "Free rooms first",
+          "text": "Each floor, dash through the Curse Room door and any spikes. Other characters pay for those items. You don't.",
+          "items": [
+            "Friend Finder"
+          ],
+          "trinkets": [
+            "A Missing Page"
+          ]
+        },
+        {
+          "name": "Safe between dashes",
+          "text": "The danger is the pause while it recharges. Blockers and shields cover that. Ipecac is good on him, and Host Hat makes it safe.",
+          "items": [
+            "Host Hat",
+            "Infamy",
+            "Holy Mantle",
+            "Ipecac",
+            "Dead Eye",
+            "Missing Page 2"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Dash through the helpers as they land: they are what charges your damage. Then shoot the heart while the boost lasts.",
+        "boss-rush": "Two bosses and their shots at once give you a great deal to pass through. Work the pair together, not one at a time.",
+        "hush": "A wall of bullets is a wall of damage to him. Dash into the thick of each pattern and you hit harder than most builds can.",
+        "cathedral-and-chest": "There is nothing to dash through until the angels come. Open with your ordinary shots, then use the beams' gaps to recharge.",
+        "sheol-and-dark-room": "Full-heart hits only count if they land. Dash through Satan's spreads, and through his feet as they come down.",
+        "mega-satan": "The second form is nothing but patterns, which is what he feeds on. Before that, dash through each wave as it arrives.",
+        "delirium": "It fills the room with shots, so there is always something to dash through. Look where you will come out: it may be there too.",
+        "mother": "The Mausoleum door takes the two hearts you start with. Get your items from free Curse Rooms and keep every soul heart for the door.",
+        "the-beast": "Dogma's shots and beams give you plenty to pass through. A dash lasts one second, so wait until they reach you.",
+        "greed-mode": "Excellent: crowds to dash through, and the button's spikes cost nothing while Dark Arts is on."
+      },
+      "suits": [
+        "hush",
+        "greed-mode"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Judas",
+          "revision": 274484
+        }
+      ]
+    },
+    "tainted-blue-baby": {
+      "short": "His bombs are poop, and there are many kinds. Throw the common ones freely, and keep the white and the brown creep for bosses.",
+      "strengths": [
+        "A poop for most jobs: blocking, burning, gas, a bomb, and a white one that makes him stronger.",
+        "White Poop and brown creep together multiply his damage and fire rate about three times."
+      ],
+      "dangers": [
+        "Slow feet (0.9), slow tears, three soul hearts and no red ones.",
+        "You can't choose what comes next, only what to Hold."
+      ],
+      "approaches": [
+        {
+          "name": "Save the good pair",
+          "text": "Use Hold to carry a White Poop to the boss. Put it down with brown creep beside it, stand in both, and fire.",
+          "items": [
+            "Hold",
+            "Torn Photo"
+          ]
+        },
+        {
+          "name": "Throw it all",
+          "text": "Everything else is ammunition, so use it in every room. Gas next to fire explodes. Hold a bomb poop when you are looking for a Secret Room.",
+          "items": [
+            "Bob's Rotten Head",
+            "The Candle",
+            "Red Candle",
+            "Dirty Mind"
+          ],
+          "trinkets": [
+            "Butt Penny",
+            "Petrified Poop",
+            "Gigante Bean"
+          ]
+        },
+        {
+          "name": "A shelf of twenty-nine",
+          "text": "Birthright raises the limit from nine poops to twenty-nine. Then you can carry a whole floor's worth into one fight.",
+          "items": [
+            "Birthright",
+            "Mr. Boom",
+            "Notched Axe",
+            "Mom's Bracelet"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Bring a White Poop in Hold. The heart doesn't come after you, so you can stand in the ring for the whole fight.",
+        "boss-rush": "Slow feet and slow tears make 20 minutes hard. Throw everything, skip side rooms, and save only the white one for Mom.",
+        "hush": "Ordinary poops block bullets. Build a low wall, stand behind it on White Poop and creep, and rebuild as it breaks.",
+        "cathedral-and-chest": "Isaac waits, so set the ring and the creep exactly where you want them before your first shot.",
+        "sheol-and-dark-room": "Satan's stomps make you leave any spot you prepare. Set up for the first two forms and throw what you have at the third.",
+        "mega-satan": "Your soul hearts keep deals from hurting your chances. Refuse them all. In the fight, throw freely at the waves and keep the white one for the second form.",
+        "delirium": "It moves off whatever you set up. Drop the white one when it changes into something slow, not at the start.",
+        "mother": "You start with three soul hearts and can't heal red ones. Two go to the Mausoleum door, so collect more for the Corpse, where each hit takes a full one.",
+        "the-beast": "Everything flies over what you put on the floor. Rely on tears and homing here, and use the white ring only while a boss stays put.",
+        "greed-mode": "Don't leave the arena between waves. Throw as you go, and hold the white one for the last wave of the floor."
+      },
+      "hard": [
+        "boss-rush"
+      ],
+      "sources": [
+        {
+          "page": "Tainted ???",
+          "revision": 276411
+        }
+      ]
+    },
+    "tainted-eve": {
+      "short": "Hold fire and her blood climbs out to fight beside her. The clots do the shooting and the blocking; keeping her in hearts is your job.",
+      "strengths": [
+        "Up to 64 clots, each firing with her and stopping shots.",
+        "Sumptorium calls them all back as health, so a full army is a full health bar.",
+        "Down to her last half heart with no clots left, she fights with a knife."
+      ],
+      "dangers": [
+        "The slowest fire rate of anyone.",
+        "Hold the button two seconds and you have spent half a heart, whether you meant to or not.",
+        "Clots fall to beams, jumping enemies and heavy fire, and each one is health gone."
+      ],
+      "approaches": [
+        {
+          "name": "Raise an army",
+          "text": "Turn spare hearts into clots before a boss, hold the Drop button to keep them out of trouble, and call them home when it ends.",
+          "items": [
+            "Sumptorium",
+            "BFFS!"
+          ],
+          "trinkets": [
+            "Forgotten Lullaby",
+            "Baby-Bender"
+          ]
+        },
+        {
+          "name": "Hearts come first",
+          "text": "Go back for every heart you left. Health ups, and trinkets that turn coins into hearts, are worth more to her than damage. Leave rotten hearts alone.",
+          "items": [
+            "Binge Eater",
+            "Raw Liver",
+            "Birthright"
+          ],
+          "trinkets": [
+            "Bloody Penny",
+            "Blessed Penny"
+          ]
+        },
+        {
+          "name": "Down to the knife",
+          "text": "At half a heart with no clots she attacks up close like Mom's Knife. It is strong and one mistake from the end, so keep it for finishing a boss.",
+          "items": [
+            "Adrenaline"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Set the clots under the heart and hold them there. If the helpers get in among them, call them back and send them out again.",
+        "boss-rush": "Pick up the hearts the bosses drop: they are your ammunition. Watch for Brimstone bosses, which cut through a line of clots.",
+        "hush": "One of her two worst fights. The bullets clear your clots faster than hearts come in. Bring homing and as much health as you can find.",
+        "cathedral-and-chest": "Isaac lets you spend a minute building the army first. Call it in when the beams start, then send it out again.",
+        "sheol-and-dark-room": "Satan's beams go through every clot in the way. Keep them behind you in the second form and let them fire past.",
+        "mega-satan": "Spread the clots out and aim them at the hands. Recall everything before the second form, which is nothing but bullets.",
+        "delirium": "Her other worst fight: it lands on the clots wherever you put them. Keep them close, and recall them each time it teleports.",
+        "mother": "In the Mines chase you have no Sumptorium, so don't hold fire: a clot made there is lost. Recall everything before the Mausoleum door.",
+        "the-beast": "Familiars that walk do badly in the last fight, so expect less from the clots. Homing helps, and so does keeping your hearts for the end.",
+        "greed-mode": "The first two floors are the hard ones. Buy red hearts before items, and the army you carry into the third pays you back."
+      },
+      "hard": [
+        "hush",
+        "delirium"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Eve",
+          "revision": 274083
+        }
+      ]
+    },
+    "tainted-samson": {
+      "short": "He gets angry, and then nothing stops him. Fill the meter, tear through a room in five seconds, and use the next one to start again.",
+      "strengths": [
+        "Berserk gives 3 damage, speed and a melee swing at triple damage, and turns shots back.",
+        "He stays up at no health until it ends, and each kill adds a second."
+      ],
+      "dangers": [
+        "Between rages he is an ordinary character with slightly slow tears.",
+        "The meter needs more damage on each floor, 40 more every time.",
+        "If he has no heart when it ends, he dies. Pick one up before then."
+      ],
+      "approaches": [
+        {
+          "name": "Never stop running",
+          "text": "Rage in one room and carry it through the next two. Don't collect drops while it lasts; come back for them afterwards.",
+          "items": [
+            "Suplex!",
+            "Birthright"
+          ]
+        },
+        {
+          "name": "Fill it faster",
+          "text": "The meter counts damage dealt, whoever deals it. Tears ups, familiars and creep fill it while you dodge.",
+          "items": [
+            "Anemic",
+            "Dead Bird",
+            "E. Coli",
+            "Serpent's Kiss"
+          ]
+        },
+        {
+          "name": "Fill it with your face",
+          "text": "Each hit you take adds a tenth of the meter. With health to spend and something that pays you for being hurt, that is a fair trade.",
+          "items": [
+            "Gimpy",
+            "Old Bandage",
+            "Scapular"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Fill the meter on the heart, then rage when a wave of helpers lands. Every kill among them buys another second on the boss.",
+        "boss-rush": "You arrive early, since rage clears rooms at a run. Inside there are few small kills, so use it to finish a pair, not to open.",
+        "hush": "Its bullets turn back on it while you rage. The rest of the time you are waiting, so bring familiars to fill the meter.",
+        "cathedral-and-chest": "Walk into the boss room already enraged and Isaac takes the first five seconds standing still.",
+        "sheol-and-dark-room": "The Dark Room is one boss room after another. Carry a rage from door to door, and take full-heart hits only while it lasts.",
+        "mega-satan": "Horsemen and Super Sins are kills that lengthen the rage. Start it as a wave appears and finish it on the hands.",
+        "delirium": "Long, and with little to kill. Use rage when it lands beside you, and lean on familiars for the time between.",
+        "mother": "Rage carries you through a bad moment against Mother. It doesn't get you past the Mausoleum door, which takes two hearts whatever you do.",
+        "the-beast": "Save a full meter for Dogma. The television is the part to hit, and you can stand right beside it while you rage.",
+        "greed-mode": "His best mode: waves of small enemies mean one rage can run into the next. Birthright's three seconds a kill nearly make it permanent."
+      },
+      "suits": [
+        "greed-mode"
+      ],
+      "hard": [
+        "delirium"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Samson",
+          "revision": 270028
+        }
+      ]
+    },
+    "tainted-azazel": {
+      "short": "Grounded, with a cold. Sneeze on something to curse it, then burn it with a thin beam that crosses the whole room.",
+      "strengths": [
+        "The beam reaches from wall to wall and goes through everything.",
+        "Cursed enemies take full damage from it, and burst and pass the curse on when they die.",
+        "Three black hearts, and 0 - The Fool to start with."
+      ],
+      "dangers": [
+        "Slow to charge, at a third of the usual fire rate.",
+        "On anything not cursed the beam does half damage, and the curse lasts five seconds.",
+        "He can't fly, and he has to come close to sneeze."
+      ],
+      "approaches": [
+        {
+          "name": "Sneeze, step back, fire",
+          "text": "The sneeze does 1.5 times your damage, and landing it halves the charge you still need. Do it first, every time, then beam from range until the curse runs out.",
+          "items": [
+            "Notched Axe",
+            "Birthright",
+            "Ipecac"
+          ]
+        },
+        {
+          "name": "Feed the beam",
+          "text": "Items that make beams and dark rings stack on what he already has. Tears ups matter more than damage, because they shorten the wait.",
+          "items": [
+            "Brimstone",
+            "Lil' Brimstone",
+            "Athame",
+            "Maw of the Void",
+            "Lil Abaddon",
+            "Technology"
+          ]
+        },
+        {
+          "name": "Hold a bigger one",
+          "text": "Chocolate Milk rewards the charging you already do, and Gello gives you something that shoots while you wait.",
+          "items": [
+            "Chocolate Milk",
+            "Gello"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Curse the heart itself: the helpers it sends out arrive cursed too, and burst into each other when the beam kills them.",
+        "boss-rush": "Curse one boss of the pair and let the beam cross both. Slow bosses first; quick ones waste your charge.",
+        "hush": "Among his best fights. Hush stays where it is, so a sneeze and a full beam land every time.",
+        "cathedral-and-chest": "Isaac gives you a free sneeze at point-blank range. Take it, walk to the far wall, and fire from there.",
+        "sheol-and-dark-room": "Sneeze between his attacks and beam from below. Three black hearts go fast at a full heart a hit, so don't be greedy.",
+        "mega-satan": "Mega Satan doesn't chase you. Curse him, step back, and a beam up the middle goes through whatever he sends at you as well.",
+        "delirium": "His weak spot is anything that moves, and this never stops. Fire the beam at range and forget the sneeze unless it lands on you.",
+        "mother": "No flight this time, so press the rail plates in the Mines. Curse Mother before each beam, and stand to one side when her second form charges.",
+        "the-beast": "The Fool in your pocket is the way out of Mom's room, so keep it. In the last fight, fire from range and don't chase a sneeze.",
+        "greed-mode": "One curse in a crowd spreads as they die. Sneeze into each wave as it lands and burn what is left."
+      },
+      "suits": [
+        "hush",
+        "moms-heart"
+      ],
+      "hard": [
+        "delirium"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Azazel",
+          "revision": 267404
+        }
+      ]
+    },
+    "tainted-lazarus": {
+      "short": "Two men sharing a run. Each cleared room swaps the living one for the dead one, and they have separate items and separate health.",
+      "strengths": [
+        "Flip gives every pedestal a second item, so one room can equip both of them.",
+        "The dead one has damage ×1.5.",
+        "Key and Knife pieces count for both."
+      ],
+      "dangers": [
+        "Items split between two builds leave both of them thin.",
+        "The dead one has only two soul hearts, is slow, and has luck −2.",
+        "You don't always get to choose who walks into the boss."
+      ],
+      "approaches": [
+        {
+          "name": "Flip for the second item",
+          "text": "Save Flip for rooms with pedestals. Take one item, flip, and take the other as the other Lazarus. Treasure Rooms, shops and deal rooms are where it pays.",
+          "items": [
+            "Flip",
+            "9 Volt",
+            "The Battery"
+          ]
+        },
+        {
+          "name": "Two jobs",
+          "text": "Give the living one health and defence, since he has three red hearts. Give the dead one damage, since he already multiplies it. Count rooms before a boss so the right one arrives.",
+          "items": [
+            "Holy Mantle",
+            "Polyphemus"
+          ]
+        },
+        {
+          "name": "Both at once",
+          "text": "Birthright puts the other half beside you, firing and unable to be hurt. Everything you gave him counts again.",
+          "items": [
+            "Birthright"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Flip mid-fight if the one you are playing runs low. The other has his own health, untouched.",
+        "boss-rush": "They swap on every wave, so both must be able to fight. Don't come here with one good build and one empty one.",
+        "hush": "One long fight with no rooms to clear means no free swap. Walk in as the stronger one with Flip charged for the other.",
+        "cathedral-and-chest": "Every chest item on the last floor can be flipped for a second. No floor gives him more.",
+        "sheol-and-dark-room": "Flip in front of the four Red Chests' items to equip both halves from Devil Room items before the first boss.",
+        "mega-satan": "Either of them can hold the keys. Deals taken by one still keep the angels away from both, so refuse them as both.",
+        "delirium": "Status effects from I'm Drowsy last through a flip. A room-long damage boost doesn't, so use those only when you mean to stay.",
+        "mother": "Pay the Mausoleum's two hearts as the living one, who can heal red. The Knife Pieces open the way for either.",
+        "the-beast": "He flips after Dogma and after each rider, so expect to meet The Beast as either one. Level the two builds before Home.",
+        "greed-mode": "He swaps with each wave, with about a second when he can't fire. Stand clear at the end of a wave. There is no swap before Ultra Greed."
+      },
+      "sources": [
+        {
+          "page": "Tainted Lazarus",
+          "revision": 274867
+        }
+      ]
+    },
+    "tainted-eden": {
+      "short": "Don't get hit. Every hit rolls everything he owns again: stats, items, trinket and card. His runs are a gamble until you stop being touched.",
+      "strengths": [
+        "A bad build is one hit away from a different one.",
+        "Hurting yourself doesn't roll anything, so blood machines, devil beggars and Curse Rooms are safe.",
+        "Quest items stay: The Polaroid, The Negative, Key and Knife Pieces, Dad's Note."
+      ],
+      "dangers": [
+        "A good build is one hit away from gone.",
+        "The new items come from the pool of the last item that appeared, which can be a poor one."
+      ],
+      "approaches": [
+        {
+          "name": "Many, not good",
+          "text": "A roll replaces each item with another, so the number matters more than the names. Take everything you are offered.",
+          "items": [
+            "Birthright"
+          ]
+        },
+        {
+          "name": "Choose the pool",
+          "text": "Rolls draw from the pool of the last item that appeared. Visit the Angel Room or Planetarium last, and the next hit turns everything into items like those.",
+          "items": [
+            "Mercurius",
+            "Venus"
+          ]
+        },
+        {
+          "name": "Keep what can't be rolled",
+          "text": "Health ups from pills, swallowed trinkets and Eternal Hearts all stay. Glowing Hourglass undoes a hit, and Birthright locks what you hold when you take it.",
+          "items": [
+            "Glowing Hourglass",
+            "Converter",
+            "Smelter",
+            "Birthright"
+          ],
+          "pills": [
+            "Gulp!",
+            "Health Up"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "If the build in your hands is good, play slowly and far away. If it isn't, one hit from a helper is a free roll.",
+        "boss-rush": "Fifteen waves without a hit is unlikely. Count on being rolled, and bring many items so any roll has enough in it.",
+        "hush": "The more bullets, the more rolls, and each one can lose the damage you need. Bring shot blockers and Glowing Hourglass.",
+        "cathedral-and-chest": "Every chest on the last floor adds one more item to your count, from the Treasure Room pool. Open them all before ???.",
+        "sheol-and-dark-room": "Pay for deals with temporary containers, and take all of them. Four Red Chests make the Devil Room your last pool here.",
+        "mega-satan": "Key Pieces don't roll. Angel Rooms on the way also leave you with the best pool in the game for whatever comes next.",
+        "delirium": "Ten thousand health is a long time to go untouched. Birthright, if a shop has it, turns this from a lottery into a fight.",
+        "mother": "Knife Pieces don't roll. Look for a pair of spare hearts before the Mausoleum door, and see a good pool last before you go down to the Corpse.",
+        "the-beast": "Do this one last. It unlocks items for the Secret Room pool that can wreck his rolls. Drop The Fool before Mom: a hit there rolls it away.",
+        "greed-mode": "Quantity is easy here: the shop restocks, so buy whatever is cheap. Leave a good item on the shelf as the last one seen."
+      },
+      "hard": [
+        "hush",
+        "delirium"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Eden",
+          "revision": 275946
+        }
+      ]
+    },
+    "tainted-lost": {
+      "short": "One hit from death, like The Lost, but harder-hitting and with a better class of item. Holy Cards are the only armour he gets.",
+      "strengths": [
+        "Damage ×1.3, flight and spectral tears.",
+        "Items that wouldn't help him attack are replaced, and so are some of the weaker ones.",
+        "One free pick in each Devil Room.",
+        "About one card in ten turns into a Holy Card."
+      ],
+      "dangers": [
+        "No Holy Mantle and no Dead Cat: they are never offered.",
+        "He starts with one Holy Card, and it covers one hit.",
+        "Mimic and Haunted Chests kill him."
+      ],
+      "approaches": [
+        {
+          "name": "Cards for armour",
+          "text": "Pick up every card and hope for a Holy one. Keep the first until you have seen the shop: with Blank Card it becomes a shield you can use again and again.",
+          "items": [
+            "Blank Card",
+            "9 Volt",
+            "The Battery",
+            "Booster Pack",
+            "Deck of Cards",
+            "Echo Chamber"
+          ],
+          "trinkets": [
+            "AAA Battery",
+            "Ace of Spades"
+          ],
+          "cards": [
+            "Holy Card"
+          ]
+        },
+        {
+          "name": "More rooms, more items",
+          "text": "His items are good on average, so see as many as you can. Boss Challenge Rooms and the second floors of the side route both add to the count.",
+          "items": [
+            "Glass Cannon",
+            "Euthanasia",
+            "Spoon Bender",
+            "Glitter Bombs"
+          ]
+        },
+        {
+          "name": "A second of safety",
+          "text": "An active that makes you untouchable, or takes the hit back, is the closest he gets to health.",
+          "items": [
+            "Book of Shadows",
+            "The Gamekid",
+            "Glowing Hourglass",
+            "Dark Arts",
+            "Lost Contact",
+            "Birthright"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Stay at the edge and shoot over everything. Kill each wave of helpers before you go back to the heart.",
+        "boss-rush": "Your damage makes the time. Go in only with a way to block or escape, because thirty bosses give you no second chance.",
+        "hush": "Lost Contact clears a path through its bullets as you fire. Without that or an active shield, take another route on this run.",
+        "cathedral-and-chest": "Watch the chests as closely as the bosses, since a mimic ends the run. Isaac's free first hit is worth a lot at ×1.3.",
+        "sheol-and-dark-room": "Free deals all the way down, picked from a pool that has lost its duds. Open all four Red Chests, then take one.",
+        "mega-satan": "Free deals count against Angel Rooms. If you want the keys, walk past the first one.",
+        "delirium": "It can land on you, and you have one hit. Use the Holy Card at the door and keep Glowing Hourglass or a shield for the end.",
+        "mother": "The best route for him. He passes the mirror as he is, the Mausoleum door is free, and he can take an extra item on Downpour's far side.",
+        "the-beast": "The climb is long with one card. Kill from across the room, and hold a Holy Card for the last fight, not for Dogma.",
+        "greed-mode": "The button costs a penny, not a life. Buy cards whenever the shop has them, and try Sack Head in Greedier."
+      },
+      "suits": [
+        "mother",
+        "sheol-and-dark-room"
+      ],
+      "hard": [
+        "mega-satan"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Lost",
+          "revision": 275756
+        }
+      ]
+    },
+    "tainted-lilith": {
+      "short": "Her demon hasn't been born yet. Throw it out, let it bite, and pull it back: a melee weapon with a very long arm.",
+      "strengths": [
+        "Launched, Gello does three times her damage, through enemies and obstacles.",
+        "Held out, it fires her tears as well.",
+        "Ipecac is safe on her, since only the launch uses it."
+      ],
+      "dangers": [
+        "Speed 0.85 and one red heart, with two black ones.",
+        "Something that moves about a lot is hard to hit with the launch.",
+        "Box of Friends doesn't copy Gello, as it would for Lilith."
+      ],
+      "approaches": [
+        {
+          "name": "Throw and catch",
+          "text": "Tap to launch, let go, and launch again. It is faster and stronger than holding it out. Find a speed up early so you can keep your distance.",
+          "items": [
+            "The Belt",
+            "Ipecac",
+            "Marked"
+          ]
+        },
+        {
+          "name": "Hold it out and shoot",
+          "text": "For bosses that won't stay put, hold Gello out and use its tears. This is where range and tears ups begin to matter.",
+          "items": [
+            "Brimstone",
+            "Chocolate Milk"
+          ]
+        },
+        {
+          "name": "A whole litter",
+          "text": "Birthright sticks every familiar to Gello, so they all fly out together. Incubus works at full damage for her.",
+          "items": [
+            "Birthright",
+            "Incubus"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Launch straight up. Gello goes through the helpers and hits the heart on the same trip.",
+        "boss-rush": "Slow feet make the time tight, so a speed up comes before damage. Inside, aim so one launch crosses both bosses.",
+        "hush": "It holds still for you, but its bullets don't. Launch in the gaps, and hold out only when the pattern leaves you alone.",
+        "cathedral-and-chest": "Isaac sits for as many launches as you can fit before he wakes. Stand at full reach, not beside him.",
+        "sheol-and-dark-room": "One red heart buys one small deal, so choose well. Launch through Satan's leeches: they blow up before they reach you.",
+        "mega-satan": "One launch can cross a hand and carry on. Hold Gello out in the second form and keep your eyes on the bullets.",
+        "delirium": "It teleports away from a launch. Hold Gello out, use its tears, and take anything that freezes or petrifies.",
+        "mother": "Speed 0.85 is a real problem in the Mines chase. Don't start it without a speed up. Hearts for the Mausoleum are scarce too.",
+        "the-beast": "Gello flies out over anything, so nothing here is out of reach. Hold it out for The Beast itself, who is hard to miss.",
+        "greed-mode": "Stand in the middle and launch at whatever door opens. Stuns and petrifying items keep crowds at the right distance."
+      },
+      "hard": [
+        "boss-rush",
+        "delirium"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Lilith",
+          "revision": 276241
+        }
+      ]
+    },
+    "tainted-keeper": {
+      "short": "Four shots, two coins of health, and everything has a price. Enemies drop money that vanishes, and grabbing it is the whole game.",
+      "strengths": [
+        "Quadruple shot.",
+        "Every kill pays, if you are quick.",
+        "His shops need no key and hold eight goods, with Treasure Room and Boss items among them."
+      ],
+      "dangers": [
+        "He pays coins for nearly every item, wherever it is, and the strongest cost 30.",
+        "Very slow fire, and at most two coin hearts.",
+        "Long fights with one enemy pay nothing."
+      ],
+      "approaches": [
+        {
+          "name": "Chase the change",
+          "text": "Speed is income. Fight close, sweep the coins up before they go, and take Birthright if you see it, since it pulls them in.",
+          "items": [
+            "Birthright",
+            "The Belt"
+          ],
+          "trinkets": [
+            "Broken Magnet",
+            "Burnt Penny",
+            "Charged Penny",
+            "Counterfeit Penny",
+            "Rotten Penny"
+          ]
+        },
+        {
+          "name": "Spend it in the right room",
+          "text": "Devil deals cost him coins, and he can buy several. They are better value than Angel Rooms. Skip Treasure Rooms and you improve your chance of a Planetarium.",
+          "items": [
+            "Mercurius",
+            "Venus",
+            "Jaw Bone"
+          ]
+        },
+        {
+          "name": "Take what is free",
+          "text": "Mini-boss drops, chests, beggars and quest items cost nothing. So do boss items taken as a ghost in Downpour, after you touch the white fire.",
+          "items": [
+            "Boomerang",
+            "The Virus",
+            "2Spooky"
+          ],
+          "trinkets": [
+            "Door Stop"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "The helpers are worth more than the heart. Farm each wave for coins, then finish.",
+        "boss-rush": "The items inside have a price for you, and long fights stop paying. Arrive with 30 cents or do it on another run.",
+        "hush": "Spend everything in the Blue Womb's shop, because the fight itself pays little. Pick things that raise fire rate directly.",
+        "cathedral-and-chest": "Chest items are free, and the last floor is all chests. Bring keys instead of coins, for once.",
+        "sheol-and-dark-room": "Buy more than one item in each Devil Room on the way. In the Dark Room, chests are free and the bosses pay.",
+        "mega-satan": "Key Pieces are free, but the angels need you to stay away from the deals you do best with. Sacrifice Rooms are the way round it.",
+        "delirium": "Boss items in The Void cost nothing. Clear as many of its boss rooms as you can stand before the real one.",
+        "mother": "White fire in Downpour makes boss items free. The Mausoleum door is the problem: two full hearts is all you have.",
+        "the-beast": "Long fights pay little, and the end of this path is two of them. Leave buyable items alone late on and go into Home with coins to pick up.",
+        "greed-mode": "Crowds pay well and the shop never closes. Buy fire rate first: four slow shots become four quick ones."
+      },
+      "hard": [
+        "boss-rush",
+        "mother"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Keeper",
+          "revision": 276774
+        }
+      ]
+    },
+    "tainted-apollyon": {
+      "short": "He eats items and gets locusts. Each one flies out when he fires and bites for his own damage, over and over.",
+      "strengths": [
+        "Every item you don't want becomes a permanent locust.",
+        "Locusts use his damage, so one damage up improves all of them."
+      ],
+      "dangers": [
+        "Slow tears and two red hearts, and one locust to begin with.",
+        "Abyss needs four charges, so you can't eat every room's item at once.",
+        "Soy Milk and Almond Milk cut the damage that every locust uses."
+      ],
+      "approaches": [
+        {
+          "name": "Damage, then numbers",
+          "text": "Keep the first big damage items for yourself, whatever they do to your fire rate. The locusts don't care how slowly you shoot. After that, eat nearly everything.",
+          "items": [
+            "Polyphemus",
+            "Eve's Mascara"
+          ]
+        },
+        {
+          "name": "Eat the special ones",
+          "text": "Some items make better locusts than others. 20/20, The Inner Eye and Mutant Spider are worth more eaten than kept. Every other item's locust is on this site's Abyss locusts page.",
+          "items": [
+            "20/20",
+            "The Inner Eye",
+            "Mutant Spider",
+            "Abyss"
+          ]
+        },
+        {
+          "name": "Find a Library",
+          "text": "Every book in it can be eaten. Anything you may only buy can be bought and eaten while you hold it up.",
+          "items": [
+            "Hive Mind",
+            "BFFS!",
+            "Birthright"
+          ],
+          "trinkets": [
+            "Extension Cord"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Locusts go through the helpers to the heart. Fire up the middle and let them do it.",
+        "boss-rush": "Eat one of the four and you still count as having chosen. Send the locusts at one boss of a pair and shoot at the other.",
+        "hush": "Stay at the far side and send the locusts. They keep Hush hurt, so it never gets its rest to heal in.",
+        "cathedral-and-chest": "A floor of chest items is a floor of locusts. Charge Abyss before you open the first four.",
+        "sheol-and-dark-room": "Eat the four Red Chest items at the start in one use, if you don't need any of them whole.",
+        "mega-satan": "Send the locusts at one hand, then the face. Angel items you can't use still feed Abyss, so nothing is lost by refusing deals.",
+        "delirium": "Birthright keeps locusts on a target while you hold fire, which is the answer to a boss that moves.",
+        "mother": "Two bombs for the Mines are easy to forget when you live off pedestals. Boss items along the side route feed Abyss well.",
+        "the-beast": "Locusts fly, so the last fight changes nothing for them. Eat the Treasure Rooms you left on the way down.",
+        "greed-mode": "The Boss pool makes good food, and Greed sells it on every floor. Buy, eat, and let the waves recharge Abyss."
+      },
+      "sources": [
+        {
+          "page": "Tainted Apollyon",
+          "revision": 276767
+        }
+      ]
+    },
+    "tainted-forgotten": {
+      "short": "The Soul can't fight. He picks up a pile of bones that can't be hurt and throws it at people, hard.",
+      "strengths": [
+        "A throw does three times his damage and then some, at ×1.5 to begin with.",
+        "The body can't be hurt, so it can go anywhere first.",
+        "Without the body in his hands he is a ghost: mirrors and some doors let him through free."
+      ],
+      "dangers": [
+        "Soul hearts only, and no attack while the bones are out of reach.",
+        "A throw near a shop shelf or a deal buys whatever it hits.",
+        "Fear sends enemies away from the bones. Leave Mom's Perfume and 2Spooky."
+      ],
+      "approaches": [
+        {
+          "name": "Throw, follow, throw",
+          "text": "Damage first, then speed, so you reach the bones before the enemy reaches you. Bigger bones hit more at once.",
+          "items": [
+            "Mutant Spider",
+            "Chocolate Milk",
+            "Haemolacria",
+            "The Belt"
+          ]
+        },
+        {
+          "name": "Bones as a hazard",
+          "text": "Items that hurt on contact work through the body, and some count for more. Leave it lying in a crowd and stay away.",
+          "items": [
+            "The Virus",
+            "Aries",
+            "Euthanasia",
+            "120 Volt",
+            "Monstrance",
+            "Technology"
+          ]
+        },
+        {
+          "name": "Send the body first",
+          "text": "Throw it through a door to start a fight from outside, or into a Curse Room to go in without paying. Birthright's Recall brings it back from anywhere.",
+          "items": [
+            "Birthright",
+            "Habit",
+            "9 Volt",
+            "The Battery"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Throw the bones up at the heart and fetch them between waves. The helpers do you no harm while you aren't there.",
+        "boss-rush": "Two bosses, one weapon. Throw across both, and don't run into the pair to fetch it back too soon.",
+        "hush": "You have to walk into the bullets each time to collect the bones. Recall fixes that, so look for Birthright before this one.",
+        "cathedral-and-chest": "Isaac's free first hit is a full throw, three times damage and more. Chests open with the body from a safe distance.",
+        "sheol-and-dark-room": "Mind where you throw in Devil Rooms, since a hit is a purchase. Soul hearts are your price and your health.",
+        "mega-satan": "Throw at a hand and the bones drop close by you. Being hit on soul hearts doesn't harm the angels' chances.",
+        "delirium": "It leaves the spot you threw at, so throw when it has just changed. Speed helps more here than damage.",
+        "mother": "His route. Put the bones down and he walks through the mirror and the Mausoleum door without paying for either.",
+        "the-beast": "In the last fight the bones stay in the air where you throw them. Throw them at The Beast and they go on hitting her during her charges.",
+        "greed-mode": "Press the button with the bones and it costs nothing. Then throw into whichever crowd is thickest."
+      },
+      "suits": [
+        "mother",
+        "the-beast",
+        "greed-mode"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Forgotten",
+          "revision": 263647
+        }
+      ]
+    },
+    "tainted-bethany": {
+      "short": "Lemegeton calls items as little ghosts that circle her. They break, so she needs many, and red hearts pay for every one.",
+      "strengths": [
+        "Red hearts become charges for her active.",
+        "Each use of Lemegeton is a passive item, for as long as its wisp lives."
+      ],
+      "dangers": [
+        "Three soul hearts are all her health.",
+        "Stat gains count for only three quarters.",
+        "Wisps are lost to hits, and they don't count toward transformations."
+      ],
+      "approaches": [
+        {
+          "name": "Use it where the items are",
+          "text": "In an Angel, Devil, Secret, Curse or Shop room, or a Planetarium, a quarter of her wisps come from that room's own pool. Save charges and spend them there, not in the corridor.",
+          "items": [
+            "Lemegeton",
+            "Car Battery",
+            "4.5 Volt",
+            "Glowing Hourglass"
+          ]
+        },
+        {
+          "name": "Turn hearts into items",
+          "text": "Every red heart is a charge, so anything that drops hearts is a stream of items. 2 of Hearts with Blank Card never runs out.",
+          "items": [
+            "Blank Card",
+            "Little C.H.A.D.",
+            "Charm of the Vampire",
+            "Leech",
+            "Maggy's Bow",
+            "Blood Bag"
+          ],
+          "cards": [
+            "2 of Hearts",
+            "Queen of Hearts"
+          ]
+        },
+        {
+          "name": "Four that last",
+          "text": "Birthright gives four big wisps of good items at once. They have a lot of health, so they can carry the rest of the run.",
+          "items": [
+            "Birthright",
+            "Red Key"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "Spend your charges on the last Womb floor, just before the boss door, so the wisps arrive whole.",
+        "boss-rush": "Bosses drop red hearts here, and red hearts are items to you. Use Lemegeton after every few waves.",
+        "hush": "Bullets eat wisps. Hold your charges until the second form starts and rebuild then, not before the first.",
+        "cathedral-and-chest": "Isaac waits as long as you like. Spend every charge outside his room and let the wisps take the free opening.",
+        "sheol-and-dark-room": "Use Lemegeton inside each Devil Room on the way down: some of what you get is Devil Room items, without the price.",
+        "mega-satan": "Angel Rooms give her two things, a key and the best place to use Lemegeton. Have charges ready when the door opens.",
+        "delirium": "Go round The Void with your charges and use them near the end. Only the wisps still alive at the door help you.",
+        "mother": "Two of your soul hearts go to the Mausoleum door. Spend blood charges in the shop before it, since the Corpse has none.",
+        "the-beast": "Wisps from the way down won't survive the climb. Keep charges for Home and call new ones for Dogma.",
+        "greed-mode": "The shop always stocks a red heart, and to her that is a charge. Buy it every time you can, and use Lemegeton inside the shop."
+      },
+      "sources": [
+        {
+          "page": "Tainted Bethany",
+          "revision": 263240
+        }
+      ]
+    },
+    "tainted-jacob": {
+      "short": "His brother is hunting him. Dark Esau can't be stopped or killed, but he can be aimed, and nothing in the game hits harder.",
+      "strengths": [
+        "Dark Esau's charge ignores armour and does about 300 damage a second.",
+        "He blocks shots, and Anima Sola holds him still for five seconds.",
+        "If he catches you, Jacob becomes a ghost who flies and shoots through obstacles until the next floor."
+      ],
+      "dangers": [
+        "He arrives 20 to 40 seconds into every floor and doesn't leave.",
+        "As a ghost, one hit ends the run.",
+        "Birthright sends two of him. It is a risk, not a gift."
+      ],
+      "approaches": [
+        {
+          "name": "Aim your brother",
+          "text": "He charges in a straight line, only when you stand level with him. Keep on the diagonal to be safe, then step into line with a boss between you.",
+          "items": [
+            "Anima Sola"
+          ]
+        },
+        {
+          "name": "Be caught on purpose",
+          "text": "Near the end of a floor, let him touch you. As a ghost you take devil deals free, pass the mirror, and walk through the Mausoleum door without paying.",
+          "items": [
+            "Abaddon",
+            "The Pact"
+          ]
+        },
+        {
+          "name": "Take his touch off the table",
+          "text": "A shield absorbs him. With one, you can stand close and aim him all day. Flight and spectral tears help you keep the distance without one.",
+          "items": [
+            "Holy Mantle",
+            "Gnawed Leaf"
+          ]
+        }
+      ],
+      "paths": {
+        "moms-heart": "The heart stays put, so line him up below it and step aside. One good charge can decide the fight.",
+        "boss-rush": "He makes short work of a pair of bosses in one line. Chain him while you take the item, then let him go.",
+        "hush": "It is a target that doesn't dodge, and armour means nothing to your brother. Keep to the diagonals while the bullets come, then line him up.",
+        "cathedral-and-chest": "Bring Dark Esau into Isaac's room and set him up before you fire. The opening hit can be his.",
+        "sheol-and-dark-room": "Be caught just before a Devil Room and take the deal free. Go down as yourself again: the ghost ends with the floor.",
+        "mega-satan": "Free deals still cost you angels, so stay whole on this run. In the fight, line him up with the face, not the hands.",
+        "delirium": "It moves, and so does he. Hold him with Anima Sola until it settles into a slow shape, then release him.",
+        "mother": "Get caught on purpose here. The ghost form goes through the mirror, flies through the Mines chase and pays nothing at the Mausoleum.",
+        "the-beast": "He turns up on each new floor, so climb quickly and use Anima Sola in rooms you have to clear. A ghost has no hits to spare up here.",
+        "greed-mode": "One arena, one brother, and crowds between you. Circle on the diagonals and he clears waves for you."
+      },
+      "suits": [
+        "mother",
+        "moms-heart"
+      ],
+      "sources": [
+        {
+          "page": "Tainted Jacob",
+          "revision": 276322
+        }
+      ]
+    }
+  }
+}

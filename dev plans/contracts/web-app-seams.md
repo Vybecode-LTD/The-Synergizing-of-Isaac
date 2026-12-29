@@ -39,7 +39,8 @@ has the anchor `#achievement-<id>`, and the visitor's ticks stay in the browser 
 a JSON array of achievement ids), `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright` (PR #41,
 `contracts/game-lines-and-lookups.md`: every item's Abyss locust, every active item's wisp, Birthright for
 every character), `/cards`, `/cards/<slug>`, `/pills`, `/pills/<slug>` (PR #44,
-`contracts/cards-runes-pills-pages.md`: runes and soul stones are under `/cards`), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
+`contracts/cards-runes-pills-pages.md`: runes and soul stones are under `/cards`), `/strategies`,
+`/strategies/<character or path>` (PR #46, `contracts/strategies.md`), `/about`, plus `/sitemap.xml`, `/robots.txt`, `/llms.txt`.
 Every `GET` page and file also answers `HEAD`, the same without the body. Production also answers
 `/<IndexNow key>.txt` with the key (`api/app/indexnow.py`). `/favicon.ico` answers 301 to `/favicon.svg`. The installable app's files (PR #28,
 `contracts/offline-app.md`): `/manifest.webmanifest` and `/sw.js`, both sent `no-cache`, and `/icons/*.png`.
@@ -52,7 +53,8 @@ of `data/details.json`, in the file's shape (`contracts/game-descriptions.md`; a
 of every item's entry, every card's or pill's `lines`, or the whole Birthright map; only the card and pill
 pages' blocks have the keys `cards` and `pills`). The app paints it at once and reads it only where
 `data-path` is the address it is on (`readPageDetails`), then loads the whole file in its own chunk when
-something asks for it (`useDetails(wanted)`).
+something asks for it (`useDetails(wanted)`). A strategy page does the same with `id="page-strategies"` and its part of
+`data/strategies.json` (`readPageStrategies`, `useStrategies`).
 
 **Environment (API).** `ANTHROPIC_API_KEY`, `AI_MODEL` (default `claude-opus-5-5`), `AI_EFFORT` (`low`),
 `AI_MAX_TOKENS` (4000), `AI_PER_VISITOR_PER_DAY` (5), `AI_SITE_PER_DAY` (200), `CLIENT_IP_HEADER`

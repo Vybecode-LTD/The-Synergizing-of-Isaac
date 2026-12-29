@@ -389,6 +389,69 @@
    "answer": ""
   },
   {
+   "path": "/strategies",
+   "kind": "strategies",
+   "title": "Binding of Isaac Strategies: All 34 Characters | isaac.toys",
+   "description": "How to beat every path with every character in The Binding of Isaac: Repentance: builds to aim for, how each boss fights, and what to do about it.",
+   "h1": "Strategies",
+   "lede": "How to beat every path with every character. Start from who you’re playing, or from what you want to beat.",
+   "answer": ""
+  },
+  {
+   "path": "/strategies/azazel",
+   "kind": "strategy",
+   "title": "How to Win as Azazel: Binding of Isaac Strategy | isaac.toys",
+   "description": "Azazel strategy for The Binding of Isaac: Repentance: builds to aim for, what goes wrong, and how to beat all 10 paths.",
+   "h1": "How to win as Azazel",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/strategies/jacob-and-esau",
+   "kind": "strategy",
+   "title": "Jacob and Esau Strategy: Binding of Isaac | isaac.toys",
+   "description": "Jacob and Esau strategy for The Binding of Isaac: Repentance: builds to aim for, what goes wrong, and how to beat all 10 paths.",
+   "h1": "How to win as Jacob and Esau",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/strategies/tainted-blue-baby",
+   "kind": "strategy",
+   "title": "Tainted Blue Baby Strategy: Binding of Isaac | isaac.toys",
+   "description": "Tainted Blue Baby strategy for The Binding of Isaac: Repentance: builds to aim for, what goes wrong, and how to beat all 10 paths.",
+   "h1": "How to win as Tainted Blue Baby",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/strategies/moms-heart",
+   "kind": "path",
+   "title": "How to Beat Mom's Heart and It Lives! | isaac.toys",
+   "description": "How to reach and beat Mom's Heart and It Lives! in The Binding of Isaac: Repentance: the way in, the fight, what helps, and advice for all 34 characters.",
+   "h1": "How to beat Mom's Heart and It Lives!",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/strategies/cathedral-and-chest",
+   "kind": "path",
+   "title": "How to Beat Isaac and ???: Binding of Isaac | isaac.toys",
+   "description": "How to reach and beat Isaac and ??? in The Binding of Isaac: Repentance: the way in, the fight, what helps, and advice for all 34 characters.",
+   "h1": "How to beat Isaac and ???",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/strategies/greed-mode",
+   "kind": "path",
+   "title": "How to Beat Ultra Greed and Ultra Greedier | isaac.toys",
+   "description": "How to reach and beat Ultra Greed and Ultra Greedier in The Binding of Isaac: Repentance: the way in, the fight, what helps, and advice for all 34 characters.",
+   "h1": "How to beat Ultra Greed and Ultra Greedier",
+   "lede": "",
+   "answer": ""
+  },
+  {
    "path": "/about",
    "kind": "about",
    "title": "About isaac.toys: Data Sources, Ratings and AI Analysis",
@@ -471,6 +534,33 @@
   },
   {
    "path": "/birthright/isaac",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/Strategies",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/strategies/azazel/mother",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/strategies/the-void",
    "kind": "notFound",
    "title": "Page Not Found | isaac.toys",
    "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
@@ -8062,5 +8152,326 @@
    "id": 1,
    "lists": []
   }
- ]
+ ],
+ "strategyRewards": [
+  {
+   "slug": "isaac",
+   "paths": {
+    "moms-heart": [
+     [
+      "Mom's Heart, on Hard",
+      167
+     ]
+    ],
+    "boss-rush": [
+     [
+      "",
+      70
+     ]
+    ],
+    "hush": [
+     [
+      "",
+      179
+     ]
+    ],
+    "cathedral-and-chest": [
+     [
+      "Isaac",
+      106
+     ],
+     [
+      "???",
+      49
+     ]
+    ],
+    "sheol-and-dark-room": [
+     [
+      "Satan",
+      43
+     ],
+     [
+      "The Lamb",
+      149
+     ]
+    ],
+    "mega-satan": [
+     [
+      "",
+      205
+     ]
+    ],
+    "delirium": [
+     [
+      "",
+      282
+     ]
+    ],
+    "mother": [
+     [
+      "",
+      440
+     ]
+    ],
+    "the-beast": [
+     [
+      "",
+      441
+     ]
+    ],
+    "greed-mode": [
+     [
+      "Ultra Greed",
+      192
+     ],
+     [
+      "Ultra Greedier",
+      296
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "keeper",
+   "paths": {
+    "moms-heart": [
+     [
+      "Mom's Heart, on Hard",
+      241
+     ]
+    ],
+    "boss-rush": [
+     [
+      "",
+      240
+     ]
+    ],
+    "hush": [
+     [
+      "",
+      191
+     ]
+    ],
+    "cathedral-and-chest": [
+     [
+      "Isaac",
+      236
+     ],
+     [
+      "???",
+      238
+     ]
+    ],
+    "sheol-and-dark-room": [
+     [
+      "Satan",
+      237
+     ],
+     [
+      "The Lamb",
+      239
+     ]
+    ],
+    "mega-satan": [
+     [
+      "",
+      217
+     ]
+    ],
+    "delirium": [
+     [
+      "",
+      294
+     ]
+    ],
+    "mother": [
+     [
+      "",
+      464
+     ]
+    ],
+    "the-beast": [
+     [
+      "",
+      465
+     ]
+    ],
+    "greed-mode": [
+     [
+      "Ultra Greed",
+      204
+     ],
+     [
+      "Ultra Greedier",
+      308
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "tainted-isaac",
+   "paths": {
+    "moms-heart": [],
+    "boss-rush": [
+     [
+      "Boss Rush and Hush",
+      618
+     ]
+    ],
+    "hush": [
+     [
+      "Boss Rush and Hush",
+      618
+     ]
+    ],
+    "cathedral-and-chest": [
+     [
+      "Isaac, ???, Satan and The Lamb",
+      548
+     ]
+    ],
+    "sheol-and-dark-room": [
+     [
+      "Isaac, ???, Satan and The Lamb",
+      548
+     ]
+    ],
+    "mega-satan": [
+     [
+      "",
+      601
+     ]
+    ],
+    "delirium": [
+     [
+      "",
+      584
+     ]
+    ],
+    "mother": [
+     [
+      "",
+      549
+     ]
+    ],
+    "the-beast": [
+     [
+      "",
+      491
+     ]
+    ],
+    "greed-mode": [
+     [
+      "Ultra Greedier",
+      541
+     ]
+    ]
+   }
+  }
+ ],
+ "strategyPickups": {
+  "moms-heart": [
+   "/items/the-bible",
+   "/items/we-need-to-go-deeper",
+   "/cards/the-devil-reversed"
+  ],
+  "boss-rush": [
+   "/items/mama-mega",
+   "/items/dark-bum"
+  ],
+  "hush": [
+   "/items/stop-watch",
+   "/items/trinity-shield",
+   "/items/circle-of-protection",
+   "/items/host-hat",
+   "/items/infamy",
+   "/items/dry-baby",
+   "/items/farting-baby",
+   "/items/psy-fly",
+   "/items/saturnus",
+   "/items/eraser",
+   "/items/mama-mega",
+   "/trinkets/strange-key",
+   "/cards/emergency-contact",
+   "/cards/chaos-card"
+  ],
+  "cathedral-and-chest": [
+   "/items/the-polaroid",
+   "/items/anti-gravity",
+   "/items/remote-detonator",
+   "/items/kidney-stone"
+  ],
+  "sheol-and-dark-room": [
+   "/items/the-negative",
+   "/items/we-need-to-go-deeper",
+   "/items/pyromaniac",
+   "/items/host-hat",
+   "/cards/ehwaz"
+  ],
+  "mega-satan": [
+   "/items/key-piece-1",
+   "/items/key-piece-2",
+   "/items/dads-key",
+   "/items/mr-me",
+   "/items/book-of-virtues",
+   "/cards/get-out-of-jail-free-card",
+   "/cards/chaos-card"
+  ],
+  "delirium": [
+   "/items/stop-watch",
+   "/items/broken-modem",
+   "/items/moms-contacts",
+   "/items/plan-c",
+   "/items/inner-child",
+   "/cards/soul-of-lazarus",
+   "/pills/im-drowsy"
+  ],
+  "mother": [
+   "/items/knife-piece-1",
+   "/items/knife-piece-2",
+   "/items/sharp-key",
+   "/items/cracked-orb",
+   "/items/anarchist-cookbook",
+   "/items/curse-of-the-tower",
+   "/items/rotten-tomato",
+   "/items/gnawed-leaf",
+   "/items/dads-key",
+   "/items/mr-me",
+   "/trinkets/broken-padlock",
+   "/trinkets/crow-heart",
+   "/cards/ace-of-hearts",
+   "/cards/chaos-card"
+  ],
+  "the-beast": [
+   "/items/dads-note",
+   "/items/sharp-key",
+   "/items/cracked-orb",
+   "/items/sprinkler",
+   "/items/box-of-friends",
+   "/items/the-book-of-belial",
+   "/items/plan-c",
+   "/trinkets/faded-polaroid",
+   "/trinkets/broken-padlock",
+   "/cards/era-walk",
+   "/cards/the-fool",
+   "/cards/soul-of-cain",
+   "/pills/im-drowsy"
+  ],
+  "greed-mode": [
+   "/items/steam-sale",
+   "/items/keepers-sack",
+   "/items/charm-of-the-vampire",
+   "/items/leech",
+   "/items/sack-of-pennies",
+   "/items/a-quarter",
+   "/items/a-dollar",
+   "/items/mystery-sack",
+   "/items/sack-of-sacks",
+   "/items/bomb-bag",
+   "/items/crooked-penny",
+   "/items/linger-bean",
+   "/items/brown-nugget",
+   "/items/eraser"
+  ]
+ }
 }

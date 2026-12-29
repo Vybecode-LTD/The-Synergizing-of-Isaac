@@ -57,7 +57,8 @@ export function StatChips({ lines }: { lines: StatLine[] }) {
   );
 }
 
-export function Tag({ children, tone: tagTone = "neutral" }: { children: string; tone?: "neutral" | "accent" }) {
+/** The words carry the meaning; "up" (mint) and "down" (tomato) only repeat it. */
+export function Tag({ children, tone: tagTone = "neutral" }: { children: string; tone?: "neutral" | "accent" | "up" | "down" }) {
   return (
     <span className="tag" data-tone={tagTone}>
       {children}

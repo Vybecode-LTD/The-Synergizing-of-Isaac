@@ -7,7 +7,7 @@
     background: var(--bg-canvas);
   }
 
-  /* Wordmark, nav, theme switch in one row; on a phone the nav drops to its own row. */
+  /* Wordmark, nav, theme switch in one row; on a tablet the nav has a row of its own, and on a phone two. */
   .site-header__inner {
     display: grid;
     grid-template-areas: "mark nav theme";
@@ -51,8 +51,8 @@
   }
 
   /* ---- Nav: pills; the page you are on is filled in ink ------------------------ */
-  /* It scrolls sideways on a phone, so it pads itself (and cancels the pad on
-     the outside) to leave room for the focus ring, which its scroll box clips. */
+  /* It scrolls sideways where large text leaves it no room, so it pads itself (and cancels the pad
+     on the outside) to leave room for the focus ring, which its scroll box clips. */
   .site-nav {
     display: flex;
     grid-area: nav;
@@ -99,28 +99,36 @@
 
   .theme-toggle { grid-area: theme; }
 
-  @media (max-width: 47.99rem) {
+  @media (max-width: 59.99rem) {
     .site-header__inner {
       grid-template-areas:
         "mark theme"
         "nav nav";
+      grid-template-rows: var(--size-control-md) auto;
       grid-template-columns: minmax(0, 1fr) auto;
-      padding-block: var(--pad-block-md);
+      row-gap: var(--space-0);
+      padding-block: var(--pad-block-md) var(--space-0);
     }
 
-    /* All five pages in view at 360 and up: a page off the edge is one nobody knows is there. */
+    /* Only the menu stays as the page scrolls: the wordmark's row goes up out of sight, so the header
+       takes less of a phone's screen than one row of links and the wordmark did. */
+    .site-header { inset-block-start: calc((var(--size-control-md) + var(--pad-block-md)) * -1); }
+
+    /* Reached by keyboard, that row comes back. */
+    .site-header:has(.wordmark:focus-visible, .theme-toggle:focus-visible) { inset-block-start: var(--space-0); }
+
+    .site-nav { justify-content: space-between; }
+  }
+
+  /* All six pages in view at 360 and up: a page off the edge is one nobody knows is there. */
+  @media (max-width: 41.99rem) {
     .site-nav {
-      gap: var(--space-0);
-      justify-content: space-between;
-      padding-inline: var(--space-0);
-      margin-inline: calc(var(--pad-inline-xs) * -1);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-0) var(--gap-tight);
     }
 
-    .site-nav__link {
-      padding-inline: var(--pad-inline-xs);
-      font: var(--type-label);
-      font-weight: var(--weight-bold);
-    }
+    .site-nav__link { justify-content: center; }
   }
 
   /* ---- Main and footer ------------------------------------------------------------ */

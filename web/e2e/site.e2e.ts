@@ -20,18 +20,22 @@ const PILLS = data("pills.json").length;
 const LOCUSTS = Object.values(DETAILS.items).filter((detail) => detail.abyss).length;
 const WISPS = Object.values(DETAILS.items).filter((detail) => detail.wisp).length;
 const DETAILS_CHUNK = /\/assets\/details-[\w-]+\.js$/;
+const STRATEGIES = JSON.parse(readFileSync(new URL("../../data/strategies.json", import.meta.url), "utf-8")) as {
+  characters: Record<string, { short: string; approaches: { name: string }[]; paths: Record<string, string> }>;
+};
+const STRATEGIES_CHUNK = /\/assets\/strategies-[\w-]+\.js$/;
 
 /**
- * Holds the descriptions' chunk back until `release()`: what is on the page meanwhile came with the page.
+ * Holds a chunk back until `release()`: what is on the page meanwhile came with the page.
  * `asked` settles when the page requests the chunk, `count()` says how often it has.
  */
-async function holdDetails(page: Page) {
+async function hold(page: Page, chunk: RegExp) {
   let release!: () => void;
   const held = new Promise<void>((resolve) => (release = resolve));
   let seen!: () => void;
   const asked = new Promise<void>((resolve) => (seen = resolve));
   let requests = 0;
-  await page.route(DETAILS_CHUNK, async (route) => {
+  await page.route(chunk, async (route) => {
     requests += 1;
     seen();
     await held;
@@ -39,6 +43,7 @@ async function holdDetails(page: Page) {
   });
   return { release, asked, count: () => requests };
 }
+const holdDetails = (page: Page) => hold(page, DETAILS_CHUNK);
 
 /** Where the things above the choices sit: the search box, the shelf and the button under it. */
 async function builderBoxes(page: Page) {
@@ -596,6 +601,72 @@ test.describe("the game's lines, before and after their chunk arrives", () => {
   });
 });
 
+// dev plans/contracts/strategies.md
+test.describe("the strategies", () => {
+  test.use({ viewport: DESKTOP, colorScheme: "light", serviceWorkers: "block" });
+
+  test("the menu leads to every path and character, and a path's page to a character's", async ({ page }) => {
+    await page.goto("/");
+    await nav(page).getByRole("link", { name: "Strategies" }).click();
+    await expect(h1(page)).toHaveText("Strategies");
+    await expect(page.locator('main a[href^="/strategies/"]')).toHaveCount(CHARACTERS + 10);
+    await page.getByRole("region", { name: "Pick a path" }).getByRole("link", { name: /^Mother/ }).click();
+    await expect(page).toHaveURL(/\/strategies\/mother$/);
+    await expect(h1(page)).toHaveText("How to beat Mother");
+    const notes = page.locator(".strategy-note");
+    await expect(notes).toHaveCount(CHARACTERS);
+    await notes.getByRole("link", { name: "Azazel", exact: true }).click();
+    await expect(page).toHaveTitle("How to Win as Azazel: Binding of Isaac Strategy | isaac.toys");
+    await expect(notes).toHaveCount(10);
+    await expect(page.locator(".strategy-card h3")).toHaveText(STRATEGIES.characters.azazel!.approaches.map((a) => a.name));
+
+    // What a path unlocks opens the checklist at that achievement, clear of the header.
+    await notes.filter({ hasText: STRATEGIES.characters.azazel!.paths.mother! }).getByRole("link", { name: "Devil's Crown" }).click();
+    await expect(page).toHaveURL(/\/unlocks#achievement-\d+$/);
+    const target = page.locator(new URL(page.url()).hash);
+    await expect(target).toBeInViewport();
+    const header = (await page.locator(".site-header").boundingBox())!;
+    await expect.poll(async () => (await target.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height);
+  });
+
+  for (const [path, count] of [["/strategies/azazel", 10], ["/strategies/mother", CHARACTERS]] as const) {
+    test(`${path} has all its words before the chunk arrives, and nothing moves when it does`, async ({ page }) => {
+      const chunk = await hold(page, STRATEGIES_CHUNK);
+      expect((await page.goto(path))?.status()).toBe(200);
+      await chunk.asked;
+      const notes = page.locator(".strategy-note");
+      await expect(notes).toHaveCount(count);
+      const boxes = () => notes.evaluateAll((all) => all.map((n) => [n.getBoundingClientRect().top + scrollY, n.textContent]));
+      const before = await boxes();
+      const arrived = page.waitForResponse((r) => STRATEGIES_CHUNK.test(r.url()));
+      chunk.release();
+      expect((await arrived).ok()).toBe(true);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      expect(await boxes()).toEqual(before);
+    });
+  }
+
+  test("a character's page reached inside the app waits for the chunk, and the list never asks for it", async ({ page }) => {
+    const chunk = await hold(page, STRATEGIES_CHUNK);
+    await page.goto("/strategies");
+    await expect(h1(page)).toHaveText("Strategies");
+    await page.waitForLoadState("networkidle");
+    expect(chunk.count()).toBe(0);
+    await page.getByRole("link", { name: "Tainted Lost" }).click();
+    await expect(page.getByRole("status")).toHaveText("Loading the strategy…");
+    await chunk.asked;
+    chunk.release();
+    await expect(page.getByText(STRATEGIES.characters["tainted-lost"]!.short)).toBeVisible();
+    await expect(page.getByRole("status")).toHaveCount(0);
+  });
+
+  test("an address with no strategy is a real 404", async ({ page, problems }) => {
+    expect((await page.goto("/strategies/the-void"))?.status()).toBe(404);
+    await expect(h1(page)).toHaveText("This room is empty");
+    problems.splice(0, problems.length, ...problems.filter((p) => !/status of 404/.test(p)));
+  });
+});
+
 // dev plans/contracts/layout-polish.md, sections 2 and 3
 for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const) {
   test.describe(`the layout, ${name}`, () => {
@@ -605,7 +676,7 @@ for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const
       const spaces = new Map<string, string[]>();
       for (const path of [
         "/", "/?i=118.38", "/items/the-bible", "/trinkets/swallowed-penny", "/characters/cain", "/cards/temperance",
-        "/cards", "/unlocks", "/about",
+        "/cards", "/unlocks", "/about", "/strategies", "/strategies/azazel", "/strategies/the-beast",
       ]) {
         await page.goto(path);
         const parts = page.locator(".page > * + :is(.section, .page)");
@@ -679,12 +750,12 @@ test.describe("phone", () => {
     expect(await theme(page)).toBe("light");
   });
 
-  test("the header shows all five pages at 360 and 390, each a full-size target", async ({ page }) => {
+  test("the header shows all six pages at 360 and 390, each a full-size target", async ({ page }) => {
     for (const width of [360, PHONE.width]) {
       await page.setViewportSize({ width, height: PHONE.height });
       await page.goto("/items");
       const links = await nav(page).getByRole("link").all();
-      expect(links).toHaveLength(5);
+      expect(links).toHaveLength(6);
       for (const link of links) {
         const box = (await link.boundingBox())!;
         expect(box.x).toBeGreaterThanOrEqual(0);
@@ -692,6 +763,28 @@ test.describe("phone", () => {
         expect(box.height).toBeGreaterThanOrEqual(44);
       }
     }
+  });
+
+  test("the menu stays as the page scrolls; the wordmark's row leaves, and comes back for the keyboard", async ({ page }) => {
+    await page.goto("/items");
+    const top = async (selector: string) => (await page.locator(selector).first().boundingBox())!.y;
+    const bottom = async (selector: string) => {
+      const box = (await page.locator(selector).first().boundingBox())!;
+      return box.y + box.height;
+    };
+    await expect(h1(page)).toBeVisible();
+    expect(await top(".wordmark")).toBeGreaterThanOrEqual(0);
+    await page.evaluate(() => scrollTo(0, 1200));
+    // The logo's sticker may peek a few pixels over the edge; its row is gone and every link is in view.
+    await expect.poll(() => bottom(".theme-toggle")).toBeLessThanOrEqual(0);
+    expect(await top(".site-nav__link")).toBeGreaterThanOrEqual(0);
+    expect(await bottom(".site-header")).toBeLessThanOrEqual(110);
+    await page.keyboard.press("Tab");
+    for (let i = 0; i < 4 && !(await page.evaluate(() => document.activeElement?.matches(".wordmark"))); i++) {
+      await page.keyboard.press("Tab");
+    }
+    await expect(page.locator(".wordmark")).toBeFocused();
+    await expect.poll(() => top(".wordmark")).toBeGreaterThanOrEqual(0);
   });
 
   test("no sideways scroll at phone width with four choices on the builder", async ({ page }) => {
@@ -743,7 +836,7 @@ test.describe("phone", () => {
     }
   });
 
-  for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/unlocks", "/about", "/admin"]) {
+  for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/unlocks", "/about", "/admin", "/strategies", "/strategies/tainted-magdalene", "/strategies/the-beast"]) {
     test(`no sideways scroll at phone width on ${path}`, async ({ page }) => {
       await page.goto(path);
       await expect(h1(page)).toBeVisible();

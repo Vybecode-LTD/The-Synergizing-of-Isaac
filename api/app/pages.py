@@ -53,7 +53,7 @@ def long_date(iso: str) -> str:
 class Page:
     # home | items | item | trinkets | trinket | characters | character | synergies | pools | pool |
     # transformations | transformation | cards | card | pills | pill | unlocks | abyssLocusts | virtuesWisps |
-    # birthright | about | admin | notFound
+    # birthright | strategies | strategy (a character's) | path | about | admin | notFound
     kind: str
     path: str
     title: str
@@ -61,7 +61,7 @@ class Page:
     h1: str
     lede: str
     answer: str = ""
-    subject: Any = None  # the item, trinket, character, pool, transformation, card or pill record
+    subject: Any = None  # the item, trinket, character, pool, transformation, card, pill or path record
 
     @property
     def found(self) -> bool:
@@ -85,6 +85,7 @@ def site_values(data: GameData, domain: str) -> dict[str, Any]:
         "transformations": len(data.transformations),
         "cards": len(data.cards),
         "pills": len(data.pills),
+        "routes": len(data.paths),
         "achievements": len(data.achievements),
         "achievementsBase": sum(1 for a in data.achievements if not a.get("plus")),
         "achievementsHow": sum(1 for a in data.achievements if a.get("how")),
@@ -244,6 +245,7 @@ LISTS = {
     "/pills": "pills",
     "/unlocks": "unlocks",
     **{path: kind for kind, path in LOOKUPS.items()},
+    "/strategies": "strategies",
     "/about": "about",
     # The owner's inbox. A page like the others, but never indexed and never in the sitemap.
     "/admin": "admin",
@@ -278,6 +280,12 @@ def describe(path: str, data: GameData, domain: str) -> Page:
         record = data.pocket_by_slug(kind, parts[1])
         if record is not None:
             return _page(data, domain, kind, clean, record, _pocket_values(data, record))
+    # A character's strategy and a path's share one address family: `validate` keeps their names apart.
+    if len(parts) == 2 and parts[0] == "strategies":
+        if (character := data.character_by_slug.get(parts[1])) is not None:
+            return _page(data, domain, "strategy", clean, character, {"name": character["name"]})
+        if (route := data.path_by_slug(parts[1])) is not None:
+            return _page(data, domain, "path", clean, route, {"beat": route["beat"]})
     return _page(data, domain, "notFound", clean)
 
 
@@ -287,7 +295,7 @@ def all_paths(data: GameData) -> list[str]:
         ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations"]
         + ["/cards", "/pills", "/unlocks"]
         + list(LOOKUPS.values())
-        + ["/about"]
+        + ["/strategies", "/about"]
         + [f"/items/{i['slug']}" for i in data.items]
         + [f"/trinkets/{t['slug']}" for t in data.trinkets]
         + [f"/characters/{c['slug']}" for c in data.characters]
@@ -295,4 +303,6 @@ def all_paths(data: GameData) -> list[str]:
         + [f"/transformations/{t['id']}" for t in data.transformations]
         + [f"/cards/{c['slug']}" for c in data.cards]
         + [f"/pills/{pill['slug']}" for pill in data.pills]
+        + [f"/strategies/{route['slug']}" for route in data.paths]
+        + [f"/strategies/{c['slug']}" for c in data.characters]
     )

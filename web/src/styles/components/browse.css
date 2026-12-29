@@ -184,6 +184,15 @@
     overflow-wrap: anywhere;
   }
 
+  /* A line under the name: where a path goes. The name then takes only its own height, so the lines of a row
+     of tiles stand level. */
+  .tile__name:has(+ .tile__note) { flex: none; }
+
+  .tile__note {
+    font: var(--type-small);
+    color: var(--fg-muted);
+  }
+
   .tile__tags {
     display: flex;
     flex-wrap: wrap;

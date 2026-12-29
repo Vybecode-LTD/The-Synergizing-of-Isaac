@@ -10,6 +10,7 @@ const LISTS = {
   transformation: { to: "/transformations", label: "all transformations" },
   card: { to: "/cards", label: "all cards and runes" },
   pill: { to: "/pills", label: "all pills" },
+  strategy: { to: "/strategies", label: "all strategies" },
 } as const;
 
 /** Shown for an address that leads nowhere. The server answers the same address with a real 404. */

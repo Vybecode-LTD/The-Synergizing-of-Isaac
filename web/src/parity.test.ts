@@ -20,6 +20,7 @@ import {
   loadDetails,
 } from "./engine/details";
 import { factLines, transformationNames, unlockLine } from "./engine/summary";
+import { loadStrategies, pathRewards, strategyPickups } from "./engine/strategies";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
 import type { Build } from "./engine/types";
 import { unlockGroups } from "./engine/unlocks";
@@ -44,6 +45,27 @@ describe("the browser agrees with the server", () => {
     expect(parityJson.details.some((d) => d.lines.length === 0)).toBe(true);
     expect(parityJson.details.filter((d) => d.lines.length > 1).length).toBeGreaterThanOrEqual(8);
     expect(parityJson.birthright.every((b) => b.lines.length > 0)).toBe(true);
+  });
+
+  // dev plans/contracts/strategies.md
+  it.each(parityJson.strategyRewards.map((r) => [r.slug, r] as const))("gives %s the same unlock on every path", (slug, expected) => {
+    const character = gameData.characterBySlug.get(slug)!;
+    const found = gameData.paths.map((path) => [
+      path.slug,
+      pathRewards(character, path, gameData).map(({ label, achievement }) => [label, achievement.id]),
+    ]);
+    expect(Object.fromEntries(found)).toEqual(expected.paths);
+    expect(found).toHaveLength(10);
+  });
+
+  it("links the same pickups as what helps on each path", async () => {
+    const { paths } = await loadStrategies();
+    const found = Object.entries(paths).map(([slug, strategy]) => [
+      slug,
+      strategyPickups(strategy, gameData).map(({ list, record }) => `/${list}/${record.slug}`),
+    ]);
+    expect(Object.fromEntries(found)).toEqual(parityJson.strategyPickups);
+    expect(found).toHaveLength(10);
   });
 
   // dev plans/contracts/unlock-checklist.md

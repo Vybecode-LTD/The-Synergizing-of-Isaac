@@ -126,6 +126,16 @@ def check_item_page(fetch: Fetch, options: Options) -> None:
         expect(canonical in html, f"the canonical link is not {options.site_url}/items/brimstone")
 
 
+def check_strategies(fetch: Fetch, options: Options) -> None:
+    character = get(fetch, "/strategies/azazel").text
+    expect(character.count("<h1") == 1, f"/strategies/azazel has {character.count('<h1')} h1 elements")
+    expect('href="/strategies/hush"' in character, "/strategies/azazel does not link to a path")
+    path = get(fetch, "/strategies/hush").text
+    listed = len(set(re.findall(r'<h3><a href="/strategies/([a-z-]+)"', path)))
+    expect(listed == 34, f"/strategies/hush lists {listed} characters, expected 34")
+    expect('id="page-strategies"' in path, "/strategies/hush was sent without its own strategy")
+
+
 def check_missing_page(fetch: Fetch, options: Options) -> None:
     reply = get(fetch, "/items/nope", status=404)
     expect(reply.type == "text/html", f"/items/nope is {reply.type}")
@@ -231,6 +241,7 @@ CHECKS: list[tuple[str, Check, Callable[[Options], bool]]] = [
     ("fonts", check_fonts, lambda o: True),
     ("sprite sheets", check_sprites, lambda o: True),
     ("item page", check_item_page, lambda o: True),
+    ("strategies", check_strategies, lambda o: True),
     ("missing page", check_missing_page, lambda o: True),
     ("missing file", check_missing_file, lambda o: True),
     ("missing endpoint", check_missing_endpoint, lambda o: True),

@@ -2,6 +2,7 @@ import achievementsJson from "@data/achievements.json";
 import cardsJson from "@data/cards.json";
 import charactersJson from "@data/characters.json";
 import itemsJson from "@data/items.json";
+import pathsJson from "@data/paths.json";
 import pillsJson from "@data/pills.json";
 import synergiesJson from "@data/synergies.json";
 import transformationsJson from "@data/transformations.json";
@@ -12,6 +13,7 @@ import type {
   Character,
   Item,
   Pill,
+  RunPath,
   Synergy,
   SynergyRecord,
   Transformation,
@@ -36,6 +38,8 @@ export interface GameData {
   /** The cards, runes and soul stones, and the pills, in the game's order. */
   cards: Card[];
   pills: Pill[];
+  /** The ten ways a run can end, in the order the pages list them. */
+  paths: RunPath[];
 }
 
 /** Turn name-keyed records into id-keyed synergies. Names that match nothing are returned, never dropped silently. */
@@ -90,6 +94,7 @@ export function createGameData(
   achievements: Achievement[] = [],
   cards: Card[] = [],
   pills: Pill[] = [],
+  paths: RunPath[] = [],
 ): GameData {
   const { synergies } = resolveSynergies(records, items, trinkets, characters);
   return {
@@ -109,6 +114,7 @@ export function createGameData(
     characterBySlug: new Map(characters.map((c) => [c.slug, c])),
     cards,
     pills,
+    paths,
   };
 }
 
@@ -162,12 +168,13 @@ export function readCommunity(doc: Document | undefined = globalThis.document): 
 const curated = createGameData(
   itemsJson as Item[],
   trinketsJson as Trinket[],
-  charactersJson as Character[],
+  charactersJson as unknown as Character[],
   synergiesJson as SynergyRecord[],
   transformationsJson.transformations as Transformation[],
   achievementsJson as Achievement[],
   cardsJson as Card[],
   pillsJson as Pill[],
+  pathsJson as RunPath[],
 );
 
 /** The curated list, then the community synergies the owner approved: the same list the server rendered from. */

@@ -941,6 +941,56 @@ def build_pocket(records: dict[str, dict], descriptions: dict[str, list[dict]], 
     return out
 
 
+# ---------------------------------------------------------------- strategies (contracts/strategies.md)
+# What an achievement's `how` says for each completion mark, before " with <character>". The sources word the
+# older characters' marks by the floor and the newer ones' by the boss.
+MARK_WORDS = {
+    "Mom's Heart, on Hard": ("Beat Mom's Heart on hard mode", "Beat Mom's Heart or It Lives! on Hard mode"),
+    "Boss Rush": ("Beat Boss Rush",),
+    "Hush": ("Beat Blue Womb", "Beat Hush"),
+    "Isaac": ("Kill Isaac", "Beat Isaac"),
+    "???": ("Beat Chest", "Beat The Chest", "Beat ???"),
+    "Satan": ("Kill Satan", "Beat Satan"),
+    "The Lamb": ("Beat Dark Room", "Beat The Lamb"),
+    "Mega Satan": ("Beat Mega Satan",),
+    "Delirium": ("Beat Delirium", "Beat The Void"),
+    "Mother": ("Beat Mother",),
+    "The Beast": ("Beat The Beast",),
+    "Ultra Greed": ("Beat Greed Mode", "Beat Ultra Greed"),
+    "Ultra Greedier": ("Beat Ultra Greedier", "Beat Greedier Mode"),
+    "Boss Rush and Hush": ("Beat Hush and Boss Rush",),
+    "Isaac, ???, Satan and The Lamb": ("Beat Isaac, ???, Satan and The Lamb",),
+}
+
+
+def path_marks(path: dict, tainted: bool) -> list[str]:
+    """What each of a path's rewards is for. A tainted character earns one for a group of marks."""
+    if tainted:
+        return [path["taintedMark"]] if path.get("taintedMark") else []
+    return path["marks"]
+
+
+def build_marks(paths: list[dict], characters: list[dict], achievements: list[dict]) -> dict[str, dict[str, list[int]]]:
+    """Which achievement each character earns on each path, in the order of the path's marks."""
+    by_how: dict[str, list[int]] = {}
+    for a in achievements:
+        by_how.setdefault(a.get("how", ""), []).append(a["id"])
+    out: dict[str, dict[str, list[int]]] = {}
+    for c in characters:
+        marks: dict[str, list[int]] = {}
+        for path in paths:
+            for mark in path_marks(path, c["tainted"]):
+                ways = [f"{words} with {c['name']}" for words in MARK_WORDS[mark]]
+                if mark == "Mom's Heart, on Hard":
+                    ways.append(f"Beat Mom's Heart with {c['name']} on hard mode")
+                found = [n for way in ways for n in by_how.get(way, [])]
+                if len(found) != 1:
+                    raise SystemExit(f"marks: {c['name']} needs one achievement for {mark}, found {found}")
+                marks.setdefault(path["slug"], []).append(found[0])
+        out[c["slug"]] = marks
+    return out
+
+
 def assign_slugs(records: list[dict], overrides: dict[int, str]) -> None:
     seen: dict[str, int] = {}
     for rec in records:
@@ -1010,6 +1060,9 @@ def build() -> None:
 
     conditions = read_json(DATA / "unlock-conditions.json")["conditions"]
     achievements = build_achievements(facts, items, trinkets, characters, conditions)
+    marks = build_marks(read_json(DATA / "paths.json"), characters, achievements)
+    for rec in characters:
+        rec["marks"] = marks[rec["slug"]]
     descriptions = read_json(SOURCES / "game-descriptions.json")
     cards = build_pocket(facts["pocket"]["cards"], descriptions["cards"], "card")
     pills = build_pocket(facts["pocket"]["pills"], descriptions["pills"], "pill")
@@ -1188,6 +1241,7 @@ def validate(data_dir: Path = DATA) -> list[str]:
     problems += [f"achievement {a['id']} {a['name']!r}: no way to earn it is written down" for a in achievements if not a.get("how")]
     problems += validate_details(data_dir, items, trinkets, characters)
     problems += validate_pocket(data_dir, {a["id"] for a in achievements})
+    problems += validate_strategies(data_dir, items, trinkets, characters, achievements)
     return problems
 
 
@@ -1245,6 +1299,126 @@ def validate_details(data_dir: Path, items: list[dict], trinkets: list[dict], ch
     if read_json(data_dir / "details.json") != expected:
         return ["details.json is not what build makes of sources/game-descriptions.json: run build"]
     return []
+
+
+STRATEGY_PICKUPS = ("items", "trinkets", "cards", "pills")
+
+
+def validate_strategies(
+    data_dir: Path, items: list[dict], trinkets: list[dict], characters: list[dict], achievements: list[dict]
+) -> list[str]:
+    """paths.json and strategies.json, both edited by hand: a page for every path and every character, with every
+    part written, no pickup the site doesn't know and no sentence used twice (dev plans/contracts/strategies.md)."""
+    if not (data_dir / "paths.json").exists() or not (data_dir / "strategies.json").exists():
+        return ["paths.json or strategies.json is missing"]
+    paths, doc = read_json(data_dir / "paths.json"), read_json(data_dir / "strategies.json")
+    problems: list[str] = []
+    known = {
+        "items": {i["name"] for i in items},
+        "trinkets": {t["name"] for t in trinkets},
+    }
+    # A missing one is validate_pocket_items' to report; the names in it can't be checked meanwhile.
+    for kind in ("cards", "pills"):
+        if (data_dir / f"{kind}.json").exists():
+            known[kind] = {r["name"] for r in read_json(data_dir / f"{kind}.json")}
+    used: dict[str, str] = {}
+
+    def text(where: str, value: object) -> None:
+        if not isinstance(value, str) or not value.strip():
+            problems.append(f"{where}: is empty")
+        elif value in used:
+            problems.append(f"{where}: says the same as {used[value]}")
+        else:
+            used[value] = where
+
+    def texts(where: str, values: object, least: int) -> None:
+        if not isinstance(values, list) or len(values) < least:
+            problems.append(f"{where}: needs {least} or more")
+            return
+        for n, value in enumerate(values, 1):
+            text(f"{where} {n}", value)
+
+    def pickups(where: str, record: dict) -> None:
+        for kind in STRATEGY_PICKUPS:
+            names = record.get(kind, [])
+            if len(set(names)) != len(names):
+                problems.append(f"{where}: repeated name in {kind}")
+            missing = [name for name in names if kind in known and name not in known[kind]]
+            problems.extend(f"{where}: unknown {kind[:-1]} {name!r}" for name in missing)
+
+    def sources(where: str, record: dict) -> None:
+        found = record.get("sources") or []
+        if not found:
+            problems.append(f"{where}: names no source")
+        for source in found:
+            if not (source.get("page") or "").strip() or type(source.get("revision")) is not int:
+                problems.append(f"{where}: a source needs a page and a revision number")
+
+    slugs = [p.get("slug") for p in paths]
+    roster = [c["slug"] for c in characters]
+    if len(set(slugs)) != len(slugs):
+        problems.append("paths: a slug is used twice")
+    problems += [f"path {slug!r}: is a character's address too" for slug in slugs if slug in roster]
+    for path in paths:
+        where = f"path {path.get('slug')!r}"
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", path.get("slug") or ""):
+            problems.append(f"{where}: bad slug")
+        problems += [f"{where}: no {field}" for field in ("name", "place", "beat") if not (path.get(field) or "").strip()]
+        if not path.get("items"):
+            problems.append(f"{where}: needs a picture (an item)")
+        pickups(where, path)
+        for mark in [*path.get("marks", []), *([path["taintedMark"]] if "taintedMark" in path else [])]:
+            if mark not in MARK_WORDS:
+                problems.append(f"{where}: unknown mark {mark!r}")
+
+    for label, part, wanted in (("path", doc.get("paths", {}), slugs), ("character", doc.get("characters", {}), roster)):
+        if list(part) != wanted:
+            missing, extra = [s for s in wanted if s not in part], [s for s in part if s not in wanted]
+            problems.append(f"strategies: every {label}, in order (missing {missing}, unknown {extra})")
+
+    for slug, record in doc.get("paths", {}).items():
+        where = f"strategies for path {slug}"
+        text(f"{where}: short", record.get("short"))
+        for field, least in (("reach", 2), ("fight", 2), ("tips", 1)):
+            texts(f"{where}: {field}", record.get(field), least)
+        # Items only: what to leave alone on this path.
+        pickups(f"{where}: avoid", {"items": record.get("avoid", [])})
+        pickups(where, record)
+        sources(where, record)
+
+    for slug, record in doc.get("characters", {}).items():
+        where = f"strategies for {slug}"
+        text(f"{where}: short", record.get("short"))
+        for field in ("strengths", "dangers"):
+            texts(f"{where}: {field}", record.get(field), 2)
+        approaches = record.get("approaches") or []
+        if not 2 <= len(approaches) <= 4:
+            problems.append(f"{where}: needs two to four approaches")
+        for approach in approaches:
+            named = f"{where}: approach {approach.get('name')!r}"
+            if not (approach.get("name") or "").strip():
+                problems.append(f"{named}: has no name")
+            text(named, approach.get("text"))
+            pickups(named, approach)
+        notes = record.get("paths", {})
+        if list(notes) != slugs:
+            problems.append(f"{where}: needs a note for every path, in order")
+        for path, note in notes.items():
+            text(f"{where}: {path}", note)
+        suits, hard = record.get("suits", []), record.get("hard", [])
+        problems += [f"{where}: unknown path {p!r} in suits or hard" for p in [*suits, *hard] if p not in slugs]
+        problems += [f"{where}: {p} both suits them and is hard" for p in suits if p in hard]
+        sources(where, record)
+
+    if not problems:
+        try:
+            marks = build_marks(paths, characters, achievements)
+        except SystemExit as stop:
+            return [str(stop)]
+        wrong = [c["name"] for c in characters if c.get("marks") != marks[c["slug"]]]
+        if wrong:
+            problems.append(f"characters.json: marks are not what build makes ({', '.join(wrong)}): run build")
+    return problems
 
 
 def is_achievement_number(value: object) -> bool:
