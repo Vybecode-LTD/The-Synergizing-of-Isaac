@@ -30,7 +30,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Next steps
 
-1. Ask the owner about IndexNow for the 45 strategy pages: their advice is checked now, so nothing holds it back.
+1. IndexNow: the whole sitemap (1,186 pages, the 45 strategy pages with it) was sent on 29 December, 11:45 am EST, with the
+   owner's OK, and accepted (200). Accepted is not indexed: look in Railway's log for Bingbot on `/strategies` in a few days.
 2. More polish, if the owner names places. Ask which page before guessing.
 3. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
 4. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
@@ -42,8 +43,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Waiting on the owner
 
-- **Strategies**: is the advice right for how they play, and do the menu's new rows suit them on a phone? May the 45 new
-  addresses go to IndexNow (`app.indexnow`; it sends the whole sitemap)?
+- **Strategies**: is the advice right for how they play, and do the menu's new rows suit them on a phone?
 - Does the new layout look right on their own phone and screen, and which places still need work?
 - **Search Console** is set up (under another of the owner's accounts; ask which) and was read on 27 December: 291 pages indexed, 697
   "Discovered - currently not indexed" (`dev plans/seo-2026-12-16.md`). Only the owner can press Request indexing, on a few

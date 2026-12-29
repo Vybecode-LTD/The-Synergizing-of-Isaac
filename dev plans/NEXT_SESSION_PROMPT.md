@@ -26,11 +26,11 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 
 ## 4. First job, then the order
 1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`.
-2. Ask about IndexNow for the 45 strategy pages, and what's next: if polish, which page, and what looks wrong. Don't guess,
+2. Ask what's next: if polish, which page, and what looks wrong. Don't guess,
    and don't start an idea unless they bring the list back. Before-and-after pictures go to them before a merge.
 3. After a merge (`gh pr merge N --merge --match-head-commit <sha>`): smoke test, then `SITE=https://isaac.toys npm run
    e2e -- --fully-parallel --workers=4` (48 tests, about a minute).
-4. Bing: has Bingbot read `/abyss-locusts`, `/cards`, `/pills` yet? RailQL `http{service=web client_ua=~*bingbot*}`.
+4. Bing (sitemap sent 29 December): has Bingbot read `/strategies`, `/abyss-locusts`, `/cards`, `/pills` yet? RailQL `http{service=web client_ua=~*bingbot*}`.
 
 ## 5. Waiting on the owner (ask, do not decide)
 The list in `docs/HANDOFF.md`: Request indexing in Search Console, a "could not load" line on the three older
