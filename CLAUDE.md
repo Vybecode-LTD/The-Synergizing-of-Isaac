@@ -13,9 +13,9 @@ character also has its own page. Unofficial fan project.
 It replaced a desktop app (Avalonia, .NET 9) that still lives under `src/` and still builds, but is frozen:
 it reads its own old data and gets no new work unless the owner asks.
 
-## Current state (2026-12-28)
+## Current state (2026-12-29)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `bf541cf`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `2b5fed8`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
@@ -34,7 +34,7 @@ it reads its own old data and gets no new work unless the owner asks.
   pages in all), with pictures the site drew itself. Contract: `dev plans/contracts/cards-runes-pills-pages.md`.
 - PR #45 (live 2026-12-27, the owner's ask; the ideas list is on hold): one layout for every page. Before changing a page's
   markup or spacing read `dev plans/contracts/layout-polish.md`: `.page`, `Section` and `Entity` set it, not the page.
-- PR #46 (open, the owner's ask of 28 December, decision 0011): `/strategies`, with a page for each of the 34 characters and
+- PR #46 (live 2026-12-29, the owner's ask, decision 0011): `/strategies`, with a page for each of the 34 characters and
   ten paths (1,186 pages in all), and a menu of six links. Contract: `dev plans/contracts/strategies.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 

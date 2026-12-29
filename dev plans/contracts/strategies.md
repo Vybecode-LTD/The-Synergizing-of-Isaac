@@ -1,9 +1,9 @@
 ---
 feature: Strategies, for every character on every path
-status: built        # the goal is the owner's own ask (2026-12-28); §8's picks are theirs to change at the merge
-approved: —
+status: done         # merged and live 2026-12-29; §8's picks stand until the owner turns one round
+approved: 2026-12-29 (the owner: "Merge when green")
 plan: the owner's message of 2026-12-28; decision 0011
-pr: 46               # predicted
+pr: 46
 ---
 
 # Contract: strategies for every character on every path

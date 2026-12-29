@@ -1,4 +1,4 @@
-# Starting prompt — isaac.toys (written 2026-12-28, eighteenth session)
+# Starting prompt — isaac.toys (written 2026-12-29, eighteenth session)
 
 Work in `C:\DEV\The-Synergizing-of-Isaac`. Read `CLAUDE.md`, then `docs/HANDOFF.md` (what exists).
 
@@ -18,16 +18,15 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `bf541cf` (PR #45: one layout for every page, the owner's ask of 27 December), live: 719 items, 507 synergies,
-  1,141 pages, AI on. Live browser test 39 of 39. Contract: `dev plans/contracts/layout-polish.md`.
-- PR #46 (`feat/strategies`): `/strategies`, 45 new pages (1,186), the owner's ask of 28 December. Open when this was written: check
-  whether it is merged. Contract: `dev plans/contracts/strategies.md`; decision 0011.
+- `main` `2b5fed8` (PR #46: `/strategies`, the owner's ask of 28 December), live: 719 items, 507 synergies, 1,186 pages, AI on.
+  Live browser test 48 of 48. Contract: `dev plans/contracts/strategies.md`; decision 0011.
+- Local branch `docs/strategies-live`, not pushed: one docs commit, PR #46's live results. Branch from it.
 - **The ideas list is on hold** (the owner: polish what exists first).
 
 ## 4. First job, then the order
 1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`.
-2. If PR #46 is open, ask the owner about it first. If it is merged, step 3, then mark decision 0011 accepted. Then ask
-   which places on the site still need polish: which page, and what looks wrong. Don't guess, and don't
+2. Ask the owner: check the strategies' item advice against each item's own wiki page (`docs/HANDOFF.md`, step 1), or something
+   else? If polish, which page, and what looks wrong. Don't guess, and don't
    start an idea unless they bring the list back. Before-and-after pictures go to them before a merge.
 3. After a merge (`gh pr merge N --merge --match-head-commit <sha>`): smoke test, then `SITE=https://isaac.toys npm run
    e2e -- --fully-parallel --workers=4` (48 tests, about a minute).

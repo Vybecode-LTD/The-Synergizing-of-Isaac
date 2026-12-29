@@ -4,9 +4,9 @@ Moved verbatim from `CLAUDE.md`'s "Current state" on 2026-11-29 (the lean-contex
 merged pull request added, newest first. `CLAUDE.md` keeps only the state now; `docs/HANDOFF.md` has
 the latest session.
 
-## As of 2026-12-28
+## As of 2026-12-29
 
-- PR #46 (the owner's ask): `/strategies`, how to beat every path with every character. A page for each of the 34 characters (what
+- PR #46 (merged and live 2026-12-29 as `2b5fed8`, the owner's ask): `/strategies`, how to beat every path with every character. A page for each of the 34 characters (what
   goes well and wrong, ways to play them with the pickups to look for, and a way through all ten paths with what each
   unlocks) and for each path (getting there, the fight, what helps, and every character's note). The advice is the
   site's own, from the wiki's facts with page and revision (decision 0011). 1,186 pages, 1,141 before. The menu has

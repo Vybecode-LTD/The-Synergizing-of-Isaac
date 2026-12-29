@@ -1,16 +1,17 @@
-# Handoff — 2026-12-28 (eighteenth session: one layout for every page, then the strategies)
+# Handoff — 2026-12-29 (eighteenth session: one layout for every page, then the strategies)
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## State (2026-12-28)
+## State (2026-12-29)
 
-- **isaac.toys is live from `main` `bf541cf`** (PR #45, merged 12:29 pm EST with the owner's OK): 719 items, 507
-  synergies, 1,141 pages, AI on. Smoke test 13 of 13 and live browser test 39 of 39 in one run (`docs/TESTING.md`).
+- **isaac.toys is live from `main` `2b5fed8`** (PR #46, merged 10:25 am EST with the owner's OK): 719 items, 507
+  synergies, 1,186 pages, AI on. Smoke test 14 of 14 and live browser test 48 of 48 in one run (`docs/TESTING.md`).
 - **PR #45**: the owner set the ideas list aside and asked for the site to be polished: even spacing, defined sections, the
   Abyss locust with a picture. Contract: `dev plans/contracts/layout-polish.md`.
-- **PR #46** (`feat/strategies`, open, waits for the owner's yes): the strategies section they asked for. 45 pages, 1,186 in all, and a
-  menu of six links. Contract: `dev plans/contracts/strategies.md`; how it is sourced: decision 0011. It carries the docs commit
-  with PR #45's live results.
+- **PR #46**: the strategies section the owner asked for. 45 pages, and a menu of six links. Contract:
+  `dev plans/contracts/strategies.md`; how it is sourced: decision 0011.
+- **`docs/strategies-live`**: a local branch, not pushed, one docs commit (these live results). Start the next branch from it, so
+  it goes in with the next pull request.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 - What was run, and what was not: `docs/TESTING.md` (the PR #45 and #46 entries).
 
@@ -19,12 +20,12 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **Ideas are on hold** (the owner, 2026-12-27): polish what exists first. `dev plans/ideas-2026-12-24.md` keeps them.
 - The locust, the wisp and the coin are drawn for the site, like the cards and pills (decision 0010's rule on pictures).
 - `/admin` was left alone: only the owner sees it.
-- Strategies are the site's own advice, from the wiki's facts with page and revision (decision 0011, theirs to accept by merging).
+- Strategies are the site's own advice, from the wiki's facts with page and revision (decision 0011, accepted by merging).
 
 ## Next steps
 
-1. PR #46: the owner's yes, merge, then the smoke test and `SITE=https://isaac.toys npm run e2e` (48 tests). Mark decision 0011
-   accepted and the contract done.
+1. Check the strategies' item advice against each item's own wiki page (276 pickups, in 486 places). It was written from the
+   characters' and paths' pages, and two pieces on Plan C would have lost a run. Offered to the owner on 29 December.
 2. More polish, if the owner names places. Ask which page before guessing.
 3. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
 4. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
@@ -36,7 +37,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Waiting on the owner
 
-- **PR #46**: is the advice right for how they play, and do the menu's new rows suit them on a phone?
+- **Strategies**: is the advice right for how they play, and do the menu's new rows suit them on a phone? May the 45 new
+  addresses go to IndexNow (`app.indexnow`; it sends the whole sitemap)?
 - Does the new layout look right on their own phone and screen, and which places still need work?
 - **Search Console** is set up (under another of the owner's accounts; ask which) and was read on 27 December: 291 pages indexed, 697
   "Discovered - currently not indexed" (`dev plans/seo-2026-12-16.md`). Only the owner can press Request indexing, on a few
