@@ -35,7 +35,7 @@ it reads its own old data and gets no new work unless the owner asks.
 - PR #45 (live 2026-12-27, the owner's ask; the ideas list is on hold): one layout for every page. Before changing a page's
   markup or spacing read `dev plans/contracts/layout-polish.md`: `.page`, `Section` and `Entity` set it, not the page.
 - PR #46 (live 2026-12-29, the owner's ask, decision 0011): `/strategies`, with a page for each of the 34 characters and
-  ten paths (1,186 pages in all), and a menu of six links. Contract: `dev plans/contracts/strategies.md`.
+  ten paths (1,186 pages), and a menu of six links; PR #47 (open) corrects its advice. Contract: `dev plans/contracts/strategies.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map

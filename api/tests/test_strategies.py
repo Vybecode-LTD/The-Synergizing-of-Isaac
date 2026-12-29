@@ -312,3 +312,96 @@ def test_plan_c_comes_with_what_makes_it_lose_the_run() -> None:
     assert "I'm Drowsy" in tips["the-beast"]
     lazarus = STRATEGIES["characters"]["lazarus"]["paths"]["delirium"]
     assert "Plan C" in lazarus and "same room" in lazarus
+
+
+def approach(slug: str, name: str) -> dict[str, Any]:
+    found = [a for a in STRATEGIES["characters"][slug]["approaches"] if a["name"] == name]
+    assert len(found) == 1, f"{slug} has no approach called {name!r}"
+    return found[0]
+
+
+def listed(record: dict[str, Any]) -> list[str]:
+    return [name for kind in ("items", "trinkets", "cards", "pills") for name in record.get(kind, [])]
+
+
+@pytest.mark.parametrize(
+    ("slug", "name", "pickup"),
+    [
+        ("azazel", "Make it longer", "Number One"),  # shortens his beam, and charges it faster
+        ("azazel", "Make it longer", "Mom's Eye"),  # a second beam behind him, no longer
+        ("the-lost", "Stand still and let them work", "Rotten Baby"),  # its flies come only while he fires
+        ("magdalene", "Spend the hearts", "Sharp Plug"),  # costs two hearts to refill a heal of one
+        ("tainted-eden", "Choose the pool", "Mercurius"),  # held items are rolled away
+        ("tainted-eden", "Choose the pool", "Venus"),
+        ("tainted-judas", "Free rooms first", "A Missing Page"),  # only strengthens a blast he needs Converter for
+        ("tainted-keeper", "Take what is free", "The Virus"),  # neither free nor about what is
+        ("tainted-blue-baby", "A shelf of twenty-nine", "Mr. Boom"),  # opens walls, holds no poop
+    ],
+)
+def test_an_approach_leaves_out_what_the_pickup_s_own_page_rules_out(slug: str, name: str, pickup: str) -> None:
+    assert pickup not in listed(approach(slug, name))
+
+
+@pytest.mark.parametrize(
+    ("path", "pickup", "says"),
+    [
+        ("hush", "Emergency Contact", "doesn't fire back"),  # the armour is older versions only
+        ("hush", "Eraser", "15 damage"),
+        ("boss-rush", "Dark Bum", "spider"),
+        ("the-beast", "Chaos Card", "Dogma"),
+        ("sheol-and-dark-room", "Host Hat", "not the stomps"),
+        ("moms-heart", "We Need To Go Deeper!", "past the heart"),
+        ("cathedral-and-chest", "Kidney Stone", "first hit"),
+    ],
+)
+def test_a_path_s_tip_says_what_the_pickup_s_own_page_says(path: str, pickup: str, says: str) -> None:
+    tips = [tip for tip in STRATEGIES["paths"][path]["tips"] if pickup in tip]
+    assert tips and any(says in tip for tip in tips)
+
+
+@pytest.mark.parametrize(
+    ("slug", "name", "pickup", "says"),
+    [
+        ("azazel", "Burst from up close", "Number One", "shortens"),
+        ("azazel", "Make it wider", "Tech X", "less damage"),
+        ("azazel", "Make it longer", "The Ludovico Technique", "half the damage"),
+        ("the-lost", "Fight from far away", "Spoon Bender", "don't pair"),
+        ("blue-baby", "Black and blue hearts", "Daemon's Tail", "keys"),
+        ("keeper", "Leave change on the floor", "Gimpy", "blue flies"),
+        ("jacob-and-esau", "One strong, one safe", "Luna", "either brother"),
+        ("tainted-magdalene", "Money and blood", "Fanny Pack", "hit"),
+        ("tainted-cain", "Cheap in, dear out", "Libra", "stat"),
+        ("tainted-cain", "Shop by room", "Duality", "both deal rooms"),
+        ("tainted-cain", "Break everything twice", "D4", "items you have crafted"),
+        ("tainted-judas", "Attack the bullets", "Friend Finder", "no harm"),
+        ("tainted-judas", "Safe between dashes", "Missing Page 2", "Converter"),
+        ("tainted-blue-baby", "Throw it all", "Petrified Poop", "normal and corny"),
+        ("tainted-azazel", "Sneeze, step back, fire", "Ipecac", "without hurting"),
+        ("tainted-keeper", "Chase the change", "Door Stop", "come back"),
+        ("tainted-apollyon", "Find a Library", "Hive Mind", "don't stack"),
+        ("tainted-bethany", "Turn hearts into items", "2 of Hearts", "more than 12"),
+    ],
+)
+def test_an_approach_says_what_the_pickup_s_own_page_says(slug: str, name: str, pickup: str, says: str) -> None:
+    found = approach(slug, name)
+    assert pickup in listed(found)
+    assert pickup in found["text"] and says in found["text"]
+
+
+def test_notes_for_a_path_follow_the_pickups_own_pages() -> None:
+    notes = {slug: record["paths"] for slug, record in STRATEGIES["characters"].items()}
+    # The D6 rerolls a key half that is still on the floor.
+    assert notes["isaac"]["mega-satan"].index("pick up its key half") < notes["isaac"]["mega-satan"].index("The D6")
+    assert "Full Health" in notes["magdalene"]["boss-rush"]  # a Speed Up only before Repentance
+    assert "keys" in notes["blue-baby"]["boss-rush"]
+    assert "Dogma refills" in notes["eve"]["the-beast"]
+
+
+def test_what_only_one_version_does_says_which() -> None:
+    """The wiki marks these for Repentance+ alone, or for every version but Repentance+."""
+    keeper = STRATEGIES["characters"]["tainted-keeper"]
+    ghosts = [approach("tainted-keeper", "Take what is free")["text"], keeper["paths"]["mother"]]
+    assert all("Repentance+" in text for text in ghosts)
+    eden = STRATEGIES["characters"]["tainted-eden"]
+    assert "Repentance+" in approach("tainted-eden", "Choose the pool")["text"]
+    assert any("last item that appeared" in text and "In Repentance " in text for text in eden["dangers"])

@@ -20,14 +20,13 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
 ## 3. State when written (verify before trusting)
 - `main` `2b5fed8` (PR #46: `/strategies`, the owner's ask of 28 December), live: 719 items, 507 synergies, 1,186 pages, AI on.
   Live browser test 48 of 48. Contract: `dev plans/contracts/strategies.md`; decision 0011.
-- Local branch `docs/strategies-live`, not pushed: one docs commit, PR #46's live results. Branch from it.
+- PR #47 (`fix/strategies-advice`): the strategies' advice corrected from each pickup's own wiki page. Open, or merged by now.
 - **The ideas list is on hold** (the owner: polish what exists first).
 
 ## 4. First job, then the order
 1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`.
-2. Ask the owner: check the strategies' item advice against each item's own wiki page (`docs/HANDOFF.md`, step 1), or something
-   else? If polish, which page, and what looks wrong. Don't guess, and don't
-   start an idea unless they bring the list back. Before-and-after pictures go to them before a merge.
+2. If PR #47 is open, ask to merge it. Then ask what's next: if polish, which page, and what looks wrong. Don't guess,
+   and don't start an idea unless they bring the list back. Before-and-after pictures go to them before a merge.
 3. After a merge (`gh pr merge N --merge --match-head-commit <sha>`): smoke test, then `SITE=https://isaac.toys npm run
    e2e -- --fully-parallel --workers=4` (48 tests, about a minute).
 4. Bing: has Bingbot read `/abyss-locusts`, `/cards`, `/pills` yet? RailQL `http{service=web client_ua=~*bingbot*}`.
@@ -46,7 +45,7 @@ list pages.
 
 ## 7. Where things are
 Decisions `docs/decisions/0001`–`0011` (next `0012`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `seventeenth-` and `eighteenth-session-promotion-candidates`. Next PR: 47 (check
+`dev plans/contracts/`. Memory: `seventeenth-` and `eighteenth-session-promotion-candidates`. Next PR: 48 (check
 `gh pr list --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
@@ -54,4 +53,4 @@ Decisions `docs/decisions/0001`–`0011` (next `0012`). Evidence: `docs/TESTING.
 2. Test a spacing rule by collecting every page's value into one set and asserting it has one member.
 3. Run a new layout test against the old live site: a fail-before that costs nothing.
 4. An invalid CSS value (`safe space-between`) fails silently and the older rule wins: measure positions, not styles.
-5. Look in every signed-in account before writing "not set up".
+5. Read an item's own wiki page raw before advising it: the rendered page hides which version a line is for.

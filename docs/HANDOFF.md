@@ -1,4 +1,4 @@
-# Handoff — 2026-12-29 (eighteenth session: one layout for every page, then the strategies)
+# Handoff — 2026-12-29 (eighteenth session: one layout for every page, the strategies, then their advice checked)
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
@@ -10,8 +10,9 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   Abyss locust with a picture. Contract: `dev plans/contracts/layout-polish.md`.
 - **PR #46**: the strategies section the owner asked for. 45 pages, and a menu of six links. Contract:
   `dev plans/contracts/strategies.md`; how it is sourced: decision 0011.
-- **`docs/strategies-live`**: a local branch, not pushed, one docs commit (these live results). Start the next branch from it, so
-  it goes in with the next pull request.
+- **PR #47** (`fix/strategies-advice`, open, waits for the owner's OK to merge): every pickup the strategies name was read on its
+  own wiki page. 41 pieces of advice corrected, on 18 characters and 6 paths; the rest stood. What was wrong:
+  `docs/TESTING.md`, the PR #47 entry.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
 - **The weekly backup and fold did not run on Monday 28 December**: GitHub never started the job ("your account is locked due to a
   billing issue"). Checks ran normally on 28 and 29 December after that, and the live Community list was empty, so nothing was
@@ -27,8 +28,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Next steps
 
-1. Check the strategies' item advice against each item's own wiki page (276 pickups, in 486 places). It was written from the
-   characters' and paths' pages, and two pieces on Plan C would have lost a run. Offered to the owner on 29 December.
+1. Merge PR #47 on the owner's OK, then smoke-test and run the live browser test. Then ask about IndexNow for the 45 new pages.
 2. More polish, if the owner names places. Ask which page before guessing.
 3. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
 4. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
@@ -75,6 +75,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - A character on a path's page has only its notes for that path: ask `characterStrategy()`, never the record itself.
 - Two breakpoints shape the header (`shell.css`, 60rem and 42rem): a seventh link needs both looked at again.
 - Check a recommendation against the vendor's own guide before asking the owner to choose.
+- **Item advice needs the item's own wiki page as well as the character's or boss's, in the raw source** (`action=raw`, read
+  in Chrome): the rendered page drops the version marks (`{{dlc|nr}}` is "not Repentance"), and a long one is cut off.
 - Railway's edge log (`http`) keeps the path without its query string: count builds in the app's own log.
 - Importing `scripts/gamedata.py` leaves `scripts/__pycache__`: delete it before committing.
 - `app.indexnow` sends the whole sitemap, never a few addresses. Sending needs the owner's OK each time.

@@ -6,6 +6,8 @@ the latest session.
 
 ## As of 2026-12-29
 
+- PR #47 (the owner's ask, 2026-12-29): the strategies' advice checked against each pickup's own wiki page. 41 pieces
+  corrected, on 18 characters and 6 paths, and 36 tests that hold them (`docs/TESTING.md`, PR #47).
 - PR #46 (merged and live 2026-12-29 as `2b5fed8`, the owner's ask): `/strategies`, how to beat every path with every character. A page for each of the 34 characters (what
   goes well and wrong, ways to play them with the pickups to look for, and a way through all ten paths with what each
   unlocks) and for each path (getting there, the fight, what helps, and every character's note). The advice is the

@@ -1,6 +1,6 @@
 # Testing
 
-Last run: 2026-12-28, on the owner's Windows machine, branch `feat/strategies` (PR #46). Each row
+Last run: 2026-12-29, on the owner's Windows machine, branch `fix/strategies-advice` (PR #47). Each row
 below says when it last ran.
 
 ## Frameworks
@@ -319,8 +319,9 @@ below says when it last ran.
   sentence given twice, a path that both suits and is hard, a source with no revision); `build` stops when a
   character lacks a reward. All 45 pages answer with one `h1`, their own title and description, and every
   link in them works; a character's page holds its ten notes and a path's all 34; the head block carries that
-  page's part only. In the app: from the block, from the chunk, and with the chunk refused. No test can say the
-  advice is good: it was written from the pages each strategy lists, and its numbers were checked against them.
+  page's part only. In the app: from the block, from the chunk, and with the chunk refused. 36 more hold what each
+  pickup's own wiki page corrected (PR #47): where it is listed, and the condition its advice must give. No test
+  can say new advice is good: read the item's own page too.
 
 ## Checks that tests can fail
 
@@ -498,7 +499,16 @@ below says when it last ran.
 - PR #46, advice that would lose a run: Codex's review found one (Plan C on Delirium with any extra life; it has to be one that
   revives in the same room), and checking it turned up another (Plan C after I'm Drowsy against The Beast). Both are fixed and
   tested. They came from reading a boss's page and not the item's own: read both before advising an item for a fight.
-  **Not done:** the other item advice (276 pickups in 486 places) has not been checked against each item's own page.
+  The rest of the item advice was checked in PR #47, below.
+- PR #47, the advice against each pickup's own page (2026-12-29): all 299 pickups the strategies name (276 listed, in 486
+  places, and 23 only in the text) were read on their own wiki page, and all 34 characters' pages again in raw source, where
+  the version marks show. 41 pieces of advice changed, on 18 characters and 6 paths. Five kinds of fault: a fact from before
+  Repentance (Emergency Contact on Hush, Magdalene's Speed Up pill); a fact from Repentance+ alone (free boss items as a ghost)
+  or not in it (Tainted Eden's pools); a pickup that doesn't do what it was listed for (Number One and Mom's Eye for a longer
+  beam, Rotten Baby beside Gnawed Leaf); a missing condition (2 of Hearts needs more than 12 charges); and one with no reason
+  given. 36 tests in `test_strategies.py` hold them, all seen red on the old advice. Run here: 324 API tests (strategies,
+  pages, smoke, parity) and 220 web tests (the engine, the strategy pages, titles). How strong the advice is stays the
+  site's view: nobody has played it.
 - **Passed 2026-12-27: 35 of 35 in one run.** Just before it a probe loaded `github.com` 5 of 6 times, Wikipedia 6 of 6
   and two isaac.toys pages 12 of 12. The hang went away by itself and its cause is still not found, so it can come back:
   PR #44, the live browser test could not finish from this PC (2026-12-26, 1 to 1:30 am EST). Pages hung in the
