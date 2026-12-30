@@ -2,6 +2,18 @@
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
+## Since then: the mods (2026-12-30, a cloud session)
+
+- **PR #50** (`claude/project-thread-cq44fp`): `/mods`, a page per mod, and the download itself. **It waits for the owner**: the
+  approach is decision 0012, still "proposed", and its open questions are §8 of `dev plans/contracts/mods.md`.
+- Pawn Shop 0.6 can be downloaded. Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
+  run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.
+- PR #48 is merged (`b919bd3`), so its lines below are history. Another cloud session is working on real game pictures.
+- After the merge: `app.smoke` against live (its new "mods" check opens the zip), the live browser test (69 tests), and the same
+  IndexNow question as step 2 below (four more addresses).
+- The browser test "the skip link still leads to the page's own content" could press Tab before the app had drawn, and failed
+  2 runs in 13 here. It waits for the link now: 40 of 40.
+
 ## State (2026-12-29)
 
 - **isaac.toys is live from `main` `ab5bba0`** (PR #47): 719 items, 507 synergies, 1,186 pages, AI on. Smoke test 14 of 14 and
@@ -68,7 +80,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   one needs a file in `data/sprites/pocket/`; `validate` says if one is missing (its list is in `validate_pocket`).
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,
   `validate` and `python -m app.parity`. Never edit `details.json`: its lines are Nicalis's own wording.
-- **The data chunk is 477.3 kB of the 500 `bundle:check` allows.** The next list, or much more page text, needs a chunk of its own.
+- **The data chunk is 480.1 kB of the 500 `bundle:check` allows.** The next list, or much more page text, needs a chunk of its own.
 - XV - The Devil? (reversed) is the card that kills Mom, and kills you at Satan. XV - The Devil only adds damage.
 - The wiki's pages can disagree about a pickup: read the pickup's own in raw source, where the version marks show.
 - A character on a path's page has only its notes for that path: ask `characterStrategy()`, never the record itself.

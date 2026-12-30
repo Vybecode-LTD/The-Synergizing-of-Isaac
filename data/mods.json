@@ -1,0 +1,71 @@
+{
+  "pawn-shop": {
+    "short": "You find a shop, you’ve got 3 coins, and the thing you need costs 15. Now you can sell the broker something you’re already carrying.",
+    "parts": {
+      "how": [
+        "About half the shops from floor 2 down are pawn shops. The usual shopkeeper is gone, and an old guy with a gold magnifier stands behind the counter instead.",
+        "Walk up to him and his appraisal menu opens. Shoot left or right to flip through your items and see what he’ll pay for each one.",
+        "Press your item key to sell, or your bomb key to leave.",
+        "Everything you pawn goes on his shelf. In a pawn shop on a later floor, up to 3 of those items turn up on pedestals, usually for 9 coins each, in case you want them back."
+      ],
+      "fine": [
+        "Selling an item takes back what it gave you. If Stigmata gave you a heart container, that container goes with it. The menu says what you’ll lose before you sell.",
+        "Bombs, keys, coins and hearts you already used up are forgiven.",
+        "He won’t take an item if losing its health would kill you.",
+        "He buys passive items and familiars, not actives, trinkets or quest items. Birthright, Dollar, Pyro, Skeleton Key, Brittle Bones and Greed’s Gullet are off the table too, because selling them would break things.",
+        "You can bomb him. He drops what a shopkeeper drops, and then nobody’s buying your stuff in that shop anymore."
+      ],
+      "setup": [
+        "Tested on Repentance+. Nobody has tried it on plain Repentance.",
+        "He’ll look at passive items from other mods, but no particular mod has been tried with it yet.",
+        "Greed Mode shops are left alone."
+      ],
+      "quirks": [
+        "Item names in his menu are always in English and lose their apostrophes, so you’ll see “Moms Knife”.",
+        "If you sell something and then rewind with Glowing Hourglass, you get the item back, but it can still turn up on his shelf later."
+      ]
+    },
+    "table": {
+      "title": "What he pays",
+      "head": ["Item quality", "Coins"],
+      "rows": [["0", "1"], ["1", "2"], ["2", "3"], ["3", "5"], ["4", "8"]]
+    },
+    "credit": "My idea, my design, my playtesting. I used AI to help with the code and art."
+  },
+  "loan-shark": {
+    "short": "Some shops have a guy behind the desk who’ll lend you coins. You get two floors to pay him back, with interest. After that he sends people.",
+    "parts": {
+      "how": [
+        "Borrow 10, 15 or 25 coins and owe him 15, 25 or 45. One loan at a time.",
+        "While you owe him he’s in every shop, and part payments count.",
+        "Two floors after you borrow, he’s waiting in the first room. Pay him before you leave that floor.",
+        "Pay late and the debt grows by 5 coins a floor, up to 75. His goons join about half your fights: one for each floor you’re late, up to three."
+      ],
+      "fine": [
+        "When a goon hits you he shakes up to 5 coins out of you. They do come off the debt.",
+        "Bomb the shark while you owe him and you’re late on the spot.",
+        "With Pawn Shop installed the two of them share a shop, so you can pawn your stuff to pay him off.",
+        "He stays out of Greed Mode."
+      ],
+      "quirks": ["Glowing Hourglass rewinds your coins but not the debt."]
+    },
+    "credit": "Made by CarbonDSP, with AI help on the code and art."
+  },
+  "mute-button": {
+    "short": "Press it, and every enemy shot in the room hangs in the air for 4 seconds.",
+    "parts": {
+      "how": [
+        "It’s an active item with 2 charges, found in treasure rooms and shops.",
+        "Frozen shots turn blue and can’t hurt you, so you can walk right through them.",
+        "Shots fired while it’s running freeze too.",
+        "They blink for the last second, then carry on where they were going."
+      ],
+      "fine": [
+        "Only shots freeze. Lasers, creep, bombs, fires and the enemies themselves keep going.",
+        "Leave the room and the mute ends. Press it again and the 4 seconds start over.",
+        "Car Battery doubles the time."
+      ]
+    },
+    "credit": "Made by CarbonDSP, with AI help on the code and art."
+  }
+}

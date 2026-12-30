@@ -15,6 +15,7 @@ from typing import Any
 
 from .gamedata import Build, GameData
 from .pages import describe
+from .server_copy import mod_file
 from .settings import Settings
 
 DOMAIN = "isaac.toys"
@@ -81,6 +82,11 @@ PATHS = [
     "/challenges",
     "/challenges/pitch-black",
     "/challenges/when-life-gives-you-lemons",
+    "/mods",
+    "/mods/pawn-shop",
+    "/mods/loan-shark",
+    "/mods/Pawn-Shop",
+    "/mods/pawn-shop/x",
     "/about",
     "/admin",
     "/pools/devil",
@@ -329,6 +335,7 @@ def snapshot(data: GameData) -> dict[str, Any]:
         "strategyRewards": [strategy_rewards(data, slug) for slug in REWARDS],
         "strategyPickups": strategy_pickups(data),
         "guidePickups": guide_pickups(data),
+        "modFiles": {m["slug"]: mod_file(data, m) for m in data.mods if "size" in m},
     }
 
 

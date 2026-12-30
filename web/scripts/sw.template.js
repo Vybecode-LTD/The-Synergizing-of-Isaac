@@ -76,6 +76,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  // A mod's zip is the visitor's to keep: stored here, it would also hand out an old one after an update.
+  if (url.pathname.startsWith("/downloads/")) return;
   // The AI read, synergy sending and the owner's inbox need the network, and the inbox must never be stored.
   if (url.pathname.startsWith("/api/") || url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return;
   event.respondWith(request.mode === "navigate" ? page(event) : file(event));

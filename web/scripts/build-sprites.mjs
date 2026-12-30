@@ -70,19 +70,24 @@ async function sheet(kind, records) {
   return { kind, count: records.length, notDoubled };
 }
 
-await mkdir(path.join(outDir, "characters"), { recursive: true });
+await mkdir(outDir, { recursive: true });
 const types = [...Object.keys((await readJson("content/pages.json")).cardTypes), ...pictures];
 const results = [
   await sheet("items", await records("items")),
   await sheet("trinkets", await records("trinkets")),
   await sheet("pocket", types.map((name) => ({ name, file: `${name}.png` }))),
 ];
-const characters = await readdir(path.join(dataDir, "sprites", "characters"));
-for (const file of characters) {
-  await copyFile(path.join(dataDir, "sprites", "characters", file), path.join(outDir, "characters", file));
+/** Pictures that are shown whole, one file each. Returns how many. */
+async function copyPictures(kind) {
+  await mkdir(path.join(outDir, kind), { recursive: true });
+  const files = await readdir(path.join(dataDir, "sprites", kind));
+  for (const file of files) await copyFile(path.join(dataDir, "sprites", kind, file), path.join(outDir, kind, file));
+  return files.length;
 }
+const portraits = await copyPictures("characters");
+const mods = await copyPictures("mods");
 for (const r of results) {
   const note = r.notDoubled.length ? `; ${r.notDoubled.length} were not clean 2x art (sampled top-left)` : "";
   console.log(`sprites: ${r.kind} ${r.count} cells${note}`);
 }
-console.log(`sprites: ${characters.length} character portraits`);
+console.log(`sprites: ${portraits} character portraits, ${mods} mod pictures`);

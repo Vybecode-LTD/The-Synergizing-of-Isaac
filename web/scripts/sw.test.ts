@@ -214,10 +214,13 @@ describe("the offline worker", () => {
     ]);
   });
 
-  it("leaves the API, the owner's inbox, other sites and anything but a GET to the browser", async () => {
+  it("leaves the API, the downloads, the owner's inbox, other sites and anything but a GET to the browser", async () => {
     const w = world();
     expect(await w.request("/api/analyze")).toBeNull();
     expect(await w.request("/api/community")).toBeNull();
+    // A mod's zip, by a click (the browser navigates to a download) or fetched: never stored, never an old one.
+    expect(await w.request("/downloads/pawn-shop.zip", { mode: "navigate" })).toBeNull();
+    expect(await w.request("/downloads/pawn-shop.zip")).toBeNull();
     expect(await w.request("/admin", { mode: "navigate" })).toBeNull();
     expect(await w.request("/admin/inbox")).toBeNull();
     expect(await w.request("https://www.googletagmanager.com/gtm.js")).toBeNull();

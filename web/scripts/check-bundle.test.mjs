@@ -136,6 +136,17 @@ describe("bundle check", () => {
     ]);
   });
 
+  it("holds the mods' pages to the same rule, in a chunk of their own", () => {
+    const files = { ...SPLIT, "mods-g7.js": "mods" };
+    const chunks = (held) => report({ "index-a1.js": APP, "data-b2.js": DATA, "vendor-c3.js": VENDOR, "mods-g7.js": held });
+    expect(checkBundle(fakeDist(files, preload("data-b2.js")), chunks(["data/mods.json"]))).toEqual([]);
+    // Their index is in the list and in titles: it belongs with the rest of the data.
+    expect(checkBundle(fakeDist(files, preload("data-b2.js")), chunks(["data/mod-index.json", "data/mods.json"]))).toEqual([
+      "data/mod-index.json is in mods-g7.js, not in one data chunk",
+      "data/mods.json is in mods-g7.js, not alone in one mods chunk",
+    ]);
+  });
+
   it("holds the strategies to the same rule, in a chunk of their own", () => {
     const files = { ...SPLIT, "strategies-e5.js": "strategies" };
     const chunks = (more) => report({ "index-a1.js": APP, "data-b2.js": DATA, "vendor-c3.js": VENDOR, ...more });

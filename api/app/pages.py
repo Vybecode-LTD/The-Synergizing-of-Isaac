@@ -54,7 +54,7 @@ class Page:
     # home | items | item | trinkets | trinket | characters | character | synergies | pools | pool |
     # transformations | transformation | cards | card | pills | pill | unlocks | abyssLocusts | virtuesWisps |
     # birthright | strategies | strategy (a character's) | path | rooms | room | bosses | boss | challenges |
-    # challenge | about | admin | notFound
+    # challenge | mods | mod | about | admin | notFound
     kind: str
     path: str
     title: str
@@ -62,7 +62,7 @@ class Page:
     h1: str
     lede: str
     answer: str = ""
-    subject: Any = None  # the item, trinket, character, pool, transformation, card, pill, path or guide record
+    subject: Any = None  # the item, trinket, character, pool, transformation, card, pill, path, guide or mod record
 
     @property
     def found(self) -> bool:
@@ -251,6 +251,7 @@ LISTS = {
     "/rooms": "rooms",
     "/bosses": "bosses",
     "/challenges": "challenges",
+    "/mods": "mods",
     "/about": "about",
     # The owner's inbox. A page like the others, but never indexed and never in the sitemap.
     "/admin": "admin",
@@ -297,6 +298,9 @@ def describe(path: str, data: GameData, domain: str) -> Page:
         return _page(
             data, domain, GUIDES[parts[0]], clean, entry, {k: entry.get(k, "") for k in ("name", "note", "number")}
         )
+    if len(parts) == 2 and parts[0] == "mods" and (mod := data.mod(parts[1])) is not None:
+        status = data.content["pages"]["modWords"]["status"]["ready" if "size" in mod else "testing"]
+        return _page(data, domain, "mod", clean, mod, {"name": mod["name"], "note": mod["note"], "status": status})
     return _page(data, domain, "notFound", clean)
 
 
@@ -306,7 +310,7 @@ def all_paths(data: GameData) -> list[str]:
         ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations"]
         + ["/cards", "/pills", "/unlocks"]
         + list(LOOKUPS.values())
-        + ["/strategies", "/rooms", "/bosses", "/challenges", "/about"]
+        + ["/strategies", "/rooms", "/bosses", "/challenges", "/mods", "/about"]
         + [f"/items/{i['slug']}" for i in data.items]
         + [f"/trinkets/{t['slug']}" for t in data.trinkets]
         + [f"/characters/{c['slug']}" for c in data.characters]
@@ -317,4 +321,5 @@ def all_paths(data: GameData) -> list[str]:
         + [f"/strategies/{route['slug']}" for route in data.paths]
         + [f"/strategies/{c['slug']}" for c in data.characters]
         + [f"/{section}/{g['slug']}" for section in GUIDES for g in data.guide_index[section]]
+        + [f"/mods/{mod['slug']}" for mod in data.mods]
     )

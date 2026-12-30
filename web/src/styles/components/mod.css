@@ -1,0 +1,28 @@
+/* The mods' pages (dev plans/contracts/mods.md): the steps that put one in the game. */
+@layer components {
+  .mod-install {
+    display: grid;
+    gap: var(--gap-separate);
+    max-inline-size: var(--measure-prose);
+  }
+
+  .mod-steps {
+    display: grid;
+    gap: var(--gap-related);
+    padding-inline-start: var(--indent-list);
+    font: var(--type-lead);
+    color: var(--fg-strong);
+    list-style: decimal;
+  }
+
+  /* A folder's path is one long word: it breaks before it leaves a phone's screen. */
+  .mod-steps__one,
+  .mod-install__after { overflow-wrap: anywhere; }
+
+  .mod-steps > ::marker { color: var(--fg-accent); }
+
+  .mod-install__after {
+    font: var(--type-body);
+    color: var(--fg-muted);
+  }
+}

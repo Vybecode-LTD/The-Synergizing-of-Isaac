@@ -8,3 +8,4 @@ docs/**     text=auto eol=lf
 .github/**  text=auto eol=lf
 *.png       binary
 *.webp      binary
+*.zip       binary

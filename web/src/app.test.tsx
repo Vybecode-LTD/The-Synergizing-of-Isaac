@@ -223,6 +223,7 @@ describe("builder", () => {
       ["Cards and runes", "/cards"],
       ["Pills", "/pills"],
       ["Unlocks checklist", "/unlocks"],
+      ["Mods", "/mods"],
       ["About, sources and credits", "/about"],
     ]);
   });

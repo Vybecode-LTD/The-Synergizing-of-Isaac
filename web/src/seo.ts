@@ -56,6 +56,8 @@ export type PageKind =
   | "boss"
   | "challenges"
   | "challenge"
+  | "mods"
+  | "mod"
   | "about"
   | "admin"
   | "notFound";
@@ -216,8 +218,8 @@ function transformationValues(t: Transformation): Values {
 }
 
 /**
- * `record` is an item, trinket or character, whose synergies the page answers for; `extra` fills a pool's, a
- * transformation's, a card's or a pill's page, which has no synergy answer.
+ * `record` is an item, trinket or character, whose synergies the page answers for; `extra` fills a page about
+ * anything else (a pool, a card, a mod), which has no synergy answer.
  */
 function page(
   data: GameData,
@@ -280,6 +282,7 @@ const LISTS: Record<string, PageKind> = {
   "/rooms": "rooms",
   "/bosses": "bosses",
   "/challenges": "challenges",
+  "/mods": "mods",
   "/about": "about",
   // The owner's inbox. A page like the others, but never indexed and never in the sitemap.
   "/admin": "admin",
@@ -335,6 +338,11 @@ export function describePage(path: string, data: GameData = gameData, domain: st
     if (entry) {
       const { name, note, number = "" } = entry;
       return page(data, domain, guide.kind, clean, undefined, { name, note, number });
+    }
+    const mod = section === "mods" ? data.mods.find((m) => m.slug === slug) : undefined;
+    if (mod) {
+      const status = pagesJson.modWords.status[mod.size === undefined ? "testing" : "ready"];
+      return page(data, domain, "mod", clean, undefined, { name: mod.name, note: mod.note, status });
     }
   }
   return page(data, domain, "notFound", clean);

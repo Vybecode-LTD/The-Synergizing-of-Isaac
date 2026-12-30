@@ -1,0 +1,22 @@
+[
+ {
+  "slug": "pawn-shop",
+  "name": "Pawn Shop",
+  "note": "Sell a pawnbroker your passive items for coins",
+  "version": "0.6",
+  "updated": "2026-12-30",
+  "size": 28317
+ },
+ {
+  "slug": "loan-shark",
+  "name": "Loan Shark",
+  "note": "Borrow coins in the shop, and pay up before his goons find you",
+  "version": "0.1"
+ },
+ {
+  "slug": "mute-button",
+  "name": "Mute Button",
+  "note": "An active item that freezes every enemy shot in the room",
+  "version": "0.1.0"
+ }
+]

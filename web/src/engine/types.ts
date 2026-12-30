@@ -148,6 +148,21 @@ export interface GuideEntry {
 
 export type GuideIndex = Record<GuideSection, GuideEntry[]>;
 
+/** A mod made here (data/mod-index.json, dev plans/contracts/mods.md). */
+export interface Mod {
+  slug: string;
+  name: string;
+  /** What it does, in a line. */
+  note: string;
+  version: string;
+  /** Bytes of its zip, at `/downloads/<slug>.zip`. Left out while it is in testing: there is no download. */
+  size?: number;
+  /** The day that download went up. */
+  updated?: string;
+  /** Its number on the Steam Workshop, once it is there. */
+  workshop?: string;
+}
+
 /** One of the ten ways a run can end (data/paths.json, dev plans/contracts/strategies.md). */
 export interface RunPath {
   slug: string;

@@ -271,6 +271,21 @@ def create_app(
         async def indexnow_key() -> PlainTextResponse:
             return PlainTextResponse(indexnow.KEY)
 
+    @app.get("/downloads/{name}", include_in_schema=False)
+    async def download(name: str) -> Response:
+        """A mod's zip (dev plans/contracts/mods.md). The address never changes, so a shared link always gets the
+        newest one; the file is saved with its version in its name. A mod in testing has none."""
+        slug, dot, kind = name.rpartition(".")
+        mod = data.mod(slug) if dot and kind == "zip" else None
+        if mod is None or "size" not in mod:
+            return PlainTextResponse("Not found", status_code=404)
+        return FileResponse(
+            settings.data_path / "mods" / f"{mod['slug']}.zip",
+            media_type="application/zip",
+            filename=f"{mod['slug']}-{mod['version']}.zip",
+            headers={"Cache-Control": "no-cache"},
+        )
+
     # ------------------------------------------------------------ pages and files
 
     dist = settings.web_dist.resolve()
@@ -313,6 +328,8 @@ def create_app(
             head += "\n    " + own_strategy
         if own_guide := server_copy.guides_tag(described, view):
             head += "\n    " + own_guide
+        if own_mod := server_copy.mods_tag(described, view):
+            head += "\n    " + own_mod
         if settings.indexable and path != "admin" and not path.startswith("admin/"):
             head += "\n    " + ANALYTICS_TAG
         body = server_copy.render_copy(described, view, domain)

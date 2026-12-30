@@ -551,6 +551,51 @@
    "answer": ""
   },
   {
+   "path": "/mods",
+   "kind": "mods",
+   "title": "Free Binding of Isaac: Repentance+ Mods | isaac.toys",
+   "description": "Mods for The Binding of Isaac: Repentance+, made by the people behind isaac.toys: what each one does, how to install it, and a free download.",
+   "h1": "Mods",
+   "lede": "Free mods for Repentance+, made here. Pick one to see what it does and how to get it into your game.",
+   "answer": ""
+  },
+  {
+   "path": "/mods/pawn-shop",
+   "kind": "mod",
+   "title": "Pawn Shop: Binding of Isaac Mod | isaac.toys",
+   "description": "Pawn Shop, a mod for The Binding of Isaac: Repentance+. Sell a pawnbroker your passive items for coins. Free to download, with install steps.",
+   "h1": "Pawn Shop",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/mods/loan-shark",
+   "kind": "mod",
+   "title": "Loan Shark: Binding of Isaac Mod | isaac.toys",
+   "description": "Loan Shark, a mod for The Binding of Isaac: Repentance+. Borrow coins in the shop, and pay up before his goons find you. In testing, with no download yet.",
+   "h1": "Loan Shark",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/mods/Pawn-Shop",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/mods/pawn-shop/x",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
    "path": "/about",
    "kind": "about",
    "title": "About isaac.toys: Data Sources, Ratings and AI Analysis",
@@ -9551,5 +9596,8 @@
    "/cards/death",
    "/cards/the-sun"
   ]
+ },
+ "modFiles": {
+  "pawn-shop": "28 kB zip"
  }
 }

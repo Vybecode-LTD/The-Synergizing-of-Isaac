@@ -138,10 +138,12 @@ def test_sitemap_lists_every_public_page(client: TestClient, data: GameData) -> 
     # 9 lists and single pages, the three lists of the game's lines (contracts/game-lines-and-lookups.md), and the
     # lists of cards and pills with a page for each (contracts/cards-runes-pills-pages.md), and the strategies:
     # their list, the ten paths and every character once more (contracts/strategies.md). Then the guides: three
-    # lists and a page for each room, boss and challenge (contracts/guides.md).
+    # lists and a page for each room, boss and challenge (contracts/guides.md). Then the mods, and their list
+    # (contracts/mods.md).
     pages = 9 + 3 + 2 + len(data.items) + len(data.trinkets) + len(data.characters)
     pages += len(data.cards) + len(data.pills) + 1 + 10 + len(data.characters)
     pages += 3 + sum(len(entries) for entries in data.guide_index.values())
+    pages += 1 + len(data.mods)
     assert len(locs) == pages + 24 + 15 == len(all_paths(data))  # 24 item pools, 15 transformations
     assert len(locs) == len(set(locs))
     assert "https://isaac.toys/items/brimstone" in locs and "https://isaac.toys/" in locs
