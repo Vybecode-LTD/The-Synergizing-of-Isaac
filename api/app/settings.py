@@ -47,6 +47,8 @@ class Settings:
     # Railway's edge writes X-Forwarded-For. Set "cf-connecting-ip" only when Cloudflare proxies the domain.
     client_ip_header: str = "x-forwarded-for"
     site_url: str = "https://isaac.toys"
+    # The site's other names: each reaches this same app and only sends people on to site_url (decision 0002).
+    aliases: tuple[str, ...] = ("www.isaac.toys", "issac.toys", "www.issac.toys")
     environment: str = "development"
     data_path: Path = REPO / "data"
     web_dist: Path = REPO / "web" / "dist"

@@ -40,6 +40,7 @@ it reads its own old data and gets no new work unless the owner asks.
   room (25), boss (101) and challenge (45): 1,360 pages. Read-only by the owner's choice. Contract: `dev plans/contracts/guides.md`.
 - PR #50 (live 2026-12-30, the owner's ask, decision 0013): `/mods`, a page per mod and its zip at
   `/downloads/<slug>.zip`. A mod that hasn't run in the real game is "In testing" and has no zip here. Contract: `dev plans/contracts/mods.md`.
+- `www.isaac.toys`, `issac.toys` and `www.issac.toys` only send people to `isaac.toys` (a 301 from the app: `Settings.aliases`).
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map

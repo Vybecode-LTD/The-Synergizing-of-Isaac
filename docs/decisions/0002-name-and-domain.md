@@ -29,3 +29,8 @@ game's spelling.
 
 **Note.** A domain containing the game's name is common for fan sites but is not a trademark clearance.
 The site carries an "unofficial fan project" notice in its footer and on the About page.
+
+**The redirect, 2026-12-30.** Not at the registrar after all: `issac.toys`, `www.issac.toys` and `www.isaac.toys` were
+added to Railway that day and showed the whole site, a second and a third copy of it. The app now answers them with a
+301 to `https://isaac.toys`, keeping the path (`OneName` in `api/app/main.py`; the owner picked "Fix redirects and tell
+Bing"). What this decision asked for is unchanged; only the place that does it moved.

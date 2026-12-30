@@ -51,10 +51,11 @@ synergies to the `backup/community` branch.
 5. Service → **Settings → Networking → Generate domain** first, then **Custom domain** `isaac.toys`.
    Point DNS at the target Railway shows (DNS only: the owner decided against a Cloudflare proxy on
    2026-11-24). Re-adding a domain issues a new target.
-   `issac.toys`, registered first, only redirects: set a permanent (301) redirect to `https://isaac.toys`
-   at its registrar, keeping the path. It is not added to Railway, so the app has one canonical name.
-   **Not in place on 2026-12-16:** `http://issac.toys` shows Spaceship's parking page, a path under it is a
-   404, and https times out. `www.isaac.toys` has no DNS record either; it needs the same redirect.
+   `www.isaac.toys`, `issac.toys` and `www.issac.toys` are custom domains of the same service (since
+   2026-12-30, about 04:00 UTC) and the app sends each to `https://isaac.toys` with a 301, keeping the path and
+   the query: `Settings.aliases` and `OneName` in `api/app/main.py`. A new name for the site goes in that list,
+   or it serves a second copy of every page. Never redirect every unknown host: Railway's health check asks
+   under a name of its own. Check: `curl -sI https://www.isaac.toys/items/brimstone`.
 6. **Deploy.** Done signal: `https://<domain>/api/health` answers `{"status":"ok","ai":true,...}`.
 
 | Variable | Value | What it does |
