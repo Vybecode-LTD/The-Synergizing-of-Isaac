@@ -446,7 +446,7 @@
       ]
     },
     "curse-room": {
-      "short": "You pay a heart on the way in and another on the way out. What is inside ranges from nothing much to a free item.",
+      "short": "The spiked door costs you health on the way in and again on the way out. What is inside ranges from nothing much to a free item.",
       "facts": [
         [
           "Where",
@@ -454,16 +454,16 @@
         ],
         [
           "To open",
-          "A full heart of damage"
+          "Half a heart of damage in Chapters 1 to 3, a full heart after that"
         ],
         [
           "To leave",
-          "Another full heart"
+          "The same again"
         ]
       ],
       "parts": {
         "enter": [
-          "The door is spiked and hurts for a full heart each way.",
+          "The door hurts you each way: half a heart in the first three chapters, and a full heart from Chapter 4 on.",
           "Flying in is free, but flying out is not. Holy Mantle or any other shield blocks a hit completely.",
           "Bomb through from a Secret Room next door and there is no damage at all. Flat File takes the spikes away."
         ],
@@ -498,6 +498,10 @@
         {
           "page": "Rooms",
           "revision": 274208
+        },
+        {
+          "page": "Health",
+          "revision": 276797
         }
       ]
     },
@@ -5846,7 +5850,7 @@
           "Beat any sin on a floor and Greed can't be hiding in its shop."
         ],
         "careful": [
-          "All of them cost a whole heart to touch.",
+          "Touching Sloth, Lust, Wrath, Gluttony, Greed or Pride costs a whole heart.",
           "Greed takes coins from you with every hit. Spend them before you go into a shop that might be his."
         ]
       },

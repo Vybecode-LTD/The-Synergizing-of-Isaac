@@ -269,6 +269,32 @@ def test_the_sitemap_llms_txt_home_and_the_strategies_lead_here(client: TestClie
         assert f'href="/{section}"' in home and f'href="/{section}"' in strategies
 
 
+# ---------------------------------------------------------------- costs the wiki gives, and one it does not
+
+
+def test_the_curse_room_door_says_what_it_costs_on_each_floor() -> None:
+    """The wiki's Health page: half a heart in Chapters 1 to 3, a full heart from Chapter 4 on (found by a review)."""
+    page = TEXT["rooms"]["curse-room"]
+    facts = dict(page["facts"])
+    lines = [page["short"], facts["To open"], *page["parts"]["enter"]]
+    dear = [
+        line
+        for line in lines
+        if re.search(r"\b(full|whole|a|another) heart\b", line.lower().replace("half a heart", ""))
+    ]
+    assert dear, "no line gives the later floors' full heart"
+    assert all("half a heart" in line.lower() and "Chapter" in line for line in dear), dear
+    assert "full" not in facts["To leave"].lower()
+    assert "Health" in [source["page"] for source in page["sources"]]
+
+
+def test_the_sins_page_gives_no_touch_damage_for_envy() -> None:
+    """Six of the seven sins' pages say a whole heart. Envy's says nothing."""
+    touch = [line for line in TEXT["bosses"]["seven-deadly-sins"]["parts"]["careful"] if "whole heart" in line]
+    assert len(touch) == 1 and "Envy" not in touch[0] and "ll of them" not in touch[0]
+    assert all(sin in touch[0] for sin in ("Sloth", "Lust", "Wrath", "Gluttony", "Greed", "Pride"))
+
+
 # ---------------------------------------------------------------- the page's own guide, sent with it
 
 
