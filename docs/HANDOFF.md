@@ -6,14 +6,14 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 - **PR #49** (the pictures, decision 0012) is merged (`44f778b`), and **PR #51** (the bosses' round badge) after it (`31691d6`): live
   and checked, smoke 15 of 15 and browser 62 of 62. **PR #52** (hashed sprite sheets, the broken-page message) is live too (`d3d12b6`).
-- **PR #50** (the mods, decision 0013) goes live on the owner's "go for it" (30 December, 12:09 am EST): `/mods`, a page per mod
-  and the download itself. Two open questions in §8 of `dev plans/contracts/mods.md`.
+- **PR #50** (the mods, decision 0013) is live (`9a5a310`, 30 December, 12:13 am EST, on the owner's "go for it"): `/mods`, a page per
+  mod and the download itself. Live checks: smoke 16 of 16, browser 69 of 69, the zip byte for byte. One open question in §8 of
+  `dev plans/contracts/mods.md`.
 - Pawn Shop 0.7 can be downloaded: it fixes the Downpour floors 0.6 got wrong, and the owner played it and said "it's good"
   (30 December). Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
   run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.
 - PR #48 is merged (`b919bd3`), so its lines below are history.
-- After the merge: `app.smoke` against live (its new "mods" check opens the zip), the live browser test (69 tests), and the same
-  IndexNow question as step 2 below (four more addresses).
+- Four more addresses for the IndexNow question of step 2 below: asked, not answered yet.
 - The browser test "the skip link still leads to the page's own content" could press Tab before the app had drawn, and failed
   2 runs in 13 here. It waits for the link now: 40 of 40.
 
@@ -33,7 +33,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 - **New features are pages people only read** (the owner, 2026-12-29): nothing to tick, track, upload or install. That rules out
   the run tracker, the save-file reader and the planner in `dev plans/ideas-2026-12-24.md`.
-- The menu keeps its six links. The guides are reached from "More guides" on `/strategies`, the footer and the home page.
+- The menu has seven links since 30 December: the owner put Mods in it. There is no room for an eighth on a phone. The guides are reached from "More guides" on `/strategies`, the footer and the home page.
 - No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew (PR #49), and the
   bosses share a round badge with the owner's words on it (PR #51; decision 0012).
 - Strategies and guides are the site's own advice, from the wiki's facts with page and revision (decision 0011).

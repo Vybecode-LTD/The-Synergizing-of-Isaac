@@ -57,7 +57,7 @@ server_copy,parity,smoke}.py`, `api/tests/test_strategies.py`, `web/src/{seo.ts,
 Rules 1 to 4; decision 0006 (Repentance; a Repentance+ difference says so); decision 0011 (what may be written);
 `layout-polish.md` (`.page`, `Section`, `Entity`); `game-descriptions.md` (on-demand chunk, the page's own block).
 
-**The header, on every page.** Six links no longer fit beside the wordmark on a tablet. Below 60rem the menu has a row
+**The header, on every page** (seven links since 2026-12-30, with new breakpoints: `mods.md`, "The way in")**.** Six links no longer fit beside the wordmark on a tablet. Below 60rem the menu has a row
 of its own, below 42rem two rows of three. While the page scrolls only the menu stays; the wordmark's row scrolls away
 and comes back at the top, or when it or the theme switch takes keyboard focus.
 

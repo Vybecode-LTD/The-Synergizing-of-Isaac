@@ -783,9 +783,9 @@ test.describe("the guides", () => {
 test.describe("the mods", () => {
   test.use({ viewport: DESKTOP, colorScheme: "light" });
 
-  test("the footer leads to the list, the list to a mod, and its button saves the zip under its version", async ({ page }) => {
+  test("the menu leads to the list, the list to a mod, and its button saves the zip under its version", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("navigation", { name: "More pages" }).getByRole("link", { name: "Mods", exact: true }).click();
+    await nav(page).getByRole("link", { name: "Mods", exact: true }).click();
     await expect(h1(page)).toHaveText("Mods");
     await expect(page.locator('main a[href^="/mods/"]')).toHaveCount(MODS.length);
     // A picture that failed to load has no width.
@@ -928,18 +928,38 @@ test.describe("phone", () => {
     expect(await theme(page)).toBe("light");
   });
 
-  test("the header shows all six pages at 360 and 390, each a full-size target", async ({ page }) => {
-    for (const width of [360, PHONE.width]) {
+  test("the header shows all seven pages on a phone, four over three, each a full-size target", async ({ page }) => {
+    for (const width of [320, 360, PHONE.width]) {
       await page.setViewportSize({ width, height: PHONE.height });
       await page.goto("/items");
       const links = await nav(page).getByRole("link").all();
-      expect(links).toHaveLength(6);
+      expect(links).toHaveLength(7);
+      const rows: number[] = [];
       for (const link of links) {
         const box = (await link.boundingBox())!;
+        rows.push(Math.round(box.y));
         expect(box.x).toBeGreaterThanOrEqual(0);
         expect(box.x + box.width).toBeLessThanOrEqual(width);
+        expect(box.width).toBeGreaterThanOrEqual(44);
         expect(box.height).toBeGreaterThanOrEqual(44);
       }
+      const [first, second] = [rows[0]!, rows[4]!];
+      expect(second).toBeGreaterThan(first);
+      expect(rows).toEqual([first, first, first, first, second, second, second]);
+    }
+  });
+
+  test("the menu is one row with nothing cut off at each width where the header changes shape", async ({ page }) => {
+    // Either side of 45rem (two rows of links below it) and of 64rem (the menu under the wordmark below it).
+    for (const width of [720, 768, 1023, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/items");
+      await expect(nav(page).getByRole("link")).toHaveCount(7);
+      const { rows, hidden } = await nav(page).evaluate((menu) => ({
+        rows: new Set([...menu.querySelectorAll("a")].map((link) => Math.round(link.getBoundingClientRect().y))).size,
+        hidden: menu.scrollWidth - menu.clientWidth,
+      }));
+      expect({ width, rows, hidden }).toEqual({ width, rows: 1, hidden: 0 });
     }
   });
 

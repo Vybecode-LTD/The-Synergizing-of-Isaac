@@ -36,6 +36,7 @@ const NAV = [
   { to: "/characters", label: "Characters" },
   { to: "/synergies", label: "Synergies" },
   { to: "/strategies", label: pageContent.copy.strategiesLink },
+  { to: "/mods", label: pageContent.modWords.link },
 ];
 
 /** The pages the header has no room for. */
@@ -48,7 +49,6 @@ const FOOTER_LINKS = [
   { to: "/cards", label: pageContent.copy.cardsLink },
   { to: "/pills", label: pageContent.copy.pillsLink },
   { to: "/unlocks", label: pageContent.copy.unlocksLink },
-  { to: "/mods", label: pageContent.modWords.link },
   { to: "/about", label: "About, sources and credits" },
 ];
 

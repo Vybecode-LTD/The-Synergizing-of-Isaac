@@ -211,6 +211,21 @@ describe("builder", () => {
     expect(header.getByRole("button", { name: "Switch to dark theme" })).toBeInTheDocument();
   });
 
+  it("has the mods last in the main menu, marked as where you are on a mod's own page too", () => {
+    open("/mods/pawn-shop");
+    const menu = within(screen.getByRole("navigation", { name: "Main" }));
+    expect(menu.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+      ["Builder", "/"],
+      ["Items", "/items"],
+      ["Trinkets", "/trinkets"],
+      ["Characters", "/characters"],
+      ["Synergies", "/synergies"],
+      ["Strategies", "/strategies"],
+      ["Mods", "/mods"],
+    ]);
+    expect(menu.getAllByRole("link").filter((link) => link.getAttribute("aria-current")).map((link) => link.textContent)).toEqual(["Mods"]);
+  });
+
   it("lists the pages the header has no room for in the footer, each to its address", () => {
     open("/items");
     const more = within(within(screen.getByRole("contentinfo")).getByRole("navigation", { name: "More pages" }));
@@ -223,7 +238,6 @@ describe("builder", () => {
       ["Cards and runes", "/cards"],
       ["Pills", "/pills"],
       ["Unlocks checklist", "/unlocks"],
-      ["Mods", "/mods"],
       ["About, sources and credits", "/about"],
     ]);
   });
