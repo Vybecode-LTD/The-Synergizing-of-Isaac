@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -91,14 +93,29 @@ describe("the lists", () => {
     expect(tile("fistula").querySelector(".guide-health")).toBeNull();
   });
 
-  it.each(GUIDE_SECTIONS)("gives every one of the %s the picture drawn for it", (section) => {
+  it.each(["rooms", "challenges"] as const)("gives every one of the %s the picture drawn for it", (section) => {
     open(`/${section}`);
     for (const entry of gameData.guides[section]) {
-      const name = section === "bosses" ? `emblems/${entry.emblem}` : `${section}/${entry.slug}`;
+      const name = `${section}/${entry.slug}`;
       const art = document.querySelector<HTMLElement>(`main a[href="/${section}/${entry.slug}"] .sprite`);
       expect(OWN_CELLS.has(name), name).toBe(true);
       expect(cellOf(art), name).toBe(OWN_CELLS.get(name));
     }
+  });
+
+  // Decision 0012, point 3: the owner's words, in a circle, where a boss's picture would be.
+  it("puts the badge on every boss, and says its words only on a boss's own page", async () => {
+    const { unmount } = open("/bosses");
+    const badges = document.querySelectorAll("main .tile .boss-badge");
+    expect(badges).toHaveLength(gameData.guides.bosses.length);
+    for (const badge of badges) expect(badge).toHaveAttribute("alt", "");
+    unmount();
+    open("/bosses/monstro");
+    await settle();
+    const drawn = readFileSync(path.resolve(import.meta.dirname, "../../../data/sprites/own/boss-badge.svg"), "utf8");
+    const said = "yeah, we don't have images because Edmund and Nicalis haven't shared them yet lol";
+    expect(drawn).toContain(`<title>${said}</title>`);
+    expect(screen.getByRole("img", { name: said })).toHaveAttribute("src", "/sprites/boss-badge.svg");
   });
 
   it("are offered by the strategies, and in the footer of every page", () => {

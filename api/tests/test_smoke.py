@@ -34,7 +34,7 @@ def client_fetch(client: TestClient) -> Fetch:
 
 @pytest.fixture
 def dist(tmp_path: Path) -> Path:
-    """A web build with one of everything the real one has: a script, a stylesheet, a font, two sheets."""
+    """A web build with one of everything the real one has: a script, a stylesheet, a font, the sheets and the badge."""
     dist = tmp_path / "dist"
     (dist / "assets").mkdir(parents=True)
     (dist / "sprites").mkdir()
@@ -52,6 +52,7 @@ def dist(tmp_path: Path) -> Path:
     (dist / "sprites" / "items.webp").write_bytes(WEBP)
     (dist / "sprites" / "trinkets.webp").write_bytes(WEBP)
     (dist / "sprites" / "own.webp").write_bytes(WEBP)
+    (dist / "sprites" / "boss-badge.svg").write_text("<svg/>", encoding="utf-8")
     return dist
 
 
@@ -132,6 +133,7 @@ BREAKS: list[tuple[set[str], str, Callable[[Reply], Reply]]] = [
     ({"sprite sheets"}, "/sprites/trinkets.webp", lambda r: typed(r, "application/octet-stream")),
     ({"sprite sheets"}, "/sprites/own.webp", lambda r: replace(r, status=404)),
     ({"sprite sheets"}, "/sprites/items.webp", lambda r: replace(r, body=b"\x89PNG\r\n\x1a\n" + b"\x00" * 8)),
+    ({"sprite sheets"}, "/sprites/boss-badge.svg", lambda r: typed(r, "application/octet-stream")),
     ({"item page"}, "/items/brimstone", lambda r: replace(r, body=r.body.replace(b"<h1>Brimstone", b"<h1>Room"))),
     ({"item page"}, "/items/brimstone", lambda r: replace(r, body=r.body.replace(b"<article>", b"<div>"))),
     # A path's page one character short, one the server sent without its own words, and a character's page gone.

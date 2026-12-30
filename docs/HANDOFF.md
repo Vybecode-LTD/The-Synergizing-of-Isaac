@@ -4,7 +4,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Since then: the pictures and the mods (2026-12-30, two cloud sessions)
 
-- **PR #49** (the pictures, decision 0012) is merged (`44f778b`).
+- **PR #49** (the pictures, decision 0012) is merged (`44f778b`), and **PR #51** (the bosses' round badge) after it (`31691d6`): live
+  and checked, smoke 15 of 15 and browser 62 of 62.
 - **PR #50** (the mods, decision 0013) is **on hold: do not merge it until the owner says to go ahead with the mods** (29 December,
   10:43 pm EST: "pictures first, then we'll deal with the mods"). `/mods`, a page per mod and the download itself; open questions
   in §8 of `dev plans/contracts/mods.md`.
@@ -33,8 +34,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **New features are pages people only read** (the owner, 2026-12-29): nothing to tick, track, upload or install. That rules out
   the run tracker, the save-file reader and the planner in `dev plans/ideas-2026-12-24.md`.
 - The menu keeps its six links. The guides are reached from "More guides" on `/strategies`, the footer and the home page.
-- No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew, and a boss an emblem of
-  how it fights (decision 0012).
+- No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew (PR #49), and the
+  bosses share a round badge with the owner's words on it (PR #51; decision 0012).
 - Strategies and guides are the site's own advice, from the wiki's facts with page and revision (decision 0011).
 
 ## Next steps

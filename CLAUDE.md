@@ -34,8 +34,8 @@ it reads its own old data and gets no new work unless the owner asks.
 - PR #45 (live 2026-12-27, the owner's ask): one layout for every page. Before changing a page's markup or spacing read
   `dev plans/contracts/layout-polish.md`: `.page`, `Section` and `Entity` set it, not the page.
 - PRs #46, #47 (live 2026-12-29, decision 0011): `/strategies`, a page per character (34) and path (ten). `dev plans/contracts/strategies.md`.
-- PR #49 (the owner's ask of 2026-12-29, decision 0012, merged the same evening): one picture the site drew for every card, pill,
-  room and challenge, and an emblem of how each boss fights, from `dev plans/tools/draw_own_art.py`. Never the game's art.
+- PR #49 (live 2026-12-30, decision 0012): a picture the site drew for every card, pill, room and challenge, from
+  `dev plans/tools/draw_own_art.py`. Never the game's art. The bosses share a round badge with the owner's words on it.
 - PR #48 (live 2026-12-29): `/rooms`, `/bosses` and `/challenges`, a page per
   room (25), boss (101) and challenge (45): 1,360 pages. Read-only by the owner's choice. Contract: `dev plans/contracts/guides.md`.
 - PR #50 (the owner's ask of 2026-12-29, decision 0013; **on hold, do not merge until the owner says so**): `/mods`, a page per mod and its zip at

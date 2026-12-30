@@ -1473,6 +1473,8 @@ def validate_guides(
     for name, part in (("guide-index", index), ("guides", doc)):
         if tuple(part) != GUIDE_SECTIONS:
             return [f"{name}.json: needs {', '.join(GUIDE_SECTIONS)}, in order"]
+    if not (data_dir / "sprites" / "own" / "boss-badge.svg").exists():
+        problems.append("bosses: no sprite 'boss-badge.svg': draw_boss_badge.py draws it")
     for section in GUIDE_SECTIONS:
         slugs, groups, parts = [e.get("slug") for e in index[section]], words[section]["groups"], words[section]["parts"]
         if len(set(slugs)) != len(slugs):
@@ -1492,9 +1494,9 @@ def validate_guides(
             problems += [f"{where}: no {field}" for field in ("name", "note") if not (entry.get(field) or "").strip()]
             if entry.get("group") not in groups:
                 problems.append(f"{where}: unknown group {entry.get('group')!r}")
-            # A boss's picture says how it fights; a room and a challenge have one of their own.
-            picture = f"emblems/{entry.get('emblem')}" if section == "bosses" else f"{section}/{entry.get('slug')}"
-            if not has_picture(data_dir, picture):
+            # The bosses share the badge below; a room and a challenge have a picture of their own.
+            picture = f"{section}/{entry.get('slug')}"
+            if section != "bosses" and not has_picture(data_dir, picture):
                 problems.append(f"{where}: no sprite {picture!r}: draw_own_art.py draws them")
             if "health" in entry and (type(entry["health"]) is not int or entry["health"] < 1):
                 problems.append(f"{where}: health must be a number")

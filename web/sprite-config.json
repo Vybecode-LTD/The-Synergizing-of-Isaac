@@ -1,9 +1,5 @@
 {
   "cell": 32,
   "columns": 32,
-  "pictures": ["locust", "wisp", "coin"],
-  "emblems": [
-    "worm", "leap", "charge", "flies", "laser", "shots", "split", "stomp", "helpers", "ghost", "bones",
-    "bombs", "fire", "spikes", "rider", "teleport", "pull", "web", "creep", "coin", "sins", "wings"
-  ]
+  "pictures": ["locust", "wisp", "coin"]
 }

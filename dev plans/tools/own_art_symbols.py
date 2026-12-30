@@ -1,8 +1,8 @@
-"""The symbols draw_own_art.py puts on cards, pills, rooms, challenges and boss emblems.
+"""The symbols draw_own_art.py puts on cards, pills, rooms and challenges.
 
 Each is a plain thing (a sun, a key, a ladder) drawn from shapes in a 16 by 16 box and scaled to where it goes.
-None is a copy of the game's art, and none draws one of its characters or bosses: a boss gets the symbol of how
-it fights. Colours are the letters of draw_own_art.py's COLOURS.
+None is a copy of the game's art, and none draws one of its characters or bosses. Colours are the letters of
+draw_own_art.py's COLOURS.
 """
 
 from __future__ import annotations
@@ -332,13 +332,6 @@ def skull(p: Pen) -> None:
 
 
 @symbol
-def bone(p: Pen) -> None:
-    p.line("o", 3, (4, 12), (12, 4))
-    for x, y in ((2.6, 11), (5, 13.4), (11, 2.6), (13.4, 5)):
-        p.oval("o", x, y, 2.4)
-
-
-@symbol
 def drop(p: Pen) -> None:
     p.poly("b", (8, 0), (12.6, 7.6), (3.4, 7.6))
     p.oval("b", 8, 10.4, 5.4)
@@ -430,18 +423,6 @@ def tamed(p: Pen) -> None:
     p.oval("r", 12.4, 2.2, 1.6)
     p.oval("r", 14.8, 2.2, 1.6)
     p.poly("r", (10.9, 2.7), (16.3, 2.7), (13.6, 6.2))
-
-
-@symbol
-def worm(p: Pen) -> None:
-    p.curve("p", 4.6, 8, 5.4, 3.6, 180, 360)
-    p.line("p", 4.6, (4.4, 5.4), (4.4, 15))
-    p.line("p", 4.6, (11.6, 5.4), (11.6, 9))
-    p.line("g", 0.9, (2.2, 8), (6.6, 8))
-    p.line("g", 0.9, (2.2, 11), (6.6, 11))
-    p.oval("#", 11, 8.6, 0.9)
-    p.oval("#", 13, 8.6, 0.9)
-    p.box("d", 0, 14, 16, 2)
 
 
 @symbol
@@ -687,13 +668,6 @@ def halo(p: Pen) -> None:
     for side in (-1, 1):
         for reach, y, colour in ((7.4, 6.4, "o"), (6.4, 9.4, "c"), (4.8, 12.2, "o")):
             p.line(colour, 2.6, (8 + side * 1.6, y + 2.2), (8 + side * reach, y))
-
-
-@symbol
-def wings(p: Pen) -> None:
-    for side in (-1, 1):
-        for reach, y, colour in ((7.4, 2.4, "o"), (6.8, 6.2, "c"), (5, 9.8, "o")):
-            p.line(colour, 3.2, (8 + side * 1.8, y + 3.4), (8 + side * reach, y))
 
 
 @symbol
@@ -1362,103 +1336,7 @@ def bandage(p: Pen) -> None:
     p.oval("b", 13.4, 12.6, 2.2)
 
 
-# ---------------------------------------------------------------- how a boss fights
-
-
-@symbol
-def leap(p: Pen) -> None:
-    p.poly("r", (5.4, 0), (10.6, 0), (10.6, 6), (14, 6), (8, 12), (2, 6), (5.4, 6))
-    p.box("s", 1, 13, 14, 2.4)
-    p.line("s", 1.3, (0.6, 11.4), (2.6, 12.6))
-    p.line("s", 1.3, (15.4, 11.4), (13.4, 12.6))
-
-
-@symbol
-def charge(p: Pen) -> None:
-    """An arrow at full tilt."""
-    p.poly("r", (7.4, 1.4), (16, 8), (7.4, 14.6), (8.6, 10.8), (4.6, 10.8), (4.6, 5.2), (8.6, 5.2))
-    for x, y in ((1.8, 3.4), (0.2, 6.4), (0.2, 9.6), (1.8, 12.6)):
-        p.line("s", 1.4, (x, y), (3 if 5 < y < 11 else 5.4, y))
-
-
-@symbol
-def beam(p: Pen) -> None:
-    p.poly("r", (5, 5.4), (16, 3.6), (16, 12.4), (5, 10.6))
-    p.poly("y", (5, 6.8), (16, 5.6), (16, 10.4), (5, 9.2))
-    p.poly("o", (5, 7.5), (16, 7), (16, 9), (5, 8.5))
-    p.star("r", 4.6, 8, 4.8, 2.8, 8)
-    p.oval("y", 4.6, 8, 2.4)
-    p.oval("o", 4.6, 8, 1.2)
-
-
-@symbol
-def shots(p: Pen) -> None:
-    for i in range(8):
-        a = math.radians(45 * i)
-        p.oval("r", 8 + 6.2 * math.cos(a), 8 + 6.2 * math.sin(a), 1.8)
-    p.oval("y", 8, 8, 2.6)
-
-
-@symbol
-def split(p: Pen) -> None:
-    p.oval("m", 8, 4.2, 4)
-    p.oval("m", 3.4, 12.4, 3)
-    p.oval("m", 12.6, 12.4, 3)
-    p.line("s", 1.2, (6, 8), (4.8, 9.6))
-    p.line("s", 1.2, (10, 8), (11.2, 9.6))
-
-
-@symbol
-def stomp(p: Pen) -> None:
-    """A boot coming down hard."""
-    p.poly("d", (4.4, 2), (10, 2), (10, 7.4), (14, 8.6), (15.2, 11.6), (4.4, 11.6))
-    p.box("y", 3.8, 0.4, 6.8, 2.4)
-    p.box("k", 4, 11.2, 11.4, 1.8)
-    for a, b in (((0.4, 9.4), (2.6, 11)), ((0.2, 13), (2.6, 13))):
-        p.line("y", 1.3, a, b)
-    p.box("s", 1, 14.2, 14, 1.6)
-
-
-@symbol
-def horn(p: Pen) -> None:
-    """A horn that calls for help."""
-    p.poly("y", (2, 7), (11.4, 1), (14, 12), (3.6, 10.2))
-    p.oval("w", 12.8, 6.4, 1.9, 5.6)
-    p.oval("#", 13, 6.4, 0.9, 3.8)
-    p.box("r", 0.4, 6.6, 2.4, 4)
-    p.line("r", 1.5, (4.6, 10.4), (5.6, 14.6), (9, 14.6), (9.4, 11.4))
-
-
-@symbol
-def ghost(p: Pen) -> None:
-    p.oval("o", 8, 6.4, 6, 6)
-    p.poly("o", (2, 6), (14, 6), (14, 15.4), (11, 13), (8, 15.4), (5, 13), (2, 15.4))
-    p.oval("b", 5.8, 6.4, 1.3, 1.8)
-    p.oval("b", 10.2, 6.4, 1.3, 1.8)
-
-
-@symbol
-def horseshoe(p: Pen) -> None:
-    p.curve("s", 3.6, 8, 7.4, 5, 125, 415)
-    for a in (150, 200, 270, 340, 390):
-        p.oval("#", 8 + 5 * math.cos(math.radians(a)), 7.4 + 5 * math.sin(math.radians(a)), 0.7)
-
-
-@symbol
-def shift(p: Pen) -> None:
-    """Here one moment, there the next."""
-    p.oval("p", 4, 11, 3.6)
-    p.ring("s", 4, 11, 3.7, 2.7)
-    p.oval("g", 12, 5, 3.8)
-    p.oval("o", 11, 4, 1.1)
-    for x, y in ((6.8, 7.2), (8.4, 9.6), (5, 5.6), (10.6, 11)):
-        p.oval("y", x, y, 0.9)
-
-
-@symbol
-def pull(p: Pen) -> None:
-    p.curve("b", 2.4, 8, 8, 1.4, 0, 540, 6)
-    p.oval("#", 8, 8, 1.7)
+# ---------------------------------------------------------------- fights
 
 
 @symbol

@@ -447,6 +447,8 @@
     --size-tile-wide:    calc(var(--sprite-cell) * 3.75); /* browse tile: ten across at 1440, two at 390 */
     --size-art:          calc(var(--sprite-cell) * 11);   /* detail-page art frame      */
     --size-art-sm:       calc(var(--sprite-cell) * 3.5);  /* the same on a phone, beside the name */
+    --size-badge:        calc(var(--sprite-cell) * 4.5);  /* the bosses' badge: its words read at 14px */
+    --size-badge-sm:     min(var(--size-badge), 34vw);    /* the same beside a name on a phone, 13px */
     --size-picture:      calc(var(--sprite-cell) * 1.5);  /* a condition's picture, 48px */
     --size-fact-label:   calc(var(--space-32) + var(--space-4));  /* the label column of a facts panel */
     --size-fact-label-sm: calc(var(--space-24) + var(--space-2)); /* the same on a phone */

@@ -1,7 +1,8 @@
 // Packs data/sprites/{items,trinkets}/NNN.png into one lossless WebP sheet each,
 // in the same order as data/items.json and data/trinkets.json, so a sprite's
 // position is just its index in the list (see src/components/Sprite.tsx).
-// The site's own pictures (data/sprites/own) make a third sheet, in the order own-sheet.mjs gives.
+// The site's own pictures (data/sprites/own) make a third sheet, in the order own-sheet.mjs gives. The bosses'
+// badge there is a drawing with words on it, so it is copied as it is.
 // Output: public/sprites/ (git-ignored; rebuilt before `dev` and `build`).
 import { mkdir, readFile, copyFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -72,6 +73,7 @@ async function sheet(kind, records) {
 
 await mkdir(outDir, { recursive: true });
 const own = (await ownPictures(dataDir, spriteConfig)).map((name) => ({ name, file: `${name}.png` }));
+await copyFile(path.join(dataDir, "sprites/own/boss-badge.svg"), path.join(outDir, "boss-badge.svg"));
 const results = [
   await sheet("items", await records("items")),
   await sheet("trinkets", await records("trinkets")),

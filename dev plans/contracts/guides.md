@@ -29,7 +29,7 @@ differs is in `guideWords` (`data/content/pages.json`).
 
 ## 3. Data
 - `data/guide-index.json`, by hand, in the data chunk (titles need it at once): `{rooms, bosses, challenges}`, each a list
-  of `{slug, name, group, note, …}`. A boss adds `emblem` (its picture: how it fights) and `health?` (left out
+  of `{slug, name, group, note, …}`. A boss adds `health?` (left out
   where the page gives none, or one per part); a challenge `number`, `character` (slug), `unlock?` (achievement id). The groups
   and their order are in `guideWords`; a group's slug is an id on the page, so none may be `main` (the skip link's target).
 - `data/guides.json`, by hand, on demand in a chunk of its own: `{<section>: {<slug>: {short, facts: [[label, value]],
@@ -66,5 +66,5 @@ pattern of `strategies.md`. **No game art of bosses or rooms**: there is no lice
   its reason in the text. The card that uses The Bible is **XV - The Devil?**, the reversed one; a test holds that.
 
 ## 8. Open questions
-None. Picks the owner can turn round at the merge: the menu stays at six links; a boss has no picture (since decision 0012: an emblem of how it fights); the seven sins
+None. Picks the owner can turn round at the merge: the menu stays at six links; a boss has no picture (since decision 0012: a badge that says so); the seven sins
 share a page, and so do the two angels.

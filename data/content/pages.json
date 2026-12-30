@@ -429,6 +429,7 @@
     "bosses": {
       "link": "Bosses",
       "about": "Where each one appears, how it attacks, and how to beat it",
+      "noPicture": "yeah, we don't have images because Edmund and Nicalis haven't shared them yet lol",
       "art": [
         "Monstro's Tooth",
         "Gemini",

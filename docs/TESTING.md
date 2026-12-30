@@ -14,11 +14,14 @@ below says when it last ran; what that run gave is in the next section.
 | `bundle:check`, `design:audit`, `check_roles.py` twice, `lint`, `typecheck`, ruff, mypy, `parity --check`, `validate` | clean; `mods` in a chunk of its own, 3.7 kB; the data chunk 480.1 kB |
 | Looked at | `/mods`, `/mods/pawn-shop`, `/mods/loan-shark`, light and dark, 1440 and 390: no console error, no sideways scroll |
 | Again with PR #49 merged in | The API suite 922 of 922 in three parts, the web suite 733 of 733 in two, the browser test 69 of 69 in one run, smoke 17 of 17; the data chunk 481.1 kB |
+| Again with PR #51 merged in | The API suite 922 of 922, the web suite 734 of 734 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean, `check_roles.py` 100 of 100 and 96 of 96; the data chunk 479.7 kB |
 | Not run | The rendered-contrast gate (its tool isn't in the container): the pages use only existing roles and parts, whose pairs `check_roles.py` passes. The Docker image: CI's job. A real install from the site on the owner's PC |
 
 ## Before it
 
-2026-12-30, in a cloud container, the pictures branch (decision 0012): web 711 tests, API suite at 99% of `app/`, browser
+2026-12-30, in a cloud container, the bosses' badge (decision 0012): web 712 tests, all 877 of the API's, browser 62 of 62,
+smoke 15 of 15, every boss's page measured at 390, 360 and 320 (no sideways scroll, no name cut in two). The rendered-contrast gate did
+not run. Live, PR #49 (`44f778b`): browser 62 of 62, smoke 15 of 15. Before it, the pictures branch (PR #49): web 711 tests, API suite at 99% of `app/`, browser
 62 of 62, smoke 15 of 15, data chunk 478.3 kB of 500. The rendered-contrast gate did not run there. Before it: 2026-12-29, on the owner's Windows machine, branch `feat/guides` (PR #48). Each row
 below says when it last ran.
 
