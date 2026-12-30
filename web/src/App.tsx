@@ -13,6 +13,7 @@ import { BuilderPage, EMPTIED } from "./pages/BuilderPage";
 import { CharacterPage, CharactersPage } from "./pages/CharacterPages";
 import { GuideListPage, GuidePage } from "./pages/GuidePages";
 import { ItemPage, ItemsPage } from "./pages/ItemPages";
+import { ModPage, ModsPage } from "./pages/ModPages";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { AbyssLocustsPage, BirthrightPage, VirtuesWispsPage } from "./pages/LookupPages";
 import { CardPage, CardsPage, PillPage, PillsPage } from "./pages/PocketPages";
@@ -47,6 +48,7 @@ const FOOTER_LINKS = [
   { to: "/cards", label: pageContent.copy.cardsLink },
   { to: "/pills", label: pageContent.copy.pillsLink },
   { to: "/unlocks", label: pageContent.copy.unlocksLink },
+  { to: "/mods", label: pageContent.modWords.link },
   { to: "/about", label: "About, sources and credits" },
 ];
 
@@ -194,6 +196,8 @@ function Site() {
           <Route path="bosses/:slug" caseSensitive element={<GuidePage section="bosses" />} />
           <Route path="challenges" caseSensitive element={<GuideListPage key="challenges" section="challenges" />} />
           <Route path="challenges/:slug" caseSensitive element={<GuidePage section="challenges" />} />
+          <Route path="mods" caseSensitive element={<ModsPage />} />
+          <Route path="mods/:slug" caseSensitive element={<ModPage />} />
           <Route path="about" caseSensitive element={<AboutPage />} />
           <Route
             path="admin"

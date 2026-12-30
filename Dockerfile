@@ -21,9 +21,10 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 COPY api/requirements.txt ./api/requirements.txt
 RUN pip install --no-cache-dir -r api/requirements.txt
-# Only the JSON the API reads: the sprites are already inside the web build.
+# Only what the API reads, the JSON and the mods it hands out: the sprites are already inside the web build.
 COPY data/*.json ./data/
 COPY data/content ./data/content
+COPY data/mods ./data/mods
 COPY api/app ./api/app
 COPY --from=web /repo/web/dist ./web/dist
 WORKDIR /app/api

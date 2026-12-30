@@ -11,7 +11,8 @@
             ["See which single pickup would complete another synergy, strongest first."],
             ["Ask for an AI read on the whole build, including combinations the list doesn't cover."],
             ["Copy a link to a build and send it to someone."],
-            ["Write down your own synergies. They stay in your browser."]
+            ["Write down your own synergies. They stay in your browser."],
+            [{ "text": "Download the mods", "href": "/mods" }, " made here for Repentance+."]
           ]
         }
       ]

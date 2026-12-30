@@ -12,15 +12,17 @@ const dataPrefix = `${data.replaceAll("\\", "/").toLowerCase()}/`;
 const inData = (id: string) => id.endsWith(".json") && id.replaceAll("\\", "/").toLowerCase().startsWith(dataPrefix);
 const isFile = (id: string, name: string) => inData(id) && id.replaceAll("\\", "/").toLowerCase().endsWith(`/${name}`);
 /**
- * The game's own descriptions (dev plans/contracts/game-descriptions.md), the strategies (strategies.md) and
- * the guides (guides.md): loaded on demand, so each in a chunk of its own. With them the data chunk
- * would pass 500 kB, and the builder opens without them.
+ * The game's own descriptions (dev plans/contracts/game-descriptions.md), the strategies (strategies.md), the
+ * guides (guides.md) and what the mods' pages say (mods.md): loaded on demand, so each in a chunk of its own.
+ * With them the data chunk would pass 500 kB, and the builder opens without them.
  */
 const isDetails = (id: string) => isFile(id, "details.json");
 const isStrategies = (id: string) => isFile(id, "strategies.json");
 const isGuides = (id: string) => isFile(id, "guides.json");
+const isMods = (id: string) => isFile(id, "mods.json");
 /** A JSON file from the repository's data/ folder that every page needs, however the bundler spells the path. */
-const isGameData = (id: string) => inData(id) && !isDetails(id) && !isStrategies(id) && !isGuides(id);
+const isGameData = (id: string) =>
+  inData(id) && !isDetails(id) && !isStrategies(id) && !isGuides(id) && !isMods(id);
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 /**
@@ -76,7 +78,7 @@ export default defineConfig({
     port: 5273,
     strictPort: true,
     fs: { allow: [fileURLToPath(new URL("..", import.meta.url))] },
-    proxy: { "/api": api },
+    proxy: { "/api": api, "/downloads": api },
   },
   build: {
     outDir: "dist",
@@ -92,6 +94,7 @@ export default defineConfig({
             { name: "details", test: isDetails },
             { name: "strategies", test: isStrategies },
             { name: "guides", test: isGuides },
+            { name: "mods", test: isMods },
             { name: "vendor", test: /[\\/]node_modules[\\/]/ },
           ],
         },

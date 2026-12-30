@@ -28,6 +28,9 @@ const read = (name: string) => JSON.parse(readFileSync(new URL(`../../data/${nam
 const GUIDE_INDEX = read("guide-index.json") as Record<"rooms" | "bosses" | "challenges", { slug: string; name: string; health?: number }[]>;
 const GUIDES = read("guides.json") as Record<string, Record<string, { short: string; parts: Record<string, string[]> }>>;
 const GUIDES_CHUNK = /\/assets\/guides-[\w-]+\.js$/;
+const MODS = read("mod-index.json") as { slug: string; name: string; version: string; size?: number }[];
+const MOD_TEXTS = read("mods.json") as Record<string, { short: string }>;
+const MODS_CHUNK = /\/assets\/mods-[\w-]+\.js$/;
 
 /**
  * Holds a chunk back until `release()`: what is on the page meanwhile came with the page.
@@ -776,6 +779,70 @@ test.describe("the guides", () => {
   });
 });
 
+// dev plans/contracts/mods.md
+test.describe("the mods", () => {
+  test.use({ viewport: DESKTOP, colorScheme: "light" });
+
+  test("the footer leads to the list, the list to a mod, and its button saves the zip under its version", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("navigation", { name: "More pages" }).getByRole("link", { name: "Mods", exact: true }).click();
+    await expect(h1(page)).toHaveText("Mods");
+    await expect(page.locator('main a[href^="/mods/"]')).toHaveCount(MODS.length);
+    // A picture that failed to load has no width.
+    await expect
+      .poll(() => page.locator("main .tile img").evaluateAll((all) => all.map((img) => (img as HTMLImageElement).naturalWidth)))
+      .toEqual(MODS.map(() => 64));
+
+    const ready = MODS.filter((mod) => mod.size !== undefined);
+    expect(ready.length).toBeGreaterThan(0);
+    for (const { slug, name, version, size } of ready) {
+      await page.goto("/mods");
+      await page.locator(`main a[href="/mods/${slug}"]`).click();
+      await expect(h1(page)).toHaveText(name);
+      const saving = page.waitForEvent("download");
+      await page.getByRole("link", { name: `Download ${name}` }).click();
+      const saved = await saving;
+      expect(saved.suggestedFilename()).toBe(`${slug}-${version}.zip`);
+      const bytes = readFileSync(await saved.path());
+      expect(bytes.length).toBe(size);
+      expect(bytes.subarray(0, 2).toString()).toBe("PK");
+      // The page is still there: a download is not a visit.
+      await expect(page).toHaveURL(new RegExp(`/mods/${slug}$`));
+    }
+  });
+
+  test("a mod in testing says so, and has nothing to download", async ({ page, request }) => {
+    for (const { slug } of MODS.filter((mod) => mod.size === undefined)) {
+      await page.goto(`/mods/${slug}`);
+      await expect(page.getByText("In testing", { exact: true })).toBeVisible();
+      await expect(page.locator('main a[href^="/downloads/"]')).toHaveCount(0);
+      expect((await request.get(`/downloads/${slug}.zip`)).status()).toBe(404);
+    }
+  });
+
+  test("a page has all its words before the chunk arrives, and nothing moves when it does", async ({ page }) => {
+    const chunk = await hold(page, MODS_CHUNK);
+    await page.goto("/mods/pawn-shop");
+    await chunk.asked;
+    await expect(page.getByText(MOD_TEXTS["pawn-shop"]!.short)).toBeVisible();
+    const boxes = () =>
+      page.locator("main .section").evaluateAll((all) => all.map((n) => [n.getBoundingClientRect().top + scrollY, n.textContent]));
+    const before = await boxes();
+    expect(before.length).toBeGreaterThanOrEqual(6);
+    const arrived = page.waitForResponse((r) => MODS_CHUNK.test(r.url()));
+    chunk.release();
+    expect((await arrived).ok()).toBe(true);
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    expect(await boxes()).toEqual(before);
+  });
+
+  test("an address with no mod is a real 404", async ({ page, problems }) => {
+    expect((await page.goto("/mods/forger"))?.status()).toBe(404);
+    await expect(h1(page)).toHaveText("This room is empty");
+    problems.splice(0, problems.length, ...problems.filter((p) => !/status of 404/.test(p)));
+  });
+});
+
 // dev plans/contracts/layout-polish.md, sections 2 and 3
 for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const) {
   test.describe(`the layout, ${name}`, () => {
@@ -787,6 +854,7 @@ for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const
         "/", "/?i=118.38", "/items/the-bible", "/trinkets/swallowed-penny", "/characters/cain", "/cards/temperance",
         "/cards", "/unlocks", "/about", "/strategies", "/strategies/azazel", "/strategies/the-beast",
         "/rooms", "/rooms/sacrifice-room", "/bosses", "/bosses/seven-deadly-sins", "/challenges", "/challenges/pong",
+        "/mods/pawn-shop", "/mods/loan-shark",
       ]) {
         await page.goto(path);
         const parts = page.locator(".page > * + :is(.section, .page)");
@@ -946,7 +1014,7 @@ test.describe("phone", () => {
     }
   });
 
-  for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/unlocks", "/about", "/admin", "/strategies", "/strategies/tainted-magdalene", "/strategies/the-beast", "/rooms", "/rooms/sacrifice-room", "/bosses", "/bosses/seven-deadly-sins", "/challenges/darkness-falls"]) {
+  for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/unlocks", "/about", "/admin", "/strategies", "/strategies/tainted-magdalene", "/strategies/the-beast", "/rooms", "/rooms/sacrifice-room", "/bosses", "/bosses/seven-deadly-sins", "/challenges/darkness-falls", "/mods", "/mods/pawn-shop", "/mods/loan-shark"]) {
     test(`no sideways scroll at phone width on ${path}`, async ({ page }) => {
       await page.goto(path);
       await expect(h1(page)).toBeVisible();

@@ -156,6 +156,9 @@ class GameData:
     # (dev plans/contracts/guides.md).
     guide_index: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     guides: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
+    # data/mod-index.json: every mod with a page, and data/mods.json: what the page says (dev plans/contracts/mods.md).
+    mods: list[dict[str, Any]] = field(default_factory=list)
+    mod_texts: dict[str, dict[str, Any]] = field(default_factory=dict)
     # The curated entries by their pickups, sorted, whatever characters they need.
     synergies_by_pieces: dict[tuple[tuple[int, ...], tuple[int, ...]], list[str]] = field(default_factory=dict)
 
@@ -216,6 +219,8 @@ class GameData:
             strategies=read("strategies.json"),
             guide_index=read("guide-index.json"),
             guides=read("guides.json"),
+            mods=read("mod-index.json"),
+            mod_texts=read("mods.json"),
         )
 
     # ------------------------------------------------------------ pools and transformations
@@ -349,6 +354,13 @@ class GameData:
         """(heading, entries) for each group of a section, in the order its page lists them."""
         groups = self.content["pages"]["guideWords"][section]["groups"]
         return [(name, [g for g in self.guide_index[section] if g["group"] == key]) for key, name in groups.items()]
+
+    # ------------------------------------------------------------ mods
+    # dev plans/contracts/mods.md; mirrors web/src/engine/mods.ts.
+
+    def mod(self, slug: str) -> dict[str, Any] | None:
+        """A mod by its address, or None. One with a `size` has a download; the others are in testing."""
+        return next((m for m in self.mods if m["slug"] == slug), None)
 
     def pool_names(self, record: dict[str, Any]) -> list[str]:
         """The pools an item is found in, by the names the pages show, A to Z."""

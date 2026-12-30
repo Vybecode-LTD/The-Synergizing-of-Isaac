@@ -22,7 +22,8 @@ import re
 import shutil
 import struct
 import sys
-from pathlib import Path
+import zipfile
+from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1243,6 +1244,7 @@ def validate(data_dir: Path = DATA) -> list[str]:
     problems += validate_pocket(data_dir, {a["id"] for a in achievements})
     problems += validate_strategies(data_dir, items, trinkets, characters, achievements)
     problems += validate_guides(data_dir, items, trinkets, characters, achievements)
+    problems += validate_mods(data_dir)
     return problems
 
 
@@ -1575,6 +1577,122 @@ def validate_unlocks(achievements: list[dict], items: list[dict], trinkets: list
     return problems
 
 
+# ---------------------------------------------------------------- mods (dev plans/contracts/mods.md)
+
+# What an Isaac mod is made of. A zip with anything else in it (a program, a script for the computer) is refused.
+MOD_FILE_TYPES = {".lua", ".xml", ".anm2", ".png", ".wav", ".ogg", ".fnt", ".stb", ".txt"}
+MOD_MAX_BYTES = 50_000_000
+
+
+def read_mod_package(path: Path) -> tuple[dict[str, str], list[str]]:
+    """A mod's zip as (its metadata.xml's name, directory and version, everything wrong with it). It must unzip
+    straight into the game's mods folder: one folder, named as metadata.xml says, holding nothing but mod files."""
+    try:
+        with zipfile.ZipFile(path) as package:
+            entries = [entry for entry in package.infolist() if not entry.is_dir()]
+            if sum(entry.file_size for entry in entries) > MOD_MAX_BYTES:
+                return {}, [f"unpacks to more than {MOD_MAX_BYTES // 1_000_000} MB"]
+            damaged = package.testzip()
+            if damaged:
+                return {}, [f"{damaged} is damaged"]
+            names = [PurePosixPath(entry.filename) for entry in entries]
+            problems = [f"unsafe path {str(name)!r}" for name in names if name.is_absolute() or {"..", "."} & set(name.parts)]
+            problems += [f"unsafe path {str(name)!r}" for name in names if re.search(r"[\\:]", str(name))]
+            problems += [f"{name} is not a kind of file a mod has" for name in names if name.suffix.lower() not in MOD_FILE_TYPES]
+            folders = sorted({name.parts[0] for name in names})
+            if len(folders) != 1 or f"{folders[0]}/metadata.xml" not in map(str, names):
+                return {}, [*problems, "needs one folder with metadata.xml in it"]
+            try:
+                root = ElementTree.fromstring(package.read(f"{folders[0]}/metadata.xml"))
+            except ElementTree.ParseError as error:
+                return {}, [*problems, f"metadata.xml cannot be read: {error}"]
+    except zipfile.BadZipFile:
+        return {}, ["is not a zip file"]
+    found = {key: (root.findtext(key) or "").strip() for key in ("name", "directory", "version")}
+    problems += [f"metadata.xml has no {key}" for key, value in found.items() if not value]
+    if found["directory"] and found["directory"] != folders[0]:
+        problems.append(f"its folder is {folders[0]!r}, and metadata.xml says {found['directory']!r}")
+    return found, problems
+
+
+def validate_mods(data_dir: Path) -> list[str]:
+    """mod-index.json and mods.json say something of every mod, and every download is a sound zip of the mod and
+    version the site says it is. A mod without a `size` is in testing and must have no zip here: the repository
+    is public."""
+    if not (data_dir / "mod-index.json").exists() or not (data_dir / "mods.json").exists():
+        return ["mod-index.json or mods.json is missing"]
+    index, texts = read_json(data_dir / "mod-index.json"), read_json(data_dir / "mods.json")
+    known_parts = read_json(data_dir / "content" / "pages.json")["modWords"]["parts"]
+    problems: list[str] = []
+    slugs = [mod.get("slug") for mod in index]
+    if len(set(slugs)) != len(slugs):
+        problems.append("mods: a slug is used twice")
+    if list(texts) != slugs:
+        problems.append("mods.json: needs the mods of mod-index.json, in order")
+    for mod in index:
+        slug = mod.get("slug") or ""
+        where = f"mod {slug!r}"
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+            problems.append(f"{where}: bad slug")
+            continue
+        problems += [f"{where}: no {field}" for field in ("name", "note", "version") if not (mod.get(field) or "").strip()]
+        if not (data_dir / "sprites" / "mods" / f"{slug}.png").exists():
+            problems.append(f"{where}: no sprite in sprites/mods")
+        if "workshop" in mod and not re.fullmatch(r"\d+", str(mod["workshop"])):
+            problems.append(f"{where}: workshop is the number at the end of its Steam address")
+        text = texts.get(slug, {})
+        problems += [f"{where}: no {field}" for field in ("short", "credit") if not (text.get(field) or "").strip()]
+        parts = text.get("parts", {})
+        if not parts.get("how"):
+            problems.append(f"{where}: does not say how it works")
+        problems += [f"{where}: unknown part {part!r}" for part in parts if part not in known_parts]
+        problems += [f"{where}: {part} has an empty line" for part, lines in parts.items() if not lines or not all(line.strip() for line in lines)]
+        table = text.get("table")
+        if table and any(len(row) != len(table["head"]) for row in table["rows"]):
+            problems.append(f"{where}: the table's rows do not match its head")
+        package = data_dir / "mods" / f"{slug}.zip"
+        if "size" not in mod:
+            if package.exists():
+                problems.append(f"{where}: in testing, but mods/{slug}.zip is here: run add-mod, or take it out")
+            continue
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", mod.get("updated") or ""):
+            problems.append(f"{where}: updated must be a date")
+        if not package.exists():
+            problems.append(f"{where}: mods/{slug}.zip is missing")
+            continue
+        if package.stat().st_size != mod["size"]:
+            problems.append(f"{where}: mods/{slug}.zip is not the size the list says: run add-mod")
+        found, wrong = read_mod_package(package)
+        problems += [f"{where}: mods/{slug}.zip: {problem}" for problem in wrong]
+        for field, said in (("name", mod.get("name")), ("directory", slug), ("version", mod.get("version"))):
+            if found.get(field) and found[field] != said:
+                problems.append(f"{where}: mods/{slug}.zip has {field} {found[field]!r}, not {said!r}")
+    strays = sorted(p.name for p in (data_dir / "mods").glob("*") if p.stem not in slugs or p.suffix != ".zip")
+    problems += [f"mods/{name}: no mod of that name" for name in strays]
+    return problems
+
+
+def add_mod(package: Path, data_dir: Path = DATA, today: str | None = None) -> dict:
+    """Put a mod's zip on the site: a new version, or the first download of one that was in testing. The mod needs
+    its entry in mod-index.json and its page's words in mods.json first. Writes nothing if the zip is refused."""
+    found, problems = read_mod_package(package)
+    index = read_json(data_dir / "mod-index.json")
+    mod = next((m for m in index if m["slug"] == found.get("directory")), None)
+    if not problems and mod is None:
+        problems.append(f"mod-index.json has no mod {found['directory']!r}: write its entry there and in mods.json first")
+    if mod is not None and not problems and found["name"] != mod["name"]:
+        problems.append(f"metadata.xml calls it {found['name']!r}, and mod-index.json {mod['name']!r}")
+    if problems or mod is None:
+        raise SystemExit("add-mod: nothing written\n" + "\n".join(f"{package.name}: {p}" for p in problems))
+    target = data_dir / "mods" / f"{mod['slug']}.zip"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if package.resolve() != target.resolve():
+        shutil.copyfile(package, target)
+    mod.update(version=found["version"], updated=today or datetime.date.today().isoformat(), size=target.stat().st_size)
+    write_json(data_dir / "mod-index.json", index)
+    return mod
+
+
 def validate_game_facts(kind: str, r: dict) -> list[str]:
     """The fields import-item-facts and build add (dev plans/contracts/item-facts.md) have the right shape."""
     problems: list[str] = []
@@ -1850,6 +1968,8 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="the weekly fold: only entries checked in /admin, recorded in synergy-checks.md",
     )
+    mod = sub.add_parser("add-mod", help="put a mod's zip on the site: a new version, or a tested mod's first download")
+    mod.add_argument("package", type=Path, help="the zip that unzips into the game's mods folder")
     args = parser.parse_args(argv)
 
     if args.command == "import-sources":
@@ -1870,6 +1990,9 @@ def main(argv: list[str] | None = None) -> int:
             print("PROBLEM", p)
         print(f"validate: {len(problems)} problem(s)")
         return 1 if problems else 0
+    elif args.command == "add-mod":
+        added = add_mod(args.package)
+        print(f"add-mod: {added['name']} {added['version']} is ready to download ({added['size']} bytes). Now run validate.")
     elif args.command == "add-submissions":
         added = add_submissions(args.export, checked_only=args.checked_only)
         print(f"add-submissions: {len(added)} added: {', '.join(added) or 'none'}")

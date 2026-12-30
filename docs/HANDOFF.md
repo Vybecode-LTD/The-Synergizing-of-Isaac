@@ -2,6 +2,21 @@
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
+## Since then: the pictures and the mods (2026-12-30, two cloud sessions)
+
+- **PR #49** (the pictures, decision 0012) is merged (`44f778b`), and **PR #51** (the bosses' round badge) after it (`31691d6`): live
+  and checked, smoke 15 of 15 and browser 62 of 62. **PR #52** (hashed sprite sheets, the broken-page message) is live too (`d3d12b6`).
+- **PR #50** (the mods, decision 0013) goes live on the owner's "go for it" (30 December, 12:09 am EST): `/mods`, a page per mod
+  and the download itself. Two open questions in §8 of `dev plans/contracts/mods.md`.
+- Pawn Shop 0.7 can be downloaded: it fixes the Downpour floors 0.6 got wrong, and the owner played it and said "it's good"
+  (30 December). Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
+  run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.
+- PR #48 is merged (`b919bd3`), so its lines below are history.
+- After the merge: `app.smoke` against live (its new "mods" check opens the zip), the live browser test (69 tests), and the same
+  IndexNow question as step 2 below (four more addresses).
+- The browser test "the skip link still leads to the page's own content" could press Tab before the app had drawn, and failed
+  2 runs in 13 here. It waits for the link now: 40 of 40.
+
 ## State (2026-12-29)
 
 - **isaac.toys is live from `main` `ab5bba0`** (PR #47): 719 items, 507 synergies, 1,186 pages, AI on. Smoke test 14 of 14 and
@@ -19,8 +34,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **New features are pages people only read** (the owner, 2026-12-29): nothing to tick, track, upload or install. That rules out
   the run tracker, the save-file reader and the planner in `dev plans/ideas-2026-12-24.md`.
 - The menu keeps its six links. The guides are reached from "More guides" on `/strategies`, the footer and the home page.
-- No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew (PR #49, live
-  30 December), and the bosses share a round badge with the owner's words on it (decision 0012; look whether its PR is merged).
+- No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew (PR #49), and the
+  bosses share a round badge with the owner's words on it (PR #51; decision 0012).
 - Strategies and guides are the site's own advice, from the wiki's facts with page and revision (decision 0011).
 
 ## Next steps
@@ -69,7 +84,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   A new card, pill, room or challenge needs a drawing in `dev plans/tools/draw_own_art.py`; `validate` says if one is missing.
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,
   `validate` and `python -m app.parity`. Never edit `details.json`: its lines are Nicalis's own wording.
-- **The data chunk is 477.3 kB of the 500 `bundle:check` allows.** The next list, or much more page text, needs a chunk of its own.
+- **The data chunk is 481.1 kB of the 500 `bundle:check` allows.** The next list, or much more page text, needs a chunk of its own.
 - XV - The Devil? (reversed) is the card that kills Mom, and kills you at Satan. XV - The Devil only adds damage.
 - The wiki's pages can disagree about a pickup: read the pickup's own in raw source, where the version marks show.
 - A character on a path's page has only its notes for that path: ask `characterStrategy()`, never the record itself.

@@ -38,6 +38,8 @@ it reads its own old data and gets no new work unless the owner asks.
   `dev plans/tools/draw_own_art.py`. Never the game's art. The bosses share a round badge with the owner's words on it.
 - PR #48 (live 2026-12-29): `/rooms`, `/bosses` and `/challenges`, a page per
   room (25), boss (101) and challenge (45): 1,360 pages. Read-only by the owner's choice. Contract: `dev plans/contracts/guides.md`.
+- PR #50 (live 2026-12-30, the owner's ask, decision 0013): `/mods`, a page per mod and its zip at
+  `/downloads/<slug>.zip`. A mod that hasn't run in the real game is "In testing" and has no zip here. Contract: `dev plans/contracts/mods.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -53,7 +55,7 @@ it reads its own old data and gets no new work unless the owner asks.
 | `docs/HANDOFF.md` | The last session: state, next steps, warnings. Read when starting a session |
 | `docs/DEPLOY.md` | Railway ids, every variable (with `GITHUB_FOLD_TOKEN`), the inbox steps. Read before a deploy or a variable |
 | `docs/TESTING.md` | What each suite proves and the last results. Read when writing or running tests |
-| `docs/decisions/` | The owner's decisions (0001 to 0012). Read before re-deciding anything |
+| `docs/decisions/` | The owner's decisions (0001 to 0013). Read before re-deciding anything |
 | `docs/archive/` | `STATE-HISTORY.md` (what each merged PR added), `HANDOFF-ARCHIVE.md`, `desktop-app/` |
 | `dev plans/` | Contracts, the 2026-12-10 assessment and the next session's starting prompt (`README.md` lists them) |
 | `src/`, `*.sln`, `build_mosaic.py` | The frozen desktop app |
@@ -89,6 +91,7 @@ the machine's global Python 3.14 lacks wheels for some packages).
 | Bundle layout (data in its own chunk, nothing over 500 kB) | `npm run bundle:check` (after `npm run build`) |
 | Browser end-to-end test (installed Chrome here; site running) | `npm run e2e` (in `web/`; `SITE=<url>` for another site, e.g. live, at no cost) |
 | Admin password hash for Railway (asks twice, prints one line) | `.venv\Scripts\python -m app.admin_password` (in `api/`) |
+| Put a mod, or a new version of one, on the site | `python scripts/gamedata.py add-mod <its install zip>` (repo root), then `validate`, `python -m app.parity`, a PR |
 | Move live Community synergies into the curated file | The weekly Action does it for checked ones. By hand: `python scripts/gamedata.py add-submissions <file> [--checked-only]` (repo root), then a PR |
 | Tell Bing about new pages (IndexNow; **sending needs the owner's OK**) | `.venv\Scripts\python -m app.indexnow https://isaac.toys` (in `api/`): shows what it would send, sends with `--send` |
 | Crawl every page as a search engine does (free) | `python -I "dev plans/tools/seo_crawl.py" <site> <out.json>` (repo root) |
@@ -98,7 +101,7 @@ the machine's global Python 3.14 lacks wheels for some packages).
 
 1. **Game data has one home.** `data/items.json`, `trinkets.json`, `characters.json`, `achievements.json`,
    `cards.json`, `pills.json`, `details.json` and `meta.json` are generated: change `data/sources/` or `scripts/gamedata.py`, never the
-   output. `data/synergies.json`, `transformations.json`, `unlock-conditions.json`, `paths.json`, `strategies.json`, `guide-index.json`, `guides.json` and
+   output. `data/synergies.json`, `transformations.json`, `unlock-conditions.json`, `paths.json`, `strategies.json`, `guide-index.json`, `guides.json`, `mod-index.json`, `mods.json` and
    `data/content/*.json` are edited by hand (a reworded label in `pages.json`, or a change to `paths.json`, needs `build`). Community synergies live in
    SQLite on top of it (decision 0008) and join it only through `add-submissions`: the weekly fold (checked
    ones, after CI) or by hand and a PR. After a change to
@@ -142,8 +145,8 @@ the machine's global Python 3.14 lacks wheels for some packages).
 - The logo links to `/` with the `EMPTIED` state (home is an empty builder); the Builder link brings the
   remembered build back. Both are tested in `src/app.test.tsx`.
 - React mounts with `createRoot`, not `hydrateRoot`: the server's HTML copy is replaced, not hydrated.
-- `data/details.json`, `strategies.json` and `guides.json` each load in a chunk of their own, once something asks (`useDetails(wanted)`,
-  `useStrategies`, `useGuides`). The server puts the page's own part in the head, read only where its `data-path` is the address.
+- `data/details.json`, `strategies.json`, `guides.json` and `mods.json` each load in a chunk of their own, once something asks
+  (`useDetails(wanted)`, `useStrategies`, `useGuides`, `useMods`). The server puts the page's own part in the head, read only where its `data-path` is the address.
 - In the builder the address bar is the build. The store only remembers it for other pages; writing both
   at once races (regression test: "removes a pickup and clears the build").
 - `python -I` hides pytest; run tests with the venv's interpreter. Write patch scripts with the Write tool,

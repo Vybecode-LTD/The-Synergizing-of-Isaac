@@ -13,11 +13,13 @@ from __future__ import annotations
 import argparse
 import contextlib
 import importlib
+import io
 import json
 import re
 import sys
 import urllib.error
 import urllib.request
+import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -155,6 +157,27 @@ def check_guides(fetch: Fetch, options: Options) -> None:
         expect('id="page-guides"' in page, f"/{section}/{one} was sent without its own guide")
 
 
+def check_mods(fetch: Fetch, options: Options) -> None:
+    """Every mod the list links has a page, and every download a page offers is a zip of that mod's folder."""
+    listed = sorted(set(re.findall(r'href="/mods/([a-z0-9-]+)"', get(fetch, "/mods").text)))
+    expect(bool(listed), "/mods lists no mods")
+    offered = 0
+    for slug in listed:
+        page = get(fetch, f"/mods/{slug}").text
+        expect(page.count("<h1") == 1, f"/mods/{slug} has {page.count('<h1')} h1 elements")
+        expect('id="page-mods"' in page, f"/mods/{slug} was sent without its own words")
+        path = f"/downloads/{slug}.zip"
+        if f'href="{path}"' not in page:
+            get(fetch, path, status=404)
+            continue
+        offered += 1
+        reply = get(fetch, path)
+        expect(reply.type == "application/zip", f"{path} is {reply.type}, expected application/zip")
+        with zipfile.ZipFile(io.BytesIO(reply.body)) as package:
+            expect(f"{slug}/metadata.xml" in package.namelist(), f"{path} has no {slug}/metadata.xml")
+    expect(offered > 0, "no mod has a download")
+
+
 def check_missing_page(fetch: Fetch, options: Options) -> None:
     reply = get(fetch, "/items/nope", status=404)
     expect(reply.type == "text/html", f"/items/nope is {reply.type}")
@@ -262,6 +285,7 @@ CHECKS: list[tuple[str, Check, Callable[[Options], bool]]] = [
     ("item page", check_item_page, lambda o: True),
     ("strategies", check_strategies, lambda o: True),
     ("guides", check_guides, lambda o: True),
+    ("mods", check_mods, lambda o: True),
     ("missing page", check_missing_page, lambda o: True),
     ("missing file", check_missing_file, lambda o: True),
     ("missing endpoint", check_missing_endpoint, lambda o: True),

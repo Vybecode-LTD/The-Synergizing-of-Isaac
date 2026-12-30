@@ -1,6 +1,27 @@
 # Testing
 
-Last run: 2026-12-30, in a cloud container, the bosses' badge (decision 0012): web 712 tests, all 877 of the API's, browser 62 of 62,
+Last run: 2026-12-30, in a Linux cloud container, branch `claude/project-thread-cq44fp` (PR #50, the mods). Each row
+below says when it last ran; what that run gave is in the next section.
+
+## PR #50, the mods (2026-12-30)
+
+| What | Result |
+|---|---|
+| `api/`: `pytest` | 65 new in `test_mods.py`, and 7 more breaks in `test_smoke.py`. One whole run before those: 839 passed, 8 failed, all on old counts (sitemap 1,360, 16 smoke checks) or on a copy without sprites. After the fixes the six affected files passed, 236 of 236; CI runs the rest |
+| `web/`: Vitest, in two halves | 444 and 444 passed, `mods.test.ts` and `ModPages.test.tsx` new; whole-suite coverage is CI's |
+| `web/`: `npm run e2e`, Playwright's Chromium | 68 of 69 in one run, then the one race fixed and 40 of 40 on it (the skip link, `docs/HANDOFF.md`). Seven new: a real click saves `pawn-shop-0.6.zip`, the right size; a mod in testing has nothing to download; words before the chunk; a 404; three pages at phone width |
+| `app.smoke --ai off` on the built site | 17 of 17, the new "mods" check among them |
+| `bundle:check`, `design:audit`, `check_roles.py` twice, `lint`, `typecheck`, ruff, mypy, `parity --check`, `validate` | clean; `mods` in a chunk of its own, 3.7 kB; the data chunk 480.1 kB |
+| Looked at | `/mods`, `/mods/pawn-shop`, `/mods/loan-shark`, light and dark, 1440 and 390: no console error, no sideways scroll |
+| Again with PR #49 merged in | The API suite 922 of 922 in three parts, the web suite 733 of 733 in two, the browser test 69 of 69 in one run, smoke 17 of 17; the data chunk 481.1 kB |
+| Again with PR #51 merged in | The API suite 922 of 922, the web suite 734 of 734 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean, `check_roles.py` 100 of 100 and 96 of 96; the data chunk 479.7 kB |
+| Again with PR #52 merged in | The API suite 923 of 923, the web suite 746 of 746 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean; the data chunk 479.7 kB |
+| With Pawn Shop 0.7 in place of 0.6 | The API suite 923 of 923, the web tests that read the mods 454 of 454, the seven mods tests in the browser, smoke 17 of 17; the download is the 0.7 zip byte for byte. The tests read the version, size and date from the list now, so the next release needs no edit to them |
+| Not run | The rendered-contrast gate (its tool isn't in the container): the pages use only existing roles and parts, whose pairs `check_roles.py` passes. The Docker image: CI's job. A real install from the site on the owner's PC |
+
+## Before it
+
+2026-12-30, in a cloud container, the bosses' badge (decision 0012): web 712 tests, all 877 of the API's, browser 62 of 62,
 smoke 15 of 15, every boss's page measured at 390, 360 and 320 (no sideways scroll, no name cut in two). The rendered-contrast gate did
 not run. Live, PR #49 (`44f778b`): browser 62 of 62, smoke 15 of 15. Before it, the pictures branch (PR #49): web 711 tests, API suite at 99% of `app/`, browser
 62 of 62, smoke 15 of 15, data chunk 478.3 kB of 500. The rendered-contrast gate did not run there. Before it: 2026-12-29, on the owner's Windows machine, branch `feat/guides` (PR #48). Each row
@@ -44,6 +65,12 @@ below says when it last ran.
 
 ## What the suites prove
 
+- **The mods** (`api/tests/test_mods.py`, `test_smoke.py`, `web/src/engine/mods.test.ts`, `ModPages.test.tsx`, parity, `e2e/site.e2e.ts`;
+  `dev plans/contracts/mods.md`): `validate` names twenty faults; a zip that is broken, holds a program, climbs out of its folder,
+  or isn't one mod folder is refused, and `add-mod` then writes nothing; the page gives Pawn Shop's own prices and chance, read
+  from the zip; both sides say everything written; the download arrives byte for byte under its version and no other address
+  gives a file; a mod in testing links none and has no zip; the Steam button appears with a Workshop number, with its warning
+  only where there is a zip too; with the words lost, the download still works.
 - **Engine** (`web/src/engine/*.test.ts`): matching needs every piece; character synergies only for that
   character; starting items count; suggestions are exactly one pickup away; links round-trip and ignore junk.
 - **Search** (`web/src/engine/search.test.ts`, `web/src/app.test.tsx`; `dev plans/contracts/search-keywords.md`):

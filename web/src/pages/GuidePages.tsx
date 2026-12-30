@@ -87,7 +87,7 @@ export function GuideListPage({ section }: { section: GuideSection }) {
   );
 }
 
-function Table({ table }: { table: GuideTable }) {
+export function Table({ table }: { table: GuideTable }) {
   return (
     <table className="guide-table">
       <thead>
@@ -120,7 +120,7 @@ function Table({ table }: { table: GuideTable }) {
 }
 
 /** Pages to go on to, by name. */
-function Chips({ links }: { links: readonly { to: string; label: string }[] }) {
+export function Chips({ links }: { links: readonly { to: string; label: string }[] }) {
   return (
     <ul className="guide-chips" role="list">
       {links.map(({ to, label }) => (

@@ -245,6 +245,23 @@
     "h1": "{name}",
     "lede": ""
   },
+  "mods": {
+    "titles": [
+      "Free Binding of Isaac: Repentance+ Mods | {domain}"
+    ],
+    "description": "Mods for The Binding of Isaac: Repentance+, made by the people behind {domain}: what each one does, how to install it, and a free download.",
+    "h1": "Mods",
+    "lede": "Free mods for Repentance+, made here. Pick one to see what it does and how to get it into your game."
+  },
+  "mod": {
+    "titles": [
+      "{name}: Binding of Isaac Mod | {domain}",
+      "{name} Mod | {domain}"
+    ],
+    "description": "{name}, a mod for The Binding of Isaac: Repentance+. {note}. {status}",
+    "h1": "{name}",
+    "lede": ""
+  },
   "about": {
     "titles": ["About {domain}: Data Sources, Ratings and AI Analysis"],
     "description": "What {domain} is, where its Binding of Isaac item data comes from, how synergy ratings and the AI analysis work, and what happens to your data.",
@@ -459,6 +476,50 @@
         "careful": "Watch out for"
       }
     }
+  },
+  "modWords": {
+    "link": "Mods",
+    "version": "Version {version}",
+    "testing": "In testing",
+    "ready": "Ready to download",
+    "status": {
+      "ready": "Free to download, with install steps.",
+      "testing": "In testing, with no download yet."
+    },
+    "testingNote": "This one hasn’t been played in the real game yet, so there’s nothing to download. What’s below is how it’s built to work, and the download shows up here once it does.",
+    "download": "Download {name}",
+    "file": "{size} kB zip",
+    "steam": "Subscribe on Steam",
+    "steamNote": "Pick one or the other: with both, the game loads the mod twice.",
+    "updated": "Updated",
+    "facts": [
+      ["Made for", "Repentance+ on PC"],
+      ["Needs", "No other mods"],
+      ["Achievements", "Still unlock, once you’ve beaten Mom on that save"],
+      ["Online co-op", "No. The game wants every mod off for that"]
+    ],
+    "parts": {
+      "how": "How it works",
+      "fine": "The fine print",
+      "setup": "Does it work with my setup?",
+      "quirks": "Known quirks"
+    },
+    "install": "How to install it",
+    "steps": [
+      "Close the game.",
+      "In Steam, right-click The Binding of Isaac: Rebirth, then pick Manage and Browse local files. The game’s folder opens.",
+      "Open the folder called mods. If there isn’t one, make it.",
+      "Unzip the download in there, so you end up with mods\\{slug}\\metadata.xml and not one {slug} folder inside another.",
+      "Start the game and check that {name} is switched on under Mods in the main menu."
+    ],
+    "after": "To update it later, delete mods\\{slug} and unzip the new one in its place. To remove it, just delete that folder. Close the game first either way.",
+    "bugs": "Found a bug?",
+    "bugsText": "Say what you did, what happened and who you were playing. If you can, paste any line of the game’s log.txt that names {name}: it usually says exactly what broke.",
+    "bugsLink": "Report it on GitHub",
+    "credit": "Who made this",
+    "more": "More mods",
+    "loading": "Loading the rest…",
+    "failed": "The rest of this page didn’t load. Check your connection, then open it again."
   },
   "facts": {
     "charge": "Charge",

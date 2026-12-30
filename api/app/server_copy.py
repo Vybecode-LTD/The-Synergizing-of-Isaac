@@ -22,6 +22,7 @@ from .pages import (
     describe,
     fill,
     join_names,
+    long_date,
     site_values,
     starting_items,
     transformation_count,
@@ -382,6 +383,12 @@ def _guide_facts(data: GameData, entry: dict[str, Any], guide: dict[str, Any]) -
     return "<dl>" + "".join(f"<dt>{escape(label)}</dt><dd>{value}</dd>" for label, value in rows) + "</dl>"
 
 
+def _table(table: dict[str, Any]) -> str:
+    head = "".join(f"<th>{escape(cell)}</th>" for cell in table["head"])
+    rows = "".join("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in row) + "</tr>" for row in table["rows"])
+    return f"<h2>{escape(table['title'])}</h2><table><tr>{head}</tr>{rows}</table>"
+
+
 def _guide(data: GameData, section: str, entry: dict[str, Any], domain: str) -> str:
     words = data.content["pages"]["guideWords"]
     guide = data.guides[section][entry["slug"]]
@@ -392,10 +399,7 @@ def _guide(data: GameData, section: str, entry: dict[str, Any], domain: str) -> 
         if part in guide["parts"]:
             out.append(f"<h2>{escape(heading)}</h2>{_lines(guide['parts'][part])}")
     if "table" in guide:
-        table = guide["table"]
-        head = "".join(f"<th>{escape(cell)}</th>" for cell in table["head"])
-        rows = "".join("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in row) + "</tr>" for row in table["rows"])
-        out.append(f"<h2>{escape(table['title'])}</h2><table><tr>{head}</tr>{rows}</table>")
+        out.append(_table(guide["table"]))
     if helps := _strategy_pickups(data, guide):
         out.append(f"<h2>{escape(words['helps'])}</h2>{helps}")
     if "avoid" in guide:
@@ -425,6 +429,70 @@ def guides_tag(page: Page, data: GameData) -> str:
     slug = page.subject["slug"]
     block = {s: ({slug: data.guides[s][slug]} if s == section else {}) for s in GUIDES}
     return _data_block(GUIDES_ELEMENT_ID, page, block)
+
+
+# ---------------------------------------------------------------- mods (dev plans/contracts/mods.md)
+
+# Where a bug in a mod goes. The same address as in web/src/pages/ModPages.tsx.
+MOD_BUGS_URL = "https://github.com/Vybecode-LTD/The-Synergizing-of-Isaac/issues/new"
+STEAM_MOD_URL = "https://steamcommunity.com/sharedfiles/filedetails/?id="
+
+
+def _mod_hub(data: GameData) -> str:
+    words = data.content["pages"]["modWords"]
+    rows = "".join(
+        f"<li>{_a(f'/mods/{m["slug"]}', m['name'])}: {escape(m['note'])}. "
+        f"{escape(words['ready' if 'size' in m else 'testing'])}.</li>"
+        for m in data.mods
+    )
+    return f"<ul>{rows}</ul>"
+
+
+def mod_file(data: GameData, mod: dict[str, Any]) -> str:
+    """ "28 kB zip". Mirrors `modFile` in web/src/engine/mods.ts."""
+    return fill(data.content["pages"]["modWords"]["file"], {"size": (mod["size"] + 500) // 1000})
+
+
+def _mod(data: GameData, mod: dict[str, Any]) -> str:
+    words, text = data.content["pages"]["modWords"], data.mod_texts[mod["slug"]]
+    ready = "size" in mod
+    out = [f"<p>{escape(fill(words['version'], mod))}</p>", f"<p>{escape(text['short'])}</p>"]
+    if ready:
+        link = _a(f"/downloads/{mod['slug']}.zip", fill(words["download"], mod))
+        out.append(f"<p>{link} ({escape(mod_file(data, mod))})</p>")
+    else:
+        out.append(f"<p>{escape(words['testing'])}. {escape(words['testingNote'])}</p>")
+    if "workshop" in mod:
+        steam = _a(STEAM_MOD_URL + mod["workshop"], words["steam"])
+        out.append(f"<p>{steam}. {escape(words['steamNote'])}</p>" if ready else f"<p>{steam}</p>")
+    rows = [*words["facts"], *([[words["updated"], long_date(mod["updated"])]] if "updated" in mod else [])]
+    out.append("<dl>" + "".join(f"<dt>{escape(label)}</dt><dd>{escape(value)}</dd>" for label, value in rows) + "</dl>")
+    for part, heading in words["parts"].items():
+        if part in text["parts"]:
+            out.append(f"<h2>{escape(heading)}</h2>{_lines(text['parts'][part])}")
+        if part == "how" and "table" in text:
+            out.append(_table(text["table"]))
+    if ready:
+        steps = "".join(f"<li>{escape(fill(step, mod))}</li>" for step in words["steps"])
+        out.append(f"<h2>{escape(words['install'])}</h2><ol>{steps}</ol><p>{escape(fill(words['after'], mod))}</p>")
+        bugs = _a(MOD_BUGS_URL, words["bugsLink"])
+        out.append(f"<h2>{escape(words['bugs'])}</h2><p>{escape(fill(words['bugsText'], mod))} {bugs}</p>")
+    out.append(f"<h2>{escape(words['credit'])}</h2><p>{escape(text['credit'])}</p>")
+    others = "".join(f"<li>{_a(f'/mods/{m["slug"]}', m['name'])}</li>" for m in data.mods if m is not mod)
+    out.append(f"<h2>{escape(words['more'])}</h2><ul>{others}</ul>")
+    return "".join(out)
+
+
+# The element the app reads its first page's mod from (web/src/engine/mods.ts).
+MODS_ELEMENT_ID = "page-mods"
+
+
+def mods_tag(page: Page, data: GameData) -> str:
+    """This page's part of mods.json, sent and read as `guides_tag`'s is. Empty for every other page."""
+    if page.kind != "mod":
+        return ""
+    slug = page.subject["slug"]
+    return _data_block(MODS_ELEMENT_ID, page, {slug: data.mod_texts[slug]})
 
 
 def _data_block(element_id: str, page: Page, block: dict[str, Any]) -> str:
@@ -559,6 +627,7 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
             ("/cards", copy["cardsLink"]),
             ("/pills", copy["pillsLink"]),
             ("/unlocks", copy["unlocksLink"]),
+            ("/mods", pages["modWords"]["link"]),
             ("/about", "About, sources and credits"),
         ):
             out.append(f"<li>{_a(href, text)}</li>")
@@ -703,6 +772,12 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
     elif page.kind in GUIDES.values():
         out.append(_guide(data, page.path.split("/")[1], page.subject, domain))
 
+    elif page.kind == "mods":
+        out.append(_mod_hub(data))
+
+    elif page.kind == "mod":
+        out.append(_mod(data, page.subject))
+
     elif page.kind == "synergies":
         ordered = sorted(data.synergies, key=lambda s: "SABCD".index(s.rating))
         out.append(f"<p>{len(ordered)} synergies</p><h2>{escape(pages['copy']['synergiesHeading'])}</h2>")
@@ -746,6 +821,7 @@ def _trail(page: Page, data: GameData) -> list[tuple[str, str]]:
         "unlocks": data_labels["unlocksLink"],
         "strategies": data_labels["strategiesLink"],
         **{section: data.content["pages"]["guideWords"][section]["link"] for section in GUIDES},
+        "mods": data.content["pages"]["modWords"]["link"],
         "about": "About",
     }
     parts = page.path.strip("/").split("/")
@@ -811,6 +887,24 @@ def structured_data(page: Page, data: GameData, site_url: str, domain: str) -> l
         if page.subject is not None:
             webpage["about"] = {"@type": "Thing", "name": page.subject["name"]}
         out.append(webpage)
+        if page.kind == "mod" and "size" in page.subject:
+            out.append(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "SoftwareApplication",
+                    "name": page.subject["name"],
+                    "description": page.description,
+                    "url": url,
+                    "applicationCategory": "GameApplication",
+                    "operatingSystem": "Windows",
+                    "softwareVersion": page.subject["version"],
+                    "dateModified": page.subject["updated"],
+                    "downloadUrl": f"{site_url}/downloads/{page.subject['slug']}.zip",
+                    "isAccessibleForFree": True,
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                    "publisher": MAKER,
+                }
+            )
     crumbs = _breadcrumbs(page, data, site_url)
     if crumbs:
         out.append(crumbs)
@@ -896,6 +990,7 @@ def llms_txt(data: GameData, site_url: str, domain: str) -> str:
         f"- [Abyss locusts]({site_url}{LOOKUPS['abyssLocusts']}): the locust every item becomes with Abyss",
         f"- [Book of Virtues wisps]({site_url}{LOOKUPS['virtuesWisps']}): the wisp every active item gives",
         f"- [Birthright]({site_url}{LOOKUPS['birthright']}): what Birthright does for every character",
+        f"- [Mods]({site_url}/mods): free mods for Repentance+ made here, at /mods/<slug>",
         f"- [About]({site_url}/about): data sources, how ratings and the AI analysis work",
         "",
         "## Strongest synergies",

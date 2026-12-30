@@ -13,8 +13,8 @@ export interface OnDemand<T> {
 
 /**
  * A data file the app loads in a chunk of its own once something asks for it: details.json (dev
- * plans/contracts/game-descriptions.md), strategies.json (strategies.md) and guides.json (guides.md). Whoever
- * asks, everything that reads the file has it when it arrives.
+ * plans/contracts/game-descriptions.md), strategies.json (strategies.md), guides.json (guides.md) and mods.json
+ * (mods.md). Whoever asks, everything that reads the file has it when it arrives.
  */
 export function onDemand<T>(load: () => Promise<T>, readOwn: () => T | null) {
   const nothing: OnDemand<T> = { value: null, failed: false };

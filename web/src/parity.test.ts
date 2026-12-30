@@ -20,6 +20,7 @@ import {
   loadDetails,
 } from "./engine/details";
 import { GUIDE_SECTIONS, loadGuides } from "./engine/guides";
+import { modFile } from "./engine/mods";
 import { factLines, transformationNames, unlockLine } from "./engine/summary";
 import { loadStrategies, pathRewards, strategyPickups } from "./engine/strategies";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
@@ -80,6 +81,13 @@ describe("the browser agrees with the server", () => {
     );
     expect(Object.fromEntries(found)).toEqual(parityJson.guidePickups);
     expect(found.length).toBeGreaterThan(150);
+  });
+
+  // dev plans/contracts/mods.md
+  it("says the same size of every download", () => {
+    const ready = gameData.mods.filter((mod) => mod.size !== undefined);
+    expect(Object.fromEntries(ready.map((mod) => [mod.slug, modFile(mod.size!)]))).toEqual(parityJson.modFiles);
+    expect(ready.length).toBeGreaterThan(0);
   });
 
   // dev plans/contracts/unlock-checklist.md

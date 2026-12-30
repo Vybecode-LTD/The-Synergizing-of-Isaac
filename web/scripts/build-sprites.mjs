@@ -4,7 +4,7 @@
 // The site's own pictures (data/sprites/own) make a third sheet, in the order own-sheet.mjs gives. The bosses'
 // badge there is a drawing with words on it, so it is copied as it is.
 // Output, git-ignored and rebuilt before `dev` and `build`: the sheets in src/assets/sprites/, where the build
-// names each after its content (see src/styles/components/sprite.css), and the badge and portraits in
+// names each after its content (see src/styles/components/sprite.css), and the badge, portraits and mod pictures in
 // public/sprites/, which keep their names.
 import { mkdir, readFile, copyFile, readdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -74,7 +74,7 @@ async function sheet(kind, records) {
   return { kind, count: records.length, notDoubled };
 }
 
-await mkdir(path.join(outDir, "characters"), { recursive: true });
+await mkdir(outDir, { recursive: true });
 await mkdir(sheetDir, { recursive: true });
 // The sheets were in public/sprites/ until December 2026. One left there would still be built and stored offline.
 for (const old of (await readdir(outDir)).filter((file) => file.endsWith(".webp"))) await rm(path.join(outDir, old));
@@ -85,12 +85,17 @@ const results = [
   await sheet("trinkets", await records("trinkets")),
   await sheet("own", own),
 ];
-const characters = await readdir(path.join(dataDir, "sprites", "characters"));
-for (const file of characters) {
-  await copyFile(path.join(dataDir, "sprites", "characters", file), path.join(outDir, "characters", file));
+/** Pictures that are shown whole, one file each. Returns how many. */
+async function copyPictures(kind) {
+  await mkdir(path.join(outDir, kind), { recursive: true });
+  const files = await readdir(path.join(dataDir, "sprites", kind));
+  for (const file of files) await copyFile(path.join(dataDir, "sprites", kind, file), path.join(outDir, kind, file));
+  return files.length;
 }
+const portraits = await copyPictures("characters");
+const mods = await copyPictures("mods");
 for (const r of results) {
   const note = r.notDoubled.length ? `; ${r.notDoubled.length} were not clean 2x art (sampled top-left)` : "";
   console.log(`sprites: ${r.kind} ${r.count} cells${note}`);
 }
-console.log(`sprites: ${characters.length} character portraits`);
+console.log(`sprites: ${portraits} character portraits, ${mods} mod pictures`);
