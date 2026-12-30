@@ -1,36 +1,10 @@
-/* The guides' pages (dev plans/contracts/guides.md): a boss's health where others have a picture, the tables of
+/* The guides' pages (dev plans/contracts/guides.md): a boss's health on its tile, the tables of
    numbers, and the names to go on to. */
 @layer components {
-  /* ---- A boss's health, in the place of a picture ------------------------------------------ */
+  /* ---- A boss's health, under its line ------------------------------------------------------ */
   .guide-health {
-    --icon-size: var(--size-seal);
-
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    min-inline-size: var(--size-sprite-2x);
-    block-size: var(--size-sprite-2x);
+    font: var(--type-label);
     color: var(--fg-strong);
-  }
-
-  /* On its own page it fills the medallion, as a sprite does there. */
-  .guide-health[data-size="page"] {
-    --icon-size: calc(var(--entity-art-size) * 0.5);
-
-    block-size: auto;
-  }
-
-  .guide-health__number { font: var(--type-h2); }
-
-  .guide-health[data-size="page"] .guide-health__number { font: var(--type-h3); }
-
-  @media (min-width: 48rem) {
-    .guide-health[data-size="page"] .guide-health__number { font: var(--type-h1); }
-  }
-
-  .guide-health__word {
-    font: var(--type-small);
-    color: var(--fg-muted);
   }
 
   .guide-number { color: var(--fg-accent); }

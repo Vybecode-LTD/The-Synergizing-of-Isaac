@@ -2,13 +2,15 @@
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
-## Since then: the mods (2026-12-30, a cloud session)
+## Since then: the pictures and the mods (2026-12-30, two cloud sessions)
 
-- **PR #50** (`claude/project-thread-cq44fp`): `/mods`, a page per mod, and the download itself. **It waits for the owner**: the
-  approach is decision 0013, still "proposed", and its open questions are §8 of `dev plans/contracts/mods.md`.
+- **PR #49** (the pictures, decision 0012) is merged (`44f778b`).
+- **PR #50** (the mods, decision 0013) is **on hold: do not merge it until the owner says to go ahead with the mods** (29 December,
+  10:43 pm EST: "pictures first, then we'll deal with the mods"). `/mods`, a page per mod and the download itself; open questions
+  in §8 of `dev plans/contracts/mods.md`.
 - Pawn Shop 0.6 can be downloaded. Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
   run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.
-- PR #48 is merged (`b919bd3`), so its lines below are history. Another cloud session is working on real game pictures.
+- PR #48 is merged (`b919bd3`), so its lines below are history.
 - After the merge: `app.smoke` against live (its new "mods" check opens the zip), the live browser test (69 tests), and the same
   IndexNow question as step 2 below (four more addresses).
 - The browser test "the skip link still leads to the page's own content" could press Tab before the app had drawn, and failed
@@ -31,7 +33,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **New features are pages people only read** (the owner, 2026-12-29): nothing to tick, track, upload or install. That rules out
   the run tracker, the save-file reader and the planner in `dev plans/ideas-2026-12-24.md`.
 - The menu keeps its six links. The guides are reached from "More guides" on `/strategies`, the footer and the home page.
-- No pictures of bosses or rooms: there is no licence for them (decision 0010). A boss's tile shows its health instead.
+- No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew, and a boss an emblem of
+  how it fights (decision 0012).
 - Strategies and guides are the site's own advice, from the wiki's facts with page and revision (decision 0011).
 
 ## Next steps
@@ -76,11 +79,11 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   same browser before blaming the site; `docs/TESTING.md` (PR #45) has the way round it.
 - Sprite sheets are cached for an hour, so for up to an hour after a new picture goes live a returning visitor may see an
   empty chip where it should be.
-- **The picture sheet's order is `cardTypes`' order in `pages.json`, then `pictures` in `web/sprite-config.json`.** A new
-  one needs a file in `data/sprites/pocket/`; `validate` says if one is missing (its list is in `validate_pocket`).
+- **The `own` picture sheet's order is `web/scripts/own-sheet.mjs`'s**, and `OWN_CELLS` in `Sprite.tsx` must match it (a test does).
+  A new card, pill, room or challenge needs a drawing in `dev plans/tools/draw_own_art.py`; `validate` says if one is missing.
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,
   `validate` and `python -m app.parity`. Never edit `details.json`: its lines are Nicalis's own wording.
-- **The data chunk is 480.1 kB of the 500 `bundle:check` allows.** The next list, or much more page text, needs a chunk of its own.
+- **The data chunk is 481.1 kB of the 500 `bundle:check` allows.** The next list, or much more page text, needs a chunk of its own.
 - XV - The Devil? (reversed) is the card that kills Mom, and kills you at Satan. XV - The Devil only adds damage.
 - The wiki's pages can disagree about a pickup: read the pickup's own in raw source, where the version marks show.
 - A character on a path's page has only its notes for that path: ask `characterStrategy()`, never the record itself.

@@ -1,8 +1,6 @@
-import pagesJson from "@data/content/pages.json";
 import type { CSSProperties } from "react";
 import spriteConfig from "../../sprite-config.json";
 import { gameData } from "../engine/data";
-import type { CardType } from "../engine/types";
 
 interface SpriteProps {
   kind: "item" | "trinket";
@@ -29,24 +27,40 @@ export function Sprite({ kind, id, scale = 1, label }: SpriteProps) {
   );
 }
 
-/** The sheet's cells, in the order build-sprites.mjs packs them: a picture per type of card, then the others. */
-const POCKET_CELLS = [...Object.keys(pagesJson.cardTypes), ...spriteConfig.pictures];
+const slugs = (list: readonly { slug: string }[]) => list.map(({ slug }) => slug);
 
-export type OwnPicture = CardType | "pill" | "locust" | "wisp" | "coin";
+/** The sheet's folders and what is in each, in the order build-sprites.mjs packs them. */
+const OWN = {
+  pictures: spriteConfig.pictures,
+  emblems: spriteConfig.emblems,
+  cards: slugs(gameData.cards),
+  pills: slugs(gameData.pills),
+  rooms: slugs(gameData.guides.rooms),
+  challenges: slugs(gameData.guides.challenges),
+};
+
+/** Each picture's cell, by folder and name: "cards/the-fool". */
+export const OWN_CELLS: ReadonlyMap<string, number> = new Map(
+  Object.entries(OWN)
+    .flatMap(([folder, names]) => names.map((name) => `${folder}/${name}`))
+    .map((name, index) => [name, index]),
+);
 
 /**
- * One of the site's own pictures (data/README.md): a card, rune or pill by type, an Abyss locust, a Book of
- * Virtues wisp or a coin. The game's art for them comes with no licence. Always beside the words it goes
- * with, so it is hidden from screen readers.
+ * One of the site's own pictures (data/README.md): a card, rune, pill, room or challenge by its address, a boss's
+ * emblem, or a locust, wisp or coin. The game's art for them comes with no licence. Always beside the words it
+ * goes with, so it is hidden from screen readers.
  */
-export function PocketArt({ type, scale = 1 }: { type: OwnPicture; scale?: 1 | 2 | 3 | 4 }) {
+export function OwnArt({ of, name, scale = 1 }: { of: keyof typeof OWN; name: string; scale?: 1 | 2 | 3 | 4 }) {
+  const index = OWN_CELLS.get(`${of}/${name}`);
+  if (index === undefined) return null;
   const style = {
-    "--sprite-x": POCKET_CELLS.indexOf(type),
-    "--sprite-y": 0,
+    "--sprite-x": index % spriteConfig.columns,
+    "--sprite-y": Math.floor(index / spriteConfig.columns),
     "--sprite-columns": spriteConfig.columns,
     "--sprite-scale": scale,
   } as CSSProperties;
-  return <span className="sprite" data-kind="pocket" style={style} aria-hidden="true" />;
+  return <span className="sprite" data-kind="own" style={style} aria-hidden="true" />;
 }
 
 interface PortraitProps {

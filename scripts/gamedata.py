@@ -1248,15 +1248,20 @@ def validate(data_dir: Path = DATA) -> list[str]:
     return problems
 
 
+def has_picture(data_dir: Path, name: str) -> bool:
+    """One of the site's own pictures, by folder and name: "cards/the-fool"."""
+    return (data_dir / "sprites" / "own" / f"{name}.png").exists()
+
+
 def validate_pocket(data_dir: Path, achievement_ids: set[int]) -> list[str]:
     """cards.json and pills.json are generated: each must be what `build` makes of its sources, with an address
-    of its own, a picture for its type and an `unlock` the checklist has (cards-runes-pills-pages.md)."""
+    of its own, a picture and an `unlock` the checklist has (cards-runes-pills-pages.md)."""
     problems: list[str] = []
     facts = read_json(data_dir / "sources" / "game-facts.json")["pocket"]
     descriptions = read_json(data_dir / "sources" / "game-descriptions.json")
     words = read_json(data_dir / "content" / "pages.json").get("cardTypes", {})
-    # Beside the types of card: the pictures web/sprite-config.json names.
-    pictures = {"pill", "locust", "wisp", "coin"}
+    # The pictures beside the game's own lines, as web/sprite-config.json names them, then one per card and pill.
+    pictures = {f"pictures/{name}" for name in ("locust", "wisp", "coin")}
     for kind in ("card", "pill"):
         name = f"{kind}s.json"
         if not (data_dir / name).exists():
@@ -1270,10 +1275,10 @@ def validate_pocket(data_dir: Path, achievement_ids: set[int]) -> list[str]:
         for r in records:
             if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r.get("slug") or ""):
                 problems.append(f"{kind} {r.get('name')!r}: bad slug {r.get('slug')!r}")
+            pictures.add(f"{kind}s/{r.get('slug')}")
             if "unlock" in r and r["unlock"] not in achievement_ids:
                 problems.append(f"{kind} {r['name']!r}: unlock {r['unlock']} is not an achievement")
             if kind == "card":
-                pictures.add(r["type"])
                 if r["type"] not in words:
                     problems.append(f"card {r['name']!r}: content/pages.json has no cardTypes words for {r['type']!r}")
         try:
@@ -1284,8 +1289,8 @@ def validate_pocket(data_dir: Path, achievement_ids: set[int]) -> list[str]:
         if records != expected:
             problems.append(f"{name} is not what build makes of its sources: run build")
     for picture in sorted(pictures):
-        if not (data_dir / "sprites" / "pocket" / f"{picture}.png").exists():
-            problems.append(f"pocket: no sprite for {picture!r}")
+        if not has_picture(data_dir, picture):
+            problems.append(f"no sprite for {picture!r}: draw_own_art.py draws them")
     return problems
 
 
@@ -1487,9 +1492,10 @@ def validate_guides(
             problems += [f"{where}: no {field}" for field in ("name", "note") if not (entry.get(field) or "").strip()]
             if entry.get("group") not in groups:
                 problems.append(f"{where}: unknown group {entry.get('group')!r}")
-            pickups(where, {f"{kind}s": [entry[kind]] for kind in ("item", "trinket") if kind in entry})
-            if section == "rooms" and len({"item", "trinket"} & set(entry)) != 1:
-                problems.append(f"{where}: needs one picture, an item or a trinket")
+            # A boss's picture says how it fights; a room and a challenge have one of their own.
+            picture = f"emblems/{entry.get('emblem')}" if section == "bosses" else f"{section}/{entry.get('slug')}"
+            if not has_picture(data_dir, picture):
+                problems.append(f"{where}: no sprite {picture!r}: draw_own_art.py draws them")
             if "health" in entry and (type(entry["health"]) is not int or entry["health"] < 1):
                 problems.append(f"{where}: health must be a number")
             if section == "challenges" and entry.get("character") not in roster:

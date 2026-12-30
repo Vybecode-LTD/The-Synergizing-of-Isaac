@@ -57,8 +57,9 @@ describe("the picture beside a condition", () => {
     expect(notePicture("With another copy", BRIMSTONE, gameData)).toEqual({ ...BRIMSTONE, golden: false });
   });
 
-  it("is the site's own pill or coin where the condition names no one", () => {
-    expect(notePicture("Horse pill", PILL, gameData)).toEqual({ kind: "own", picture: "pill" });
+  it("is the pill itself for a horse pill, and the site's coin for Greed Mode", () => {
+    const { slug } = gameData.pills.find(({ id }) => id === PILL.id)!;
+    expect(notePicture("Horse pill", PILL, gameData)).toEqual({ kind: "pill", slug });
     expect(notePicture("In Greed Mode", CARD, gameData)).toEqual({ kind: "own", picture: "coin" });
   });
 

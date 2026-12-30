@@ -51,7 +51,7 @@ def dist(tmp_path: Path) -> Path:
     (dist / "assets" / "font.woff2").write_bytes(WOFF2)
     (dist / "sprites" / "items.webp").write_bytes(WEBP)
     (dist / "sprites" / "trinkets.webp").write_bytes(WEBP)
-    (dist / "sprites" / "pocket.webp").write_bytes(WEBP)
+    (dist / "sprites" / "own.webp").write_bytes(WEBP)
     return dist
 
 
@@ -130,7 +130,7 @@ BREAKS: list[tuple[set[str], str, Callable[[Reply], Reply]]] = [
     ({"fonts"}, "/assets/font.woff2", lambda r: replace(r, body=b"<html>")),
     ({"fonts"}, "/assets/app.css", lambda r: replace(r, body=b"body{color:red}")),
     ({"sprite sheets"}, "/sprites/trinkets.webp", lambda r: typed(r, "application/octet-stream")),
-    ({"sprite sheets"}, "/sprites/pocket.webp", lambda r: replace(r, status=404)),
+    ({"sprite sheets"}, "/sprites/own.webp", lambda r: replace(r, status=404)),
     ({"sprite sheets"}, "/sprites/items.webp", lambda r: replace(r, body=b"\x89PNG\r\n\x1a\n" + b"\x00" * 8)),
     ({"item page"}, "/items/brimstone", lambda r: replace(r, body=r.body.replace(b"<h1>Brimstone", b"<h1>Room"))),
     ({"item page"}, "/items/brimstone", lambda r: replace(r, body=r.body.replace(b"<article>", b"<div>"))),

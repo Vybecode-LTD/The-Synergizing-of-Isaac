@@ -56,6 +56,7 @@ def problems(script: Any, tmp_path: Path, change: Change) -> list[str]:
         shutil.copyfile(DATA / name, tmp_path / name)
     (tmp_path / "guide-index.json").write_text(json.dumps(index), encoding="utf-8")
     (tmp_path / "guides.json").write_text(json.dumps(doc), encoding="utf-8")
+    shutil.copytree(DATA / "sprites" / "own", tmp_path / "sprites" / "own", dirs_exist_ok=True)
     known = [read(name) for name in ("items", "trinkets", "characters", "achievements")]
     found: list[str] = script.validate_guides(tmp_path, *known)
     return found
@@ -79,7 +80,22 @@ FAULTS: list[tuple[str, Change]] = [
     ("bosses 'monstro': no note", lambda i, d: named(i, "bosses", "monstro").update(note=" ")),
     ("bosses 'monstro': unknown group 'ch9'", lambda i, d: named(i, "bosses", "monstro").update(group="ch9")),
     ("bosses 'monstro': health must be a number", lambda i, d: named(i, "bosses", "monstro").update(health="250")),
-    ("rooms 'shop': needs one picture, an item or a trinket", lambda i, d: undress(named(i, "rooms", "shop"))),
+    (
+        "bosses 'monstro': no sprite 'emblems/None': draw_own_art.py draws them",
+        lambda i, d: named(i, "bosses", "monstro").pop("emblem"),
+    ),
+    (
+        "bosses 'hush': no sprite 'emblems/rain': draw_own_art.py draws them",
+        lambda i, d: named(i, "bosses", "hush").update(emblem="rain"),
+    ),
+    (
+        "rooms 'cellar': no sprite 'rooms/cellar': draw_own_art.py draws them",
+        lambda i, d: named(i, "rooms", "shop").update(slug="cellar"),
+    ),
+    (
+        "challenges 'ping': no sprite 'challenges/ping': draw_own_art.py draws them",
+        lambda i, d: named(i, "challenges", "pong").update(slug="ping"),
+    ),
     (
         "challenges 'pong': unknown character 'edith'",
         lambda i, d: named(i, "challenges", "pong").update(character="edith"),
@@ -113,11 +129,6 @@ FAULTS: list[tuple[str, Change]] = [
 
 def named(index: dict[str, list[dict[str, Any]]], section: str, slug: str) -> dict[str, Any]:
     return next(e for e in index[section] if e["slug"] == slug)
-
-
-def undress(entry: dict[str, Any]) -> None:
-    for kind in ("item", "trinket"):
-        entry.pop(kind, None)
 
 
 def twice(facts: list[list[str]]) -> None:

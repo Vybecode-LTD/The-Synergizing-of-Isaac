@@ -3,7 +3,7 @@ import { wikiPageUrl } from "../engine/browse";
 import { gameData } from "../engine/data";
 import { type NamedPickups, type StrategyPickup, strategyPickups, type StrategySource } from "../engine/strategies";
 import { fill, pageContent } from "../seo";
-import { PocketArt, Sprite } from "./Sprite";
+import { OwnArt, Sprite } from "./Sprite";
 
 /** What the strategies' and the guides' pages share: lines of advice, the pickups they name, and their sources. */
 
@@ -16,9 +16,8 @@ export function PickupArt({ pickup, scale = 1 }: { pickup: StrategyPickup; scale
     case "trinkets":
       return <Sprite kind="trinket" id={pickup.record.id} scale={scale} />;
     case "cards":
-      return <PocketArt type={pickup.record.type} scale={scale} />;
     case "pills":
-      return <PocketArt type="pill" scale={scale} />;
+      return <OwnArt of={pickup.list} name={pickup.record.slug} scale={scale} />;
   }
 }
 

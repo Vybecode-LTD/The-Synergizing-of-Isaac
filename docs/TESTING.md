@@ -13,7 +13,14 @@ below says when it last ran; what that run gave is in the next section.
 | `app.smoke --ai off` on the built site | 17 of 17, the new "mods" check among them |
 | `bundle:check`, `design:audit`, `check_roles.py` twice, `lint`, `typecheck`, ruff, mypy, `parity --check`, `validate` | clean; `mods` in a chunk of its own, 3.7 kB; the data chunk 480.1 kB |
 | Looked at | `/mods`, `/mods/pawn-shop`, `/mods/loan-shark`, light and dark, 1440 and 390: no console error, no sideways scroll |
+| Again with PR #49 merged in | The API suite 922 of 922 in three parts, the web suite 733 of 733 in two, the browser test 69 of 69 in one run, smoke 17 of 17; the data chunk 481.1 kB |
 | Not run | The rendered-contrast gate (its tool isn't in the container): the pages use only existing roles and parts, whose pairs `check_roles.py` passes. The Docker image: CI's job. A real install from the site on the owner's PC |
+
+## Before it
+
+2026-12-30, in a cloud container, the pictures branch (decision 0012): web 711 tests, API suite at 99% of `app/`, browser
+62 of 62, smoke 15 of 15, data chunk 478.3 kB of 500. The rendered-contrast gate did not run there. Before it: 2026-12-29, on the owner's Windows machine, branch `feat/guides` (PR #48). Each row
+below says when it last ran.
 
 ## Frameworks
 
