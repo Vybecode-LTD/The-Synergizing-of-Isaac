@@ -99,7 +99,7 @@
 
   .theme-toggle { grid-area: theme; }
 
-  @media (max-width: 59.99rem) {
+  @media (max-width: 63.99rem) {
     .site-header__inner {
       grid-template-areas:
         "mark theme"
@@ -120,15 +120,28 @@
     .site-nav { justify-content: space-between; }
   }
 
-  /* All six pages in view at 360 and up: a page off the edge is one nobody knows is there. */
-  @media (max-width: 41.99rem) {
+  /* All seven pages in view from 320 up, four over three: a page off the edge is one nobody knows is there. Each
+     link is as wide as its word and a share of what is left, and larger text takes another row before it is cut. */
+  @media (max-width: 44.99rem) {
     .site-nav {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-0) var(--gap-tight);
+      flex-wrap: wrap;
+      gap: var(--space-0);
     }
 
-    .site-nav__link { justify-content: center; }
+    /* The end of the first row. */
+    .site-nav::after {
+      flex-basis: 100%;
+      order: 1;
+      content: "";
+    }
+
+    .site-nav__link {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding-inline: var(--pad-inline-xs);
+    }
+
+    .site-nav__link:nth-child(n + 5) { order: 2; }
   }
 
   /* ---- Main and footer ------------------------------------------------------------ */

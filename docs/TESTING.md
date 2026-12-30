@@ -1,6 +1,6 @@
 # Testing
 
-Last run: 2026-12-30, in a Linux cloud container, branch `claude/project-thread-cq44fp` (PR #50, the mods). Each row
+Last run: 2026-12-30, in a Linux cloud container, branch `claude/project-thread-cq44fp` (PR #50, the mods, and the menu after it). Each row
 below says when it last ran; what that run gave is in the next section.
 
 ## PR #50, the mods (2026-12-30)
@@ -17,6 +17,7 @@ below says when it last ran; what that run gave is in the next section.
 | Again with PR #51 merged in | The API suite 922 of 922, the web suite 734 of 734 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean, `check_roles.py` 100 of 100 and 96 of 96; the data chunk 479.7 kB |
 | Again with PR #52 merged in | The API suite 923 of 923, the web suite 746 of 746 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean; the data chunk 479.7 kB |
 | With Pawn Shop 0.7 in place of 0.6 | The API suite 923 of 923, the web tests that read the mods 454 of 454, the seven mods tests in the browser, smoke 17 of 17; the download is the 0.7 zip byte for byte. The tests read the version, size and date from the list now, so the next release needs no edit to them |
+| Mods in the main menu (2026-12-30, after PR #50) | The web suite 747 of 747 in two halves, the browser test 70 of 70 in one run (seven links on a phone at 320, 360 and 390, four over three; one row with nothing cut off at 720, 768, 1023, 1024 and 1280), lint, types, design audit, roles, bundle check and `validate` clean; looked at in light and dark at 320, 390, 768, 1024 and 1440. The API is untouched, so its suite was left to CI |
 | Not run | The rendered-contrast gate (its tool isn't in the container): the pages use only existing roles and parts, whose pairs `check_roles.py` passes. The Docker image: CI's job. A real install from the site on the owner's PC |
 
 ## Before it

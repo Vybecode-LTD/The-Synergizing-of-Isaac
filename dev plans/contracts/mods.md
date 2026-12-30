@@ -18,7 +18,9 @@ won't do, downloads it, and gets it into the game without help.
 - **Page:** version and status; what it is; the download with its size, or why there is none; facts (made for, needs, achievements,
   online co-op, updated); the parts in order, with a table where the numbers are the point; the install steps; where to report
   a bug; who made it; the other mods. In testing, the steps and the bug section are left out.
-- **The way in:** the footer, the home copy's list, the About page, the sitemap and `llms.txt`. The main menu keeps its six links.
+- **The way in:** last in the main menu (the owner, 2026-12-30: "let's make mods a top nav bar menu item"), the home copy's list, the
+  About page, the sitemap and `llms.txt`. Seven links: one row from 64rem, one row under the wordmark from 45rem, four over three
+  on a phone (`shell.css`; it was the footer, and six links, until then).
 
 **The download:** `GET /downloads/<slug>.zip`, the newest version, saved as `<slug>-<version>.zip` (`Content-Disposition`), with
 `no-cache` so nobody is handed an old one. Any other name, and a mod in testing, is a plain 404. The offline worker never
@@ -62,4 +64,3 @@ Zips for a mod's repository or its tests: only what goes in the game.
 
 ## 8. Open questions for the owner
 - Is a GitHub issue the right place for a bug report, or should it be the Workshop's comments once a mod is there?
-- Does Mods deserve a place in the main menu? There is no room for a seventh link without a look at the phone's header.
