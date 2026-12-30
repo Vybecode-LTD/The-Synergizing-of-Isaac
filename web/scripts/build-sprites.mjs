@@ -3,8 +3,10 @@
 // position is just its index in the list (see src/components/Sprite.tsx).
 // The site's own pictures (data/sprites/own) make a third sheet, in the order own-sheet.mjs gives. The bosses'
 // badge there is a drawing with words on it, so it is copied as it is.
-// Output: public/sprites/ (git-ignored; rebuilt before `dev` and `build`).
-import { mkdir, readFile, copyFile, readdir } from "node:fs/promises";
+// Output, git-ignored and rebuilt before `dev` and `build`: the sheets in src/assets/sprites/, where the build
+// names each after its content (see src/styles/components/sprite.css), and the badge, portraits and mod pictures in
+// public/sprites/, which keep their names.
+import { mkdir, readFile, copyFile, readdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import sharp from "sharp";
@@ -13,6 +15,7 @@ import { ownPictures } from "./own-sheet.mjs";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.resolve(here, "../../data");
 const outDir = path.resolve(here, "../public/sprites");
+const sheetDir = path.resolve(here, "../src/assets/sprites");
 const spriteConfig = JSON.parse(await readFile(path.resolve(here, "../sprite-config.json"), "utf8"));
 const { cell, columns } = spriteConfig;
 
@@ -61,7 +64,7 @@ async function sheet(kind, records) {
       top: Math.floor(index / columns) * cell,
     });
   }
-  const target = path.join(outDir, `${kind}.webp`);
+  const target = path.join(sheetDir, `${kind}.webp`);
   await sharp({
     create: { width: columns * cell, height: rows * cell, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
   })
@@ -72,6 +75,9 @@ async function sheet(kind, records) {
 }
 
 await mkdir(outDir, { recursive: true });
+await mkdir(sheetDir, { recursive: true });
+// The sheets were in public/sprites/ until December 2026. One left there would still be built and stored offline.
+for (const old of (await readdir(outDir)).filter((file) => file.endsWith(".webp"))) await rm(path.join(outDir, old));
 const own = (await ownPictures(dataDir, spriteConfig)).map((name) => ({ name, file: `${name}.png` }));
 await copyFile(path.join(dataDir, "sprites/own/boss-badge.svg"), path.join(outDir, "boss-badge.svg"));
 const results = [

@@ -5,10 +5,12 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 ## Since then: the pictures and the mods (2026-12-30, two cloud sessions)
 
 - **PR #49** (the pictures, decision 0012) is merged (`44f778b`), and **PR #51** (the bosses' round badge) after it (`31691d6`): live
-  and checked, smoke 15 of 15 and browser 62 of 62.
+  and checked, smoke 15 of 15 and browser 62 of 62. **PR #52** (hashed sprite sheets, the broken-page message) is live too (`d3d12b6`).
 - **PR #50** (the mods, decision 0013) is **on hold: do not merge it until the owner says to go ahead with the mods** (29 December,
   10:43 pm EST: "pictures first, then we'll deal with the mods"). `/mods`, a page per mod and the download itself; open questions
   in §8 of `dev plans/contracts/mods.md`.
+- **Pawn Shop 0.6, the zip here, has a known bug:** Downpour I never gets a pawn shop, and things pawned on Basement II aren't on
+  the shelf in Downpour II. 0.7 fixes it, and goes in with `add-mod` once the owner has played it and says it is good.
 - Pawn Shop 0.6 can be downloaded. Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
   run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.
 - PR #48 is merged (`b919bd3`), so its lines below are history.
@@ -78,8 +80,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   breaks the browser test "every page divides its parts the same way".
 - **Automated Chrome and Edge can lose their network on this PC** while curl works (26 and 27 December). Load `github.com` in the
   same browser before blaming the site; `docs/TESTING.md` (PR #45) has the way round it.
-- Sprite sheets are cached for an hour, so for up to an hour after a new picture goes live a returning visitor may see an
-  empty chip where it should be.
+- The sprite sheets have a content hash in their names, so new pictures show at once. The portraits and the boss badge
+  keep their names: a redrawn one can look old for one visit.
 - **The `own` picture sheet's order is `web/scripts/own-sheet.mjs`'s**, and `OWN_CELLS` in `Sprite.tsx` must match it (a test does).
   A new card, pill, room or challenge needs a drawing in `dev plans/tools/draw_own_art.py`; `validate` says if one is missing.
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,

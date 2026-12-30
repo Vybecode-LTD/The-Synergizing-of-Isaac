@@ -25,7 +25,7 @@ describe("precacheList", () => {
       "assets/figtree-d4.woff2",
       "assets/AdminPage-e5.js",
       "assets/AdminPage-e5.css",
-      "sprites/items.webp",
+      "assets/items-a1.webp",
       "sprites\\characters\\isaac.png",
       "icons/icon-192.png",
     ]);
@@ -34,11 +34,11 @@ describe("precacheList", () => {
       "/assets/figtree-d4.woff2",
       "/assets/index-a1.js",
       "/assets/index-c3.css",
+      "/assets/items-a1.webp",
       "/favicon.svg",
       "/icons/icon-192.png",
       "/manifest.webmanifest",
       "/sprites/characters/isaac.png",
-      "/sprites/items.webp",
       "/theme.js",
     ]);
   });
@@ -47,7 +47,7 @@ describe("precacheList", () => {
 describe("cacheVersion", () => {
   const entries = [
     { path: "/assets/index-a1.js", hash: "aaa" },
-    { path: "/sprites/items.webp", hash: "bbb" },
+    { path: "/assets/items-a1.webp", hash: "bbb" },
   ];
 
   it("is twelve hex characters, the same for the same files in any order", () => {
@@ -58,8 +58,8 @@ describe("cacheVersion", () => {
 
   it("changes when a file's content or name changes, or one is added", () => {
     const version = cacheVersion(entries);
-    expect(cacheVersion([entries[0]!, { path: "/sprites/items.webp", hash: "bbc" }])).not.toBe(version);
-    expect(cacheVersion([entries[0]!, { path: "/sprites/trinkets.webp", hash: "bbb" }])).not.toBe(version);
+    expect(cacheVersion([entries[0]!, { path: "/assets/items-a1.webp", hash: "bbc" }])).not.toBe(version);
+    expect(cacheVersion([entries[0]!, { path: "/assets/trinkets-a1.webp", hash: "bbb" }])).not.toBe(version);
     expect(cacheVersion([...entries, { path: "/theme.js", hash: "ccc" }])).not.toBe(version);
   });
 });

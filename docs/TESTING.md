@@ -15,6 +15,7 @@ below says when it last ran; what that run gave is in the next section.
 | Looked at | `/mods`, `/mods/pawn-shop`, `/mods/loan-shark`, light and dark, 1440 and 390: no console error, no sideways scroll |
 | Again with PR #49 merged in | The API suite 922 of 922 in three parts, the web suite 733 of 733 in two, the browser test 69 of 69 in one run, smoke 17 of 17; the data chunk 481.1 kB |
 | Again with PR #51 merged in | The API suite 922 of 922, the web suite 734 of 734 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean, `check_roles.py` 100 of 100 and 96 of 96; the data chunk 479.7 kB |
+| Again with PR #52 merged in | The API suite 923 of 923, the web suite 746 of 746 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean; the data chunk 479.7 kB |
 | Not run | The rendered-contrast gate (its tool isn't in the container): the pages use only existing roles and parts, whose pairs `check_roles.py` passes. The Docker image: CI's job. A real install from the site on the owner's PC |
 
 ## Before it
@@ -144,6 +145,12 @@ below says when it last ran.
   killed on the first run; after the fix, 34 of 34 (three survived the first try, all gaps in the fake
   world: instant cache writes and no non-plain answer, both fixed). Live after the merge: `/sw.js` and
   the manifest answer `no-cache` (both answered 404 before it), and this check passes against isaac.toys.
+- **A page that breaks** (`web/src/components/ErrorBoundary.test.tsx`): the inbox's file gone after a deploy shows "This
+  page broke" under the site's own menu, and the next page works; the message stays until the address changes; a stray `%`
+  after `#` and a stored build that isn't text open the page as usual. Each fix undone fails a test (4 of 4). By hand on
+  2026-12-30, in Chromium with the offline worker on: `/rooms` on `44f778b`, then on `31691d6`, drew pills for the Treasure
+  Room and the Shop on the first visit; with the sheets' names hashed the same change of build drew the right pictures, and
+  so did a build with one picture fewer on the sheet.
 - **Unlock checklist** (`web/src/engine/unlocks.test.ts`, `src/hooks/useUnlocks.test.tsx`,
   `src/pages/UnlocksPage.test.tsx`, `api/tests/test_achievements.py`, `e2e/site.e2e.ts`;
   `dev plans/contracts/unlock-checklist.md`): the four groups take each achievement once, in order
@@ -191,8 +198,8 @@ below says when it last ran.
   and stale built tags.
 - **A running copy of the site** (`api/app/smoke.py`, tested by `api/tests/test_smoke.py`): 15 checks over
   HTTP, standard library only. Health and its counts, the home page, every script and stylesheet it links
-  (type, not empty, cached as immutable), every font the stylesheets load (WOFF2 bytes), both sprite sheets
-  (WebP bytes), Brimstone's page, real 404s for a page, a file and an endpoint, robots and sitemap for the
+  (type, not empty, cached as immutable), every font the stylesheets load (WOFF2 bytes), the three sprite sheets
+  (WebP bytes, and a content hash in the name), Brimstone's page, real 404s for a page, a file and an endpoint, robots and sitemap for the
   environment, security headers, a report on a synergy no list has refused with 404 (which stores nothing),
   and AI switched off (skipped when AI is on: it would be paid for). CI runs
   it against the image; after a deploy it runs against the live site.

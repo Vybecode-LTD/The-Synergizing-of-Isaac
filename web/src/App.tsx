@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect } from "react";
 import brandmark from "./assets/brand/carbondsp-reverse-128.png?no-inline";
 import brandmark2x from "./assets/brand/carbondsp-reverse-256.png?no-inline";
 import { Link, NavLink, Outlet, Route, Routes, useLocation } from "react-router";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Icon } from "./components/Icon";
 import { BuildProvider } from "./hooks/BuildStore";
 import { usePage, usePageHead } from "./hooks/usePage";
@@ -75,13 +76,22 @@ function ThemeToggle() {
   );
 }
 
+/** The id an address names after its "#". A stray % there is not an escape: "#100%" is taken as written. */
+function namedRow(hash: string): string {
+  try {
+    return decodeURIComponent(hash.slice(1));
+  } catch {
+    return hash.slice(1);
+  }
+}
+
 function Shell() {
   const { pathname, hash } = useLocation();
   usePageHead(usePage());
   // A new page starts at the top, or at the row its address names (/unlocks#achievement-29); changing the build
   // on the same page does not move you.
   useEffect(() => {
-    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    const target = hash ? document.getElementById(namedRow(hash)) : null;
     if (target) target.scrollIntoView?.();
     else window.scrollTo(0, 0);
   }, [pathname, hash]);
@@ -105,7 +115,10 @@ function Shell() {
         </div>
       </header>
       <main id="main" className="site-main" tabIndex={-1}>
-        <Outlet />
+        {/* A page that breaks leaves the header, the menu and the footer working. */}
+        <ErrorBoundary resetKey={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
       <footer className="site-footer">
         <div className="site-footer__inner">
@@ -149,7 +162,7 @@ function Shell() {
   );
 }
 
-export function App() {
+function Site() {
   return (
     <BuildProvider>
       <Routes>
@@ -199,5 +212,15 @@ export function App() {
         </Route>
       </Routes>
     </BuildProvider>
+  );
+}
+
+export function App() {
+  const { pathname } = useLocation();
+  return (
+    // For what breaks outside a page: the header, or the build kept in the browser.
+    <ErrorBoundary resetKey={pathname} outermost>
+      <Site />
+    </ErrorBoundary>
   );
 }

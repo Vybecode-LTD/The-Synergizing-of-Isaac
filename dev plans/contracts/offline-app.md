@@ -46,7 +46,9 @@ everything else is written:
     After a good answer online, the stored `/` is refreshed (the page itself on a builder visit, since the
     server draws `/` the same whatever the build; else a fetch of `/`), so offline Community synergies
     are as fresh as the last visit.
-  - anything else: the cache first, then the network, keeping a good response in the cache.
+  - anything else: the cache first, then the network, keeping a good response in the cache. The first page after a
+    deploy is still answered by the last build's worker, so a file that must match the page (the sprite sheets, since
+    30 December 2026) needs a content hash in its name.
 
 **Registration**: `web/src/offline/register.ts`, `registerOffline(nav = navigator, production = import.meta.env.PROD, win = window)`: only in a
 production build, only where `serviceWorker` exists, after `load`; `main.tsx` calls it.

@@ -100,10 +100,14 @@ def check_built_app(fetch: Fetch, options: Options) -> None:
         expect("immutable" in reply.headers.get("cache-control", ""), f"{path} is not cached as immutable")
 
 
+def styled_files(fetch: Fetch, kind: str) -> set[str]:
+    """The built files of one kind, "woff2" or "webp", that the home page's stylesheets load."""
+    styles = [get(fetch, path).text for path in built_assets(fetch) if path.endswith(".css")]
+    return {path for css in styles for path in re.findall(rf"url\(\s*[\"']?(/assets/[^\"')]+\.{kind})", css)}
+
+
 def check_fonts(fetch: Fetch, options: Options) -> None:
-    fonts: set[str] = set()
-    for path in (a for a in built_assets(fetch) if a.endswith(".css")):
-        fonts.update(re.findall(r"url\(\s*[\"']?(/assets/[^\"')]+\.woff2)", get(fetch, path).text))
+    fonts = styled_files(fetch, "woff2")
     expect(bool(fonts), "the stylesheets load no .woff2 font")
     for path in sorted(fonts):
         reply = get(fetch, path)
@@ -112,8 +116,11 @@ def check_fonts(fetch: Fetch, options: Options) -> None:
 
 
 def check_sprites(fetch: Fetch, options: Options) -> None:
+    sheets = styled_files(fetch, "webp")
     for sheet in ("items", "trinkets", "own"):
-        path = f"/sprites/{sheet}.webp"
+        # Named after its content by the build, so a page can never be given another build's sheet.
+        path = next((p for p in sheets if re.fullmatch(rf"/assets/{sheet}-[\w-]+\.webp", p)), "")
+        expect(bool(path), f"the stylesheets load no {sheet} sheet with a content hash in its name")
         reply = get(fetch, path)
         expect(reply.type == "image/webp", f"{path} is {reply.type}, expected image/webp")
         expect(reply.body[:4] == b"RIFF" and reply.body[8:12] == b"WEBP", f"{path} is not a WebP file")
