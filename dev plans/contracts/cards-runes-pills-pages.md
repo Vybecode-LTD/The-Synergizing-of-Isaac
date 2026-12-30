@@ -169,3 +169,9 @@ Asked of the owner before anything else was built; the answer is in the next sec
 8. Neighbours run round the list (`around`, both sides), so every link is returned at the ends too. The three
    objects have two each.
 9. A list row stands without its lines: if the chunk never arrives, `/cards` still links all 97.
+
+### 2026-12-30: a picture for each (decision 0012)
+
+The eight pictures by type became one per card, rune, soul stone and pill, still drawn for the site:
+`dev plans/tools/draw_own_art.py` into `data/sprites/own/`, packed as `own.webp` (point 1 above names the old files).
+Every pill keeps one capsule and has a symbol for what it does, because its colours change with every run.

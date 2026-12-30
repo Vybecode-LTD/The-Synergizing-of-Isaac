@@ -9,9 +9,10 @@ export type NotePicture =
   /** `golden`: drawn on gold, for a line that needs a golden trinket. */
   | { kind: "item" | "trinket"; id: number; golden: boolean }
   | { kind: "character"; slug: string }
-  | { kind: "own"; picture: "pill" | "coin" };
+  | { kind: "pill"; slug: string }
+  | { kind: "own"; picture: "coin" };
 
-type Records = Pick<GameData, "items" | "trinkets" | "characters">;
+type Records = Pick<GameData, "items" | "trinkets" | "characters" | "pills">;
 
 /** The record whose whole name comes right after `word`: of "PhD" and "False PHD", the one that is there. */
 function namedAfter<T extends { name: string }>(label: string, word: RegExp, records: readonly T[]): T | undefined {
@@ -47,7 +48,9 @@ export function notePicture(
   if (trinket && trinket.name.length > (item?.name.length ?? 0)) return { kind: "trinket", id: trinket.id, golden };
   if (item) return { kind: "item", id: item.id, golden };
 
-  if (label.startsWith("Horse pill")) return { kind: "own", picture: "pill" };
+  // A horse pill is the pill itself, only bigger.
+  const pill = label.startsWith("Horse pill") && data.pills.find(({ id }) => id === owner.id);
+  if (pill) return { kind: "pill", slug: pill.slug };
   if (label.startsWith("In Greed Mode")) return { kind: "own", picture: "coin" };
   return undefined;
 }

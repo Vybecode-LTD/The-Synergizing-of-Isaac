@@ -5,7 +5,7 @@ import { Breadcrumb, Entity, FactRow, LinkList, PageHead, SearchField } from "..
 import { GameWords } from "../components/GameWords";
 import { filterRows, LookupCount, LookupList, LookupNothing, type LookupRow } from "../components/LookupList";
 import { Section } from "../components/Section";
-import { PocketArt } from "../components/Sprite";
+import { OwnArt } from "../components/Sprite";
 import { UnlockToggle } from "../components/Unlocks";
 import { cardGroups, pocketRelated, worksWith } from "../engine/browse";
 import { gameData } from "../engine/data";
@@ -26,15 +26,13 @@ import { NotFoundPage } from "./NotFoundPage";
 
 type Kind = "card" | "pill";
 
-const artOf = (record: Card | Pill) => ("type" in record ? record.type : "pill");
-
 function toRows(kind: Kind, records: readonly (Card | Pill)[], details: Details | null): LookupRow[] {
   return records.map((record) => ({
     key: String(record.id),
     href: `/${kind}s/${record.slug}`,
     name: record.name,
     lines: (details && detailFor(details, kind, record.id)?.lines) ?? [],
-    art: <PocketArt type={artOf(record)} />,
+    art: <OwnArt of={`${kind}s`} name={record.slug} />,
   }));
 }
 
@@ -120,7 +118,7 @@ function MoreLikeIt({ kind, record }: { kind: Kind; record: Card | Pill }) {
         {pocketRelated(kind, record, gameData).map((other) => (
           <li key={other.id}>
             <Link className="tile" to={`/${kind}s/${other.slug}`}>
-              <PocketArt type={artOf(other)} scale={2} />
+              <OwnArt of={`${kind}s`} name={other.slug} scale={2} />
               <span className="tile__name">{other.name}</span>
             </Link>
           </li>
@@ -149,7 +147,7 @@ function PocketPage({ kind, records }: { kind: Kind; records: readonly (Card | P
       <div className="page__group">
         <Breadcrumb to={`/${kind}s`} label={copy[`${kind}sLink`]} current={record.name} />
         <Entity
-          art={<PocketArt type={artOf(record)} scale={4} />}
+          art={<OwnArt of={`${kind}s`} name={record.slug} scale={4} />}
           name={record.name}
           meta={kind === "pill" && <Tag>Pill</Tag>}
         >

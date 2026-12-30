@@ -7,7 +7,9 @@ import { gameData } from "../engine/data";
 import * as detailsModule from "../engine/details";
 import { type Details, PAGE_DETAILS_ELEMENT_ID } from "../engine/details";
 import { resetDetails } from "../hooks/useDetails";
+import { OWN_CELLS } from "../components/Sprite";
 import { pageContent } from "../seo";
+import { cellOf } from "../test/sprites";
 
 // dev plans/contracts/cards-runes-pills-pages.md: the pages of the cards, runes and pills.
 const details = detailsJson as unknown as Details;
@@ -43,7 +45,7 @@ const said = (r: HTMLElement) => [...r.querySelectorAll(".game-lines > li")].map
 const count = () => document.querySelector(".count")?.textContent;
 const sections = () => screen.queryAllByRole("heading", { level: 2 }).map((h) => h.textContent);
 const type = (box: HTMLElement, value: string) => fireEvent.change(box, { target: { value } });
-const pictures = (el: ParentNode) => el.querySelectorAll('.sprite[data-kind="pocket"]').length;
+const pictures = (el: ParentNode) => el.querySelectorAll('.sprite[data-kind="own"]').length;
 const NOTHING = "Nothing here matches that. Clear the box to see them all.";
 
 /** A row of a page's facts, or of "What the game says": the text beside a label. */
@@ -82,6 +84,14 @@ describe("the cards and runes page", () => {
     expect(within(fool).getByRole("link")).toHaveAttribute("href", "/cards/the-fool");
     expect(said(fool)).toEqual(details.cards!["1"]!.lines);
     for (const r of rows()) expect(pictures(r)).toBe(1);
+  });
+
+  it.each(["cards", "pills"] as const)("gives every one of the %s its own picture", (list) => {
+    open(`/${list}`);
+    const cells = rows().map((r) => cellOf(r.querySelector<HTMLElement>(".sprite")));
+    const slugs = rows().map((r) => r.querySelector(".name-link")!.getAttribute("href")!.slice(1));
+    expect(cells).toEqual(slugs.map((name) => OWN_CELLS.get(name)));
+    expect(new Set(cells).size).toBe(gameData[list].length);
   });
 
   it("narrows by a name or by what it does, and drops the sections with nothing left", async () => {
@@ -231,14 +241,5 @@ describe("addresses near them", () => {
   it("points an unknown card back to the list", () => {
     open("/cards/hagalazz");
     expect(screen.getByRole("link", { name: "Browse all cards and runes" })).toHaveAttribute("href", "/cards");
-  });
-});
-
-describe("the picture sheet", () => {
-  it("shows a card its own type's cell: the sheet is packed in the order the pages name the types", () => {
-    open("/cards");
-    const cell = (name: string) => row(name).querySelector<HTMLElement>(".sprite")!.style.getPropertyValue("--sprite-x");
-    const order = Object.keys(pageContent.cardTypes);
-    for (const card of gameData.cards) expect(cell(card.name)).toBe(String(order.indexOf(card.type)));
   });
 });

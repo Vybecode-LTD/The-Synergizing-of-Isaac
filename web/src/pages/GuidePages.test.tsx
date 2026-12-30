@@ -3,12 +3,14 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import guidesJson from "@data/guides.json";
 import { App } from "../App";
+import { OWN_CELLS } from "../components/Sprite";
 import { gameData } from "../engine/data";
 import * as guidesModule from "../engine/guides";
 import { GUIDE_SECTIONS, type Guides, PAGE_GUIDES_ELEMENT_ID } from "../engine/guides";
 import type { GuideSection } from "../engine/types";
 import { resetGuides } from "../hooks/useGuides";
 import { pageContent } from "../seo";
+import { cellOf } from "../test/sprites";
 
 // dev plans/contracts/guides.md: three lists, and a page for each room, boss and challenge.
 const guides = guidesJson as unknown as Guides;
@@ -82,13 +84,21 @@ describe("the lists", () => {
     expect(document.querySelector("#main")?.tagName).toBe("MAIN");
   });
 
-  it("shows a boss's health on its tile, and a skull where it isn't one number", () => {
+  it("shows a boss's health on its tile, and nothing where it isn't one number", () => {
     open("/bosses");
     const tile = (slug: string) => document.querySelector(`main a[href="/bosses/${slug}"]`)!;
-    expect(tile("monstro").querySelector(".guide-health__number")).toHaveTextContent("250");
-    const fistula = tile("fistula");
-    expect(fistula.querySelector(".guide-health__number")).toBeNull();
-    expect(fistula.querySelector(".guide-health svg")).not.toBeNull();
+    expect(tile("monstro").querySelector(".guide-health")).toHaveTextContent("Health 250");
+    expect(tile("fistula").querySelector(".guide-health")).toBeNull();
+  });
+
+  it.each(GUIDE_SECTIONS)("gives every one of the %s the picture drawn for it", (section) => {
+    open(`/${section}`);
+    for (const entry of gameData.guides[section]) {
+      const name = section === "bosses" ? `emblems/${entry.emblem}` : `${section}/${entry.slug}`;
+      const art = document.querySelector<HTMLElement>(`main a[href="/${section}/${entry.slug}"] .sprite`);
+      expect(OWN_CELLS.has(name), name).toBe(true);
+      expect(cellOf(art), name).toBe(OWN_CELLS.get(name));
+    }
   });
 
   it("are offered by the strategies, and in the footer of every page", () => {

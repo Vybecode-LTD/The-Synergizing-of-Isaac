@@ -19,7 +19,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **New features are pages people only read** (the owner, 2026-12-29): nothing to tick, track, upload or install. That rules out
   the run tracker, the save-file reader and the planner in `dev plans/ideas-2026-12-24.md`.
 - The menu keeps its six links. The guides are reached from "More guides" on `/strategies`, the footer and the home page.
-- No pictures of bosses or rooms: there is no licence for them (decision 0010). A boss's tile shows its health instead.
+- No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew, and a boss an emblem of
+  how it fights (decision 0012, 30 December; waits for the owner's merge).
 - Strategies and guides are the site's own advice, from the wiki's facts with page and revision (decision 0011).
 
 ## Next steps
@@ -64,8 +65,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   same browser before blaming the site; `docs/TESTING.md` (PR #45) has the way round it.
 - Sprite sheets are cached for an hour, so for up to an hour after a new picture goes live a returning visitor may see an
   empty chip where it should be.
-- **The picture sheet's order is `cardTypes`' order in `pages.json`, then `pictures` in `web/sprite-config.json`.** A new
-  one needs a file in `data/sprites/pocket/`; `validate` says if one is missing (its list is in `validate_pocket`).
+- **The `own` picture sheet's order is `web/scripts/own-sheet.mjs`'s**, and `OWN_CELLS` in `Sprite.tsx` must match it (a test does).
+  A new card, pill, room or challenge needs a drawing in `dev plans/tools/draw_own_art.py`; `validate` says if one is missing.
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,
   `validate` and `python -m app.parity`. Never edit `details.json`: its lines are Nicalis's own wording.
 - **The data chunk is 477.3 kB of the 500 `bundle:check` allows.** The next list, or much more page text, needs a chunk of its own.

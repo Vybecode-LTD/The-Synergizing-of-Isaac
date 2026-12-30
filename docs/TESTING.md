@@ -1,6 +1,7 @@
 # Testing
 
-Last run: 2026-12-29, on the owner's Windows machine, branch `feat/guides` (PR #48). Each row
+Last run: 2026-12-30, in a cloud container, the pictures branch (decision 0012): web 711 tests, API suite at 99% of `app/`, browser
+62 of 62, smoke 15 of 15, data chunk 478.3 kB of 500. The rendered-contrast gate did not run there. Before it: 2026-12-29, on the owner's Windows machine, branch `feat/guides` (PR #48). Each row
 below says when it last ran.
 
 ## Frameworks
