@@ -1,7 +1,15 @@
 # Testing
 
-Last run: 2026-12-30, in a Linux cloud container, branch `claude/project-thread-cq44fp` (PR #50, the mods, and the menu after it). Each row
+Last run: 2026-12-30, in a Linux cloud container, branch `claude/project-thread-jnjt3v` (one name for the site). Each row
 below says when it last ran; what that run gave is in the next section.
+
+## One name for the site (2026-12-30)
+
+`www.isaac.toys`, `issac.toys` and `www.issac.toys` answer with a 301. In a cloud container: `api/` 974 of 974 in four parts, 51
+of them new in `test_seo.py` (three names, two spellings of a host, nine addresses, GET and HEAD; every other host as before; no
+loop); with the middleware taken out, the 46 that need it fail. ruff and mypy clean. On the built site with the `Host` header
+set: three addresses on each name, 301 with path and query kept; Railway's health-check host 200; smoke 17 of 17
+(`--ai off --indexable`). The web app is untouched, so its suites were left to CI. The real names can only be checked after the deploy.
 
 ## PR #50, the mods (2026-12-30)
 

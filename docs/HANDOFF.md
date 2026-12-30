@@ -13,7 +13,11 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   (30 December). Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
   run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.
 - PR #48 is merged (`b919bd3`), so its lines below are history.
-- Four more addresses for the IndexNow question of step 2 below: asked, not answered yet.
+- **SEO check** (30 December, `dev plans/seo-2026-12-16.md`, last section): the pages are clean. `www.isaac.toys` and
+  `issac.toys` had just gone live as whole copies of the site; the branch `claude/project-thread-jnjt3v` sends them to
+  `isaac.toys` with a 301 and waits for the owner's OK. The 178 guide and mod pages went to IndexNow at 15:33 UTC with
+  the owner's OK (200, accepted), which answers step 2 below.
+- After that merge: `curl -sI` on `www.isaac.toys`, `issac.toys` and `www.issac.toys` must each say 301, and `isaac.toys` 200.
 - The browser test "the skip link still leads to the page's own content" could press Tab before the app had drawn, and failed
   2 runs in 13 here. It waits for the link now: 40 of 40.
 
@@ -40,9 +44,9 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Next steps
 
-1. PR #48: merge on the owner's OK, then the smoke test (`--ai skip --indexable`) and the live browser test (62 tests).
-2. Then ask the owner about sending the sitemap to IndexNow again: 174 new addresses. The last send was 29 December, 11:45 am
-   EST (1,186 pages, accepted). Look in Railway's log for Bingbot on `/strategies` in a few days.
+1. Done: PR #48 is merged and live.
+2. Done: every page has been sent to IndexNow once (1,186 on 29 December, the other 178 on the 30th, both accepted). Look in
+   Railway's log in a few days for Bingbot on `/strategies`, `/bosses` and `/mods`.
 3. More polish, or another page to read, if the owner names one. Other passive ideas were offered on 29 December and not
    chosen; ask before starting one.
 4. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,

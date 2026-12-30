@@ -254,6 +254,51 @@ def test_head_of_a_page_the_site_lacks_is_still_a_404(client: TestClient) -> Non
     assert client.head("/api/nope").status_code == 404
 
 
+# ---------------------------------------------------------------- one name (decision 0002)
+
+
+@pytest.mark.parametrize(
+    "host", ["www.isaac.toys", "issac.toys", "www.issac.toys", "WWW.Isaac.Toys:443", "issac.toys."]
+)
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/",
+        "/items/brimstone",
+        "/?i=118.38&c=azazel",
+        "/robots.txt",
+        "/sitemap.xml",
+        "/downloads/pawn-shop.zip",
+        "/items/nope",
+        "/items/a%20b%2Fc?q=angel%20room",
+        "//example.com/x",  # a path, not another site
+    ],
+)
+def test_the_other_names_send_people_to_the_one_name(client: TestClient, host: str, path: str) -> None:
+    """www.isaac.toys and issac.toys each served a whole second copy of the site from 2026-12-30."""
+    for method in ("GET", "HEAD"):
+        answer = client.request(method, f"http://testserver{path}", headers={"host": host}, follow_redirects=False)
+        assert answer.status_code == 301 and answer.content == b""
+        assert answer.headers["location"] == f"https://isaac.toys{path}"
+        assert answer.headers["cache-control"] == "public, max-age=86400"
+
+
+@pytest.mark.parametrize(
+    "host", ["isaac.toys", "healthcheck.railway.app", "web-production-6d147b3c.up.railway.app", "localhost:8080", ""]
+)
+def test_every_other_host_is_answered_as_before(client: TestClient, host: str) -> None:
+    """Railway's health check asks under a name of its own: a redirect there would fail every deploy."""
+    for path in ("/api/health", "/items/brimstone"):
+        assert client.get(path, headers={"host": host}, follow_redirects=False).status_code == 200
+
+
+def test_the_site_never_redirects_to_itself(make_client: Callable[..., TestClient]) -> None:
+    client = make_client(site_url="https://www.isaac.toys")
+    assert client.get("/", headers={"host": "www.isaac.toys"}, follow_redirects=False).status_code == 200
+    moved = client.get("/about", headers={"host": "issac.toys"}, follow_redirects=False)
+    assert moved.headers["location"] == "https://www.isaac.toys/about"
+
+
 def test_the_share_image_has_its_size_and_words(client: TestClient) -> None:
     html = client.get("/items/brimstone").text
     png = (Path(__file__).resolve().parents[2] / "web" / "public" / "og.png").read_bytes()

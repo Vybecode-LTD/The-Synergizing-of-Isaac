@@ -10,6 +10,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from starlette.datastructures import Headers
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from . import admin, fold, indexnow, reports, server_copy, submissions
@@ -95,6 +96,31 @@ class HeadAsGet:
         await self.app({**scope, "method": "GET"}, receive, without_body)
 
 
+class OneName:
+    """Sends the site's other names to the one it goes by, keeping the path and the query.
+
+    www.isaac.toys and issac.toys reach this same app, and from 2026-12-30 each answered with a whole second copy
+    of the site. Only the names listed are moved: Railway's health check and its own address ask under others.
+    """
+
+    def __init__(self, app: ASGIApp, site_url: str, aliases: frozenset[str]) -> None:
+        self.app = app
+        self.site_url = site_url
+        self.aliases = aliases
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http":
+            host = Headers(scope=scope).get("host", "").split(":")[0].rstrip(".").lower()
+            if host in self.aliases:
+                query = scope["query_string"].decode("latin-1")
+                target = self.site_url + scope["raw_path"].decode("latin-1") + (f"?{query}" if query else "")
+                # Browsers keep a 301 for good unless told how long; a day lets a name be given its own site later.
+                kept = {"Location": target, "Cache-Control": "public, max-age=86400"}
+                await Response(status_code=301, headers=kept)(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
+
+
 class AnalyzeRequest(BuildRequest):
     pass
 
@@ -142,6 +168,8 @@ def create_app(
         return response
 
     app.add_middleware(HeadAsGet)
+    # Added last, so it is asked first. The site's own name is never moved, whatever SITE_URL says.
+    app.add_middleware(OneName, site_url=settings.site_url, aliases=frozenset(settings.aliases) - {domain})
 
     @app.exception_handler(RequestValidationError)
     async def invalid(_: Request, error: RequestValidationError) -> JSONResponse:
