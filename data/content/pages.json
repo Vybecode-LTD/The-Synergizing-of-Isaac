@@ -190,6 +190,61 @@
     "h1": "How to beat {beat}",
     "lede": ""
   },
+  "rooms": {
+    "titles": [
+      "Binding of Isaac Rooms: How Each One Works | {domain}",
+      "Binding of Isaac Rooms | {domain}"
+    ],
+    "description": "Every special room in The Binding of Isaac: Repentance: how to get in, what it costs, what is inside and when it is worth it.",
+    "h1": "Rooms",
+    "lede": "How to get into every special room, what is inside, and when it is worth what it costs."
+  },
+  "room": {
+    "titles": [
+      "{name}: Binding of Isaac Guide | {domain}",
+      "{name} | {domain}"
+    ],
+    "description": "{name}: {note}. How it works and when it’s worth it in The Binding of Isaac: Repentance.",
+    "h1": "{name}",
+    "lede": ""
+  },
+  "bosses": {
+    "titles": [
+      "Binding of Isaac Bosses: How to Beat Them All | {domain}",
+      "Binding of Isaac Bosses | {domain}"
+    ],
+    "description": "How to beat all the bosses in The Binding of Isaac: Repentance: where each one appears, its health, how it attacks and what to do about it.",
+    "h1": "Bosses",
+    "lede": "Where each boss appears, how it attacks, and how to beat it. In the order you meet them."
+  },
+  "boss": {
+    "titles": [
+      "{name} Boss Guide: Binding of Isaac | {domain}",
+      "{name} Boss Guide | {domain}"
+    ],
+    "description": "How to beat {name} in The Binding of Isaac: Repentance. {note}. Where it appears, how it attacks and what helps.",
+    "h1": "{name}",
+    "lede": ""
+  },
+  "challenges": {
+    "titles": [
+      "Binding of Isaac Challenges: All {challenges} Guides | {domain}",
+      "Binding of Isaac Challenges | {domain}"
+    ],
+    "description": "A plan for all {challenges} challenges in The Binding of Isaac: Repentance: what you start with, the rules, how to win and what each one unlocks.",
+    "h1": "Challenges",
+    "lede": "What you start with, what is different, a plan for winning, and what each one unlocks."
+  },
+  "challenge": {
+    "titles": [
+      "{name}: Binding of Isaac Challenge {number} | {domain}",
+      "{name}: Isaac Challenge {number} | {domain}",
+      "{name}: Challenge {number} | {domain}"
+    ],
+    "description": "How to beat {name}, challenge {number} in The Binding of Isaac: Repentance. {note}. A plan, and what it unlocks.",
+    "h1": "{name}",
+    "lede": ""
+  },
   "about": {
     "titles": ["About {domain}: Data Sources, Ratings and AI Analysis"],
     "description": "What {domain} is, where its Binding of Isaac item data comes from, how synergy ratings and the AI analysis work, and what happens to your data.",
@@ -316,6 +371,93 @@
     "characterStrategy": "How to win as {name}",
     "loading": "Loading the strategy…",
     "failed": "The strategy didn’t load. Check your connection, then open this page again."
+  },
+  "guideWords": {
+    "more": "More guides",
+    "moreLede": "What to expect behind a door, across the arena, or from a challenge.",
+    "helps": "What helps",
+    "see": "See also",
+    "alsoIn": "More: {group}",
+    "health": "Health",
+    "playAs": "You play as",
+    "unlocks": "Unlocks",
+    "start": "What you start with",
+    "number": "Challenge {number}",
+    "loading": "Loading the guide…",
+    "failed": "The guide didn’t load. Check your connection, then open this page again.",
+    "rooms": {
+      "link": "Rooms",
+      "about": "How to get in, what is inside, and when it is worth it",
+      "art": [
+        "Red Key",
+        "X-Ray Vision",
+        "The D6"
+      ],
+      "avoid": "What gets in the way",
+      "groups": {
+        "every": "On every floor",
+        "deals": "Deals and sacrifices",
+        "hidden": "Hidden rooms",
+        "special": "Rooms you pay to open",
+        "fights": "Rooms with a fight",
+        "floor": "Beggars and curses"
+      },
+      "parts": {
+        "enter": "How it works",
+        "inside": "What is inside",
+        "worth": "When it is worth it",
+        "careful": "Watch out for"
+      }
+    },
+    "bosses": {
+      "link": "Bosses",
+      "about": "Where each one appears, how it attacks, and how to beat it",
+      "art": [
+        "Monstro's Tooth",
+        "Gemini",
+        "Loki's Horns"
+      ],
+      "avoid": "What to leave alone",
+      "groups": {
+        "ch1": "The Basement (Chapter 1)",
+        "ch15": "Downpour and Dross",
+        "ch2": "The Caves (Chapter 2)",
+        "ch25": "The Mines and Ashpit",
+        "ch3": "The Depths (Chapter 3)",
+        "ch35": "The Mausoleum and Gehenna",
+        "ch4": "The Womb (Chapter 4)",
+        "corpse": "The Corpse",
+        "riders": "The Harbingers",
+        "final": "The last bosses",
+        "mini": "Mini-bosses and angels"
+      },
+      "parts": {
+        "attacks": "How it attacks",
+        "beat": "How to beat it",
+        "careful": "Watch out for"
+      }
+    },
+    "challenges": {
+      "link": "Challenges",
+      "about": "What you start with, a plan, and what winning unlocks",
+      "art": [
+        "Technology 2",
+        "Cursed Eye",
+        "Pyromaniac"
+      ],
+      "avoid": "What to leave alone",
+      "groups": {
+        "rebirth": "Challenges 1 to 20",
+        "afterbirth": "Challenges 21 to 30",
+        "afterbirth-plus": "Challenges 31 to 35",
+        "repentance": "Challenges 36 to 45"
+      },
+      "parts": {
+        "rules": "What is different",
+        "plan": "How to win",
+        "careful": "Watch out for"
+      }
+    }
   },
   "facts": {
     "charge": "Charge",

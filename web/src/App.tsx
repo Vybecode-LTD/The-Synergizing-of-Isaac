@@ -10,6 +10,7 @@ import { useTheme } from "./hooks/useTheme";
 import { AboutPage } from "./pages/AboutPage";
 import { BuilderPage, EMPTIED } from "./pages/BuilderPage";
 import { CharacterPage, CharactersPage } from "./pages/CharacterPages";
+import { GuideListPage, GuidePage } from "./pages/GuidePages";
 import { ItemPage, ItemsPage } from "./pages/ItemPages";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { AbyssLocustsPage, BirthrightPage, VirtuesWispsPage } from "./pages/LookupPages";
@@ -37,6 +38,9 @@ const NAV = [
 
 /** The pages the header has no room for. */
 const FOOTER_LINKS = [
+  { to: "/rooms", label: pageContent.guideWords.rooms.link },
+  { to: "/bosses", label: pageContent.guideWords.bosses.link },
+  { to: "/challenges", label: pageContent.guideWords.challenges.link },
   { to: "/pools", label: pageContent.copy.poolsLink },
   { to: "/transformations", label: pageContent.copy.transformationsLink },
   { to: "/cards", label: pageContent.copy.cardsLink },
@@ -171,6 +175,12 @@ export function App() {
           <Route path="birthright" caseSensitive element={<BirthrightPage />} />
           <Route path="strategies" caseSensitive element={<StrategiesPage />} />
           <Route path="strategies/:slug" caseSensitive element={<StrategyPage />} />
+          <Route path="rooms" caseSensitive element={<GuideListPage key="rooms" section="rooms" />} />
+          <Route path="rooms/:slug" caseSensitive element={<GuidePage section="rooms" />} />
+          <Route path="bosses" caseSensitive element={<GuideListPage key="bosses" section="bosses" />} />
+          <Route path="bosses/:slug" caseSensitive element={<GuidePage section="bosses" />} />
+          <Route path="challenges" caseSensitive element={<GuideListPage key="challenges" section="challenges" />} />
+          <Route path="challenges/:slug" caseSensitive element={<GuidePage section="challenges" />} />
           <Route path="about" caseSensitive element={<AboutPage />} />
           <Route
             path="admin"

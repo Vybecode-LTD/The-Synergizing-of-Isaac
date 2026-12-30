@@ -1,8 +1,8 @@
 // Checks that the built app keeps the game data in a chunk of its own. No JavaScript file may pass Vite's
 // 500 kB warning. Every module from data/ that ships must sit in one `data-*.js` chunk and in no other, and
 // index.html must modulepreload that chunk beside the entry. The exceptions are data/details.json, the game's
-// own descriptions (dev plans/contracts/game-descriptions.md), and data/strategies.json (dev
-// plans/contracts/strategies.md): pages load them on demand, so each must sit alone in one chunk with its name
+// own descriptions (dev plans/contracts/game-descriptions.md), data/strategies.json (strategies.md) and
+// data/guides.json (guides.md): pages load them on demand, so each must sit alone in one chunk with its name
 // (`details-*.js`) that index.html does not preload. Which chunk holds which module comes from the report the build writes (the `chunk-report` plugin in vite.config.ts), not from searching for text:
 // data files share words ("Repentance 1.7.9b" is in both meta.json and about.json), so text can't tell
 // them apart. Run `npm run bundle:check` after `npm run build`; CI runs it.
@@ -14,7 +14,11 @@ import { fileURLToPath } from "node:url";
 export const LIMIT_BYTES = 500 * 1000;
 
 /** The data modules pages load on demand, each in a chunk of its own, by the chunk's name. */
-export const ON_DEMAND = { details: "data/details.json", strategies: "data/strategies.json" };
+export const ON_DEMAND = {
+  details: "data/details.json",
+  strategies: "data/strategies.json",
+  guides: "data/guides.json",
+};
 
 /** Where the build writes its chunk report, relative to web/. Outside dist/, so the site never serves it. */
 export const REPORT = "node_modules/.cache/isaac-toys/chunks.json";

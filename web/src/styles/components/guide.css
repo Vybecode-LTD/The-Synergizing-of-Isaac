@@ -1,0 +1,93 @@
+/* The guides' pages (dev plans/contracts/guides.md): a boss's health where others have a picture, the tables of
+   numbers, and the names to go on to. */
+@layer components {
+  /* ---- A boss's health, in the place of a picture ------------------------------------------ */
+  .guide-health {
+    --icon-size: var(--size-seal);
+
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-inline-size: var(--size-sprite-2x);
+    block-size: var(--size-sprite-2x);
+    color: var(--fg-strong);
+  }
+
+  /* On its own page it fills the medallion, as a sprite does there. */
+  .guide-health[data-size="page"] {
+    --icon-size: calc(var(--entity-art-size) * 0.5);
+
+    block-size: auto;
+  }
+
+  .guide-health__number { font: var(--type-h2); }
+
+  .guide-health[data-size="page"] .guide-health__number { font: var(--type-h3); }
+
+  @media (min-width: 48rem) {
+    .guide-health[data-size="page"] .guide-health__number { font: var(--type-h1); }
+  }
+
+  .guide-health__word {
+    font: var(--type-small);
+    color: var(--fg-muted);
+  }
+
+  .guide-number { color: var(--fg-accent); }
+
+  /* ---- Numbers side by side ------------------------------------------------------------------ */
+  .guide-table {
+    inline-size: 100%;
+    font: var(--type-body);
+    color: var(--fg-default);
+    background: var(--bg-surface);
+    border: var(--stroke-ink) solid var(--border-ink);
+    border-spacing: var(--space-0);
+    border-collapse: separate;
+    border-radius: var(--radius-2xl);
+  }
+
+  .guide-table__cell {
+    padding: var(--pad-block-sm) var(--pad-inline-md);
+    text-align: start;
+    vertical-align: baseline;
+  }
+
+  /* The frame ends the last row. */
+  .guide-table__cell[data-last] { border-block-end: 0; }
+
+  .guide-table__cell[data-part="name"] {
+    font: var(--type-ui);
+    color: var(--fg-strong);
+  }
+
+  /* ---- Names to go on to ------------------------------------------------------------------------ */
+  .guide-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-tight);
+    padding: var(--space-0);
+    list-style: none;
+  }
+
+  .guide-chip {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-control-sm);
+    padding: var(--pad-block-xs) var(--pad-inline-sm);
+    font: var(--type-ui);
+    color: var(--fg-strong);
+    text-decoration: none;
+    background: var(--bg-surface);
+    border: var(--stroke-thick) solid var(--border-ink);
+    border-radius: var(--radius-full);
+    transition: background-color var(--motion-hover);
+  }
+
+  .guide-chip:hover { background: var(--bg-selected); }
+
+  .guide-chip:focus-visible {
+    outline: var(--stroke-focus) solid var(--border-focus);
+    outline-offset: var(--stroke-thick);
+  }
+}

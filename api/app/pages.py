@@ -53,7 +53,8 @@ def long_date(iso: str) -> str:
 class Page:
     # home | items | item | trinkets | trinket | characters | character | synergies | pools | pool |
     # transformations | transformation | cards | card | pills | pill | unlocks | abyssLocusts | virtuesWisps |
-    # birthright | strategies | strategy (a character's) | path | about | admin | notFound
+    # birthright | strategies | strategy (a character's) | path | rooms | room | bosses | boss | challenges |
+    # challenge | about | admin | notFound
     kind: str
     path: str
     title: str
@@ -61,7 +62,7 @@ class Page:
     h1: str
     lede: str
     answer: str = ""
-    subject: Any = None  # the item, trinket, character, pool, transformation, card, pill or path record
+    subject: Any = None  # the item, trinket, character, pool, transformation, card, pill, path or guide record
 
     @property
     def found(self) -> bool:
@@ -86,6 +87,7 @@ def site_values(data: GameData, domain: str) -> dict[str, Any]:
         "cards": len(data.cards),
         "pills": len(data.pills),
         "routes": len(data.paths),
+        "challenges": len(data.guide_index["challenges"]),
         "achievements": len(data.achievements),
         "achievementsBase": sum(1 for a in data.achievements if not a.get("plus")),
         "achievementsHow": sum(1 for a in data.achievements if a.get("how")),
@@ -246,6 +248,9 @@ LISTS = {
     "/unlocks": "unlocks",
     **{path: kind for kind, path in LOOKUPS.items()},
     "/strategies": "strategies",
+    "/rooms": "rooms",
+    "/bosses": "bosses",
+    "/challenges": "challenges",
     "/about": "about",
     # The owner's inbox. A page like the others, but never indexed and never in the sitemap.
     "/admin": "admin",
@@ -253,6 +258,8 @@ LISTS = {
 DETAILS = {"items": "item", "trinkets": "trinket", "characters": "character"}
 # The cards, runes and soul stones, and the pills.
 POCKET = {"cards": "card", "pills": "pill"}
+# The guides: rooms, bosses and challenges (dev plans/contracts/guides.md).
+GUIDES = {"rooms": "room", "bosses": "boss", "challenges": "challenge"}
 
 
 def describe(path: str, data: GameData, domain: str) -> Page:
@@ -286,6 +293,10 @@ def describe(path: str, data: GameData, domain: str) -> Page:
             return _page(data, domain, "strategy", clean, character, {"name": character["name"]})
         if (route := data.path_by_slug(parts[1])) is not None:
             return _page(data, domain, "path", clean, route, {"beat": route["beat"]})
+    if len(parts) == 2 and parts[0] in GUIDES and (entry := data.guide(parts[0], parts[1])) is not None:
+        return _page(
+            data, domain, GUIDES[parts[0]], clean, entry, {k: entry.get(k, "") for k in ("name", "note", "number")}
+        )
     return _page(data, domain, "notFound", clean)
 
 
@@ -295,7 +306,7 @@ def all_paths(data: GameData) -> list[str]:
         ["/", "/items", "/trinkets", "/characters", "/synergies", "/pools", "/transformations"]
         + ["/cards", "/pills", "/unlocks"]
         + list(LOOKUPS.values())
-        + ["/strategies", "/about"]
+        + ["/strategies", "/rooms", "/bosses", "/challenges", "/about"]
         + [f"/items/{i['slug']}" for i in data.items]
         + [f"/trinkets/{t['slug']}" for t in data.trinkets]
         + [f"/characters/{c['slug']}" for c in data.characters]
@@ -305,4 +316,5 @@ def all_paths(data: GameData) -> list[str]:
         + [f"/pills/{pill['slug']}" for pill in data.pills]
         + [f"/strategies/{route['slug']}" for route in data.paths]
         + [f"/strategies/{c['slug']}" for c in data.characters]
+        + [f"/{section}/{g['slug']}" for section in GUIDES for g in data.guide_index[section]]
     )

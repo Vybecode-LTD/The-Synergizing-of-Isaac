@@ -11,6 +11,9 @@ const LISTS = {
   card: { to: "/cards", label: "all cards and runes" },
   pill: { to: "/pills", label: "all pills" },
   strategy: { to: "/strategies", label: "all strategies" },
+  room: { to: "/rooms", label: "all rooms" },
+  boss: { to: "/bosses", label: "all bosses" },
+  challenge: { to: "/challenges", label: "all challenges" },
 } as const;
 
 /** Shown for an address that leads nowhere. The server answers the same address with a real 404. */

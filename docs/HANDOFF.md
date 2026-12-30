@@ -1,36 +1,34 @@
-# Handoff — 2026-12-29 (eighteenth session: one layout for every page, the strategies, then their advice checked)
+# Handoff — 2026-12-29 (eighteenth session: one layout, the strategies, then the room, boss and challenge guides)
 
 Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: `docs/archive/STATE-HISTORY.md`.
 
 ## State (2026-12-29)
 
-- **isaac.toys is live from `main` `2b5fed8`** (PR #46, merged 10:25 am EST with the owner's OK): 719 items, 507
-  synergies, 1,186 pages, AI on. Smoke test 14 of 14 and live browser test 48 of 48 in one run (`docs/TESTING.md`).
-- **PR #45**: the owner set the ideas list aside and asked for the site to be polished: even spacing, defined sections, the
-  Abyss locust with a picture. Contract: `dev plans/contracts/layout-polish.md`.
-- **PR #46**: the strategies section the owner asked for. 45 pages, and a menu of six links. Contract:
-  `dev plans/contracts/strategies.md`; how it is sourced: decision 0011.
-- **PR #47** (`fix/strategies-advice`, open, waits for the owner's OK to merge): every pickup the strategies name was read on its
-  own wiki page. 41 pieces of advice corrected, on 18 characters and 6 paths; the rest stood. What was wrong:
-  `docs/TESTING.md`, the PR #47 entry.
+- **isaac.toys is live from `main` `ab5bba0`** (PR #47): 719 items, 507 synergies, 1,186 pages, AI on. Smoke test 14 of 14 and
+  live browser test 48 of 48 in one run (`docs/TESTING.md`).
+- **PR #48** (`feat/guides`): the guides the owner chose on 29 December, `/rooms` (25), `/bosses` (101) and `/challenges` (45). It
+  takes the site to 1,360 pages. **It waits for the owner's OK to merge.** Contract: `dev plans/contracts/guides.md`; what was
+  run, and what was not: `docs/TESTING.md`, the PR #48 entries.
+- PRs #45 (one layout), #46 (the strategies) and #47 (their advice corrected) are merged and live.
 - **PR #30** (`test/choices-card-gaps`): another session's draft. Waits for the owner.
-- **The weekly backup and fold did not run on Monday 28 December**: GitHub never started the job ("your account is locked due to a
-  billing issue"). Checks ran normally on 28 and 29 December after that, and the live Community list was empty, so nothing was
-  missed. The next one is Monday 4 January, 4:17 am EST: look that it ran.
-- What was run, and what was not: `docs/TESTING.md` (the PR #45 and #46 entries).
+- **The weekly backup and fold did not run on Monday 28 December**: GitHub never started the job, over a bill the owner has since
+  paid. The live Community list was empty, so nothing was missed. The next one is Monday 4 January, 4:17 am EST: look that it ran.
 
 ## What was decided
 
-- **Ideas are on hold** (the owner, 2026-12-27): polish what exists first. `dev plans/ideas-2026-12-24.md` keeps them.
-- The locust, the wisp and the coin are drawn for the site, like the cards and pills (decision 0010's rule on pictures).
-- `/admin` was left alone: only the owner sees it.
-- Strategies are the site's own advice, from the wiki's facts with page and revision (decision 0011, accepted by merging).
+- **New features are pages people only read** (the owner, 2026-12-29): nothing to tick, track, upload or install. That rules out
+  the run tracker, the save-file reader and the planner in `dev plans/ideas-2026-12-24.md`.
+- The menu keeps its six links. The guides are reached from "More guides" on `/strategies`, the footer and the home page.
+- No pictures of bosses or rooms: there is no licence for them (decision 0010). A boss's tile shows its health instead.
+- Strategies and guides are the site's own advice, from the wiki's facts with page and revision (decision 0011).
 
 ## Next steps
 
-1. Merge PR #47 on the owner's OK, then smoke-test and run the live browser test. Then ask about IndexNow for the 45 new pages.
-2. More polish, if the owner names places. Ask which page before guessing.
-3. When the owner brings the ideas back: `dev plans/ideas-2026-12-24.md`, and a contract first.
+1. PR #48: merge on the owner's OK, then the smoke test (`--ai skip --indexable`) and the live browser test (62 tests).
+2. Then ask the owner about sending the sitemap to IndexNow again: 174 new addresses. The last send was 29 December, 11:45 am
+   EST (1,186 pages, accepted). Look in Railway's log for Bingbot on `/strategies` in a few days.
+3. More polish, or another page to read, if the owner names one. Other passive ideas were offered on 29 December and not
+   chosen; ask before starting one.
 4. Bing: by 27 December, 10:18 am EST, Bingbot had read none of `/abyss-locusts`, `/book-of-virtues-wisps`, `/birthright`,
    `/cards`, `/pills` or a card's or pill's page (77 requests since PR #41's merge). Look again in a few days.
 5. Small: the tests that add The Sad Onion + The Inner Eye, Spoon Bender or Cricket's Head should pick unused pairs.
@@ -40,13 +38,12 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 ## Waiting on the owner
 
-- **Strategies**: is the advice right for how they play, and do the menu's new rows suit them on a phone? May the 45 new
-  addresses go to IndexNow (`app.indexnow`; it sends the whole sitemap)?
+- **PR #48**: merge it? Is the advice right for how they play, and are the three guides easy enough to find without a menu link?
+- **Strategies**: is the advice right for how they play, and do the menu's new rows suit them on a phone?
 - Does the new layout look right on their own phone and screen, and which places still need work?
 - **Search Console** is set up (under another of the owner's accounts; ask which) and was read on 27 December: 291 pages indexed, 697
   "Discovered - currently not indexed" (`dev plans/seo-2026-12-16.md`). Only the owner can press Request indexing, on a few
   pages that matter; links from other sites are what moves the rest.
-- When ideas are back on: the run tracker (Chrome and Edge only, accepted), the save-file reader, or the planner?
 - The three older list pages show no rows and no message if the descriptions fail to load inside the app. Add a "could not
   load, reload" line?
 - From the SEO report: Bing Webmaster Tools, the `issac.toys` redirect, `www`, links from other sites, the GitHub
@@ -71,7 +68,9 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   one needs a file in `data/sprites/pocket/`; `validate` says if one is missing (its list is in `validate_pocket`).
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,
   `validate` and `python -m app.parity`. Never edit `details.json`: its lines are Nicalis's own wording.
-- The data chunk is 454.3 kB of the 500 `bundle:check` allows. The next list of things needs its own chunk.
+- **The data chunk is 477.3 kB of the 500 `bundle:check` allows.** The next list, or much more page text, needs a chunk of its own.
+- XV - The Devil? (reversed) is the card that kills Mom, and kills you at Satan. XV - The Devil only adds damage.
+- The wiki's pages can disagree about a pickup: read the pickup's own in raw source, where the version marks show.
 - A character on a path's page has only its notes for that path: ask `characterStrategy()`, never the record itself.
 - Two breakpoints shape the header (`shell.css`, 60rem and 42rem): a seventh link needs both looked at again.
 - Check a recommendation against the vendor's own guide before asking the owner to choose.

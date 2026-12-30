@@ -5,7 +5,7 @@ import { poolList, transformationCount, transformationNeeds, worksWith, type Poo
 import { gameData, type GameData } from "./engine/data";
 import { poolNames, statTexts, unlockLine } from "./engine/summary";
 import { synergiesFor, topPartners, type SubjectKind } from "./engine/synergy";
-import type { Card, Character, Item, Pill, Transformation, Trinket } from "./engine/types";
+import type { Card, Character, GuideSection, Item, Pill, Transformation, Trinket } from "./engine/types";
 import { SITE } from "./site";
 
 /**
@@ -50,6 +50,12 @@ export type PageKind =
   | "strategies"
   | "strategy"
   | "path"
+  | "rooms"
+  | "room"
+  | "bosses"
+  | "boss"
+  | "challenges"
+  | "challenge"
   | "about"
   | "admin"
   | "notFound";
@@ -121,6 +127,7 @@ export function siteValues(data: GameData = gameData, domain: string = SITE.doma
     cards: data.cards.length,
     pills: data.pills.length,
     routes: data.paths.length,
+    challenges: data.guides.challenges.length,
     achievements: data.achievements.length,
     achievementsBase: data.achievements.filter((a) => !a.plus).length,
     achievementsHow: data.achievements.filter((a) => a.how).length,
@@ -270,9 +277,19 @@ const LISTS: Record<string, PageKind> = {
   [LOOKUPS.virtuesWisps]: "virtuesWisps",
   [LOOKUPS.birthright]: "birthright",
   "/strategies": "strategies",
+  "/rooms": "rooms",
+  "/bosses": "bosses",
+  "/challenges": "challenges",
   "/about": "about",
   // The owner's inbox. A page like the others, but never indexed and never in the sitemap.
   "/admin": "admin",
+};
+
+/** What one page of each guide is called (dev plans/contracts/guides.md). */
+const GUIDES: Record<string, { section: GuideSection; kind: PageKind }> = {
+  rooms: { section: "rooms", kind: "room" },
+  bosses: { section: "bosses", kind: "boss" },
+  challenges: { section: "challenges", kind: "challenge" },
 };
 
 /** The page at a path. An address the site does not have gets the notFound page. */
@@ -312,6 +329,12 @@ export function describePage(path: string, data: GameData = gameData, domain: st
       if (character) return page(data, domain, "strategy", clean, undefined, { name: character.name });
       const path = data.paths.find((p) => p.slug === slug);
       if (path) return page(data, domain, "path", clean, undefined, { beat: path.beat });
+    }
+    const guide = Object.hasOwn(GUIDES, section) ? GUIDES[section] : undefined;
+    const entry = guide && data.guides[guide.section].find((g) => g.slug === slug);
+    if (entry) {
+      const { name, note, number = "" } = entry;
+      return page(data, domain, guide.kind, clean, undefined, { name, note, number });
     }
   }
   return page(data, domain, "notFound", clean);

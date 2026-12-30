@@ -1,6 +1,7 @@
 import achievementsJson from "@data/achievements.json";
 import cardsJson from "@data/cards.json";
 import charactersJson from "@data/characters.json";
+import guideIndexJson from "@data/guide-index.json";
 import itemsJson from "@data/items.json";
 import pathsJson from "@data/paths.json";
 import pillsJson from "@data/pills.json";
@@ -11,6 +12,7 @@ import type {
   Achievement,
   Card,
   Character,
+  GuideIndex,
   Item,
   Pill,
   RunPath,
@@ -40,6 +42,8 @@ export interface GameData {
   pills: Pill[];
   /** The ten ways a run can end, in the order the pages list them. */
   paths: RunPath[];
+  /** Every room, boss and challenge with a page, in the order its list shows them. */
+  guides: GuideIndex;
 }
 
 /** Turn name-keyed records into id-keyed synergies. Names that match nothing are returned, never dropped silently. */
@@ -95,6 +99,7 @@ export function createGameData(
   cards: Card[] = [],
   pills: Pill[] = [],
   paths: RunPath[] = [],
+  guides: GuideIndex = { rooms: [], bosses: [], challenges: [] },
 ): GameData {
   const { synergies } = resolveSynergies(records, items, trinkets, characters);
   return {
@@ -115,6 +120,7 @@ export function createGameData(
     cards,
     pills,
     paths,
+    guides,
   };
 }
 
@@ -175,6 +181,7 @@ const curated = createGameData(
   cardsJson as Card[],
   pillsJson as Pill[],
   pathsJson as RunPath[],
+  guideIndexJson as GuideIndex,
 );
 
 /** The curated list, then the community synergies the owner approved: the same list the server rendered from. */

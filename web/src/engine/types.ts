@@ -125,6 +125,29 @@ export interface Character {
   marks: Record<string, number[]>;
 }
 
+export type GuideSection = "rooms" | "bosses" | "challenges";
+
+/** A room, a boss or a challenge with a page of its own (data/guide-index.json, dev plans/contracts/guides.md). */
+export interface GuideEntry {
+  slug: string;
+  name: string;
+  /** Which part of the section's list it is in: a key of `guideWords.<section>.groups` in pages.json. */
+  group: string;
+  /** What it is, in a line. */
+  note: string;
+  /** A room's picture: a pickup that belongs to it, by name. */
+  item?: string;
+  trinket?: string;
+  /** A boss's health where it is first met. Left out where it is not one number. */
+  health?: number;
+  /** A challenge's number, who it is played as (their slug), and the achievement for winning it. */
+  number?: number;
+  character?: string;
+  unlock?: number;
+}
+
+export type GuideIndex = Record<GuideSection, GuideEntry[]>;
+
 /** One of the ten ways a run can end (data/paths.json, dev plans/contracts/strategies.md). */
 export interface RunPath {
   slug: string;

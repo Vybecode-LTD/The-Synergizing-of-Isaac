@@ -70,6 +70,17 @@ PATHS = [
     "/strategies/moms-heart",
     "/strategies/cathedral-and-chest",
     "/strategies/greed-mode",
+    "/rooms",
+    "/rooms/sacrifice-room",
+    "/rooms/boss-challenge-room",
+    "/rooms/curses",
+    "/bosses",
+    "/bosses/monstro",
+    "/bosses/the-duke-of-flies",
+    "/bosses/hush",
+    "/challenges",
+    "/challenges/pitch-black",
+    "/challenges/when-life-gives-you-lemons",
     "/about",
     "/admin",
     "/pools/devil",
@@ -83,6 +94,10 @@ PATHS = [
     "/Strategies",
     "/strategies/azazel/mother",
     "/strategies/the-void",
+    "/Rooms",
+    "/rooms/room",
+    "/bosses/monstro/ii",
+    "/challenges/1",
     "/items/no-such-item",
     "/nowhere/at/all",
 ]
@@ -222,6 +237,15 @@ def strategy_pickups(data: GameData) -> dict[str, list[str]]:
     }
 
 
+def guide_pickups(data: GameData) -> dict[str, list[str]]:
+    """The addresses each guide's "What helps" links, in order."""
+    return {
+        f"/{section}/{slug}": [f"/{kind}/{r['slug']}" for kind, r in data.strategy_pickups(guide)]
+        for section, guides in data.guides.items()
+        for slug, guide in guides.items()
+    }
+
+
 def pocket_related(data: GameData, kind: str, n: int) -> dict[str, Any]:
     record = next(r for r in (data.cards if kind == "card" else data.pills) if r["id"] == n)
     return {"kind": kind, "id": n, "ids": [r["id"] for r in data.pocket_related(kind, record)]}
@@ -304,6 +328,7 @@ def snapshot(data: GameData) -> dict[str, Any]:
         "pocketLists": [{"kind": kind, "id": n, "lists": data.pocket_lists(kind, n)} for kind, n in POCKET_LISTS],
         "strategyRewards": [strategy_rewards(data, slug) for slug in REWARDS],
         "strategyPickups": strategy_pickups(data),
+        "guidePickups": guide_pickups(data),
     }
 
 

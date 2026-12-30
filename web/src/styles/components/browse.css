@@ -212,6 +212,18 @@
 
   .tile-grid[data-row="six"]  { --tile-row: 3; }
   .tile-grid[data-row="five"] { --tile-row: 3; }
+  .tile-grid[data-row="three"] { --tile-row: 3; }
+
+  /* A line of words under each name needs a wider tile than a name alone does (the guides' lists). */
+  .tile-grid[data-row="notes"] { --tile-row: 2; }
+
+  @media (min-width: 48rem) {
+    .tile-grid[data-row="notes"] { --tile-row: 3; }
+  }
+
+  @media (min-width: 64rem) {
+    .tile-grid[data-row="notes"] { --tile-row: 4; }
+  }
 
   /* A preview needs a wider tile than one picture does. */
   .tile-grid[data-row]:has(.tile__preview) { --tile-row: 2; }
@@ -230,6 +242,6 @@
 
   /* An odd one out at the end of rows of two takes the whole row. */
   @media (max-width: 39.99rem) {
-    .tile-grid[data-row="five"] > :where(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+    .tile-grid:is([data-row="five"], [data-row="three"]) > :where(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
   }
 }

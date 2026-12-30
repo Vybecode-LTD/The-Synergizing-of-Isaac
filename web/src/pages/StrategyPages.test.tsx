@@ -66,7 +66,7 @@ describe("the list of strategies", () => {
     const load = vi.spyOn(strategiesModule, "loadStrategies");
     open("/strategies");
     expect(title()).toBe("Strategies");
-    expect(sections()).toEqual(["Pick a path", "Pick a character", "Pick a tainted character"]);
+    expect(sections()).toEqual(["Pick a path", "Pick a character", "Pick a tainted character", "More guides"]);
     expect(hrefs(screen.getByRole("region", { name: "Pick a path" }))).toEqual(
       gameData.paths.map((p) => `/strategies/${p.slug}`),
     );

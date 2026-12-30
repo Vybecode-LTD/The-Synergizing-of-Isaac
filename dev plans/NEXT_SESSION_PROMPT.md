@@ -15,25 +15,25 @@ waiting for CI). Public repo: CI is free and its full suite is the gate.
   browser challenge (Bing shows one). `@coderabbitai review` posts as the owner: ask each time.
 - Page text comes from the game's own files, or is the site's own words for a sourced fact
   (`docs/decisions/0010-text-sources.md`). A picture needs a written licence the site can use, or is drawn for the site.
+- **New features are pages people only read** (the owner): nothing to tick, track, upload or install.
 - PR #30 is another session's draft: don't push to it or close it without the owner. Keep `backup/community`.
 
 ## 3. State when written (verify before trusting)
-- `main` `2b5fed8` (PR #46: `/strategies`, the owner's ask of 28 December), live: 719 items, 507 synergies, 1,186 pages, AI on.
-  Live browser test 48 of 48. Contract: `dev plans/contracts/strategies.md`; decision 0011.
-- PR #47 (`fix/strategies-advice`): the strategies' advice corrected from each pickup's own wiki page. Open, or merged by now.
-- **The ideas list is on hold** (the owner: polish what exists first).
+- `main` `ab5bba0` (PR #47), live: 719 items, 507 synergies, 1,186 pages, AI on.
+- **PR #48** (`feat/guides`): `/rooms`, `/bosses`, `/challenges`, 1,360 pages. Waits for the owner's OK to merge.
+  Contract: `dev plans/contracts/guides.md`.
 
 ## 4. First job, then the order
 1. `git fetch origin`, `git log -1 origin/main`, `gh pr list`, `/api/health`.
-2. If PR #47 is open, ask to merge it. Then ask what's next: if polish, which page, and what looks wrong. Don't guess,
-   and don't start an idea unless they bring the list back. Before-and-after pictures go to them before a merge.
+2. PR #48, if it is still open: checks green and comments answered, then ask the owner to merge.
 3. After a merge (`gh pr merge N --merge --match-head-commit <sha>`): smoke test, then `SITE=https://isaac.toys npm run
-   e2e -- --fully-parallel --workers=4` (48 tests, about a minute).
-4. Bing: has Bingbot read `/abyss-locusts`, `/cards`, `/pills` yet? RailQL `http{service=web client_ua=~*bingbot*}`.
+   e2e -- --fully-parallel --workers=4` (62 tests, about a minute). Record it in `docs/TESTING.md`. Then ask about IndexNow.
+4. Ask what's next. Don't guess: which page to polish, or which new page to read.
+5. Did the Monday backup run (4 January, 4:17 am EST)? Has Bingbot read `/strategies`, `/cards`, `/pills`?
+   RailQL `http{service=web client_ua=~*bingbot*}`.
 
 ## 5. Waiting on the owner (ask, do not decide)
-The list in `docs/HANDOFF.md`: Request indexing in Search Console, a "could not load" line on the three older
-list pages.
+The list in `docs/HANDOFF.md`: Request indexing in Search Console, a "could not load" line on the three older list pages.
 
 ## 6. Environment and traps
 - Suites: `cd web; npm run check`, `cd ../api; .venv\Scripts\python -m pytest -q -o addopts= <files>`, `ruff check .`,
@@ -41,16 +41,14 @@ list pages.
 - Automated Chrome here can lose its network while curl works: try `github.com` first (`docs/TESTING.md`, PR #45).
 - Commit messages and PR bodies go in a file (`-F`, `--body-file`). `CLAUDE.md` and most of `dev plans/` are CRLF.
 - Restart 8001 after every `npm run build` and wait for 200 before `npm run e2e`.
-- Railway ids: `docs/DEPLOY.md`. Its `http` log drops the query string.
 
 ## 7. Where things are
-Decisions `docs/decisions/0001`–`0011` (next `0012`). Evidence: `docs/TESTING.md`. Contracts:
-`dev plans/contracts/`. Memory: `seventeenth-` and `eighteenth-session-promotion-candidates`. Next PR: 48 (check
-`gh pr list --state all` first).
+Decisions `docs/decisions/0001`–`0011` (next `0012`). Evidence: `docs/TESTING.md`. Memory:
+`eighteenth-session-promotion-candidates`. Next PR: 49 (check `gh pr list --state all` first).
 
 ## 8. Promotion candidates for `knowledge/` (owner approves)
 1. When automated browsers lose their network, hand each file over with Playwright's `route` and Node's `fetch`.
-2. Test a spacing rule by collecting every page's value into one set and asserting it has one member.
-3. Run a new layout test against the old live site: a fail-before that costs nothing.
-4. An invalid CSS value (`safe space-between`) fails silently and the older rule wins: measure positions, not styles.
+2. Run a new layout test against the old live site: a fail-before that costs nothing.
+3. A measurement on a stale build reads "0 faults": have the probe print how many things it measured.
+4. Two real records with near-identical names (a card and its reversed twin) pass every name check: test the pair by hand.
 5. Read an item's own wiki page raw before advising it: the rendered page hides which version a line is for.

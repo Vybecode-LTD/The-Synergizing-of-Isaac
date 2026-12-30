@@ -169,6 +169,7 @@ secret header set by a Cloudflare rule, or Cloudflare's address ranges), and rem
    secret. Useful after a deploy that adds or rewrites many pages, not after every one. Google ignores it.
    First sent 2026-12-16 (989 pages): refused with a 403, then accepted two minutes later with nothing
    changed on the site. On a refusal it prints Bing's reason; wait a few minutes and try once more.
+   Last sent 2026-12-29 (1,186 pages): accepted.
 
 ## Never
 

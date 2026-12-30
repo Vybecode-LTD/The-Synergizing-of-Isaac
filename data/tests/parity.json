@@ -452,6 +452,105 @@
    "answer": ""
   },
   {
+   "path": "/rooms",
+   "kind": "rooms",
+   "title": "Binding of Isaac Rooms: How Each One Works | isaac.toys",
+   "description": "Every special room in The Binding of Isaac: Repentance: how to get in, what it costs, what is inside and when it is worth it.",
+   "h1": "Rooms",
+   "lede": "How to get into every special room, what is inside, and when it is worth what it costs.",
+   "answer": ""
+  },
+  {
+   "path": "/rooms/sacrifice-room",
+   "kind": "room",
+   "title": "Sacrifice Room: Binding of Isaac Guide | isaac.toys",
+   "description": "Sacrifice Room: Hurt yourself on the spikes for a set list of rewards. How it works and when it’s worth it in The Binding of Isaac: Repentance.",
+   "h1": "Sacrifice Room",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/rooms/boss-challenge-room",
+   "kind": "room",
+   "title": "Boss Challenge Room: Binding of Isaac Guide | isaac.toys",
+   "description": "Boss Challenge Room: A boss item, if you are down to one heart. How it works and when it’s worth it in The Binding of Isaac: Repentance.",
+   "h1": "Boss Challenge Room",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/rooms/curses",
+   "kind": "room",
+   "title": "Curses: Binding of Isaac Guide | isaac.toys",
+   "description": "Curses: What the message at the start of a floor means. How it works and when it’s worth it in The Binding of Isaac: Repentance.",
+   "h1": "Curses",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/bosses",
+   "kind": "bosses",
+   "title": "Binding of Isaac Bosses: How to Beat Them All | isaac.toys",
+   "description": "How to beat all the bosses in The Binding of Isaac: Repentance: where each one appears, its health, how it attacks and what to do about it.",
+   "h1": "Bosses",
+   "lede": "Where each boss appears, how it attacks, and how to beat it. In the order you meet them.",
+   "answer": ""
+  },
+  {
+   "path": "/bosses/monstro",
+   "kind": "boss",
+   "title": "Monstro Boss Guide: Binding of Isaac | isaac.toys",
+   "description": "How to beat Monstro in The Binding of Isaac: Repentance. Hops at you, then drops from above. Where it appears, how it attacks and what helps.",
+   "h1": "Monstro",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/bosses/the-duke-of-flies",
+   "kind": "boss",
+   "title": "The Duke of Flies Boss Guide: Binding of Isaac | isaac.toys",
+   "description": "How to beat The Duke of Flies in The Binding of Isaac: Repentance. A drifting target that hides behind flies. Where it appears, how it attacks and what helps.",
+   "h1": "The Duke of Flies",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/bosses/hush",
+   "kind": "boss",
+   "title": "Hush Boss Guide: Binding of Isaac | isaac.toys",
+   "description": "How to beat Hush in The Binding of Isaac: Repentance. A wall of shots that never quite closes. Where it appears, how it attacks and what helps.",
+   "h1": "Hush",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/challenges",
+   "kind": "challenges",
+   "title": "Binding of Isaac Challenges: All 45 Guides | isaac.toys",
+   "description": "A plan for all 45 challenges in The Binding of Isaac: Repentance: what you start with, the rules, how to win and what each one unlocks.",
+   "h1": "Challenges",
+   "lede": "What you start with, what is different, a plan for winning, and what each one unlocks.",
+   "answer": ""
+  },
+  {
+   "path": "/challenges/pitch-black",
+   "kind": "challenge",
+   "title": "Pitch Black: Binding of Isaac Challenge 1 | isaac.toys",
+   "description": "How to beat Pitch Black, challenge 1 in The Binding of Isaac: Repentance. Dark floors, and you can't see your health. A plan, and what it unlocks.",
+   "h1": "Pitch Black",
+   "lede": "",
+   "answer": ""
+  },
+  {
+   "path": "/challenges/when-life-gives-you-lemons",
+   "kind": "challenge",
+   "title": "When Life Gives You Lemons: Isaac Challenge 12 | isaac.toys",
+   "description": "How to beat When Life Gives You Lemons, challenge 12 in The Binding of Isaac: Repentance. A yellow puddle that recharges fast. A plan, and what it unlocks.",
+   "h1": "When Life Gives You Lemons",
+   "lede": "",
+   "answer": ""
+  },
+  {
    "path": "/about",
    "kind": "about",
    "title": "About isaac.toys: Data Sources, Ratings and AI Analysis",
@@ -561,6 +660,42 @@
   },
   {
    "path": "/strategies/the-void",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/Rooms",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/rooms/room",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/bosses/monstro/ii",
+   "kind": "notFound",
+   "title": "Page Not Found | isaac.toys",
+   "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
+   "h1": "This room is empty",
+   "lede": "Nothing lives at this address.",
+   "answer": ""
+  },
+  {
+   "path": "/challenges/1",
    "kind": "notFound",
    "title": "Page Not Found | isaac.toys",
    "description": "Nothing lives at this address on isaac.toys. Open the Binding of Isaac synergy builder or browse every item, trinket and character instead.",
@@ -8472,6 +8607,949 @@
    "/items/linger-bean",
    "/items/brown-nugget",
    "/items/eraser"
+  ]
+ },
+ "guidePickups": {
+  "/rooms/treasure-room": [
+   "/items/more-options",
+   "/items/restock",
+   "/items/dads-key",
+   "/trinkets/broken-glasses",
+   "/trinkets/bloody-crown",
+   "/trinkets/holy-crown",
+   "/trinkets/wicked-crown",
+   "/trinkets/devils-crown",
+   "/trinkets/pay-to-win"
+  ],
+  "/rooms/shop": [
+   "/items/steam-sale",
+   "/items/restock",
+   "/items/member-card",
+   "/items/a-dollar",
+   "/items/piggy-bank",
+   "/trinkets/store-key",
+   "/trinkets/store-credit",
+   "/trinkets/rib-of-greed",
+   "/trinkets/silver-dollar",
+   "/cards/the-hermit",
+   "/cards/credit-card"
+  ],
+  "/rooms/boss-room": [
+   "/items/theres-options",
+   "/items/mr-me",
+   "/items/dads-key",
+   "/trinkets/door-stop"
+  ],
+  "/rooms/devil-room": [
+   "/items/goat-head",
+   "/items/pentagram",
+   "/items/black-candle",
+   "/items/book-of-revelations",
+   "/items/the-book-of-belial",
+   "/items/act-of-contrition",
+   "/items/duality",
+   "/cards/joker",
+   "/cards/credit-card"
+  ],
+  "/rooms/angel-room": [
+   "/items/eucharist",
+   "/items/book-of-virtues",
+   "/items/act-of-contrition",
+   "/items/duality",
+   "/items/key-piece-1",
+   "/items/key-piece-2",
+   "/items/the-stairway",
+   "/trinkets/rosary-bead"
+  ],
+  "/rooms/sacrifice-room": [
+   "/items/the-wafer",
+   "/items/redemption",
+   "/pills/percs"
+  ],
+  "/rooms/curse-room": [
+   "/items/voodoo-head",
+   "/items/holy-mantle",
+   "/trinkets/flat-file"
+  ],
+  "/rooms/secret-room": [
+   "/items/x-ray-vision",
+   "/items/dog-tooth",
+   "/items/blue-map",
+   "/items/spelunker-hat",
+   "/items/crystal-ball",
+   "/cards/the-moon",
+   "/cards/the-sun",
+   "/cards/the-world",
+   "/pills/i-can-see-forever"
+  ],
+  "/rooms/super-secret-room": [
+   "/items/x-ray-vision",
+   "/items/dog-tooth",
+   "/items/crystal-ball",
+   "/pills/i-can-see-forever"
+  ],
+  "/rooms/ultra-secret-room": [
+   "/items/red-key",
+   "/items/cracked-orb",
+   "/trinkets/crystal-key",
+   "/cards/cracked-key",
+   "/cards/soul-of-cain",
+   "/cards/the-moon-reversed",
+   "/cards/rune-shard"
+  ],
+  "/rooms/crawl-space": [
+   "/items/we-need-to-go-deeper",
+   "/items/moms-shovel",
+   "/trinkets/shiny-rock",
+   "/trinkets/stud-finder",
+   "/cards/ehwaz",
+   "/cards/the-world-reversed"
+  ],
+  "/rooms/black-market": [
+   "/items/we-need-to-go-deeper",
+   "/items/undefined",
+   "/pills/telepills"
+  ],
+  "/rooms/i-am-error": [
+   "/items/undefined",
+   "/items/teleport-2-0",
+   "/items/red-key",
+   "/pills/telepills"
+  ],
+  "/rooms/arcade": [
+   "/items/blood-bag",
+   "/items/iv-bag",
+   "/items/lucky-foot",
+   "/items/skatole"
+  ],
+  "/rooms/library": [
+   "/items/schoolbag",
+   "/items/book-of-virtues",
+   "/items/book-of-secrets"
+  ],
+  "/rooms/vault": [
+   "/items/dads-key",
+   "/items/sharp-key",
+   "/items/mr-me",
+   "/cards/get-out-of-jail-free-card"
+  ],
+  "/rooms/dice-room": [
+   "/items/dads-key",
+   "/items/sharp-key",
+   "/cards/get-out-of-jail-free-card"
+  ],
+  "/rooms/planetarium": [
+   "/items/crystal-ball",
+   "/items/magic-8-ball",
+   "/items/sausage",
+   "/items/glowing-hourglass",
+   "/items/dream-catcher",
+   "/trinkets/telescope-lens",
+   "/cards/the-stars"
+  ],
+  "/rooms/bedroom": [
+   "/items/blanket"
+  ],
+  "/rooms/challenge-room": [
+   "/items/teleport",
+   "/items/dads-key",
+   "/trinkets/temporary-tattoo",
+   "/cards/the-fool"
+  ],
+  "/rooms/boss-challenge-room": [
+   "/items/dads-key",
+   "/items/brittle-bones",
+   "/items/teleport",
+   "/trinkets/temporary-tattoo",
+   "/cards/get-out-of-jail-free-card",
+   "/cards/soul-of-cain",
+   "/cards/the-fool"
+  ],
+  "/rooms/mini-boss-room": [
+   "/items/the-compass",
+   "/items/spelunker-hat",
+   "/items/dads-key",
+   "/cards/get-out-of-jail-free-card"
+  ],
+  "/rooms/boss-rush": [
+   "/items/mama-mega",
+   "/items/mega-bean",
+   "/items/broken-shovel",
+   "/items/dark-bum",
+   "/items/teleport",
+   "/cards/the-fool"
+  ],
+  "/rooms/beggars": [
+   "/items/lucky-foot",
+   "/items/bum-friend",
+   "/items/dark-bum",
+   "/items/the-wafer",
+   "/trinkets/paper-clip",
+   "/cards/judgement"
+  ],
+  "/rooms/curses": [
+   "/items/black-candle",
+   "/items/night-light",
+   "/cards/the-sun"
+  ],
+  "/bosses/monstro": [
+   "/items/transcendence",
+   "/items/lost-contact"
+  ],
+  "/bosses/larry-jr": [
+   "/items/cupids-arrow",
+   "/items/technology",
+   "/items/sagittarius",
+   "/trinkets/brown-cap"
+  ],
+  "/bosses/gemini": [
+   "/items/the-common-cold",
+   "/items/moms-contacts"
+  ],
+  "/bosses/steven": [
+   "/items/lost-contact"
+  ],
+  "/bosses/the-duke-of-flies": [
+   "/items/cupids-arrow",
+   "/items/skatole",
+   "/items/tammys-head"
+  ],
+  "/bosses/dingle": [
+   "/items/flush"
+  ],
+  "/bosses/gurglings": [
+   "/items/fate",
+   "/items/transcendence"
+  ],
+  "/bosses/pin": [
+   "/items/moms-contacts",
+   "/items/pyromaniac"
+  ],
+  "/bosses/widow": [
+   "/items/cupids-arrow",
+   "/items/fate"
+  ],
+  "/bosses/blighted-ovum": [
+   "/items/fate",
+   "/items/transcendence"
+  ],
+  "/bosses/the-haunt": [
+   "/items/vade-retro",
+   "/items/boomerang",
+   "/items/dark-arts"
+  ],
+  "/bosses/little-horn": [
+   "/items/gnawed-leaf",
+   "/items/pyromaniac",
+   "/trinkets/safety-scissors"
+  ],
+  "/bosses/rag-man": [
+   "/items/cupids-arrow",
+   "/items/lost-contact"
+  ],
+  "/bosses/turdlings": [
+   "/items/flush",
+   "/items/fate"
+  ],
+  "/bosses/dangle": [
+   "/items/flush",
+   "/items/fate"
+  ],
+  "/bosses/baby-plum": [
+   "/items/lost-contact"
+  ],
+  "/bosses/lil-blub": [
+   "/items/cupids-arrow",
+   "/items/lost-contact"
+  ],
+  "/bosses/wormwood": [
+   "/items/mr-boom",
+   "/items/pyro",
+   "/items/transcendence"
+  ],
+  "/bosses/the-rainmaker": [
+   "/items/vade-retro",
+   "/items/lost-contact"
+  ],
+  "/bosses/min-min": [
+   "/items/lost-contact",
+   "/items/cupids-arrow"
+  ],
+  "/bosses/clog": [
+   "/items/flush",
+   "/items/lost-contact",
+   "/items/transcendence"
+  ],
+  "/bosses/colostomia": [
+   "/items/pyromaniac"
+  ],
+  "/bosses/turdlet": [
+   "/items/meat-cleaver",
+   "/items/mr-boom",
+   "/cards/the-high-priestess"
+  ],
+  "/bosses/chub": [
+   "/items/meat-cleaver",
+   "/items/mr-boom",
+   "/items/best-friend"
+  ],
+  "/bosses/chad": [
+   "/items/mr-boom",
+   "/items/lost-contact"
+  ],
+  "/bosses/gurdy": [
+   "/items/cupids-arrow",
+   "/items/polyphemus"
+  ],
+  "/bosses/gurdy-jr": [
+   "/items/spider-bite",
+   "/items/mr-boom"
+  ],
+  "/bosses/fistula": [
+   "/items/cupids-arrow",
+   "/items/brimstone",
+   "/items/moms-knife"
+  ],
+  "/bosses/mega-fatty": [
+   "/items/lost-contact",
+   "/items/fate"
+  ],
+  "/bosses/mega-maw": [
+   "/items/fire-mind",
+   "/items/lost-contact"
+  ],
+  "/bosses/peep": [
+   "/items/euthanasia",
+   "/items/gods-flesh",
+   "/items/little-horn",
+   "/cards/chaos-card"
+  ],
+  "/bosses/the-stain": [
+   "/items/lost-contact",
+   "/items/polyphemus"
+  ],
+  "/bosses/the-hollow": [
+   "/items/cupids-arrow",
+   "/items/technology",
+   "/items/sagittarius"
+  ],
+  "/bosses/carrion-queen": [
+   "/items/cupids-arrow",
+   "/items/mr-boom",
+   "/items/sagittarius"
+  ],
+  "/bosses/the-husk": [
+   "/items/cupids-arrow",
+   "/items/skatole",
+   "/items/lost-contact"
+  ],
+  "/bosses/polycephalus": [
+   "/items/lost-contact",
+   "/items/polyphemus"
+  ],
+  "/bosses/dark-one": [
+   "/items/lost-contact",
+   "/items/night-light"
+  ],
+  "/bosses/big-horn": [
+   "/items/mr-boom",
+   "/items/pyromaniac",
+   "/items/bobs-brain"
+  ],
+  "/bosses/the-frail": [
+   "/items/fate",
+   "/items/transcendence"
+  ],
+  "/bosses/the-wretched": [
+   "/items/lost-contact",
+   "/items/fate",
+   "/items/cupids-arrow"
+  ],
+  "/bosses/the-forsaken": [
+   "/items/vade-retro"
+  ],
+  "/bosses/rag-mega": [
+   "/items/little-horn"
+  ],
+  "/bosses/bumbino": [
+   "/items/mr-boom",
+   "/items/wooden-nickel"
+  ],
+  "/bosses/tuff-twins": [
+   "/items/terra",
+   "/items/mega-bean",
+   "/items/wait-what"
+  ],
+  "/bosses/the-shell": [
+   "/items/terra",
+   "/items/mega-bean",
+   "/items/wait-what"
+  ],
+  "/bosses/hornfel": [
+   "/items/pyromaniac",
+   "/items/mr-mega"
+  ],
+  "/bosses/great-gideon": [
+   "/items/brimstone",
+   "/items/moms-knife",
+   "/items/ipecac",
+   "/cards/chaos-card"
+  ],
+  "/bosses/singe": [
+   "/items/pyromaniac",
+   "/items/transcendence"
+  ],
+  "/bosses/clutch": [
+   "/items/vade-retro",
+   "/items/eraser",
+   "/items/lost-contact"
+  ],
+  "/bosses/monstro-ii": [
+   "/items/lost-contact"
+  ],
+  "/bosses/loki": [
+   "/items/lost-contact",
+   "/items/spoon-bender"
+  ],
+  "/bosses/the-gate": [
+   "/items/lost-contact",
+   "/items/brimstone"
+  ],
+  "/bosses/mask-of-infamy": [
+   "/items/cupids-arrow",
+   "/items/anemic",
+   "/items/spoon-bender"
+  ],
+  "/bosses/the-adversary": [
+   "/items/lost-contact",
+   "/items/night-light"
+  ],
+  "/bosses/the-cage": [
+   "/items/lost-contact"
+  ],
+  "/bosses/brownie": [
+   "/items/flush",
+   "/items/fate",
+   "/items/lost-contact"
+  ],
+  "/bosses/reap-creep": [
+   "/items/lost-contact",
+   "/items/spoon-bender"
+  ],
+  "/bosses/the-pile": [
+   "/items/orphan-socks",
+   "/items/lost-contact",
+   "/trinkets/callus"
+  ],
+  "/bosses/the-bloat": [
+   "/items/euthanasia",
+   "/items/gods-flesh",
+   "/items/little-horn",
+   "/cards/chaos-card"
+  ],
+  "/bosses/sisters-vis": [
+   "/items/fate",
+   "/items/transcendence"
+  ],
+  "/bosses/mom": [
+   "/items/the-bible",
+   "/cards/the-devil-reversed"
+  ],
+  "/bosses/the-siren": [
+   "/items/lost-contact",
+   "/items/mr-boom"
+  ],
+  "/bosses/the-heretic": [
+   "/items/vade-retro",
+   "/items/pyromaniac",
+   "/items/mr-boom"
+  ],
+  "/bosses/the-visage": [
+   "/items/cupids-arrow",
+   "/items/mr-boom",
+   "/items/ipecac"
+  ],
+  "/bosses/the-horny-boys": [
+   "/items/pyromaniac",
+   "/items/lost-contact"
+  ],
+  "/bosses/teratoma": [
+   "/items/cupids-arrow",
+   "/items/brimstone",
+   "/items/moms-knife"
+  ],
+  "/bosses/scolex": [
+   "/items/cupids-arrow",
+   "/items/spoon-bender",
+   "/items/pyromaniac"
+  ],
+  "/bosses/lokii": [
+   "/items/lost-contact",
+   "/items/spoon-bender"
+  ],
+  "/bosses/mr-fred": [
+   "/items/lost-contact",
+   "/items/fate"
+  ],
+  "/bosses/daddy-long-legs": [
+   "/items/magic-mushroom",
+   "/items/spoon-bender"
+  ],
+  "/bosses/triachnid": [
+   "/items/fate",
+   "/items/transcendence",
+   "/items/spoon-bender"
+  ],
+  "/bosses/blastocyst": [
+   "/items/lost-contact",
+   "/items/cupids-arrow"
+  ],
+  "/bosses/mama-gurdy": [
+   "/items/transcendence",
+   "/items/lost-contact",
+   "/items/fate",
+   "/trinkets/callus"
+  ],
+  "/bosses/the-matriarch": [
+   "/items/cupids-arrow",
+   "/items/brimstone"
+  ],
+  "/bosses/moms-heart": [
+   "/items/the-bible",
+   "/items/lost-contact",
+   "/items/brimstone",
+   "/cards/the-devil-reversed"
+  ],
+  "/bosses/it-lives": [
+   "/items/the-bible",
+   "/items/lost-contact",
+   "/items/brimstone",
+   "/cards/the-devil-reversed"
+  ],
+  "/bosses/rotgut": [
+   "/items/holy-mantle",
+   "/items/lost-contact"
+  ],
+  "/bosses/the-scourge": [
+   "/items/meat-cleaver",
+   "/items/lost-contact",
+   "/items/brimstone"
+  ],
+  "/bosses/chimera": [
+   "/items/transcendence",
+   "/items/holy-mantle"
+  ],
+  "/bosses/famine": [
+   "/items/cupids-arrow",
+   "/items/lost-contact"
+  ],
+  "/bosses/pestilence": [
+   "/items/fate",
+   "/items/transcendence",
+   "/items/pyromaniac"
+  ],
+  "/bosses/war": [
+   "/items/pyromaniac",
+   "/items/lost-contact"
+  ],
+  "/bosses/death": [
+   "/items/lost-contact",
+   "/items/holy-mantle"
+  ],
+  "/bosses/conquest": [
+   "/items/brimstone",
+   "/items/cupids-arrow",
+   "/items/lost-contact"
+  ],
+  "/bosses/headless-horseman": [
+   "/items/pyromaniac",
+   "/items/fate",
+   "/items/transcendence"
+  ],
+  "/bosses/the-fallen": [
+   "/items/mr-boom",
+   "/items/lost-contact",
+   "/items/brimstone"
+  ],
+  "/bosses/hush": [
+   "/items/holy-mantle",
+   "/items/lost-contact",
+   "/items/brimstone"
+  ],
+  "/bosses/isaac": [
+   "/items/holy-mantle",
+   "/items/remote-detonator",
+   "/items/lost-contact"
+  ],
+  "/bosses/blue-baby": [
+   "/items/holy-mantle",
+   "/items/lost-contact",
+   "/items/cupids-arrow"
+  ],
+  "/bosses/satan": [
+   "/items/lost-contact",
+   "/items/holy-mantle",
+   "/items/brimstone"
+  ],
+  "/bosses/the-lamb": [
+   "/items/holy-mantle",
+   "/items/lost-contact",
+   "/items/night-light"
+  ],
+  "/bosses/mega-satan": [
+   "/items/holy-mantle",
+   "/items/lost-contact",
+   "/items/brimstone"
+  ],
+  "/bosses/delirium": [
+   "/items/holy-mantle",
+   "/items/sacred-heart",
+   "/items/polyphemus"
+  ],
+  "/bosses/mother": [
+   "/items/holy-mantle",
+   "/items/spirit-sword",
+   "/items/lost-contact"
+  ],
+  "/bosses/dogma": [
+   "/items/holy-mantle",
+   "/items/evil-charm",
+   "/items/stop-watch"
+  ],
+  "/bosses/ultra-harbingers": [
+   "/items/holy-mantle",
+   "/items/euthanasia",
+   "/items/lost-contact",
+   "/trinkets/safety-scissors"
+  ],
+  "/bosses/the-beast": [
+   "/items/holy-mantle",
+   "/items/sprinkler",
+   "/items/sacred-heart",
+   "/pills/im-drowsy"
+  ],
+  "/bosses/ultra-greed": [
+   "/items/holy-mantle",
+   "/items/e-coli",
+   "/items/brimstone"
+  ],
+  "/bosses/seven-deadly-sins": [
+   "/items/contagion",
+   "/items/mr-boom"
+  ],
+  "/bosses/krampus": [
+   "/items/lost-contact",
+   "/items/holy-mantle"
+  ],
+  "/bosses/uriel-and-gabriel": [
+   "/items/mr-boom",
+   "/items/lost-contact"
+  ],
+  "/challenges/pitch-black": [
+   "/items/false-phd",
+   "/items/the-halo"
+  ],
+  "/challenges/high-brow": [
+   "/items/skatole",
+   "/items/dirty-mind",
+   "/items/brimstone"
+  ],
+  "/challenges/head-trauma": [
+   "/items/a-lump-of-coal",
+   "/items/dark-matter",
+   "/items/lost-contact",
+   "/items/polyphemus"
+  ],
+  "/challenges/darkness-falls": [
+   "/items/dark-bum",
+   "/items/brimstone",
+   "/items/moms-knife"
+  ],
+  "/challenges/the-tank": [
+   "/items/lord-of-the-pit",
+   "/items/spirit-of-the-night",
+   "/pills/speed-up"
+  ],
+  "/challenges/solar-system": [
+   "/items/bffs",
+   "/items/hive-mind",
+   "/items/guppys-head",
+   "/items/stop-watch",
+   "/trinkets/duct-tape"
+  ],
+  "/challenges/suicide-king": [
+   "/items/pyromaniac",
+   "/items/dr-fetus",
+   "/items/cube-of-meat",
+   "/items/ball-of-bandages"
+  ],
+  "/challenges/cat-got-your-tongue": [
+   "/items/9-volt",
+   "/items/car-battery",
+   "/items/the-battery",
+   "/items/hive-mind"
+  ],
+  "/challenges/demo-man": [
+   "/items/pyromaniac",
+   "/items/rocket-in-a-jar",
+   "/items/lord-of-the-pit",
+   "/items/spirit-of-the-night"
+  ],
+  "/challenges/cursed": [
+   "/items/placenta",
+   "/items/giant-cell",
+   "/items/charm-of-the-vampire"
+  ],
+  "/challenges/glass-cannon": [
+   "/items/pyromaniac",
+   "/items/cube-of-meat",
+   "/items/ball-of-bandages",
+   "/items/sacrificial-dagger"
+  ],
+  "/challenges/when-life-gives-you-lemons": [
+   "/items/shoop-da-whoop",
+   "/trinkets/lost-cork"
+  ],
+  "/challenges/beans": [
+   "/items/the-candle",
+   "/items/red-candle",
+   "/items/boomerang",
+   "/items/remote-detonator",
+   "/cards/2-of-clubs"
+  ],
+  "/challenges/its-in-the-cards": [
+   "/items/little-baggy",
+   "/items/echo-chamber",
+   "/trinkets/endless-nameless",
+   "/cards/joker",
+   "/cards/the-lovers"
+  ],
+  "/challenges/slow-roll": [
+   "/items/tammys-head",
+   "/items/guppys-head",
+   "/items/chocolate-milk",
+   "/items/spirit-of-the-night",
+   "/items/dead-dove",
+   "/items/notched-axe"
+  ],
+  "/challenges/computer-savvy": [
+   "/items/thunder-thighs",
+   "/items/leo",
+   "/items/dead-dove",
+   "/items/spirit-of-the-night",
+   "/items/ouija-board"
+  ],
+  "/challenges/waka-waka": [
+   "/items/cursed-eye",
+   "/items/tammys-head",
+   "/items/moms-knife",
+   "/items/pyro"
+  ],
+  "/challenges/the-host": [
+   "/items/hive-mind",
+   "/items/moms-purse",
+   "/items/smelter",
+   "/items/jar-of-flies",
+   "/items/spider-mod",
+   "/items/plum-flute",
+   "/items/skatole"
+  ],
+  "/challenges/the-family-man": [
+   "/items/sacrificial-dagger",
+   "/items/hive-mind",
+   "/items/lil-brimstone",
+   "/items/incubus"
+  ],
+  "/challenges/purist": [
+   "/items/the-bible",
+   "/items/diplopia",
+   "/items/coupon",
+   "/items/mr-me",
+   "/cards/the-devil-reversed",
+   "/cards/credit-card"
+  ],
+  "/challenges/xxxxxxxxl": [
+   "/items/little-c-h-a-d",
+   "/items/the-compass",
+   "/items/treasure-map",
+   "/items/sol",
+   "/items/terra",
+   "/items/mercurius",
+   "/cards/the-emperor",
+   "/cards/the-stars",
+   "/cards/the-hermit"
+  ],
+  "/challenges/speed": [
+   "/items/stop-watch",
+   "/items/taurus",
+   "/items/the-bible",
+   "/items/the-wafer",
+   "/items/yum-heart",
+   "/items/blank-card",
+   "/trinkets/cancer",
+   "/cards/the-emperor",
+   "/cards/the-sun"
+  ],
+  "/challenges/blue-bomber": [
+   "/trinkets/broken-remote"
+  ],
+  "/challenges/pay-to-play": [
+   "/items/a-quarter",
+   "/items/a-dollar",
+   "/items/coupon",
+   "/items/rune-bag",
+   "/trinkets/counterfeit-penny",
+   "/trinkets/lucky-rock",
+   "/trinkets/store-credit",
+   "/cards/2-of-diamonds",
+   "/cards/credit-card",
+   "/cards/the-emperor"
+  ],
+  "/challenges/have-a-heart": [
+   "/items/adrenaline",
+   "/items/placebo",
+   "/items/blank-card",
+   "/items/sol",
+   "/items/bozo",
+   "/cards/the-sun",
+   "/pills/full-health"
+  ],
+  "/challenges/i-rule": [
+   "/items/brimstone",
+   "/items/godhead",
+   "/items/holy-light"
+  ],
+  "/challenges/brains": [
+   "/items/incubus",
+   "/items/succubus",
+   "/items/lil-brimstone",
+   "/items/demon-baby",
+   "/items/rotten-baby",
+   "/items/sharp-straw"
+  ],
+  "/challenges/pride-day": [
+   "/pills/gulp"
+  ],
+  "/challenges/onans-streak": [
+   "/items/isaacs-heart",
+   "/items/rubber-cement",
+   "/items/toxic-shock",
+   "/items/holy-mantle",
+   "/items/tech-5"
+  ],
+  "/challenges/the-guardian": [
+   "/items/the-bible",
+   "/items/the-wafer",
+   "/items/polyphemus",
+   "/items/ipecac",
+   "/cards/chaos-card"
+  ],
+  "/challenges/backasswards": [
+   "/items/the-wafer",
+   "/items/gnawed-leaf",
+   "/items/trinity-shield",
+   "/items/magic-8-ball",
+   "/items/starter-deck",
+   "/items/booster-pack",
+   "/items/pyromaniac",
+   "/cards/the-fool",
+   "/cards/the-hermit",
+   "/cards/the-moon"
+  ],
+  "/challenges/aprils-fool": [
+   "/items/transcendence",
+   "/items/lost-contact"
+  ],
+  "/challenges/pokey-mans": [
+   "/items/the-battery",
+   "/items/bffs"
+  ],
+  "/challenges/ultra-hard": [
+   "/items/holy-mantle",
+   "/items/the-gamekid",
+   "/items/charm-of-the-vampire"
+  ],
+  "/challenges/pong": [
+   "/items/tammys-head",
+   "/items/shoop-da-whoop",
+   "/items/bobs-rotten-head",
+   "/items/sad-bombs",
+   "/items/tear-detonator",
+   "/items/the-inner-eye",
+   "/items/mutant-spider"
+  ],
+  "/challenges/scat-man": [
+   "/items/the-candle",
+   "/items/red-candle",
+   "/items/sharp-plug"
+  ],
+  "/challenges/bloody-mary": [
+   "/items/fanny-pack",
+   "/items/charm-of-the-vampire"
+  ],
+  "/challenges/baptism-by-fire": [
+   "/items/jar-of-flies",
+   "/items/the-candle",
+   "/items/red-candle",
+   "/items/lil-brimstone",
+   "/items/rotten-baby"
+  ],
+  "/challenges/isaacs-awakening": [
+   "/trinkets/broken-remote"
+  ],
+  "/challenges/seeing-double": [
+   "/items/jacobs-ladder",
+   "/items/polyphemus",
+   "/items/eraser",
+   "/items/the-necronomicon",
+   "/items/the-bible",
+   "/items/glowing-hourglass",
+   "/cards/chaos-card",
+   "/cards/the-high-priestess",
+   "/cards/ace-of-hearts"
+  ],
+  "/challenges/pica-run": [
+   "/trinkets/cancer",
+   "/trinkets/curved-horn",
+   "/trinkets/crystal-key",
+   "/trinkets/isaacs-fork",
+   "/trinkets/mothers-kiss",
+   "/trinkets/maggys-faith",
+   "/trinkets/brain-worm",
+   "/trinkets/aaa-battery",
+   "/trinkets/number-magnet"
+  ],
+  "/challenges/hot-potato": [
+   "/items/serpents-kiss",
+   "/items/the-virus",
+   "/items/pyromaniac",
+   "/items/book-of-shadows",
+   "/items/gnawed-leaf",
+   "/items/moms-heels"
+  ],
+  "/challenges/cantripped": [
+   "/items/the-bible",
+   "/items/plan-c",
+   "/items/mama-mega",
+   "/items/forget-me-now",
+   "/trinkets/no"
+  ],
+  "/challenges/red-redemption": [
+   "/items/the-compass",
+   "/items/treasure-map",
+   "/items/crystal-ball",
+   "/items/book-of-secrets",
+   "/items/teleport",
+   "/items/the-satanic-bible",
+   "/cards/the-world",
+   "/cards/the-sun",
+   "/cards/the-stars"
+  ],
+  "/challenges/delete-this": [
+   "/trinkets/curved-horn",
+   "/trinkets/cancer",
+   "/cards/death",
+   "/cards/the-sun"
   ]
  }
 }

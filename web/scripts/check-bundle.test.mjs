@@ -121,6 +121,21 @@ describe("bundle check", () => {
     ]);
   });
 
+  it("holds the guides to the same rule, in a chunk of their own", () => {
+    const files = { ...SPLIT, "guides-f6.js": "guides" };
+    const chunks = (held) => report({ "index-a1.js": APP, "data-b2.js": DATA, "vendor-c3.js": VENDOR, "guides-f6.js": held });
+    const alone = chunks(["data/guides.json"]);
+    expect(checkBundle(fakeDist(files, preload("data-b2.js")), alone)).toEqual([]);
+    expect(checkBundle(fakeDist(files, preload("data-b2.js", "guides-f6.js")), alone)).toEqual([
+      "index.html modulepreloads guides-f6.js, which pages load on demand",
+    ]);
+    // Their index is in every page's lists and titles: it belongs with the rest of the data.
+    expect(checkBundle(fakeDist(files, preload("data-b2.js")), chunks(["data/guides.json", "data/guide-index.json"]))).toEqual([
+      "data/guide-index.json is in guides-f6.js, not in one data chunk",
+      "data/guides.json is in guides-f6.js, not alone in one guides chunk",
+    ]);
+  });
+
   it("holds the strategies to the same rule, in a chunk of their own", () => {
     const files = { ...SPLIT, "strategies-e5.js": "strategies" };
     const chunks = (more) => report({ "index-a1.js": APP, "data-b2.js": DATA, "vendor-c3.js": VENDOR, ...more });
