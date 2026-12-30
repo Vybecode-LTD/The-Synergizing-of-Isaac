@@ -72,7 +72,7 @@ def failures(results: list[tuple[str, str | None]]) -> set[str]:
 def test_every_check_passes_against_the_image_as_ci_runs_it(ci_site: Fetch) -> None:
     results = smoke.run(ci_site, CI)
     assert results == [(name, None) for name, _, _ in smoke.CHECKS]
-    assert len(results) == 15
+    assert len(results) == 16
 
 
 def test_every_check_but_the_paid_one_passes_against_production(
@@ -142,6 +142,10 @@ BREAKS: list[tuple[set[str], str, Callable[[Reply], Reply]]] = [
     ),
     ({"strategies"}, "/strategies/hush", lambda r: replace(r, body=r.body.replace(b"page-strategies", b"other"))),
     ({"strategies"}, "/strategies/azazel", lambda r: replace(r, status=404)),
+    # A guide's page sent without its own words, one gone, and a list that lost its pages.
+    ({"guides"}, "/bosses/monstro", lambda r: replace(r, body=r.body.replace(b"page-guides", b"other"))),
+    ({"guides"}, "/challenges/pong", lambda r: replace(r, status=404)),
+    ({"guides"}, "/rooms", lambda r: replace(r, body=r.body.replace(b'href="/rooms/', b'href="/'))),
     (
         {"missing page"},
         "/items/nope",
@@ -238,7 +242,7 @@ def test_a_site_that_does_not_answer_fails_every_check_without_crashing() -> Non
         raise ConnectionRefusedError("nothing is listening")
 
     results = smoke.run(down, CI)
-    assert len(results) == 15
+    assert len(results) == 16
     assert all(error is not None and "ConnectionRefusedError" in error for _, error in results)
 
 
@@ -252,7 +256,7 @@ def test_the_command_reports_each_check_and_exits_by_the_result(
     monkeypatch.setattr(smoke, "http_fetch", lambda base, timeout=20.0: ci_site)
     assert smoke.main(["http://site", "--ai", "off"]) == 0
     out = capsys.readouterr().out
-    assert "ok    sprite sheets" in out and out.rstrip().endswith("15 of 15 checks passed against http://site")
+    assert "ok    sprite sheets" in out and out.rstrip().endswith("16 of 16 checks passed against http://site")
 
     def broken(method: str, path: str, body: bytes | None) -> Reply:
         reply = ci_site(method, path, body)
@@ -262,7 +266,7 @@ def test_the_command_reports_each_check_and_exits_by_the_result(
     assert smoke.main(["http://site", "--ai", "off"]) == 1
     out = capsys.readouterr().out
     # The headers check reads /api/health too, and the analyze check will not ask without it.
-    assert "FAIL  health: /api/health answered 500, expected 200" in out and "12 of 15 checks passed" in out
+    assert "FAIL  health: /api/health answered 500, expected 200" in out and "13 of 16 checks passed" in out
 
 
 def test_the_command_refuses_an_address_that_is_not_http() -> None:

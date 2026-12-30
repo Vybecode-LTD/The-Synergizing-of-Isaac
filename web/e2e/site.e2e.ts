@@ -24,6 +24,10 @@ const STRATEGIES = JSON.parse(readFileSync(new URL("../../data/strategies.json",
   characters: Record<string, { short: string; approaches: { name: string }[]; paths: Record<string, string> }>;
 };
 const STRATEGIES_CHUNK = /\/assets\/strategies-[\w-]+\.js$/;
+const read = (name: string) => JSON.parse(readFileSync(new URL(`../../data/${name}`, import.meta.url), "utf-8")) as unknown;
+const GUIDE_INDEX = read("guide-index.json") as Record<"rooms" | "bosses" | "challenges", { slug: string; name: string }[]>;
+const GUIDES = read("guides.json") as Record<string, Record<string, { short: string; parts: Record<string, string[]> }>>;
+const GUIDES_CHUNK = /\/assets\/guides-[\w-]+\.js$/;
 
 /**
  * Holds a chunk back until `release()`: what is on the page meanwhile came with the page.
@@ -667,6 +671,99 @@ test.describe("the strategies", () => {
   });
 });
 
+// dev plans/contracts/guides.md
+test.describe("the guides", () => {
+  test.use({ viewport: DESKTOP, colorScheme: "light", serviceWorkers: "block" });
+
+  test("the strategies and the footer lead to all three, and each list to every page on it", async ({ page }) => {
+    await page.goto("/strategies");
+    const more = page.getByRole("region", { name: "More guides" });
+    for (const [section, name] of [["rooms", "Rooms"], ["bosses", "Bosses"], ["challenges", "Challenges"]] as const) {
+      await expect(more.locator(`a[href="/${section}"]`)).toBeVisible();
+      await page.getByRole("navigation", { name: "More pages" }).getByRole("link", { name, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`/${section}$`));
+      await expect(h1(page)).toHaveText(name);
+      const links = page.locator(`main a[href^="/${section}/"]`);
+      await expect(links).toHaveCount(GUIDE_INDEX[section].length);
+      await page.goBack();
+    }
+  });
+
+  test("a boss leads on to the next page of its kind, and a challenge to what it unlocks", async ({ page }) => {
+    await page.goto("/bosses");
+    await page.locator('main a[href="/bosses/dogma"]').click();
+    await expect(h1(page)).toHaveText("Dogma");
+    await expect(page).toHaveTitle("Dogma Boss Guide: Binding of Isaac | isaac.toys");
+    for (const line of GUIDES.bosses!.dogma!.parts.beat!) await expect(page.getByText(line)).toBeVisible();
+    await page.getByRole("region", { name: "See also" }).getByRole("link", { name: "The Beast", exact: true }).click();
+    await expect(h1(page)).toHaveText("The Beast");
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+
+    await page.goto("/challenges/darkness-falls");
+    await page.getByRole("link", { name: "Rune of Dagaz" }).click();
+    await expect(page).toHaveURL(/\/unlocks#achievement-92$/);
+    await expect(page.locator("#achievement-92")).toBeInViewport();
+  });
+
+  for (const path of ["/rooms/sacrifice-room", "/bosses/hush", "/challenges/pong"]) {
+    test(`${path} has all its words before the chunk arrives, and nothing moves when it does`, async ({ page }) => {
+      const chunk = await hold(page, GUIDES_CHUNK);
+      expect((await page.goto(path))?.status()).toBe(200);
+      await chunk.asked;
+      const [, section, slug] = path.split("/");
+      await expect(page.getByText(GUIDES[section!]![slug!]!.short)).toBeVisible();
+      const parts = page.locator("main .section");
+      const boxes = () => parts.evaluateAll((all) => all.map((n) => [n.getBoundingClientRect().top + scrollY, n.textContent]));
+      const before = await boxes();
+      expect(before.length).toBeGreaterThanOrEqual(4);
+      const arrived = page.waitForResponse((r) => GUIDES_CHUNK.test(r.url()));
+      chunk.release();
+      expect((await arrived).ok()).toBe(true);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      expect(await boxes()).toEqual(before);
+    });
+  }
+
+  test("a list never asks for the guides, and a page reached from it waits for them", async ({ page }) => {
+    const chunk = await hold(page, GUIDES_CHUNK);
+    await page.goto("/rooms");
+    await expect(h1(page)).toHaveText("Rooms");
+    await page.waitForLoadState("networkidle");
+    expect(chunk.count()).toBe(0);
+    await page.locator('main a[href="/rooms/shop"]').click();
+    await expect(page.getByRole("status")).toBeVisible();
+    await chunk.asked;
+    chunk.release();
+    await expect(page.getByText(GUIDES.rooms!.shop!.short)).toBeVisible();
+    await expect(page.getByRole("status")).toHaveCount(0);
+  });
+
+  test("a boss's health stands in the middle of its tile, however many digits it has", async ({ page }) => {
+    await page.goto("/bosses");
+    const tiles = page.locator("main .tile");
+    await expect(tiles).toHaveCount(GUIDE_INDEX.bosses.length);
+    const off = await tiles.evaluateAll((all) => {
+      const middle = (el: Element) => el.getBoundingClientRect().x + el.getBoundingClientRect().width / 2;
+      return all.filter((t) => Math.abs(middle(t.querySelector(".guide-health > *")!) - middle(t)) > 1).map((t) => t.textContent);
+    });
+    expect(off).toEqual([]);
+  });
+
+  test("the skip link still leads to the page's own content", async ({ page }) => {
+    await page.goto("/rooms");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("main")).toBeFocused();
+  });
+
+  test("an address with no guide is a real 404", async ({ page, problems }) => {
+    expect((await page.goto("/bosses/nobody"))?.status()).toBe(404);
+    await expect(h1(page)).toHaveText("This room is empty");
+    problems.splice(0, problems.length, ...problems.filter((p) => !/status of 404/.test(p)));
+  });
+});
+
 // dev plans/contracts/layout-polish.md, sections 2 and 3
 for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const) {
   test.describe(`the layout, ${name}`, () => {
@@ -677,6 +774,7 @@ for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const
       for (const path of [
         "/", "/?i=118.38", "/items/the-bible", "/trinkets/swallowed-penny", "/characters/cain", "/cards/temperance",
         "/cards", "/unlocks", "/about", "/strategies", "/strategies/azazel", "/strategies/the-beast",
+        "/rooms", "/rooms/sacrifice-room", "/bosses", "/bosses/seven-deadly-sins", "/challenges", "/challenges/pong",
       ]) {
         await page.goto(path);
         const parts = page.locator(".page > * + :is(.section, .page)");
@@ -836,7 +934,7 @@ test.describe("phone", () => {
     }
   });
 
-  for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/unlocks", "/about", "/admin", "/strategies", "/strategies/tainted-magdalene", "/strategies/the-beast"]) {
+  for (const path of ["/", "/?i=118.38", "/items/brimstone", "/synergies", "/unlocks", "/about", "/admin", "/strategies", "/strategies/tainted-magdalene", "/strategies/the-beast", "/rooms", "/rooms/sacrifice-room", "/bosses", "/bosses/seven-deadly-sins", "/challenges/darkness-falls"]) {
     test(`no sideways scroll at phone width on ${path}`, async ({ page }) => {
       await page.goto(path);
       await expect(h1(page)).toBeVisible();

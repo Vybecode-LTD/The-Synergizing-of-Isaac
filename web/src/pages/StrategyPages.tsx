@@ -1,27 +1,26 @@
 import type { ReactNode } from "react";
 import { Link, useParams } from "react-router";
+import { Lines, PickupArt, PickupTiles, Sources } from "../components/Advice";
 import { Tag } from "../components/Badges";
 import { Breadcrumb, Entity, FactRow, PageHead, TilePreview } from "../components/Browse";
 import { BuildAs } from "../components/BuildAs";
 import { CharacterGrid } from "../components/CharacterGrid";
 import { Icon } from "../components/Icon";
 import { Section } from "../components/Section";
-import { PocketArt, Portrait, Sprite } from "../components/Sprite";
-import { wikiPageUrl } from "../engine/browse";
+import { Portrait, Sprite } from "../components/Sprite";
 import { gameData } from "../engine/data";
 import {
   type CharacterNotes,
   characterStrategy,
   type NamedPickups,
   pathRewards,
-  type StrategyPickup,
   strategyPickups,
-  type StrategySource,
 } from "../engine/strategies";
 import type { Character, RunPath } from "../engine/types";
 import { usePage } from "../hooks/usePage";
 import { useStrategies } from "../hooks/useStrategies";
 import { fill, joinNames, pageContent, siteValues } from "../seo";
+import { GuideLinks } from "./GuidePages";
 import { NotFoundPage } from "./NotFoundPage";
 
 /**
@@ -43,19 +42,6 @@ function pathArt(path: RunPath): { kind: "item" | "trinket"; id: number }[] {
   }));
 }
 
-function PickupArt({ pickup, scale = 1 }: { pickup: StrategyPickup; scale?: 1 | 2 }) {
-  switch (pickup.list) {
-    case "items":
-      return <Sprite kind="item" id={pickup.record.id} scale={scale} />;
-    case "trinkets":
-      return <Sprite kind="trinket" id={pickup.record.id} scale={scale} />;
-    case "cards":
-      return <PocketArt type={pickup.record.type} scale={scale} />;
-    case "pills":
-      return <PocketArt type="pill" scale={scale} />;
-  }
-}
-
 /** "Look for": the pickups an approach names, each a picture and a link. Nothing where it names none. */
 function LookFor({ named }: { named: NamedPickups }) {
   const pickups = strategyPickups(named, gameData);
@@ -74,32 +60,6 @@ function LookFor({ named }: { named: NamedPickups }) {
         ))}
       </ul>
     </div>
-  );
-}
-
-/** What helps on a path, or what to leave alone, each a tile as on every other list of pickups. */
-function PickupTiles({ named }: { named: NamedPickups }) {
-  return (
-    <ul className="tile-grid" role="list">
-      {strategyPickups(named, gameData).map((pickup) => (
-        <li key={`${pickup.list}-${pickup.record.id}`}>
-          <Link className="tile" to={`/${pickup.list}/${pickup.record.slug}`}>
-            <PickupArt pickup={pickup} scale={2} />
-            <span className="tile__name">{pickup.record.name}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Lines({ lines, size }: { lines: readonly string[]; size?: "lead" }) {
-  return (
-    <ul className="strategy-lines" data-size={size}>
-      {lines.map((line) => (
-        <li key={line}>{line}</li>
-      ))}
-    </ul>
   );
 }
 
@@ -149,24 +109,6 @@ function StrategyNote({ art, to, name, character, path, notes }: NoteProps) {
   );
 }
 
-/** Whose words these are, and the wiki pages their facts were read on. */
-function Sources({ sources }: { sources: readonly StrategySource[] }) {
-  return (
-    <p className="entity__note">
-      {words.advice} {words.sources}:{" "}
-      {sources.map((source, index) => (
-        <span key={source.page}>
-          {index > 0 && ", "}
-          <a className="text-link" href={wikiPageUrl(source.page)}>
-            {fill(words.source, { page: source.page, revision: source.revision })}
-          </a>
-        </span>
-      ))}
-      .
-    </p>
-  );
-}
-
 /** In place of the advice until it arrives, or for good when it can't be fetched. */
 function Waiting({ failed }: { failed: boolean }) {
   return (
@@ -202,6 +144,7 @@ export function StrategiesPage() {
         to="/strategies"
       />
       <CharacterGrid id="tainted" title={words.tainted} list={TAINTED} to="/strategies" />
+      <GuideLinks />
     </div>
   );
 }

@@ -12,14 +12,15 @@ const dataPrefix = `${data.replaceAll("\\", "/").toLowerCase()}/`;
 const inData = (id: string) => id.endsWith(".json") && id.replaceAll("\\", "/").toLowerCase().startsWith(dataPrefix);
 const isFile = (id: string, name: string) => inData(id) && id.replaceAll("\\", "/").toLowerCase().endsWith(`/${name}`);
 /**
- * The game's own descriptions (dev plans/contracts/game-descriptions.md) and the strategies (dev
- * plans/contracts/strategies.md): loaded on demand, so each in a chunk of its own. With them the data chunk
+ * The game's own descriptions (dev plans/contracts/game-descriptions.md), the strategies (strategies.md) and
+ * the guides (guides.md): loaded on demand, so each in a chunk of its own. With them the data chunk
  * would pass 500 kB, and the builder opens without them.
  */
 const isDetails = (id: string) => isFile(id, "details.json");
 const isStrategies = (id: string) => isFile(id, "strategies.json");
+const isGuides = (id: string) => isFile(id, "guides.json");
 /** A JSON file from the repository's data/ folder that every page needs, however the bundler spells the path. */
-const isGameData = (id: string) => inData(id) && !isDetails(id) && !isStrategies(id);
+const isGameData = (id: string) => inData(id) && !isDetails(id) && !isStrategies(id) && !isGuides(id);
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 /**
@@ -90,6 +91,7 @@ export default defineConfig({
             { name: "data", test: isGameData },
             { name: "details", test: isDetails },
             { name: "strategies", test: isStrategies },
+            { name: "guides", test: isGuides },
             { name: "vendor", test: /[\\/]node_modules[\\/]/ },
           ],
         },

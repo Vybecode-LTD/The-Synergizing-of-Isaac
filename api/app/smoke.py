@@ -136,6 +136,15 @@ def check_strategies(fetch: Fetch, options: Options) -> None:
     expect('id="page-strategies"' in path, "/strategies/hush was sent without its own strategy")
 
 
+def check_guides(fetch: Fetch, options: Options) -> None:
+    for section, one, least in (("rooms", "sacrifice-room", 20), ("bosses", "monstro", 80), ("challenges", "pong", 45)):
+        listed = set(re.findall(rf'href="/{section}/([a-z0-9-]+)"', get(fetch, f"/{section}").text))
+        expect(len(listed) >= least, f"/{section} lists {len(listed)} pages, expected {least} or more")
+        page = get(fetch, f"/{section}/{one}").text
+        expect(page.count("<h1") == 1, f"/{section}/{one} has {page.count('<h1')} h1 elements")
+        expect('id="page-guides"' in page, f"/{section}/{one} was sent without its own guide")
+
+
 def check_missing_page(fetch: Fetch, options: Options) -> None:
     reply = get(fetch, "/items/nope", status=404)
     expect(reply.type == "text/html", f"/items/nope is {reply.type}")
@@ -242,6 +251,7 @@ CHECKS: list[tuple[str, Check, Callable[[Options], bool]]] = [
     ("sprite sheets", check_sprites, lambda o: True),
     ("item page", check_item_page, lambda o: True),
     ("strategies", check_strategies, lambda o: True),
+    ("guides", check_guides, lambda o: True),
     ("missing page", check_missing_page, lambda o: True),
     ("missing file", check_missing_file, lambda o: True),
     ("missing endpoint", check_missing_endpoint, lambda o: True),

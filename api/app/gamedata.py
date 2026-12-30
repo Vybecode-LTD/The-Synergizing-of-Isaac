@@ -152,6 +152,10 @@ class GameData:
     # character, on them (dev plans/contracts/strategies.md).
     paths: list[dict[str, Any]] = field(default_factory=list)
     strategies: dict[str, Any] = field(default_factory=dict)
+    # data/guide-index.json: every room, boss and challenge with a page, and data/guides.json: what the page says
+    # (dev plans/contracts/guides.md).
+    guide_index: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    guides: dict[str, dict[str, dict[str, Any]]] = field(default_factory=dict)
     # The curated entries by their pickups, sorted, whatever characters they need.
     synergies_by_pieces: dict[tuple[tuple[int, ...], tuple[int, ...]], list[str]] = field(default_factory=dict)
 
@@ -210,6 +214,8 @@ class GameData:
             pills=read("pills.json"),
             paths=read("paths.json"),
             strategies=read("strategies.json"),
+            guide_index=read("guide-index.json"),
+            guides=read("guides.json"),
         )
 
     # ------------------------------------------------------------ pools and transformations
@@ -331,6 +337,18 @@ class GameData:
     def strategy_pickups(self, record: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
         """(list, record) for every pickup a strategy names: its items, trinkets, cards, then pills."""
         return [(kind, known[name]) for kind, known in self._by_name.items() for name in record.get(kind, [])]
+
+    # ------------------------------------------------------------ guides
+    # dev plans/contracts/guides.md; mirrors web/src/engine/guides.ts.
+
+    def guide(self, section: str, slug: str) -> dict[str, Any] | None:
+        """A room, boss or challenge by its address, or None."""
+        return next((g for g in self.guide_index.get(section, []) if g["slug"] == slug), None)
+
+    def guide_groups(self, section: str) -> list[tuple[str, list[dict[str, Any]]]]:
+        """(heading, entries) for each group of a section, in the order its page lists them."""
+        groups = self.content["pages"]["guideWords"][section]["groups"]
+        return [(name, [g for g in self.guide_index[section] if g["group"] == key]) for key, name in groups.items()]
 
     def pool_names(self, record: dict[str, Any]) -> list[str]:
         """The pools an item is found in, by the names the pages show, A to Z."""

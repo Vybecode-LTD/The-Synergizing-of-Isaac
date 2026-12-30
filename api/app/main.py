@@ -311,6 +311,8 @@ def create_app(
             head += "\n    " + own_lines
         if own_strategy := server_copy.strategies_tag(described, view):
             head += "\n    " + own_strategy
+        if own_guide := server_copy.guides_tag(described, view):
+            head += "\n    " + own_guide
         if settings.indexable and path != "admin" and not path.startswith("admin/"):
             head += "\n    " + ANALYTICS_TAG
         body = server_copy.render_copy(described, view, domain)

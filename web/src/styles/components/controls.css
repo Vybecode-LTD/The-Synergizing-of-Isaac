@@ -1,11 +1,10 @@
 /* Icon, Button, IconButton, text links and form fields: chunky, ink-outlined, pressable. */
 @layer components {
   .icon {
-    --icon-size: var(--size-icon);
-
+    /* `--icon-size` is for what holds the icon to set, where it stands in for a picture. */
     flex: none;
-    inline-size: var(--icon-size);
-    block-size: var(--icon-size);
+    inline-size: var(--icon-size, var(--size-icon));
+    block-size: var(--icon-size, var(--size-icon));
     fill: none;
     stroke: currentcolor;
     stroke-width: var(--stroke-ink);

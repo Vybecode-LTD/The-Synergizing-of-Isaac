@@ -1242,6 +1242,7 @@ def validate(data_dir: Path = DATA) -> list[str]:
     problems += validate_details(data_dir, items, trinkets, characters)
     problems += validate_pocket(data_dir, {a["id"] for a in achievements})
     problems += validate_strategies(data_dir, items, trinkets, characters, achievements)
+    problems += validate_guides(data_dir, items, trinkets, characters, achievements)
     return problems
 
 
@@ -1418,6 +1419,111 @@ def validate_strategies(
         wrong = [c["name"] for c in characters if c.get("marks") != marks[c["slug"]]]
         if wrong:
             problems.append(f"characters.json: marks are not what build makes ({', '.join(wrong)}): run build")
+    return problems
+
+
+GUIDE_SECTIONS = ("rooms", "bosses", "challenges")
+# The parts a page may do without: not everything has a trap in it.
+GUIDE_OPTIONAL = {"careful"}
+CHALLENGES = 45
+
+
+def validate_guides(
+    data_dir: Path, items: list[dict], trinkets: list[dict], characters: list[dict], achievements: list[dict]
+) -> list[str]:
+    """guide-index.json and guides.json, both edited by hand: a page for every room, boss and challenge in the
+    index, with every part written, no name the site doesn't know, no sentence used twice and a source
+    (dev plans/contracts/guides.md)."""
+    if not (data_dir / "guide-index.json").exists() or not (data_dir / "guides.json").exists():
+        return ["guide-index.json or guides.json is missing"]
+    index, doc = read_json(data_dir / "guide-index.json"), read_json(data_dir / "guides.json")
+    words = read_json(data_dir / "content" / "pages.json")["guideWords"]
+    problems: list[str] = []
+    known = {"items": {i["name"] for i in items}, "trinkets": {t["name"] for t in trinkets}}
+    # A missing one is validate_pocket_items' to report; the names in it can't be checked meanwhile.
+    for kind in ("cards", "pills"):
+        if (data_dir / f"{kind}.json").exists():
+            known[kind] = {r["name"] for r in read_json(data_dir / f"{kind}.json")}
+    roster, unlocks = {c["slug"] for c in characters}, {a["id"] for a in achievements}
+    used: dict[str, str] = {}
+
+    def text(where: str, value: object) -> None:
+        if not isinstance(value, str) or not value.strip():
+            problems.append(f"{where}: is empty")
+        elif value in used:
+            problems.append(f"{where}: says the same as {used[value]}")
+        else:
+            used[value] = where
+
+    def pickups(where: str, record: dict) -> None:
+        for kind in STRATEGY_PICKUPS:
+            names = record.get(kind, [])
+            if len(set(names)) != len(names):
+                problems.append(f"{where}: repeated name in {kind}")
+            missing = [name for name in names if kind in known and name not in known[kind]]
+            problems.extend(f"{where}: unknown {kind[:-1]} {name!r}" for name in missing)
+
+    for name, part in (("guide-index", index), ("guides", doc)):
+        if tuple(part) != GUIDE_SECTIONS:
+            return [f"{name}.json: needs {', '.join(GUIDE_SECTIONS)}, in order"]
+    for section in GUIDE_SECTIONS:
+        slugs, groups, parts = [e.get("slug") for e in index[section]], words[section]["groups"], words[section]["parts"]
+        if len(set(slugs)) != len(slugs):
+            problems.append(f"{section}: a slug is used twice")
+        if list(doc[section]) != slugs:
+            missing, extra = [s for s in slugs if s not in doc[section]], [s for s in doc[section] if s not in slugs]
+            problems.append(f"guides: every one of the {section}, in order (missing {missing}, unknown {extra})")
+        order = [list(groups).index(e["group"]) for e in index[section] if e.get("group") in groups]
+        if order != sorted(order) or set(order) != set(range(len(groups))):
+            problems.append(f"{section}: every group of pages.json has entries, and they come in its order")
+        # A page lists the rest of its group.
+        problems += [f"{section}: group {g!r} needs two or more" for g in groups if [e.get("group") for e in index[section]].count(g) < 2]
+        for entry in index[section]:
+            where = f"{section} {entry.get('slug')!r}"
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", entry.get("slug") or ""):
+                problems.append(f"{where}: bad slug")
+            problems += [f"{where}: no {field}" for field in ("name", "note") if not (entry.get(field) or "").strip()]
+            if entry.get("group") not in groups:
+                problems.append(f"{where}: unknown group {entry.get('group')!r}")
+            pickups(where, {f"{kind}s": [entry[kind]] for kind in ("item", "trinket") if kind in entry})
+            if section == "rooms" and len({"item", "trinket"} & set(entry)) != 1:
+                problems.append(f"{where}: needs one picture, an item or a trinket")
+            if "health" in entry and (type(entry["health"]) is not int or entry["health"] < 1):
+                problems.append(f"{where}: health must be a number")
+            if section == "challenges" and entry.get("character") not in roster:
+                problems.append(f"{where}: unknown character {entry.get('character')!r}")
+            if "unlock" in entry and entry["unlock"] not in unlocks:
+                problems.append(f"{where}: unknown achievement {entry['unlock']!r}")
+        for slug, record in doc[section].items():
+            where = f"guide to {slug}"
+            text(f"{where}: short", record.get("short"))
+            written = record.get("parts", {})
+            problems += [f"{where}: no {part}" for part in parts if part not in written and part not in GUIDE_OPTIONAL]
+            problems += [f"{where}: unknown part {part!r}" for part in written if part not in parts]
+            for part, lines in written.items():
+                if not lines:
+                    problems.append(f"{where}: {part} is empty")
+                for n, line in enumerate(lines, 1):
+                    text(f"{where}: {part} {n}", line)
+            for fact in record.get("facts", []):
+                if len(fact) != 2 or not all(isinstance(v, str) and v.strip() for v in fact):
+                    problems.append(f"{where}: a fact is a label and a value")
+            labels = [fact[0] for fact in record.get("facts", []) if fact]
+            problems += [f"{where}: the fact {label!r} is there twice" for label in dict.fromkeys(labels) if labels.count(label) > 1]
+            table = record.get("table")
+            if table and (not table["rows"] or any(len(row) != len(table["head"]) for row in table["rows"])):
+                problems.append(f"{where}: the table's rows do not match its head")
+            pickups(where, record)
+            pickups(f"{where}: start", record.get("start", {}))
+            pickups(f"{where}: avoid", {"items": record.get("avoid", [])})
+            sources = record.get("sources") or []
+            if not sources:
+                problems.append(f"{where}: names no source")
+            for source in sources:
+                if not (source.get("page") or "").strip() or type(source.get("revision")) is not int:
+                    problems.append(f"{where}: a source needs a page and a revision number")
+    if [e.get("number") for e in index["challenges"]] != list(range(1, CHALLENGES + 1)):
+        problems.append(f"challenges: need the numbers 1 to {CHALLENGES}, in order")
     return problems
 
 

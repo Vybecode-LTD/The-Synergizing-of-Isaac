@@ -14,10 +14,12 @@ from urllib.parse import quote
 
 from .gamedata import GameData, Synergy, pool_slug, stat_texts
 from .pages import (
+    GUIDES,
     LOOKUPS,
     POCKET,
     Page,
     all_paths,
+    describe,
     fill,
     join_names,
     site_values,
@@ -335,6 +337,96 @@ def _path_strategy(data: GameData, path: dict[str, Any]) -> str:
     return "".join(out)
 
 
+# ---------------------------------------------------------------- guides (dev plans/contracts/guides.md)
+
+
+def _guide_links(data: GameData) -> str:
+    """The three guides, as the strategies' page lists them."""
+    words = data.content["pages"]["guideWords"]
+    rows = "".join(f"<li>{_a(f'/{s}', words[s]['link'])}: {escape(words[s]['about'])}</li>" for s in GUIDES)
+    return f"<h2>{escape(words['more'])}</h2><p>{escape(words['moreLede'])}</p><ul>{rows}</ul>"
+
+
+def _guide_hub(data: GameData, section: str) -> str:
+    """Every room, boss or challenge, group by group."""
+    words = data.content["pages"]["guideWords"]
+    out = []
+    for heading, entries in data.guide_groups(section):
+        rows = ""
+        for entry in entries:
+            number = fill(words["number"], entry) + ". " if "number" in entry else ""
+            health = f" {words['health']}: {entry['health']}." if "health" in entry else ""
+            link = _a(f"/{section}/{entry['slug']}", entry["name"])
+            rows += f"<li>{link}: {escape(number + entry['note'] + '.' + health)}</li>"
+        out.append(f"<h2>{escape(heading)}</h2><ul>{rows}</ul>")
+    return "".join(out)
+
+
+def _guide_facts(data: GameData, entry: dict[str, Any], guide: dict[str, Any]) -> str:
+    """The table under a guide's first words: the character, the health, the facts, and what winning unlocks."""
+    words = data.content["pages"]["guideWords"]
+    rows = []
+    if "character" in entry:
+        rows.append(
+            (
+                words["playAs"],
+                _a(f"/characters/{entry['character']}", data.character_by_slug[entry["character"]]["name"]),
+            )
+        )
+    if "health" in entry:
+        rows.append((words["health"], str(entry["health"])))
+    rows += [(label, escape(value)) for label, value in guide.get("facts", [])]
+    if "unlock" in entry:
+        won = data.achievement_by_id[entry["unlock"]]
+        rows.append((words["unlocks"], _a(f"/unlocks#achievement-{won['id']}", won["name"])))
+    return "<dl>" + "".join(f"<dt>{escape(label)}</dt><dd>{value}</dd>" for label, value in rows) + "</dl>"
+
+
+def _guide(data: GameData, section: str, entry: dict[str, Any], domain: str) -> str:
+    words = data.content["pages"]["guideWords"]
+    guide = data.guides[section][entry["slug"]]
+    out = [f"<p>{escape(guide['short'])}</p>", _guide_facts(data, entry, guide)]
+    if "start" in guide:
+        out.append(f"<h2>{escape(words['start'])}</h2>{_strategy_pickups(data, guide['start'])}")
+    for part, heading in words[section]["parts"].items():
+        if part in guide["parts"]:
+            out.append(f"<h2>{escape(heading)}</h2>{_lines(guide['parts'][part])}")
+    if "table" in guide:
+        table = guide["table"]
+        head = "".join(f"<th>{escape(cell)}</th>" for cell in table["head"])
+        rows = "".join("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in row) + "</tr>" for row in table["rows"])
+        out.append(f"<h2>{escape(table['title'])}</h2><table><tr>{head}</tr>{rows}</table>")
+    if helps := _strategy_pickups(data, guide):
+        out.append(f"<h2>{escape(words['helps'])}</h2>{helps}")
+    if "avoid" in guide:
+        out.append(f"<h2>{escape(words[section]['avoid'])}</h2>{_strategy_pickups(data, {'items': guide['avoid']})}")
+    if "see" in guide:
+        links = "".join(f"<li>{_a(path, describe(path, data, domain).h1)}</li>" for path in guide["see"])
+        out.append(f"<h2>{escape(words['see'])}</h2><ul>{links}</ul>")
+    group = words[section]["groups"][entry["group"]]
+    others = [g for g in data.guide_index[section] if g["group"] == entry["group"] and g is not entry]
+    if others:
+        links = "".join(f"<li>{_a(f'/{section}/{g["slug"]}', g['name'])}</li>" for g in others)
+        out.append(f"<h2>{escape(fill(words['alsoIn'], {'group': group}))}</h2><ul>{links}</ul>")
+    out.append(_strategy_sources(data, guide))
+    return "".join(out)
+
+
+# The element the app reads its first page's guide from (web/src/engine/guides.ts).
+GUIDES_ELEMENT_ID = "page-guides"
+
+
+def guides_tag(page: Page, data: GameData) -> str:
+    """This page's part of guides.json, in the file's own shape. Sent and read as `strategies_tag`'s is, and empty
+    for every other page, the three lists included: they show nothing from the file."""
+    section = page.path.split("/")[1]
+    if page.kind not in GUIDES.values():
+        return ""
+    slug = page.subject["slug"]
+    block = {s: ({slug: data.guides[s][slug]} if s == section else {}) for s in GUIDES}
+    return _data_block(GUIDES_ELEMENT_ID, page, block)
+
+
 def _data_block(element_id: str, page: Page, block: dict[str, Any]) -> str:
     """Data for the app's first paint, as a JSON element in the head. Never executed, so the CSP allows it."""
     # "<" escaped, so no text can close the element or open a comment inside it.
@@ -457,6 +549,7 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         out.append("</ul><ul>")
         for href, text in (
             ("/strategies", copy["strategiesLink"]),
+            *((f"/{section}", pages["guideWords"][section]["link"]) for section in GUIDES),
             ("/items", "All items"),
             ("/trinkets", "All trinkets"),
             ("/characters", "All characters"),
@@ -596,13 +689,19 @@ def render_copy(page: Page, data: GameData, domain: str) -> str:
         out.append(_pocket_item(data, page))
 
     elif page.kind == "strategies":
-        out.append(_strategies_hub(data, values))
+        out.append(_strategies_hub(data, values) + _guide_links(data))
 
     elif page.kind == "strategy":
         out.append(_character_strategy(data, page.subject))
 
     elif page.kind == "path":
         out.append(_path_strategy(data, page.subject))
+
+    elif page.kind in GUIDES:
+        out.append(_guide_hub(data, page.kind))
+
+    elif page.kind in GUIDES.values():
+        out.append(_guide(data, page.path.split("/")[1], page.subject, domain))
 
     elif page.kind == "synergies":
         ordered = sorted(data.synergies, key=lambda s: "SABCD".index(s.rating))
@@ -646,6 +745,7 @@ def _trail(page: Page, data: GameData) -> list[tuple[str, str]]:
         "pills": data_labels["pillsLink"],
         "unlocks": data_labels["unlocksLink"],
         "strategies": data_labels["strategiesLink"],
+        **{section: data.content["pages"]["guideWords"][section]["link"] for section in GUIDES},
         "about": "About",
     }
     parts = page.path.strip("/").split("/")
@@ -785,6 +885,9 @@ def llms_txt(data: GameData, site_url: str, domain: str) -> str:
         f"- [All trinkets]({site_url}/trinkets): every trinket, with one page each at /trinkets/<slug>",
         f"- [All characters]({site_url}/characters): starting items and character-only synergies",
         f"- [Strategies]({site_url}/strategies): how to beat every path with every character, at /strategies/<slug>",
+        f"- [Rooms]({site_url}/rooms): how each special room works and when it is worth it, at /rooms/<slug>",
+        f"- [Bosses]({site_url}/bosses): how each boss attacks and how to beat it, at /bosses/<slug>",
+        f"- [Challenges]({site_url}/challenges): a plan for each challenge, at /challenges/<slug>",
         f"- [Item pools]({site_url}/pools): every item each pool holds, at /pools/<slug>",
         f"- [Transformations]({site_url}/transformations): what counts toward each, at /transformations/<slug>",
         f"- [Cards and runes]({site_url}/cards): what every card, rune and soul stone does, at /cards/<slug>",

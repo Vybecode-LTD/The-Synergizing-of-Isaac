@@ -19,6 +19,7 @@ import {
   detailTexts,
   loadDetails,
 } from "./engine/details";
+import { GUIDE_SECTIONS, loadGuides } from "./engine/guides";
 import { factLines, transformationNames, unlockLine } from "./engine/summary";
 import { loadStrategies, pathRewards, strategyPickups } from "./engine/strategies";
 import { awaitingCharacter, findSynergies, suggestAdditions } from "./engine/synergy";
@@ -66,6 +67,19 @@ describe("the browser agrees with the server", () => {
     ]);
     expect(Object.fromEntries(found)).toEqual(parityJson.strategyPickups);
     expect(found).toHaveLength(10);
+  });
+
+  // dev plans/contracts/guides.md
+  it("links the same pickups as what helps in each guide", async () => {
+    const guides = await loadGuides();
+    const found = GUIDE_SECTIONS.flatMap((section) =>
+      Object.entries(guides[section]).map(([slug, guide]) => [
+        `/${section}/${slug}`,
+        strategyPickups(guide, gameData).map(({ list, record }) => `/${list}/${record.slug}`),
+      ]),
+    );
+    expect(Object.fromEntries(found)).toEqual(parityJson.guidePickups);
+    expect(found.length).toBeGreaterThan(150);
   });
 
   // dev plans/contracts/unlock-checklist.md

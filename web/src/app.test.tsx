@@ -215,6 +215,9 @@ describe("builder", () => {
     open("/items");
     const more = within(within(screen.getByRole("contentinfo")).getByRole("navigation", { name: "More pages" }));
     expect(more.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+      ["Rooms", "/rooms"],
+      ["Bosses", "/bosses"],
+      ["Challenges", "/challenges"],
       ["Item pools", "/pools"],
       ["Transformations", "/transformations"],
       ["Cards and runes", "/cards"],
