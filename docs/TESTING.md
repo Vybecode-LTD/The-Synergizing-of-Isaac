@@ -1,6 +1,8 @@
 # Testing
 
-Last run: 2026-12-30, in a cloud container, the pictures branch (decision 0012): web 711 tests, API suite at 99% of `app/`, browser
+Last run: 2026-12-30, in a cloud container, the bosses' badge (decision 0012): web 712 tests, all 877 of the API's, browser 62 of 62,
+smoke 15 of 15, every boss's page measured at 390, 360 and 320 (no sideways scroll, no name cut in two). The rendered-contrast gate did
+not run. Live, PR #49 (`44f778b`): browser 62 of 62, smoke 15 of 15. Before it, the pictures branch (PR #49): web 711 tests, API suite at 99% of `app/`, browser
 62 of 62, smoke 15 of 15, data chunk 478.3 kB of 500. The rendered-contrast gate did not run there. Before it: 2026-12-29, on the owner's Windows machine, branch `feat/guides` (PR #48). Each row
 below says when it last ran.
 

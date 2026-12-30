@@ -33,7 +33,8 @@ Plans, contracts, design sources and starting prompts for this project.
 | `contracts/layout-polish.md` | Contract for one layout on every page: how parts, sections, facts, the game's lines, tiles and trays are set out, and the pictures beside the game's conditions (locust, wisp, coin). Asked for by the owner 2026-12-27. Done: PR #45, live the same day |
 | `contracts/strategies.md` | Contract for the strategies: how to play each of the 34 characters, how each of the ten paths is opened and fought, and what each character should do on each. 45 pages, two hand-edited files, the header with six links. Asked for by the owner 2026-12-28; PR #46, and its advice corrected in PR #47, both merged and live 2026-12-29 |
 | `contracts/guides.md` | Contract for the room, boss and challenge guides: 25 rooms, 101 bosses and 45 challenges, a page each and three lists, read-only. Two hand-edited files. Asked for by the owner 2026-12-29; PR #48 |
-| `tools/draw_own_art.py`, `tools/own_art_symbols.py` | Draw the site's own pictures (32px grid, doubled) into `data/sprites/own/`: every card, rune, pill, room and challenge, the bosses' emblems, and the locust, wisp and coin. Standard library only |
+| `tools/draw_own_art.py`, `tools/own_art_symbols.py` | Draw the site's own pictures (32px grid, doubled) into `data/sprites/own/`: every card, rune, pill, room and challenge, and the locust, wisp and coin. Standard library only |
+| `tools/draw_boss_badge.py` | Draws the bosses' round badge, `data/sprites/own/boss-badge.svg`, in the site's display font. Needs fontTools and brotli, and web/'s node_modules for the font |
 | `contracts/web-app-seams.md` | Contract for the web app's seams: build-link format, `/api/analyze`, the SQLite tables, public URLs, environment variables. Status: draft, with open questions for the owner |
 
 Decisions are in `docs/decisions/`, the current state in `docs/HANDOFF.md`.

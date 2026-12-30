@@ -24,6 +24,15 @@ describe("the top of a detail page", () => {
     else expect(heading).not.toHaveAttribute("data-long");
   });
 
+  it("sets a boss's name smaller sooner, beside the wider badge", () => {
+    render(
+      <Entity art={null} frame="none" name="Wormwood">
+        <p>What it does</p>
+      </Entity>,
+    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveAttribute("data-long", "true");
+  });
+
   it("has no empty row where there are no tags", () => {
     const { container } = render(
       <Entity art={null} name="The Fool">

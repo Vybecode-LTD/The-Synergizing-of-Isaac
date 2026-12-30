@@ -1,6 +1,6 @@
 """Draws the site's own pictures into data/sprites/own/: every card, rune, soul stone and pill, every room and
-challenge with a guide, an emblem for each way a boss fights, and the three the game's own lines need (an Abyss
-locust, a Book of Virtues wisp and a coin for Greed Mode).
+challenge with a guide, and the three the game's own lines need (an Abyss locust, a Book of Virtues wisp and a coin
+for Greed Mode). The bosses share a badge instead: draw_boss_badge.py.
 
     python -I "dev plans/tools/draw_own_art.py"      (repo root; standard library only)
 
@@ -66,7 +66,7 @@ def drawn(name: str, x: float, y: float, scale: float) -> Grid:
 
 
 def alone(name: str) -> list[str]:
-    """A symbol that fills the picture: a room, a challenge, an emblem."""
+    """A symbol that fills the picture: a room, a challenge."""
     g = Grid()
     SYMBOLS[name](Pen(g, 2, 1.5, 1.72))
     g.shade()
@@ -424,32 +424,6 @@ CHALLENGES = {
     "delete-this": "deleted",
 }
 
-# How a boss fights, never what it looks like: `emblem` in data/guide-index.json.
-EMBLEMS = {
-    "worm": "worm",
-    "leap": "leap",
-    "charge": "charge",
-    "flies": "fly",
-    "laser": "beam",
-    "shots": "shots",
-    "split": "split",
-    "stomp": "stomp",
-    "helpers": "horn",
-    "ghost": "ghost",
-    "bones": "bone",
-    "bombs": "bomb",
-    "fire": "flame",
-    "spikes": "spikes",
-    "rider": "horseshoe",
-    "teleport": "shift",
-    "pull": "pull",
-    "web": "spider",
-    "creep": "puddle",
-    "coin": "coin",
-    "sins": "sevens",
-    "wings": "wings",
-}
-
 
 # ---------------------------------------------------------------- beside the game's own lines
 
@@ -562,7 +536,7 @@ def pictures() -> dict[str, list[str]]:
             art = alone(OBJECTS[slug])
         out[f"cards/{slug}"] = art
     out |= {f"pills/{r['slug']}": pill(r["slug"]) for r in pills}
-    for folder, table in (("rooms", ROOMS), ("challenges", CHALLENGES), ("emblems", EMBLEMS)):
+    for folder, table in (("rooms", ROOMS), ("challenges", CHALLENGES)):
         out |= {f"{folder}/{slug}": alone(name) for slug, name in table.items()}
     return out
 

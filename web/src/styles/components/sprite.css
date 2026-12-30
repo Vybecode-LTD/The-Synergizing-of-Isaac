@@ -28,6 +28,15 @@
     background-image: url("/sprites/own.webp");
   }
 
+  /* The bosses' badge is words, not pixels: big enough to read wherever it stands.
+     A parent sets another width with --badge-size. */
+  .boss-badge {
+    flex: none;
+    inline-size: var(--badge-size, var(--size-badge));
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
   .portrait {
     --portrait-size: calc(var(--sprite-cell) * 2);
 

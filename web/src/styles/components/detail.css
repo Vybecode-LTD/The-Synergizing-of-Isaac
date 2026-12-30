@@ -66,6 +66,22 @@
   /* The art itself, above the window. */
   .entity__art > * { position: relative; }
 
+  /* A boss's badge is round and has its own rim, so it stands without the frame. */
+  .entity__art[data-frame="none"] {
+    --badge-size: 100%;
+    --entity-art-size: var(--size-badge-sm);
+
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .entity__art[data-frame="none"]::before { content: none; }
+
+  @media (min-width: 48rem) {
+    .entity__art[data-frame="none"] { --entity-art-size: var(--size-art); }
+  }
+
   .entity__head {
     display: flex;
     flex-direction: column;
@@ -100,6 +116,8 @@
   .entity__body:empty { display: none; }
 
   .entity__meta {
+    --tag-wrap: normal;
+
     display: flex;
     flex-wrap: wrap;
     /* Rows far enough apart that the slanted quality sticker clears the tags under it. */
