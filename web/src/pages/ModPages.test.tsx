@@ -73,16 +73,17 @@ describe("a mod's page", () => {
     await settle();
     const text = texts["pawn-shop"]!;
     expect(title()).toBe("Pawn Shop");
-    expect(screen.getByText("Version 0.6")).toBeInTheDocument();
+    expect(screen.getByText(`Version ${pawnShop.version}`)).toBeInTheDocument();
     expect(screen.getByText(text.short)).toBeInTheDocument();
 
     // A file to save, at an address of the server's: never a page of the app's.
     expect(download()).toHaveAttribute("href", "/downloads/pawn-shop.zip");
     expect(download()).toHaveAttribute("download");
-    expect(screen.getByText("28 kB zip")).toBeInTheDocument();
+    expect(screen.getByText(`${Math.round(pawnShop.size! / 1000)} kB zip`)).toBeInTheDocument();
     expect(main().queryByRole("link", { name: words.steam })).toBeNull();
 
-    expect(facts()).toEqual({ ...Object.fromEntries(words.facts), Updated: "30 December 2026" });
+    const updated = new Date(pawnShop.updated!).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    expect(facts()).toEqual({ ...Object.fromEntries(words.facts), Updated: updated });
     expect(sections()).toEqual([
       words.parts.how, "What he pays", words.parts.fine, words.parts.setup, words.parts.quirks,
       words.install, words.bugs, words.credit, words.more,

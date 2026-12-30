@@ -10,7 +10,7 @@ site" on 2026-12-29, 10:18 pm EST. Shown the pull request, they said "looks good
 2. **Steam's Workshop is the second button, once a mod is there.** It updates by itself and installs in one click, so it is
    the better way for most players; the zip stays for the rest (the Epic version, or no Steam login). The page warns against both at once.
 3. **Nothing is offered that hasn't run in the real game.** Such a mod is shown as "In testing", with no download, and its zip
-   stays out of this public repository. At the start: Pawn Shop 0.6 is ready (the owner played it); Loan Shark 0.1 and Mute
+   stays out of this public repository. At the start: Pawn Shop 0.7 is ready (the owner played it); Loan Shark 0.1 and Mute
    Button 0.1.0 are in testing. This point was Claude's pick, not yet the owner's.
 4. **The page says what is known about a mod**, AI help included, in the owner's words where they gave them.
 5. **Only mods made here.** The site does not host other people's.

@@ -3,9 +3,9 @@
   "slug": "pawn-shop",
   "name": "Pawn Shop",
   "note": "Sell a pawnbroker your passive items for coins",
-  "version": "0.6",
+  "version": "0.7",
   "updated": "2026-12-30",
-  "size": 28317
+  "size": 29019
  },
  {
   "slug": "loan-shark",

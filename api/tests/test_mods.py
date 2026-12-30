@@ -11,6 +11,7 @@ import re
 import shutil
 import zipfile
 from collections.abc import Callable
+from datetime import date
 from html import unescape
 from pathlib import Path
 from typing import Any
@@ -117,7 +118,10 @@ FAULTS: list[tuple[str, Change]] = [
         "mod 'pawn-shop': mods/pawn-shop.zip is not the size the list says: run add-mod",
         lambda i, t: i[0].update(size=1),
     ),
-    ("mod 'pawn-shop': mods/pawn-shop.zip has version '0.6', not '0.7'", lambda i, t: i[0].update(version="0.7")),
+    (
+        f"mod 'pawn-shop': mods/pawn-shop.zip has version '{INDEX[0]['version']}', not '99'",
+        lambda i, t: i[0].update(version="99"),
+    ),
     ("mod 'pawn-shop': mods/pawn-shop.zip has name 'Pawn Shop', not 'Pawn'", lambda i, t: i[0].update(name="Pawn")),
     # Back in testing: its zip has to leave the public repository too.
     (
@@ -248,6 +252,8 @@ def test_the_pawn_shop_page_gives_the_mod_s_own_numbers() -> None:
     assert int(numbers["BASE_SHOP_PRICE"]) * int(numbers["BUYBACK_PERCENT"]) == 900
     how = " ".join(TEXT["pawn-shop"]["parts"]["how"])
     assert "About half the shops" in how and "usually for 9 coins each" in how
+    # The second floor, Downpour I (1.5) as well as Basement II (2): 0.6 left the first of them out.
+    assert re.search(r"^\s*MIN_DEPTH = 1\.5,", config, re.M) and "from floor 2 down" in how
 
 
 # ---------------------------------------------------------------- the pages
@@ -287,8 +293,10 @@ def test_a_page_says_everything_written_for_its_mod(client: TestClient, mod: dic
 
 def test_a_mod_that_is_ready_offers_its_download_and_how_to_install_it(client: TestClient) -> None:
     page = main(client.get("/mods/pawn-shop").text)
-    assert '<a href="/downloads/pawn-shop.zip">Download Pawn Shop</a> (28 kB zip)' in page
-    assert "30 December 2026" in page
+    size = (DATA / "mods" / "pawn-shop.zip").stat().st_size
+    assert f'<a href="/downloads/pawn-shop.zip">Download Pawn Shop</a> ({int(size / 1000 + 0.5)} kB zip)' in page
+    updated = date.fromisoformat(INDEX[0]["updated"])
+    assert f"{updated.day} {updated:%B %Y}" in page
     steps = re.search(r"<ol>(.*?)</ol>", page)
     assert steps and len(re.findall("<li>", steps[1])) == len(WORDS["steps"]) == 5
     assert r"mods\pawn-shop\metadata.xml" in steps[1]

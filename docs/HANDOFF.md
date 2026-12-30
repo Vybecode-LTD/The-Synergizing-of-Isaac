@@ -9,9 +9,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **PR #50** (the mods, decision 0013) is **on hold: do not merge it until the owner says to go ahead with the mods** (29 December,
   10:43 pm EST: "pictures first, then we'll deal with the mods"). `/mods`, a page per mod and the download itself; open questions
   in §8 of `dev plans/contracts/mods.md`.
-- **Pawn Shop 0.6, the zip here, has a known bug:** Downpour I never gets a pawn shop, and things pawned on Basement II aren't on
-  the shelf in Downpour II. 0.7 fixes it, and goes in with `add-mod` once the owner has played it and says it is good.
-- Pawn Shop 0.6 can be downloaded. Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
+- Pawn Shop 0.7 can be downloaded: it fixes the Downpour floors 0.6 got wrong, and the owner played it and said "it's good"
+  (30 December). Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
   run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.
 - PR #48 is merged (`b919bd3`), so its lines below are history.
 - After the merge: `app.smoke` against live (its new "mods" check opens the zip), the live browser test (69 tests), and the same

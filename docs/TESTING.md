@@ -16,6 +16,7 @@ below says when it last ran; what that run gave is in the next section.
 | Again with PR #49 merged in | The API suite 922 of 922 in three parts, the web suite 733 of 733 in two, the browser test 69 of 69 in one run, smoke 17 of 17; the data chunk 481.1 kB |
 | Again with PR #51 merged in | The API suite 922 of 922, the web suite 734 of 734 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean, `check_roles.py` 100 of 100 and 96 of 96; the data chunk 479.7 kB |
 | Again with PR #52 merged in | The API suite 923 of 923, the web suite 746 of 746 in two halves, the browser test 69 of 69 in one run, smoke 17 of 17, the static checks above clean; the data chunk 479.7 kB |
+| With Pawn Shop 0.7 in place of 0.6 | The API suite 923 of 923, the web tests that read the mods 454 of 454, the seven mods tests in the browser, smoke 17 of 17; the download is the 0.7 zip byte for byte. The tests read the version, size and date from the list now, so the next release needs no edit to them |
 | Not run | The rendered-contrast gate (its tool isn't in the container): the pages use only existing roles and parts, whose pairs `check_roles.py` passes. The Docker image: CI's job. A real install from the site on the owner's PC |
 
 ## Before it
