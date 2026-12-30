@@ -46,12 +46,14 @@ def dist(tmp_path: Path) -> Path:
     )
     (dist / "assets" / "app.js").write_text("console.log(1)", encoding="utf-8")
     (dist / "assets" / "app.css").write_text(
-        '@font-face{font-family:F;src:url(/assets/font.woff2) format("woff2-variations")}', encoding="utf-8"
+        '@font-face{font-family:F;src:url(/assets/font.woff2) format("woff2-variations")}'
+        ".a{background:url(/assets/items-a1B2.webp)}.b{background:url(/assets/trinkets-c_3.webp)}"
+        ".c{background:url(/assets/own-d-4.webp)}",
+        encoding="utf-8",
     )
     (dist / "assets" / "font.woff2").write_bytes(WOFF2)
-    (dist / "sprites" / "items.webp").write_bytes(WEBP)
-    (dist / "sprites" / "trinkets.webp").write_bytes(WEBP)
-    (dist / "sprites" / "own.webp").write_bytes(WEBP)
+    for sheet in ("items-a1B2", "trinkets-c_3", "own-d-4"):
+        (dist / "assets" / f"{sheet}.webp").write_bytes(WEBP)
     (dist / "sprites" / "boss-badge.svg").write_text("<svg/>", encoding="utf-8")
     return dist
 
@@ -129,10 +131,12 @@ BREAKS: list[tuple[set[str], str, Callable[[Reply], Reply]]] = [
     ({"built app"}, "/assets/app.css", lambda r: replace(r, headers={**r.headers, "cache-control": "no-cache"})),
     ({"fonts"}, "/assets/font.woff2", lambda r: typed(r, "application/octet-stream")),
     ({"fonts"}, "/assets/font.woff2", lambda r: replace(r, body=b"<html>")),
-    ({"fonts"}, "/assets/app.css", lambda r: replace(r, body=b"body{color:red}")),
-    ({"sprite sheets"}, "/sprites/trinkets.webp", lambda r: typed(r, "application/octet-stream")),
-    ({"sprite sheets"}, "/sprites/own.webp", lambda r: replace(r, status=404)),
-    ({"sprite sheets"}, "/sprites/items.webp", lambda r: replace(r, body=b"\x89PNG\r\n\x1a\n" + b"\x00" * 8)),
+    ({"fonts", "sprite sheets"}, "/assets/app.css", lambda r: replace(r, body=b"body{color:red}")),
+    ({"sprite sheets"}, "/assets/trinkets-c_3.webp", lambda r: typed(r, "application/octet-stream")),
+    ({"sprite sheets"}, "/assets/own-d-4.webp", lambda r: replace(r, status=404)),
+    ({"sprite sheets"}, "/assets/items-a1B2.webp", lambda r: replace(r, body=b"\x89PNG\r\n\x1a\n" + b"\x00" * 8)),
+    # A sheet under a name that stays the same from build to build is how old pictures met new pages (2026-12-30).
+    ({"sprite sheets"}, "/assets/app.css", lambda r: replace(r, body=r.body.replace(b"items-a1B2", b"items"))),
     ({"sprite sheets"}, "/sprites/boss-badge.svg", lambda r: typed(r, "application/octet-stream")),
     ({"item page"}, "/items/brimstone", lambda r: replace(r, body=r.body.replace(b"<h1>Brimstone", b"<h1>Room"))),
     ({"item page"}, "/items/brimstone", lambda r: replace(r, body=r.body.replace(b"<article>", b"<div>"))),

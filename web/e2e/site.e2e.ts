@@ -178,7 +178,8 @@ test.describe("desktop", () => {
     expect(stored.some((path) => path.startsWith("/assets/data-"))).toBe(true);
     // The game's descriptions load on demand online, and are stored with the rest for offline.
     expect(stored.some((path) => path.startsWith("/assets/details-"))).toBe(true);
-    expect(stored).toContain("/sprites/items.webp");
+    const sheet = stored.find((path) => /^\/assets\/items-[\w-]+\.webp$/.test(path));
+    expect(sheet, "the item sheet, under a name that changes with its content").toBeDefined();
 
     // Online, a page still comes from the server, and the worker then refreshes its stored "/", so an offline
     // visit shows the Community synergies as last seen (Codex on PR #28). The date header counts whole seconds.
@@ -201,7 +202,7 @@ test.describe("desktop", () => {
       await page.goto("/?i=118.38");
       await expect(results(page)).toHaveText("1 synergy");
       // The sprite sheet comes from the worker's store: no network could give it now.
-      expect(await page.evaluate(async () => (await fetch("/sprites/items.webp")).ok)).toBe(true);
+      expect(await page.evaluate(async (path) => (await fetch(path!)).ok, sheet)).toBe(true);
       await page.goto("/items/brimstone");
       await expect(h1(page)).toContainText("Brimstone");
       await expect(page.getByRole("region", { name: "What the game says" }).getByRole("listitem").first()).toBeVisible();
@@ -514,9 +515,10 @@ test.describe("the game's lines, before and after their chunk arrives", () => {
     await expect(said).toContainText(DETAILS.cards["15"]!.lines![0]!);
     await expect(said).toContainText("In Greed Mode");
     // The sheet the pictures are cut from is really served.
-    const sheet = await page.request.get("/sprites/own.webp");
-    expect(sheet.headers()["content-type"]).toBe("image/webp");
-    await expect(page.locator('.entity__art .sprite[data-kind="own"]')).toHaveCSS("background-image", /own\.webp/);
+    const picture = page.locator('.entity__art .sprite[data-kind="own"]');
+    await expect(picture).toHaveCSS("background-image", /\/assets\/own-[\w-]+\.webp/);
+    const image = await picture.evaluate((element) => getComputedStyle(element).backgroundImage.slice(5, -2));
+    expect((await page.request.get(image)).headers()["content-type"]).toBe("image/webp");
     await page.getByRole("region", { name: "More tarot cards" }).getByRole("link").first().click();
     await expect(page).not.toHaveURL(/temperance/);
     await expect(said).toBeVisible();
@@ -758,8 +760,11 @@ test.describe("the guides", () => {
 
   test("the skip link still leads to the page's own content", async ({ page }) => {
     await page.goto("/rooms");
+    // The link is the app's. A Tab pressed while the server's copy still stands is lost when the app replaces it.
+    const skip = page.getByRole("link", { name: "Skip to content" });
+    await expect(skip).toBeAttached();
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+    await expect(skip).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("main")).toBeFocused();
   });

@@ -323,7 +323,7 @@ BUILT_TYPES = {
     "assets/app.js": "text/javascript",
     "assets/app.css": "text/css",
     "assets/font.woff2": "font/woff2",
-    "sprites/items.webp": "image/webp",
+    "assets/items.webp": "image/webp",
     "sprites/characters/isaac.png": "image/png",
     "favicon.svg": "image/svg+xml",
     "manifest.webmanifest": "application/manifest+json",

@@ -6,6 +6,7 @@
 web/dist
 web/coverage
 web/public/sprites
+web/src/assets/sprites
 api/var
 api/tests
 src

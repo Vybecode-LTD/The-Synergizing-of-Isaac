@@ -20,10 +20,12 @@ const Context = createContext<BuildStore | null>(null);
 
 /** The build survives moving between pages and a reload; the builder page also mirrors it in the address bar. */
 export function BuildProvider({ children }: { children: ReactNode }) {
-  const [build, setState] = useState<Build>(() =>
-    // Stored as the same query string the address bar uses, so it gets the same validation.
-    decodeBuild(new URLSearchParams(readStored<string>(KEY, "")), gameData),
-  );
+  const [build, setState] = useState<Build>(() => {
+    // Stored as the same query string the address bar uses, so it gets the same validation. Anything but text
+    // there is not ours, and URLSearchParams throws on some of it.
+    const stored = readStored<unknown>(KEY, "");
+    return decodeBuild(new URLSearchParams(typeof stored === "string" ? stored : ""), gameData);
+  });
   const setBuild = useCallback((next: Build) => {
     setState(next);
     writeStored(KEY, encodeBuild(next));

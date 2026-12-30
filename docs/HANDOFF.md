@@ -63,8 +63,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
   breaks the browser test "every page divides its parts the same way".
 - **Automated Chrome and Edge can lose their network on this PC** while curl works (26 and 27 December). Load `github.com` in the
   same browser before blaming the site; `docs/TESTING.md` (PR #45) has the way round it.
-- Sprite sheets are cached for an hour, so for up to an hour after a new picture goes live a returning visitor may see an
-  empty chip where it should be.
+- The sprite sheets have a content hash in their names, so new pictures show at once. The portraits and the boss badge
+  keep their names: a redrawn one can look old for one visit.
 - **The `own` picture sheet's order is `web/scripts/own-sheet.mjs`'s**, and `OWN_CELLS` in `Sprite.tsx` must match it (a test does).
   A new card, pill, room or challenge needs a drawing in `dev plans/tools/draw_own_art.py`; `validate` says if one is missing.
 - `cards.json` and `pills.json` are generated: change `data/sources/` or `scripts/gamedata.py`, then `build`,
