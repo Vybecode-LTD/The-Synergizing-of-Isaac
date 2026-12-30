@@ -15,7 +15,7 @@ it reads its own old data and gets no new work unless the owner asks.
 
 ## Current state (2026-12-29)
 
-- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `2b5fed8`: 719
+- **Live at `isaac.toys`** with AI on (Railway deploys every push to `main`), from `main` `ab5bba0`: 719
   items, 507 curated synergies, a page per item pool (24) and per transformation (15), what Repentance+
   changes on each item page, an unlock checklist kept in the browser (`/unlocks`), and it installs as an
   app that opens offline. Visitors send synergies; the owner publishes them at `/admin` as Community,
@@ -24,18 +24,18 @@ it reads its own old data and gets no new work unless the owner asks.
 - Any curated or Community synergy can be reported ("This looks wrong", PR #33, 2026-12-12); the owner reads
   reports at `/admin`'s Reports tab (decision 0008, point 11). PR #30 is another session's draft. What each
   merged PR added: `docs/archive/STATE-HISTORY.md`.
-- PR #35 (live 2026-12-16) is the SEO session: what search and AI engines see, what was fixed and the
-  owner's steps are in `dev plans/seo-2026-12-16.md` (measured again 25 December). Read it before changing a
-  title, description or public page.
+- PR #35 (live 2026-12-16) is the SEO session. Read `dev plans/seo-2026-12-16.md` before changing a title, description or
+  public page: what search and AI engines see, what was fixed, and the owner's steps.
 - PRs #39 and #41 (live 2026-12-25, decision 0010): the game's own lines on item, trinket and character pages and in the
   builder and search, how each achievement is earned, `/abyss-locusts`, `/book-of-virtues-wisps` and `/birthright`.
   Contracts: `dev plans/contracts/game-descriptions.md`, `game-lines-and-lookups.md`.
 - PR #44 (live 2026-12-26): a page for each of the 97 cards and runes and 50 pills, and `/cards` and `/pills` (1,141
   pages in all), with pictures the site drew itself. Contract: `dev plans/contracts/cards-runes-pills-pages.md`.
-- PR #45 (live 2026-12-27, the owner's ask; the ideas list is on hold): one layout for every page. Before changing a page's
-  markup or spacing read `dev plans/contracts/layout-polish.md`: `.page`, `Section` and `Entity` set it, not the page.
-- PR #46 (live 2026-12-29, the owner's ask, decision 0011): `/strategies`, with a page for each of the 34 characters and
-  ten paths (1,186 pages), and a menu of six links; PR #47 (live) corrected its advice. Contract: `dev plans/contracts/strategies.md`.
+- PR #45 (live 2026-12-27, the owner's ask): one layout for every page. Before changing a page's markup or spacing read
+  `dev plans/contracts/layout-polish.md`: `.page`, `Section` and `Entity` set it, not the page.
+- PRs #46, #47 (live 2026-12-29, decision 0011): `/strategies`, a page per character (34) and path (ten). `dev plans/contracts/strategies.md`.
+- PR #48 (the owner's ask of 2026-12-29; not merged when this was written): `/rooms`, `/bosses` and `/challenges`, a page per
+  room (25), boss (101) and challenge (45): 1,360 pages. Read-only by the owner's choice. Contract: `dev plans/contracts/guides.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
 ## Project Map
@@ -96,7 +96,7 @@ the machine's global Python 3.14 lacks wheels for some packages).
 
 1. **Game data has one home.** `data/items.json`, `trinkets.json`, `characters.json`, `achievements.json`,
    `cards.json`, `pills.json`, `details.json` and `meta.json` are generated: change `data/sources/` or `scripts/gamedata.py`, never the
-   output. `data/synergies.json`, `transformations.json`, `unlock-conditions.json`, `paths.json`, `strategies.json` and
+   output. `data/synergies.json`, `transformations.json`, `unlock-conditions.json`, `paths.json`, `strategies.json`, `guide-index.json`, `guides.json` and
    `data/content/*.json` are edited by hand (a reworded label in `pages.json`, or a change to `paths.json`, needs `build`). Community synergies live in
    SQLite on top of it (decision 0008) and join it only through `add-submissions`: the weekly fold (checked
    ones, after CI) or by hand and a PR. After a change to
@@ -136,8 +136,8 @@ the machine's global Python 3.14 lacks wheels for some packages).
 - The logo links to `/` with the `EMPTIED` state (home is an empty builder); the Builder link brings the
   remembered build back. Both are tested in `src/app.test.tsx`.
 - React mounts with `createRoot`, not `hydrateRoot`: the server's HTML copy is replaced, not hydrated.
-- `data/details.json` and `data/strategies.json` each load in a chunk of their own, once something asks (`useDetails(wanted)`,
-  `useStrategies`). The server puts the page's own part in the head, read only where its `data-path` is the address.
+- `data/details.json`, `strategies.json` and `guides.json` each load in a chunk of their own, once something asks (`useDetails(wanted)`,
+  `useStrategies`, `useGuides`). The server puts the page's own part in the head, read only where its `data-path` is the address.
 - In the builder the address bar is the build. The store only remembers it for other pages; writing both
   at once races (regression test: "removes a pickup and clears the build").
 - `python -I` hides pytest; run tests with the venv's interpreter. Write patch scripts with the Write tool,

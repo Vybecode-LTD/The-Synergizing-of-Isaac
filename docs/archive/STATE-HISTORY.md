@@ -6,6 +6,11 @@ the latest session.
 
 ## As of 2026-12-29
 
+- PR #48 (the owner's ask of 29 December): three guides to read, `/rooms` (25), `/bosses` (101) and `/challenges` (45), a page each. A
+  room's says how to get in, what is inside and when it is worth it; a boss's where it is, how it attacks and what beats it; a
+  challenge's what you start with, a plan and what it unlocks. The site's own words for the wiki's facts, with page and
+  revision (decision 0011), and no pictures of bosses or rooms (decision 0010). 1,360 pages, 1,186 before. The way in is "More
+  guides" on `/strategies`, the footer and the home page; the menu keeps its six links (`dev plans/contracts/guides.md`).
 - PR #47 (merged and live 2026-12-29 as `ab5bba0`, the owner's ask): the strategies' advice checked against each pickup's own wiki page. 41 pieces
   corrected, on 18 characters and 6 paths, and 36 tests that hold them (`docs/TESTING.md`, PR #47).
 - PR #46 (merged and live 2026-12-29 as `2b5fed8`, the owner's ask): `/strategies`, how to beat every path with every character. A page for each of the 34 characters (what
