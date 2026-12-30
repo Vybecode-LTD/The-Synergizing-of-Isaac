@@ -6,9 +6,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 
 - **PR #49** (the pictures, decision 0012) is merged (`44f778b`), and **PR #51** (the bosses' round badge) after it (`31691d6`): live
   and checked, smoke 15 of 15 and browser 62 of 62. **PR #52** (hashed sprite sheets, the broken-page message) is live too (`d3d12b6`).
-- **PR #50** (the mods, decision 0013) is **on hold: do not merge it until the owner says to go ahead with the mods** (29 December,
-  10:43 pm EST: "pictures first, then we'll deal with the mods"). `/mods`, a page per mod and the download itself; open questions
-  in §8 of `dev plans/contracts/mods.md`.
+- **PR #50** (the mods, decision 0013) goes live on the owner's "go for it" (30 December, 12:09 am EST): `/mods`, a page per mod
+  and the download itself. Two open questions in §8 of `dev plans/contracts/mods.md`.
 - Pawn Shop 0.7 can be downloaded: it fixes the Downpour floors 0.6 got wrong, and the owner played it and said "it's good"
   (30 December). Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
   run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.

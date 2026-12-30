@@ -1,7 +1,7 @@
 ---
 feature: Our mods, downloadable from the site
-status: building     # approved | building | done
-approved: the ask 2026-12-29 (the owner); on hold the same evening ("pictures first, then we'll deal with the mods")
+status: done         # approved | building | done
+approved: the ask 2026-12-29 and "go for it" 2026-12-30 (the owner)
 plan: decision 0013
 pr: 50
 ---
@@ -61,6 +61,5 @@ Zips for a mod's repository or its tests: only what goes in the game.
 - Both themes looked at, 1440 and 390. Live: `app.smoke`, whose "mods" check opens every zip a page offers.
 
 ## 8. Open questions for the owner
-- Should Loan Shark and Mute Button be downloadable now, marked as untested, rather than held back?
 - Is a GitHub issue the right place for a bug report, or should it be the Workshop's comments once a mod is there?
 - Does Mods deserve a place in the main menu? There is no room for a seventh link without a look at the phone's header.

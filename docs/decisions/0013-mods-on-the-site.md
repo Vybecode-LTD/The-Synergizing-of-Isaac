@@ -1,8 +1,8 @@
 # 0013 — The site hands out our own mods
 
-**Date:** 2026-12-30 · **Status: proposed** (the owner asked for "a way to distribute these mods directly from the
-site" on 2026-12-29, 10:18 pm EST. Shown the pull request, they said "looks good, let's go with it", then a minute later
-"nah, pictures first, then we'll deal with the mods". So it waits, unmerged, until they come back to it).
+**Date:** 2026-12-30 · **Status: accepted** (the owner asked for "a way to distribute these mods directly from the
+site" on 2026-12-29, 10:18 pm EST, and put the pictures first. Asked on 2026-12-30 whether to put it live, with Loan Shark and
+Mute Button shown as "In testing" until they had played them, they said "go for it").
 
 **Decision.**
 1. **A page per mod, with a direct download.** `/mods` lists them; `/mods/<slug>` says what one does, its known quirks, how to
@@ -11,7 +11,7 @@ site" on 2026-12-29, 10:18 pm EST. Shown the pull request, they said "looks good
    the better way for most players; the zip stays for the rest (the Epic version, or no Steam login). The page warns against both at once.
 3. **Nothing is offered that hasn't run in the real game.** Such a mod is shown as "In testing", with no download, and its zip
    stays out of this public repository. At the start: Pawn Shop 0.7 is ready (the owner played it); Loan Shark 0.1 and Mute
-   Button 0.1.0 are in testing. This point was Claude's pick, not yet the owner's.
+   Button 0.1.0 are in testing. This point was Claude's pick; the owner said go with it in front of them.
 4. **The page says what is known about a mod**, AI help included, in the owner's words where they gave them.
 5. **Only mods made here.** The site does not host other people's.
 
