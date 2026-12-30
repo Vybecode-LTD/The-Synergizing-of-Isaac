@@ -7,7 +7,7 @@ import { renderWorker } from "./offline";
 
 const ORIGIN = "https://isaac.toys";
 const TEMPLATE = readFileSync(new URL("./sw.template.js", import.meta.url), "utf-8");
-const PRECACHE = ["/assets/index-a1.js", "/sprites/items.webp"];
+const PRECACHE = ["/assets/index-a1.js", "/assets/items-a1.webp"];
 
 interface FakeResponse {
   body: string;
@@ -129,7 +129,7 @@ describe("the offline worker", () => {
     expect([...w.stores.get("isaac-toys-v2")!.keys()]).toEqual([
       `${ORIGIN}/`,
       `${ORIGIN}/assets/index-a1.js`,
-      `${ORIGIN}/sprites/items.webp`,
+      `${ORIGIN}/assets/items-a1.webp`,
     ]);
     expect(w.fetched.every((r) => r.cache === "reload")).toBe(true);
     expect(w.self.skipWaiting).toHaveBeenCalled();
@@ -197,7 +197,7 @@ describe("the offline worker", () => {
     await w.lifecycle("install");
     w.online.value = false;
     w.network.mockClear();
-    expect((await w.request("/sprites/items.webp"))!.body).toBe("network /sprites/items.webp");
+    expect((await w.request("/assets/items-a1.webp"))!.body).toBe("network /assets/items-a1.webp");
     expect(w.network).not.toHaveBeenCalled();
   });
 

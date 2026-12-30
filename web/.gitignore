@@ -8,5 +8,6 @@ test-results/
 playwright-report/
 # Rebuilt from data/sprites by scripts/build-sprites.mjs
 public/sprites/
+src/assets/sprites/
 # Drawn from public/favicon.svg by scripts/build-icons.mjs
 public/icons/

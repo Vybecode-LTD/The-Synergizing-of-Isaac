@@ -1,4 +1,7 @@
-/* Sprite and Portrait: the game's pixel art, always at whole-pixel scales. */
+/* Sprite and Portrait: the game's pixel art, always at whole-pixel scales.
+   The sheets are built files (scripts/build-sprites.mjs), so Vite puts a content hash in their names. A picture is
+   found by its place on the sheet, so a page must never get the sheet of another build: a new name can't be
+   answered from the browser's cache or the offline worker's store. */
 @layer components {
   .sprite {
     --sprite-scale: 1;
@@ -8,7 +11,7 @@
     flex: none;
     inline-size: var(--sprite-size);
     block-size: var(--sprite-size);
-    background-image: url("/sprites/items.webp");
+    background-image: url("../../assets/sprites/items.webp");
     background-repeat: no-repeat;
     background-size: calc(var(--sprite-columns) * var(--sprite-size)) auto;
     background-position:
@@ -21,11 +24,11 @@
   }
 
   .sprite[data-kind="trinket"] {
-    background-image: url("/sprites/trinkets.webp");
+    background-image: url("../../assets/sprites/trinkets.webp");
   }
 
   .sprite[data-kind="own"] {
-    background-image: url("/sprites/own.webp");
+    background-image: url("../../assets/sprites/own.webp");
   }
 
   /* The bosses' badge is words, not pixels: big enough to read wherever it stands.
