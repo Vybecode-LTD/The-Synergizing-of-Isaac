@@ -2,9 +2,8 @@ import { Link, useParams } from "react-router";
 import { Lines, PickupTiles, Sources } from "../components/Advice";
 import { Tag } from "../components/Badges";
 import { Breadcrumb, Entity, FactRow, PageHead, TilePreview } from "../components/Browse";
-import { Icon } from "../components/Icon";
 import { Section } from "../components/Section";
-import { Portrait, Sprite } from "../components/Sprite";
+import { OwnArt } from "../components/Sprite";
 import { gameData } from "../engine/data";
 import { GUIDE_SECTIONS, type GuideTable } from "../engine/guides";
 import { strategyPickups } from "../engine/strategies";
@@ -24,22 +23,11 @@ const words = pageContent.guideWords;
 
 const ONE = { rooms: "room", bosses: "boss", challenges: "challenge" } as const;
 
-/** What a guide is about, in one picture: a room's pickup, a boss's health, who a challenge is played as. */
-function GuideArt({ entry, size }: { entry: GuideEntry; size: "tile" | "page" }) {
-  const [pickup] = strategyPickups(
-    { items: entry.item ? [entry.item] : [], trinkets: entry.trinket ? [entry.trinket] : [] },
-    gameData,
-  );
-  if (pickup) {
-    return <Sprite kind={pickup.list === "items" ? "item" : "trinket"} id={pickup.record.id} scale={size === "page" ? 4 : 2} />;
-  }
-  if (entry.character) return <Portrait slug={entry.character} size={size === "page" ? "lg" : "md"} />;
-  return (
-    <span className="guide-health" data-size={size} aria-hidden="true">
-      {entry.health ? <span className="guide-health__number">{entry.health}</span> : <Icon name="skull" />}
-      {entry.health && <span className="guide-health__word">{words.health}</span>}
-    </span>
-  );
+/** What a guide is about, in one picture: a room's or a challenge's own, or the emblem of how a boss fights. */
+function GuideArt({ section, entry, size }: { section: GuideSection; entry: GuideEntry; size: "tile" | "page" }) {
+  const scale = size === "page" ? 4 : 2;
+  if (section === "bosses") return <OwnArt of="emblems" name={entry.emblem ?? ""} scale={scale} />;
+  return <OwnArt of={section} name={entry.slug} scale={scale} />;
 }
 
 /** The three guides, as the strategies' page offers them. */
@@ -79,12 +67,17 @@ export function GuideListPage({ section }: { section: GuideSection }) {
               .map((entry) => (
                 <li key={entry.slug}>
                   <Link className="tile" to={`/${section}/${entry.slug}`}>
-                    <GuideArt entry={entry} size="tile" />
+                    <GuideArt section={section} entry={entry} size="tile" />
                     <span className="tile__name">
                       {entry.number && <span className="guide-number">{entry.number}. </span>}
                       {entry.name}
                     </span>
                     <span className="tile__note">{entry.note}</span>
+                    {entry.health && (
+                      <span className="guide-health">
+                        {words.health} {entry.health}
+                      </span>
+                    )}
                   </Link>
                 </li>
               ))}
@@ -157,7 +150,7 @@ function OneGuide({ section, entry }: { section: GuideSection; entry: GuideEntry
       <div className="page__group">
         <Breadcrumb to={`/${section}`} label={own.link} current={page.h1} />
         <Entity
-          art={<GuideArt entry={entry} size="page" />}
+          art={<GuideArt section={section} entry={entry} size="page" />}
           name={page.h1}
           meta={<Tag>{entry.number ? fill(words.number, { number: entry.number }) : group}</Tag>}
         >

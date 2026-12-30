@@ -34,7 +34,9 @@ it reads its own old data and gets no new work unless the owner asks.
 - PR #45 (live 2026-12-27, the owner's ask): one layout for every page. Before changing a page's markup or spacing read
   `dev plans/contracts/layout-polish.md`: `.page`, `Section` and `Entity` set it, not the page.
 - PRs #46, #47 (live 2026-12-29, decision 0011): `/strategies`, a page per character (34) and path (ten). `dev plans/contracts/strategies.md`.
-- PR #48 (the owner's ask of 2026-12-29; not merged when this was written): `/rooms`, `/bosses` and `/challenges`, a page per
+- Pictures (the owner's ask of 2026-12-30; not merged when this was written, decision 0012): one the site drew for every card, pill,
+  room and challenge, and an emblem of how each boss fights, from `dev plans/tools/draw_own_art.py`. Never the game's art.
+- PR #48 (live 2026-12-29): `/rooms`, `/bosses` and `/challenges`, a page per
   room (25), boss (101) and challenge (45): 1,360 pages. Read-only by the owner's choice. Contract: `dev plans/contracts/guides.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
@@ -51,7 +53,7 @@ it reads its own old data and gets no new work unless the owner asks.
 | `docs/HANDOFF.md` | The last session: state, next steps, warnings. Read when starting a session |
 | `docs/DEPLOY.md` | Railway ids, every variable (with `GITHUB_FOLD_TOKEN`), the inbox steps. Read before a deploy or a variable |
 | `docs/TESTING.md` | What each suite proves and the last results. Read when writing or running tests |
-| `docs/decisions/` | The owner's decisions (0001 to 0011). Read before re-deciding anything |
+| `docs/decisions/` | The owner's decisions (0001 to 0012). Read before re-deciding anything |
 | `docs/archive/` | `STATE-HISTORY.md` (what each merged PR added), `HANDOFF-ARCHIVE.md`, `desktop-app/` |
 | `dev plans/` | Contracts, the 2026-12-10 assessment and the next session's starting prompt (`README.md` lists them) |
 | `src/`, `*.sln`, `build_mosaic.py` | The frozen desktop app |

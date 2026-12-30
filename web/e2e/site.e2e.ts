@@ -25,7 +25,7 @@ const STRATEGIES = JSON.parse(readFileSync(new URL("../../data/strategies.json",
 };
 const STRATEGIES_CHUNK = /\/assets\/strategies-[\w-]+\.js$/;
 const read = (name: string) => JSON.parse(readFileSync(new URL(`../../data/${name}`, import.meta.url), "utf-8")) as unknown;
-const GUIDE_INDEX = read("guide-index.json") as Record<"rooms" | "bosses" | "challenges", { slug: string; name: string }[]>;
+const GUIDE_INDEX = read("guide-index.json") as Record<"rooms" | "bosses" | "challenges", { slug: string; name: string; health?: number }[]>;
 const GUIDES = read("guides.json") as Record<string, Record<string, { short: string; parts: Record<string, string[]> }>>;
 const GUIDES_CHUNK = /\/assets\/guides-[\w-]+\.js$/;
 
@@ -514,9 +514,9 @@ test.describe("the game's lines, before and after their chunk arrives", () => {
     await expect(said).toContainText(DETAILS.cards["15"]!.lines![0]!);
     await expect(said).toContainText("In Greed Mode");
     // The sheet the pictures are cut from is really served.
-    const sheet = await page.request.get("/sprites/pocket.webp");
+    const sheet = await page.request.get("/sprites/own.webp");
     expect(sheet.headers()["content-type"]).toBe("image/webp");
-    await expect(page.locator('.entity__art .sprite[data-kind="pocket"]')).toHaveCSS("background-image", /pocket\.webp/);
+    await expect(page.locator('.entity__art .sprite[data-kind="own"]')).toHaveCSS("background-image", /own\.webp/);
     await page.getByRole("region", { name: "More tarot cards" }).getByRole("link").first().click();
     await expect(page).not.toHaveURL(/temperance/);
     await expect(said).toBeVisible();
@@ -738,13 +738,15 @@ test.describe("the guides", () => {
     await expect(page.getByRole("status")).toHaveCount(0);
   });
 
-  test("a boss's health stands in the middle of its tile, however many digits it has", async ({ page }) => {
+  test("a boss's emblem and health stand in the middle of its tile", async ({ page }) => {
     await page.goto("/bosses");
     const tiles = page.locator("main .tile");
     await expect(tiles).toHaveCount(GUIDE_INDEX.bosses.length);
+    await expect(page.locator("main .guide-health")).toHaveCount(GUIDE_INDEX.bosses.filter((b) => b.health).length);
     const off = await tiles.evaluateAll((all) => {
       const middle = (el: Element) => el.getBoundingClientRect().x + el.getBoundingClientRect().width / 2;
-      return all.filter((t) => Math.abs(middle(t.querySelector(".guide-health > *")!) - middle(t)) > 1).map((t) => t.textContent);
+      const parts = (t: Element) => [...t.querySelectorAll(".sprite, .guide-health")];
+      return all.filter((t) => parts(t).some((el) => Math.abs(middle(el) - middle(t)) > 1)).map((t) => t.textContent);
     });
     expect(off).toEqual([]);
   });

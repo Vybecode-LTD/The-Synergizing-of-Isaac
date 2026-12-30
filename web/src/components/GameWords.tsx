@@ -7,7 +7,7 @@ import { useDetails } from "../hooks/useDetails";
 import { LOOKUPS, fill, pageContent } from "../seo";
 import { Icon } from "./Icon";
 import { Section } from "./Section";
-import { PocketArt, Portrait, Sprite } from "./Sprite";
+import { OwnArt, Portrait, Sprite } from "./Sprite";
 
 function Lines({ lines }: { lines: readonly string[] }) {
   return (
@@ -50,7 +50,8 @@ function ConditionNote({ kind, id, label, lines }: { kind: DetailKind; id: numbe
   const golden = found !== undefined && "golden" in found && found.golden;
   let picture: ReactNode = <Icon name="spark" />;
   if (found?.kind === "character") picture = <Portrait slug={found.slug} size="sm" />;
-  else if (found?.kind === "own") picture = <PocketArt type={found.picture} />;
+  else if (found?.kind === "pill") picture = <OwnArt of="pills" name={found.slug} />;
+  else if (found?.kind === "own") picture = <OwnArt of="pictures" name={found.picture} />;
   else if (found) picture = <Sprite kind={found.kind} id={found.id} />;
   return <Note label={label} golden={golden} picture={picture} lines={lines} />;
 }
@@ -89,14 +90,14 @@ export function GameWords({ kind, id }: { kind: DetailKind; id: number }) {
             {detail.abyss && (
               <Note
                 label={<ListLabel label={words.abyss} to={LOOKUPS.abyssLocusts} />}
-                picture={<PocketArt type="locust" />}
+                picture={<OwnArt of="pictures" name="locust" />}
                 lines={detail.abyss}
               />
             )}
             {detail.wisp && (
               <Note
                 label={<ListLabel label={words.wisp} to={LOOKUPS.virtuesWisps} />}
-                picture={<PocketArt type="wisp" />}
+                picture={<OwnArt of="pictures" name="wisp" />}
                 lines={detail.wisp}
               />
             )}

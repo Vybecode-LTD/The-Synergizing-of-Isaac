@@ -36,8 +36,8 @@ below. No page's words, title, address or data change, so the server's copy and 
 `notePicture` (`engine/note-picture.ts`) says which picture a condition gets: the character it names, the
 item or trinket it names, the trinket itself on gold when golden, the pickup itself for another copy, the pill
 for a horse pill, a coin for Greed Mode. A test holds it to every label in `data/details.json`. The locust,
-the wisp and the coin are drawn for the site by `dev plans/tools/draw_pocket_art.py`, as decision 0010 and the
-cards contract ask, and packed after the cards in the `pocket` sheet (`web/sprite-config.json`, `pictures`).
+the wisp and the coin are drawn for the site by `dev plans/tools/draw_own_art.py`, as decision 0010 and the
+cards contract ask, and packed first in the `own` sheet (`web/sprite-config.json`, `pictures`).
 They are decorative: the words beside them say everything.
 
 ## 4. Proof

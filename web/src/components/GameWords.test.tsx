@@ -7,7 +7,7 @@ import * as detailsModule from "../engine/details";
 import { PAGE_DETAILS_ELEMENT_ID } from "../engine/details";
 import { gameData } from "../engine/data";
 import { resetDetails } from "../hooks/useDetails";
-import { pageContent } from "../seo";
+import { OWN_CELLS } from "./Sprite";
 import spriteConfig from "../../sprite-config.json";
 
 // dev plans/contracts/game-descriptions.md, section 5
@@ -35,8 +35,7 @@ const picture = (row_: HTMLElement) => {
     golden: chip.dataset.golden === "true",
   };
 };
-/** The site's own pictures come after the types of card on their sheet. */
-const ownPicture = (name: string) => Object.keys(pageContent.cardTypes).length + spriteConfig.pictures.indexOf(name);
+const ownPicture = (name: string) => OWN_CELLS.get(`pictures/${name}`);
 /** Let the details arrive (or fail) and the page settle. */
 const settle = () => act(async () => void (await detailsModule.loadDetails().catch(() => undefined)));
 
@@ -145,7 +144,7 @@ describe("the picture beside each of the game's conditions", () => {
   it("is a locust for the Abyss locust, a wisp for the wisp, and the item itself for another copy", async () => {
     const first = open("/items/the-inner-eye");
     const eye = await words();
-    expect(picture(row(eye, "Abyss locust"))).toMatchObject({ sheet: "pocket", index: ownPicture("locust") });
+    expect(picture(row(eye, "Abyss locust"))).toMatchObject({ sheet: "own", index: ownPicture("locust") });
     expect(picture(row(eye, "With another copy"))).toMatchObject({
       sheet: "item",
       index: gameData.itemIndex.get(2),
@@ -154,7 +153,7 @@ describe("the picture beside each of the game's conditions", () => {
     first.unmount();
     open("/items/the-d6");
     expect(picture(row(await words(), "Book of Virtues wisp"))).toMatchObject({
-      sheet: "pocket",
+      sheet: "own",
       index: ownPicture("wisp"),
     });
   });

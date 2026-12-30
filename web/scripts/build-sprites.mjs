@@ -1,19 +1,19 @@
 // Packs data/sprites/{items,trinkets}/NNN.png into one lossless WebP sheet each,
 // in the same order as data/items.json and data/trinkets.json, so a sprite's
 // position is just its index in the list (see src/components/Sprite.tsx).
-// The site's own pictures (data/sprites/pocket) make a third sheet: the cards and runes, one per type, in the
-// order data/content/pages.json names the types, then sprite-config.json's `pictures` (POCKET_CELLS in the
-// same file).
+// The site's own pictures (data/sprites/own) make a third sheet, in the order own-sheet.mjs gives.
 // Output: public/sprites/ (git-ignored; rebuilt before `dev` and `build`).
 import { mkdir, readFile, copyFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import sharp from "sharp";
+import { ownPictures } from "./own-sheet.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.resolve(here, "../../data");
 const outDir = path.resolve(here, "../public/sprites");
-const { cell, columns, pictures } = JSON.parse(await readFile(path.resolve(here, "../sprite-config.json"), "utf8"));
+const spriteConfig = JSON.parse(await readFile(path.resolve(here, "../sprite-config.json"), "utf8"));
+const { cell, columns } = spriteConfig;
 
 /** The source sprites are 64px: the game's 32px art doubled. Halve them back, and prove it loses nothing. */
 async function loadCell(file) {
@@ -71,11 +71,11 @@ async function sheet(kind, records) {
 }
 
 await mkdir(path.join(outDir, "characters"), { recursive: true });
-const types = [...Object.keys((await readJson("content/pages.json")).cardTypes), ...pictures];
+const own = (await ownPictures(dataDir, spriteConfig)).map((name) => ({ name, file: `${name}.png` }));
 const results = [
   await sheet("items", await records("items")),
   await sheet("trinkets", await records("trinkets")),
-  await sheet("pocket", types.map((name) => ({ name, file: `${name}.png` }))),
+  await sheet("own", own),
 ];
 const characters = await readdir(path.join(dataDir, "sprites", "characters"));
 for (const file of characters) {

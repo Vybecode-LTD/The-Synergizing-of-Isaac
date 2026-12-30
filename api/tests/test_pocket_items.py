@@ -375,6 +375,10 @@ def _edit(name: str, change: Callable[[list[dict[str, Any]]], None]) -> Callable
     return apply
 
 
+def _undraw(name: str) -> Callable[[Path], None]:
+    return lambda copy: (copy / "sprites" / "own" / f"{name}.png").unlink()
+
+
 @pytest.mark.parametrize(
     ("fault", "problem"),
     [
@@ -385,11 +389,12 @@ def _edit(name: str, change: Callable[[list[dict[str, Any]]], None]) -> Callable
             _edit("cards.json", lambda c: c[0].update(quote="Typed in by hand")),
             "cards.json is not what build makes of its sources: run build",
         ),
-        (lambda copy: (copy / "sprites" / "pocket" / "soul.png").unlink(), "pocket: no sprite for 'soul'"),
+        (_undraw("cards/the-fool"), "no sprite for 'cards/the-fool': draw_own_art.py draws them"),
+        (_undraw("pills/percs"), "no sprite for 'pills/percs': draw_own_art.py draws them"),
         # The pictures beside the game's conditions (dev plans/contracts/layout-polish.md).
-        (lambda copy: (copy / "sprites" / "pocket" / "locust.png").unlink(), "pocket: no sprite for 'locust'"),
-        (lambda copy: (copy / "sprites" / "pocket" / "wisp.png").unlink(), "pocket: no sprite for 'wisp'"),
-        (lambda copy: (copy / "sprites" / "pocket" / "coin.png").unlink(), "pocket: no sprite for 'coin'"),
+        (_undraw("pictures/locust"), "no sprite for 'pictures/locust': draw_own_art.py draws them"),
+        (_undraw("pictures/wisp"), "no sprite for 'pictures/wisp': draw_own_art.py draws them"),
+        (_undraw("pictures/coin"), "no sprite for 'pictures/coin': draw_own_art.py draws them"),
         (lambda copy: (copy / "pills.json").unlink(), "pills.json is missing: run build"),
     ],
 )

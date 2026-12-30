@@ -4,176 +4,151 @@
       "slug": "treasure-room",
       "name": "Treasure Room",
       "group": "every",
-      "note": "A free item on every floor of the first three chapters",
-      "item": "More Options"
+      "note": "A free item on every floor of the first three chapters"
     },
     {
       "slug": "shop",
       "name": "Shop",
       "group": "every",
-      "note": "Hearts, bombs, keys and items for coins",
-      "item": "Steam Sale"
+      "note": "Hearts, bombs, keys and items for coins"
     },
     {
       "slug": "boss-room",
       "name": "Boss Room",
       "group": "every",
-      "note": "The way down, with an item for winning",
-      "item": "There's Options"
+      "note": "The way down, with an item for winning"
     },
     {
       "slug": "devil-room",
       "name": "Devil Room",
       "group": "deals",
-      "note": "Strong items, paid for with your health",
-      "item": "Pentagram"
+      "note": "Strong items, paid for with your health"
     },
     {
       "slug": "angel-room",
       "name": "Angel Room",
       "group": "deals",
-      "note": "One free item, if you never paid the devil",
-      "item": "Holy Mantle"
+      "note": "One free item, if you never paid the devil"
     },
     {
       "slug": "sacrifice-room",
       "name": "Sacrifice Room",
       "group": "deals",
-      "note": "Hurt yourself on the spikes for a set list of rewards",
-      "item": "Sacrificial Altar"
+      "note": "Hurt yourself on the spikes for a set list of rewards"
     },
     {
       "slug": "curse-room",
       "name": "Curse Room",
       "group": "deals",
-      "note": "A spiked door in front of red chests and black hearts",
-      "item": "Voodoo Head"
+      "note": "A spiked door in front of red chests and black hearts"
     },
     {
       "slug": "secret-room",
       "name": "Secret Room",
       "group": "hidden",
-      "note": "Behind a wall you have to bomb",
-      "item": "X-Ray Vision"
+      "note": "Behind a wall you have to bomb"
     },
     {
       "slug": "super-secret-room",
       "name": "Super Secret Room",
       "group": "hidden",
-      "note": "At the end of a dead end, often near the boss",
-      "item": "Dog Tooth"
+      "note": "At the end of a dead end, often near the boss"
     },
     {
       "slug": "ultra-secret-room",
       "name": "Ultra Secret Room",
       "group": "hidden",
-      "note": "Past a red room, off the edge of the map",
-      "item": "Red Key"
+      "note": "Past a red room, off the edge of the map"
     },
     {
       "slug": "crawl-space",
       "name": "Crawl Space",
       "group": "hidden",
-      "note": "Down a ladder under a rock",
-      "item": "We Need To Go Deeper!"
+      "note": "Down a ladder under a rock"
     },
     {
       "slug": "black-market",
       "name": "Black Market",
       "group": "hidden",
-      "note": "Shop items for a heart container each",
-      "item": "A Pound of Flesh"
+      "note": "Shop items for a heart container each"
     },
     {
       "slug": "i-am-error",
       "name": "I AM ERROR room",
       "group": "hidden",
-      "note": "Off the map, with only one way out",
-      "item": "Undefined"
+      "note": "Off the map, with only one way out"
     },
     {
       "slug": "arcade",
       "name": "Arcade",
       "group": "special",
-      "note": "A coin to get in, machines to play",
-      "item": "A Quarter"
+      "note": "A coin to get in, machines to play"
     },
     {
       "slug": "library",
       "name": "Library",
       "group": "special",
-      "note": "One key for a room of books",
-      "item": "Book of Secrets"
+      "note": "One key for a room of books"
     },
     {
       "slug": "vault",
       "name": "Vault",
       "group": "special",
-      "note": "Two keys for a room of chests",
-      "item": "Dad's Key"
+      "note": "Two keys for a room of chests"
     },
     {
       "slug": "dice-room",
       "name": "Dice Room",
       "group": "special",
-      "note": "Two keys to change what you carry",
-      "item": "The D6"
+      "note": "Two keys to change what you carry"
     },
     {
       "slug": "planetarium",
       "name": "Planetarium",
       "group": "special",
-      "note": "The more Treasure Rooms you skip, the likelier it is",
-      "trinket": "Telescope Lens"
+      "note": "The more Treasure Rooms you skip, the likelier it is"
     },
     {
       "slug": "bedroom",
       "name": "Bedroom",
       "group": "special",
-      "note": "Two bombs for a full night's rest",
-      "item": "Blanket"
+      "note": "Two bombs for a full night's rest"
     },
     {
       "slug": "challenge-room",
       "name": "Challenge Room",
       "group": "fights",
-      "note": "Take the prize, then survive three waves",
-      "trinket": "Temporary Tattoo"
+      "note": "Take the prize, then survive three waves"
     },
     {
       "slug": "boss-challenge-room",
       "name": "Boss Challenge Room",
       "group": "fights",
-      "note": "A boss item, if you are down to one heart",
-      "item": "Champion Belt"
+      "note": "A boss item, if you are down to one heart"
     },
     {
       "slug": "mini-boss-room",
       "name": "Mini-Boss Room",
       "group": "fights",
-      "note": "One of the seven sins behind a plain door",
-      "item": "Monster Manual"
+      "note": "One of the seven sins behind a plain door"
     },
     {
       "slug": "boss-rush",
       "name": "Boss Rush",
       "group": "fights",
-      "note": "Beat Mom in 20 minutes, then fifteen pairs of bosses",
-      "item": "Mama Mega!"
+      "note": "Beat Mom in 20 minutes, then fifteen pairs of bosses"
     },
     {
       "slug": "beggars",
       "name": "Beggars",
       "group": "floor",
-      "note": "Coins, keys, bombs or blood for a chance at an item",
-      "item": "Bum Friend"
+      "note": "Coins, keys, bombs or blood for a chance at an item"
     },
     {
       "slug": "curses",
       "name": "Curses",
       "group": "floor",
-      "note": "What the message at the start of a floor means",
-      "item": "Black Candle"
+      "note": "What the message at the start of a floor means"
     }
   ],
   "bosses": [
@@ -182,19 +157,22 @@
       "name": "Monstro",
       "group": "ch1",
       "note": "Hops at you, then drops from above",
+      "emblem": "leap",
       "health": 250
     },
     {
       "slug": "larry-jr",
       "name": "Larry Jr.",
       "group": "ch1",
-      "note": "A worm that turns at every wall"
+      "note": "A worm that turns at every wall",
+      "emblem": "worm"
     },
     {
       "slug": "gemini",
       "name": "Gemini",
       "group": "ch1",
       "note": "A charging brother with a baby on a cord",
+      "emblem": "charge",
       "health": 280
     },
     {
@@ -202,6 +180,7 @@
       "name": "Steven",
       "group": "ch1",
       "note": "Gemini's rare double",
+      "emblem": "charge",
       "health": 280
     },
     {
@@ -209,6 +188,7 @@
       "name": "The Duke of Flies",
       "group": "ch1",
       "note": "A drifting target that hides behind flies",
+      "emblem": "flies",
       "health": 110
     },
     {
@@ -216,19 +196,22 @@
       "name": "Dingle",
       "group": "ch1",
       "note": "Stands still, then dashes three times",
+      "emblem": "charge",
       "health": 300
     },
     {
       "slug": "gurglings",
       "name": "Gurglings",
       "group": "ch1",
-      "note": "Two chargers that leave blood behind"
+      "note": "Two chargers that leave blood behind",
+      "emblem": "charge"
     },
     {
       "slug": "pin",
       "name": "Pin",
       "group": "ch1",
       "note": "A worm that leaps out of the floor",
+      "emblem": "worm",
       "health": 180
     },
     {
@@ -236,6 +219,7 @@
       "name": "Widow",
       "group": "ch1",
       "note": "Long leaps, webs and spiders",
+      "emblem": "web",
       "health": 130
     },
     {
@@ -243,6 +227,7 @@
       "name": "Blighted Ovum",
       "group": "ch1",
       "note": "A charger and a ghost with a laser",
+      "emblem": "laser",
       "health": 140
     },
     {
@@ -250,6 +235,7 @@
       "name": "The Haunt",
       "group": "ch1",
       "note": "Three ghosts first, then the big one",
+      "emblem": "ghost",
       "health": 200
     },
     {
@@ -257,6 +243,7 @@
       "name": "Little Horn",
       "group": "ch1",
       "note": "Pits, troll bombs and a hiding imp",
+      "emblem": "bombs",
       "health": 200
     },
     {
@@ -264,19 +251,22 @@
       "name": "Rag Man",
       "group": "ch1",
       "note": "Throws his head and raises the dead",
+      "emblem": "helpers",
       "health": 200
     },
     {
       "slug": "turdlings",
       "name": "Turdlings",
       "group": "ch1",
-      "note": "Gurglings that throw corn"
+      "note": "Gurglings that throw corn",
+      "emblem": "charge"
     },
     {
       "slug": "dangle",
       "name": "Dangle",
       "group": "ch1",
       "note": "Two dashes on slippery floor",
+      "emblem": "charge",
       "health": 375
     },
     {
@@ -284,6 +274,7 @@
       "name": "Baby Plum",
       "group": "ch1",
       "note": "A dancing fly you can choose to spare",
+      "emblem": "shots",
       "health": 234
     },
     {
@@ -291,6 +282,7 @@
       "name": "Lil Blub",
       "group": "ch15",
       "note": "Spits leeches, then hops in bursts",
+      "emblem": "leap",
       "health": 200
     },
     {
@@ -298,6 +290,7 @@
       "name": "Wormwood",
       "group": "ch15",
       "note": "A worm that lives in the pits",
+      "emblem": "worm",
       "health": 200
     },
     {
@@ -305,6 +298,7 @@
       "name": "The Rainmaker",
       "group": "ch15",
       "note": "Hangs shots in the air, then throws them",
+      "emblem": "shots",
       "health": 240
     },
     {
@@ -312,6 +306,7 @@
       "name": "Min-Min",
       "group": "ch15",
       "note": "A light with a ring of small lights",
+      "emblem": "fire",
       "health": 280
     },
     {
@@ -319,6 +314,7 @@
       "name": "Clog",
       "group": "ch15",
       "note": "A blocked drain that swirls the room",
+      "emblem": "pull",
       "health": 420
     },
     {
@@ -326,6 +322,7 @@
       "name": "Colostomia",
       "group": "ch15",
       "note": "Fills the room with gas, then lights it",
+      "emblem": "bombs",
       "health": 380
     },
     {
@@ -333,6 +330,7 @@
       "name": "Turdlet",
       "group": "ch15",
       "note": "Curls up, then spins like a hammer",
+      "emblem": "worm",
       "health": 190
     },
     {
@@ -340,6 +338,7 @@
       "name": "Chub",
       "group": "ch2",
       "note": "Charges in straight lines and eats bombs",
+      "emblem": "charge",
       "health": 350
     },
     {
@@ -347,6 +346,7 @@
       "name": "C.H.A.D.",
       "group": "ch2",
       "note": "Chub's rarer double, faster as he shrinks",
+      "emblem": "charge",
       "health": 350
     },
     {
@@ -354,6 +354,7 @@
       "name": "Gurdy",
       "group": "ch2",
       "note": "Never moves, always calls for help",
+      "emblem": "helpers",
       "health": 595
     },
     {
@@ -361,19 +362,22 @@
       "name": "Gurdy Jr.",
       "group": "ch2",
       "note": "Slides at you without a warning",
+      "emblem": "charge",
       "health": 250
     },
     {
       "slug": "fistula",
       "name": "Fistula",
       "group": "ch2",
-      "note": "A ball that splits into eight"
+      "note": "A ball that splits into eight",
+      "emblem": "split"
     },
     {
       "slug": "mega-fatty",
       "name": "Mega Fatty",
       "group": "ch2",
       "note": "Sucks you in, then rains shots",
+      "emblem": "pull",
       "health": 600
     },
     {
@@ -381,6 +385,7 @@
       "name": "Mega Maw",
       "group": "ch2",
       "note": "A gate that breathes rings of fire",
+      "emblem": "fire",
       "health": 350
     },
     {
@@ -388,6 +393,7 @@
       "name": "Peep",
       "group": "ch2",
       "note": "His eyes come loose and block your shots",
+      "emblem": "creep",
       "health": 450
     },
     {
@@ -395,19 +401,22 @@
       "name": "The Stain",
       "group": "ch2",
       "note": "Digs after you and pops up beside you",
+      "emblem": "worm",
       "health": 400
     },
     {
       "slug": "the-hollow",
       "name": "The Hollow",
       "group": "ch2",
-      "note": "A flying worm that bounces about"
+      "note": "A flying worm that bounces about",
+      "emblem": "worm"
     },
     {
       "slug": "carrion-queen",
       "name": "Carrion Queen",
       "group": "ch2",
       "note": "Only her rear end can be hurt",
+      "emblem": "charge",
       "health": 350
     },
     {
@@ -415,6 +424,7 @@
       "name": "The Husk",
       "group": "ch2",
       "note": "The Duke of Flies, faster and armed",
+      "emblem": "flies",
       "health": 150
     },
     {
@@ -422,6 +432,7 @@
       "name": "Polycephalus",
       "group": "ch2",
       "note": "Follows you underground, then spits",
+      "emblem": "worm",
       "health": 200
     },
     {
@@ -429,6 +440,7 @@
       "name": "Dark One",
       "group": "ch2",
       "note": "A laser downwards and charges sideways",
+      "emblem": "laser",
       "health": 400
     },
     {
@@ -436,6 +448,7 @@
       "name": "Big Horn",
       "group": "ch2",
       "note": "Two arms and a head from three holes",
+      "emblem": "bombs",
       "health": 480
     },
     {
@@ -443,6 +456,7 @@
       "name": "The Frail",
       "group": "ch2",
       "note": "A worm that comes back as bones",
+      "emblem": "bones",
       "health": 300
     },
     {
@@ -450,6 +464,7 @@
       "name": "The Wretched",
       "group": "ch2",
       "note": "Widow with a ring of shots",
+      "emblem": "web",
       "health": 215
     },
     {
@@ -457,6 +472,7 @@
       "name": "The Forsaken",
       "group": "ch2",
       "note": "Only solid when his skeletons are dead",
+      "emblem": "laser",
       "health": 220
     },
     {
@@ -464,6 +480,7 @@
       "name": "Rag Mega",
       "group": "ch2",
       "note": "Hides behind three purple balls",
+      "emblem": "shots",
       "health": 120
     },
     {
@@ -471,38 +488,44 @@
       "name": "Bumbino",
       "group": "ch2",
       "note": "Punches, charges and loves coins",
+      "emblem": "coin",
       "health": 385
     },
     {
       "slug": "tuff-twins",
       "name": "Tuff Twins",
       "group": "ch25",
-      "note": "Two worms in rock armour"
+      "note": "Two worms in rock armour",
+      "emblem": "worm"
     },
     {
       "slug": "the-shell",
       "name": "The Shell",
       "group": "ch25",
-      "note": "A flying skeleton you have to blow open"
+      "note": "A flying skeleton you have to blow open",
+      "emblem": "bones"
     },
     {
       "slug": "hornfel",
       "name": "Hornfel",
       "group": "ch25",
       "note": "A bomber on a minecart",
+      "emblem": "bombs",
       "health": 240
     },
     {
       "slug": "great-gideon",
       "name": "Great Gideon",
       "group": "ch25",
-      "note": "Six waves of enemies, no health bar"
+      "note": "Six waves of enemies, no health bar",
+      "emblem": "helpers"
     },
     {
       "slug": "singe",
       "name": "Singe",
       "group": "ch25",
       "note": "Sets off balls of spikes",
+      "emblem": "spikes",
       "health": 444
     },
     {
@@ -510,6 +533,7 @@
       "name": "Clutch",
       "group": "ch25",
       "note": "A spirit that jumps between skeletons",
+      "emblem": "bones",
       "health": 500
     },
     {
@@ -517,6 +541,7 @@
       "name": "Monstro II",
       "group": "ch3",
       "note": "Monstro with a laser and two leaps",
+      "emblem": "leap",
       "health": 632
     },
     {
@@ -524,6 +549,7 @@
       "name": "Loki",
       "group": "ch3",
       "note": "Teleports, then shoots eight ways",
+      "emblem": "teleport",
       "health": 350
     },
     {
@@ -531,6 +557,7 @@
       "name": "The Gate",
       "group": "ch3",
       "note": "Rings of shots and a laser through its helpers",
+      "emblem": "fire",
       "health": 500
     },
     {
@@ -538,6 +565,7 @@
       "name": "Mask of Infamy",
       "group": "ch3",
       "note": "Break the heart, then the mask",
+      "emblem": "charge",
       "health": 350
     },
     {
@@ -545,6 +573,7 @@
       "name": "The Adversary",
       "group": "ch3",
       "note": "A laser that bends towards you",
+      "emblem": "laser",
       "health": 520
     },
     {
@@ -552,6 +581,7 @@
       "name": "The Cage",
       "group": "ch3",
       "note": "Jumps where you are going",
+      "emblem": "leap",
       "health": 800
     },
     {
@@ -559,6 +589,7 @@
       "name": "Brownie",
       "group": "ch3",
       "note": "Slides around and eats his helpers",
+      "emblem": "creep",
       "health": 400
     },
     {
@@ -566,6 +597,7 @@
       "name": "Reap Creep",
       "group": "ch3",
       "note": "Three shapes on the top wall",
+      "emblem": "shots",
       "health": 690
     },
     {
@@ -573,6 +605,7 @@
       "name": "The Pile",
       "group": "ch3",
       "note": "A heap of bones that cuts you off",
+      "emblem": "bones",
       "health": 580
     },
     {
@@ -580,6 +613,7 @@
       "name": "The Bloat",
       "group": "ch3",
       "note": "Peep with lasers for eyes",
+      "emblem": "laser",
       "health": 450
     },
     {
@@ -587,6 +621,7 @@
       "name": "Sisters Vis",
       "group": "ch3",
       "note": "Two rolling sisters and two huge lasers",
+      "emblem": "laser",
       "health": 700
     },
     {
@@ -594,6 +629,7 @@
       "name": "Mom",
       "group": "ch3",
       "note": "A foot, a hand and four doors",
+      "emblem": "stomp",
       "health": 645
     },
     {
@@ -601,6 +637,7 @@
       "name": "The Siren",
       "group": "ch35",
       "note": "Turns your familiars against you",
+      "emblem": "helpers",
       "health": 666
     },
     {
@@ -608,6 +645,7 @@
       "name": "The Heretic",
       "group": "ch35",
       "note": "A demon with a laser star",
+      "emblem": "laser",
       "health": 789
     },
     {
@@ -615,6 +653,7 @@
       "name": "The Visage",
       "group": "ch35",
       "note": "A heart and a mask on a chain",
+      "emblem": "charge",
       "health": 620
     },
     {
@@ -622,19 +661,22 @@
       "name": "The Horny Boys",
       "group": "ch35",
       "note": "Little Horn and Hornfel take turns",
+      "emblem": "bombs",
       "health": 707
     },
     {
       "slug": "teratoma",
       "name": "Teratoma",
       "group": "ch4",
-      "note": "Splits into three, then six"
+      "note": "Splits into three, then six",
+      "emblem": "split"
     },
     {
       "slug": "scolex",
       "name": "Scolex",
       "group": "ch4",
       "note": "Pin in armour, soft only at the tail",
+      "emblem": "worm",
       "health": 300
     },
     {
@@ -642,6 +684,7 @@
       "name": "Lokii",
       "group": "ch4",
       "note": "Loki twice",
+      "emblem": "teleport",
       "health": 700
     },
     {
@@ -649,6 +692,7 @@
       "name": "Mr. Fred",
       "group": "ch4",
       "note": "Sits in the middle of a long room",
+      "emblem": "helpers",
       "health": 500
     },
     {
@@ -656,6 +700,7 @@
       "name": "Daddy Long Legs",
       "group": "ch4",
       "note": "Four stomps, then the head",
+      "emblem": "stomp",
       "health": 300
     },
     {
@@ -663,6 +708,7 @@
       "name": "Triachnid",
       "group": "ch4",
       "note": "Three stomps and a sticky floor",
+      "emblem": "stomp",
       "health": 300
     },
     {
@@ -670,6 +716,7 @@
       "name": "Blastocyst",
       "group": "ch4",
       "note": "Hops, bursts and splits twice",
+      "emblem": "split",
       "health": 190
     },
     {
@@ -677,6 +724,7 @@
       "name": "Mama Gurdy",
       "group": "ch4",
       "note": "Fills the top wall and the floor with spikes",
+      "emblem": "spikes",
       "health": 750
     },
     {
@@ -684,6 +732,7 @@
       "name": "The Matriarch",
       "group": "ch4",
       "note": "A mother worm in a shell",
+      "emblem": "worm",
       "health": 700
     },
     {
@@ -691,6 +740,7 @@
       "name": "Mom's Heart",
       "group": "ch4",
       "note": "A beating heart and waves of helpers",
+      "emblem": "helpers",
       "health": 950
     },
     {
@@ -698,6 +748,7 @@
       "name": "It Lives!",
       "group": "ch4",
       "note": "Mom's Heart with a harder guard",
+      "emblem": "helpers",
       "health": 950
     },
     {
@@ -705,6 +756,7 @@
       "name": "Rotgut",
       "group": "corpse",
       "note": "Three fights, two of them inside it",
+      "emblem": "shots",
       "health": 1800
     },
     {
@@ -712,6 +764,7 @@
       "name": "The Scourge",
       "group": "corpse",
       "note": "Hooks its arms into the walls",
+      "emblem": "creep",
       "health": 950
     },
     {
@@ -719,6 +772,7 @@
       "name": "Chimera",
       "group": "corpse",
       "note": "Runs you down, then falls in two",
+      "emblem": "split",
       "health": 1050
     },
     {
@@ -726,6 +780,7 @@
       "name": "Famine",
       "group": "riders",
       "note": "Charges across your row",
+      "emblem": "rider",
       "health": 240
     },
     {
@@ -733,6 +788,7 @@
       "name": "Pestilence",
       "group": "riders",
       "note": "Poison on the floor and in the air",
+      "emblem": "rider",
       "health": 280
     },
     {
@@ -740,6 +796,7 @@
       "name": "War",
       "group": "riders",
       "note": "Three charges, then he goes mad",
+      "emblem": "rider",
       "health": 500
     },
     {
@@ -747,6 +804,7 @@
       "name": "Death",
       "group": "riders",
       "note": "Scythes from every wall",
+      "emblem": "rider",
       "health": 450
     },
     {
@@ -754,25 +812,29 @@
       "name": "Conquest",
       "group": "riders",
       "note": "A wall of copies that charges",
+      "emblem": "rider",
       "health": 500
     },
     {
       "slug": "headless-horseman",
       "name": "Headless Horseman",
       "group": "riders",
-      "note": "A head and a body that fight apart"
+      "note": "A head and a body that fight apart",
+      "emblem": "rider"
     },
     {
       "slug": "the-fallen",
       "name": "The Fallen",
       "group": "riders",
-      "note": "Splits in two at half health"
+      "note": "Splits in two at half health",
+      "emblem": "split"
     },
     {
       "slug": "hush",
       "name": "Hush",
       "group": "final",
       "note": "A wall of shots that never quite closes",
+      "emblem": "shots",
       "health": 6666
     },
     {
@@ -780,6 +842,7 @@
       "name": "Isaac",
       "group": "final",
       "note": "Cries, stands up, then grows wings",
+      "emblem": "shots",
       "health": 2000
     },
     {
@@ -787,6 +850,7 @@
       "name": "???",
       "group": "final",
       "note": "Isaac's fight, faster and with homing shots",
+      "emblem": "shots",
       "health": 2000
     },
     {
@@ -794,6 +858,7 @@
       "name": "Satan",
       "group": "final",
       "note": "The Fallen, then the statue, then two feet",
+      "emblem": "stomp",
       "health": 1200
     },
     {
@@ -801,6 +866,7 @@
       "name": "The Lamb",
       "group": "final",
       "note": "Loses his body and keeps fighting",
+      "emblem": "shots",
       "health": 2600
     },
     {
@@ -808,6 +874,7 @@
       "name": "Mega Satan",
       "group": "final",
       "note": "Two hands, five waves of bosses, one skull",
+      "emblem": "laser",
       "health": 5000
     },
     {
@@ -815,6 +882,7 @@
       "name": "Delirium",
       "group": "final",
       "note": "Turns into every boss you have met",
+      "emblem": "teleport",
       "health": 10000
     },
     {
@@ -822,6 +890,7 @@
       "name": "Mother",
       "group": "final",
       "note": "A giant on the wall, then loose in the room",
+      "emblem": "worm",
       "health": 4222
     },
     {
@@ -829,19 +898,22 @@
       "name": "Dogma",
       "group": "final",
       "note": "Break the television, then dodge the angel",
+      "emblem": "wings",
       "health": 2400
     },
     {
       "slug": "ultra-harbingers",
       "name": "Ultra Harbingers",
       "group": "final",
-      "note": "Four horsemen in the sky, one by one"
+      "note": "Four horsemen in the sky, one by one",
+      "emblem": "rider"
     },
     {
       "slug": "the-beast",
       "name": "The Beast",
       "group": "final",
       "note": "The last boss of the game",
+      "emblem": "fire",
       "health": 10000
     },
     {
@@ -849,25 +921,29 @@
       "name": "Ultra Greed",
       "group": "final",
       "note": "Heals himself with your coins",
+      "emblem": "coin",
       "health": 3500
     },
     {
       "slug": "seven-deadly-sins",
       "name": "Seven Deadly Sins",
       "group": "mini",
-      "note": "The mini-bosses, one by one"
+      "note": "The mini-bosses, one by one",
+      "emblem": "sins"
     },
     {
       "slug": "krampus",
       "name": "Krampus",
       "group": "mini",
-      "note": "Waits in the Devil Room instead of a deal"
+      "note": "Waits in the Devil Room instead of a deal",
+      "emblem": "laser"
     },
     {
       "slug": "uriel-and-gabriel",
       "name": "Uriel and Gabriel",
       "group": "mini",
-      "note": "The angels who hold the two key pieces"
+      "note": "The angels who hold the two key pieces",
+      "emblem": "wings"
     }
   ],
   "challenges": [

@@ -135,9 +135,8 @@ export interface GuideEntry {
   group: string;
   /** What it is, in a line. */
   note: string;
-  /** A room's picture: a pickup that belongs to it, by name. */
-  item?: string;
-  trinket?: string;
+  /** A boss's picture: the emblem of how it fights (`emblems` in web/sprite-config.json). */
+  emblem?: string;
   /** A boss's health where it is first met. Left out where it is not one number. */
   health?: number;
   /** A challenge's number, who it is played as (their slug), and the achievement for winning it. */
