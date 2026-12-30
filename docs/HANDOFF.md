@@ -5,7 +5,7 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 ## Since then: the mods (2026-12-30, a cloud session)
 
 - **PR #50** (`claude/project-thread-cq44fp`): `/mods`, a page per mod, and the download itself. **It waits for the owner**: the
-  approach is decision 0012, still "proposed", and its open questions are §8 of `dev plans/contracts/mods.md`.
+  approach is decision 0013, still "proposed", and its open questions are §8 of `dev plans/contracts/mods.md`.
 - Pawn Shop 0.6 can be downloaded. Loan Shark 0.1 and Mute Button 0.1.0 are "In testing", with no zip in the repository: neither has
   run in the real game. Once one has, `python scripts/gamedata.py add-mod <zip>` opens its download.
 - PR #48 is merged (`b919bd3`), so its lines below are history. Another cloud session is working on real game pictures.

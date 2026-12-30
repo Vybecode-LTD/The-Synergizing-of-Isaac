@@ -36,7 +36,7 @@ it reads its own old data and gets no new work unless the owner asks.
 - PRs #46, #47 (live 2026-12-29, decision 0011): `/strategies`, a page per character (34) and path (ten). `dev plans/contracts/strategies.md`.
 - PR #48 (merged 2026-12-29): `/rooms`, `/bosses` and `/challenges`, a page per
   room (25), boss (101) and challenge (45): 1,360 pages. Read-only by the owner's choice. Contract: `dev plans/contracts/guides.md`.
-- PR #50 (the owner's ask of 2026-12-29; not merged when this was written, decision 0012): `/mods`, a page per mod and its zip at
+- PR #50 (the owner's ask of 2026-12-29; not merged when this was written, decision 0013): `/mods`, a page per mod and its zip at
   `/downloads/<slug>.zip`. A mod that hasn't run in the real game is "In testing" and has no zip here. Contract: `dev plans/contracts/mods.md`.
 - Next steps, blockers, and warnings live in `docs/HANDOFF.md`.
 
@@ -53,7 +53,7 @@ it reads its own old data and gets no new work unless the owner asks.
 | `docs/HANDOFF.md` | The last session: state, next steps, warnings. Read when starting a session |
 | `docs/DEPLOY.md` | Railway ids, every variable (with `GITHUB_FOLD_TOKEN`), the inbox steps. Read before a deploy or a variable |
 | `docs/TESTING.md` | What each suite proves and the last results. Read when writing or running tests |
-| `docs/decisions/` | The owner's decisions (0001 to 0012). Read before re-deciding anything |
+| `docs/decisions/` | The owner's decisions (0001 to 0013). Read before re-deciding anything |
 | `docs/archive/` | `STATE-HISTORY.md` (what each merged PR added), `HANDOFF-ARCHIVE.md`, `desktop-app/` |
 | `dev plans/` | Contracts, the 2026-12-10 assessment and the next session's starting prompt (`README.md` lists them) |
 | `src/`, `*.sln`, `build_mosaic.py` | The frozen desktop app |

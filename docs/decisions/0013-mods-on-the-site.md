@@ -1,4 +1,4 @@
-# 0012 — The site hands out our own mods
+# 0013 — The site hands out our own mods
 
 **Date:** 2026-12-30 · **Status: proposed** (the owner asked for "a way to distribute these mods directly from the
 site" on 2026-12-29, 10:18 pm EST; the way chosen below waits for their yes on the pull request).

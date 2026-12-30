@@ -2,7 +2,7 @@
 feature: Our mods, downloadable from the site
 status: building     # approved | building | done
 approved: the ask 2026-12-29 (the owner); the approach waits for them on the pull request
-plan: decision 0012
+plan: decision 0013
 pr: 50
 ---
 
