@@ -19,8 +19,8 @@ Earlier handoffs: `docs/archive/HANDOFF-ARCHIVE.md`. What each merged PR added: 
 - **New features are pages people only read** (the owner, 2026-12-29): nothing to tick, track, upload or install. That rules out
   the run tracker, the save-file reader and the planner in `dev plans/ideas-2026-12-24.md`.
 - The menu keeps its six links. The guides are reached from "More guides" on `/strategies`, the footer and the home page.
-- No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew, and a boss an emblem of
-  how it fights (decision 0012, 30 December; waits for the owner's merge).
+- No game art of cards, pills, bosses or rooms: there is no licence for it. Each has a picture the site drew (PR #49, live
+  30 December), and the bosses share a round badge with the owner's words on it (decision 0012; look whether its PR is merged).
 - Strategies and guides are the site's own advice, from the wiki's facts with page and revision (decision 0011).
 
 ## Next steps

@@ -3,7 +3,7 @@ import { Lines, PickupTiles, Sources } from "../components/Advice";
 import { Tag } from "../components/Badges";
 import { Breadcrumb, Entity, FactRow, PageHead, TilePreview } from "../components/Browse";
 import { Section } from "../components/Section";
-import { OwnArt } from "../components/Sprite";
+import { BossBadge, OwnArt } from "../components/Sprite";
 import { gameData } from "../engine/data";
 import { GUIDE_SECTIONS, type GuideTable } from "../engine/guides";
 import { strategyPickups } from "../engine/strategies";
@@ -23,11 +23,10 @@ const words = pageContent.guideWords;
 
 const ONE = { rooms: "room", bosses: "boss", challenges: "challenge" } as const;
 
-/** What a guide is about, in one picture: a room's or a challenge's own, or the emblem of how a boss fights. */
+/** What a guide is about, in one picture: a room's or a challenge's own, or the badge that stands in for a boss's. */
 function GuideArt({ section, entry, size }: { section: GuideSection; entry: GuideEntry; size: "tile" | "page" }) {
-  const scale = size === "page" ? 4 : 2;
-  if (section === "bosses") return <OwnArt of="emblems" name={entry.emblem ?? ""} scale={scale} />;
-  return <OwnArt of={section} name={entry.slug} scale={scale} />;
+  if (section === "bosses") return <BossBadge label={size === "page" ? words.bosses.noPicture : ""} />;
+  return <OwnArt of={section} name={entry.slug} scale={size === "page" ? 4 : 2} />;
 }
 
 /** The three guides, as the strategies' page offers them. */
@@ -151,6 +150,7 @@ function OneGuide({ section, entry }: { section: GuideSection; entry: GuideEntry
         <Breadcrumb to={`/${section}`} label={own.link} current={page.h1} />
         <Entity
           art={<GuideArt section={section} entry={entry} size="page" />}
+          frame={section === "bosses" ? "none" : undefined}
           name={page.h1}
           meta={<Tag>{entry.number ? fill(words.number, { number: entry.number }) : group}</Tag>}
         >

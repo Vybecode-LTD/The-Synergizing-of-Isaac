@@ -96,6 +96,8 @@ export function TransformationLinks({ record }: { record: Pick<Item, "transforma
 
 interface EntityProps {
   art: ReactNode;
+  /** "none" for a picture that is a shape of its own: the bosses' round badge. */
+  frame?: "none";
   name: string;
   /** Quality, type and where it comes from, under the name. */
   meta?: ReactNode;
@@ -104,13 +106,16 @@ interface EntityProps {
 
 /** Letters in the longest word that fits beside the picture on a 360px phone, at the size a name has there. */
 const LONG_WORD = 9;
+/** The same beside the bosses' badge, which is wider so its words can be read. */
+const LONG_WORD_BY_BADGE = 7;
 
 /** The top of a detail page: the picture, the name, and what there is to know and do. */
-export function Entity({ art, name, meta, children }: EntityProps) {
-  const long = name.split(/[\s-]+/).some((word) => word.length > LONG_WORD);
+export function Entity({ art, frame, name, meta, children }: EntityProps) {
+  const longest = frame === "none" ? LONG_WORD_BY_BADGE : LONG_WORD;
+  const long = name.split(/[\s-]+/).some((word) => word.length > longest);
   return (
     <section className="entity">
-      <div className="entity__art">{art}</div>
+      <div className="entity__art" data-frame={frame}>{art}</div>
       <header className="entity__head">
         <h1 className="entity__name" data-long={long || undefined}>{name}</h1>
         {meta && <div className="entity__meta">{meta}</div>}

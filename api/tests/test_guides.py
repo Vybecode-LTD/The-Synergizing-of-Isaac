@@ -67,6 +67,16 @@ def test_the_data_as_it_stands_has_no_problem(script: Any, tmp_path: Path) -> No
     assert problems(script, tmp_path, lambda index, doc: None) == []
 
 
+def test_the_bosses_badge_must_be_there(script: Any, tmp_path: Path) -> None:
+    """One picture stands in for all of them (decision 0012), so a missing one would blank the whole list."""
+    problems(script, tmp_path, lambda index, doc: None)
+    (tmp_path / "sprites" / "own" / "boss-badge.svg").unlink()
+    known = [read(name) for name in ("items", "trinkets", "characters", "achievements")]
+    assert script.validate_guides(tmp_path, *known) == [
+        "bosses: no sprite 'boss-badge.svg': draw_boss_badge.py draws it"
+    ]
+
+
 FAULTS: list[tuple[str, Change]] = [
     ("guides.json: needs rooms, bosses, challenges, in order", lambda i, d: d.pop("rooms")),
     ("bosses: a slug is used twice", lambda i, d: i["bosses"][1].update(slug="monstro")),
@@ -80,14 +90,6 @@ FAULTS: list[tuple[str, Change]] = [
     ("bosses 'monstro': no note", lambda i, d: named(i, "bosses", "monstro").update(note=" ")),
     ("bosses 'monstro': unknown group 'ch9'", lambda i, d: named(i, "bosses", "monstro").update(group="ch9")),
     ("bosses 'monstro': health must be a number", lambda i, d: named(i, "bosses", "monstro").update(health="250")),
-    (
-        "bosses 'monstro': no sprite 'emblems/None': draw_own_art.py draws them",
-        lambda i, d: named(i, "bosses", "monstro").pop("emblem"),
-    ),
-    (
-        "bosses 'hush': no sprite 'emblems/rain': draw_own_art.py draws them",
-        lambda i, d: named(i, "bosses", "hush").update(emblem="rain"),
-    ),
     (
         "rooms 'cellar': no sprite 'rooms/cellar': draw_own_art.py draws them",
         lambda i, d: named(i, "rooms", "shop").update(slug="cellar"),

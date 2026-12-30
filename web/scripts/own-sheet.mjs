@@ -5,12 +5,11 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 /** Each picture's folder and name, "cards/the-fool", in the sheet's order. */
-export async function ownPictures(dataDir, { pictures, emblems }) {
+export async function ownPictures(dataDir, { pictures }) {
   const slugs = async (file, list = (json) => json) =>
     list(JSON.parse(await readFile(path.join(dataDir, file), "utf8"))).map(({ slug }) => slug);
   const folders = {
     pictures,
-    emblems,
     cards: await slugs("cards.json"),
     pills: await slugs("pills.json"),
     rooms: await slugs("guide-index.json", ({ rooms }) => rooms),

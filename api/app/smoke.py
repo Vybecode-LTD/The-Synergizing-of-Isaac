@@ -115,6 +115,9 @@ def check_sprites(fetch: Fetch, options: Options) -> None:
         reply = get(fetch, path)
         expect(reply.type == "image/webp", f"{path} is {reply.type}, expected image/webp")
         expect(reply.body[:4] == b"RIFF" and reply.body[8:12] == b"WEBP", f"{path} is not a WebP file")
+    # Browsers draw an SVG only when it is served as one.
+    badge = get(fetch, "/sprites/boss-badge.svg")
+    expect(badge.type == "image/svg+xml", f"/sprites/boss-badge.svg is {badge.type}, expected image/svg+xml")
 
 
 def check_item_page(fetch: Fetch, options: Options) -> None:

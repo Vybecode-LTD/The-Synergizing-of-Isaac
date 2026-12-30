@@ -738,14 +738,19 @@ test.describe("the guides", () => {
     await expect(page.getByRole("status")).toHaveCount(0);
   });
 
-  test("a boss's emblem and health stand in the middle of its tile", async ({ page }) => {
+  test("a boss's badge and health stand in the middle of its tile", async ({ page }) => {
     await page.goto("/bosses");
     const tiles = page.locator("main .tile");
     await expect(tiles).toHaveCount(GUIDE_INDEX.bosses.length);
     await expect(page.locator("main .guide-health")).toHaveCount(GUIDE_INDEX.bosses.filter((b) => b.health).length);
+    // Its words are 14px at 144 across: any smaller than this and a phone can't show them.
+    const badges = page.locator("main .boss-badge");
+    await expect(badges).toHaveCount(GUIDE_INDEX.bosses.length);
+    expect((await badges.first().boundingBox())!.width).toBeGreaterThanOrEqual(120);
+    expect(await badges.first().evaluate((el: HTMLImageElement) => el.decode().then(() => el.naturalWidth))).toBeGreaterThan(0);
     const off = await tiles.evaluateAll((all) => {
       const middle = (el: Element) => el.getBoundingClientRect().x + el.getBoundingClientRect().width / 2;
-      const parts = (t: Element) => [...t.querySelectorAll(".sprite, .guide-health")];
+      const parts = (t: Element) => [...t.querySelectorAll(".boss-badge, .guide-health")];
       return all.filter((t) => parts(t).some((el) => Math.abs(middle(el) - middle(t)) > 1)).map((t) => t.textContent);
     });
     expect(off).toEqual([]);

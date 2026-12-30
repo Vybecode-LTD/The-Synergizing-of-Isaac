@@ -32,7 +32,6 @@ const slugs = (list: readonly { slug: string }[]) => list.map(({ slug }) => slug
 /** The sheet's folders and what is in each, in the order build-sprites.mjs packs them. */
 const OWN = {
   pictures: spriteConfig.pictures,
-  emblems: spriteConfig.emblems,
   cards: slugs(gameData.cards),
   pills: slugs(gameData.pills),
   rooms: slugs(gameData.guides.rooms),
@@ -47,9 +46,9 @@ export const OWN_CELLS: ReadonlyMap<string, number> = new Map(
 );
 
 /**
- * One of the site's own pictures (data/README.md): a card, rune, pill, room or challenge by its address, a boss's
- * emblem, or a locust, wisp or coin. The game's art for them comes with no licence. Always beside the words it
- * goes with, so it is hidden from screen readers.
+ * One of the site's own pictures (data/README.md): a card, rune, pill, room or challenge by its address, or a
+ * locust, wisp or coin. The game's art for them comes with no licence. Always beside the words it goes with, so
+ * it is hidden from screen readers.
  */
 export function OwnArt({ of, name, scale = 1 }: { of: keyof typeof OWN; name: string; scale?: 1 | 2 | 3 | 4 }) {
   const index = OWN_CELLS.get(`${of}/${name}`);
@@ -61,6 +60,14 @@ export function OwnArt({ of, name, scale = 1 }: { of: keyof typeof OWN; name: st
     "--sprite-scale": scale,
   } as CSSProperties;
   return <span className="sprite" data-kind="own" style={style} aria-hidden="true" />;
+}
+
+/**
+ * Where a boss's picture would be: the owner's words in a circle (decision 0012), the same for every boss.
+ * `label` is those words, for the one on a boss's own page; a list of a hundred says them to nobody.
+ */
+export function BossBadge({ label = "" }: { label?: string }) {
+  return <img className="boss-badge" src="/sprites/boss-badge.svg" alt={label} width={144} height={144} />;
 }
 
 interface PortraitProps {
