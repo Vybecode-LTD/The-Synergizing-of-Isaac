@@ -712,3 +712,19 @@ model wrote from those pages, not from the submitted words, and the owner accept
 | `brimstone+revelation` | Brimstone, Revelation | B | From each page's effects | No line describes Brimstone and Revelation together directly; the Brimstone mentions only compare them or involve a third item, so this rests on each item's own effects. (Brimstone 269708, Revelation 275044) |
 | `head-of-the-keeper+sack-head+c-keeper` | Sack Head, Head of the Keeper, Keeper | C | On the wiki | Both item pages list the Sack Head and Head of the Keeper pair as a synergy, but neither names regular Keeper. (Sack Head 274205, Head of the Keeper 261870, Keeper 276591) |
 | `chemical-peel+kidney-stone+soy-milk+spoon-bender+the-sad-onion` | The Sad Onion, Spoon Bender, Chemical Peel, Soy Milk, Kidney Stone | A | On the wiki | Both the Chemical Peel and Soy Milk pages name each other as a synergy, and Soy Milk names its Kidney Stone interaction. (The Sad Onion 253132, Spoon Bender 267216, Chemical Peel 264849, Soy Milk 262070, Kidney Stone 269261) |
+
+## 2027-01-02: 6 Community synergies folded in by the weekly Action
+
+**What:** synergies sent in by visitors and published by the owner at `/admin`, each checked there
+against the wiki before it went live (decision 0008, point 8), then added by the weekly Action with
+`add-submissions --checked-only`. The check read each member's wiki page at the revision given; the
+model wrote from those pages, not from the submitted words, and the owner accepted or edited it.
+
+| Entry | Members | Rating | Verdict | Why (pages and revisions read) |
+|---|---|---|---|---|
+| `polyphemus+the-wiz` | Polyphemus, The Wiz | B | From each page's effects | Neither page names the other, but their own effects combine: The Wiz doubles the shots and Polyphemus boosts damage per tear. (Polyphemus 262022, The Wiz 251933) |
+| `car-battery+glass-cannon` | Glass Cannon, Car Battery | C | On the wiki | Both pages explicitly list this pair as having no effect, with no version mark limiting it. (Glass Cannon 274257, Car Battery 274460) |
+| `trisagion+c-azazel` | Trisagion, Azazel | C | No interaction found | Trisagion's page names Azazel only as a bare interaction heading with no effect text, and Azazel's excerpt has no effects to combine. (Trisagion 276618, Azazel 263233) |
+| `void+c-apollyon` | Void, Apollyon | A | On the wiki; words edited by the owner | The Apollyon page's notes describe Apollyon using Void directly and in detail. (Void 276170, Apollyon 270203) |
+| `car-battery+d8+rock-bottom` | Car Battery, D8, Rock Bottom | A | On the wiki | The D8 page names the three-way interaction directly, saying Rock Bottom considers both sets of multipliers when Car Battery is held. (Car Battery 274460, D8 266552, Rock Bottom 276813) |
+| `smelter+t-burnt-penny+t-flat-penny+t-rotten-penny` | Smelter, Burnt Penny, Flat Penny, Rotten Penny | B | From each page's effects | No page names the others, but Smelter's permanent trinket absorption combined with each penny's coin-pickup effect supports stacking them. (Smelter 273724, Burnt Penny 273844, Flat Penny 266876, Rotten Penny 262706) |

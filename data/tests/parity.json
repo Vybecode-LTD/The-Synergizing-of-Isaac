@@ -149,10 +149,10 @@
    "path": "/characters/azazel",
    "kind": "character",
    "title": "Azazel Synergies | Binding of Isaac | isaac.toys",
-   "description": "Azazel in The Binding of Isaac: Repentance: starting items and 4 character-only synergies. Start a build as Azazel to see what your items do.",
+   "description": "Azazel in The Binding of Isaac: Repentance: starting items and 5 character-only synergies. Start a build as Azazel to see what your items do.",
    "h1": "Azazel",
    "lede": "",
-   "answer": "Azazel has 4 character-only synergies in this list. The strongest are with Brimstone, Birthright and Chocolate Milk."
+   "answer": "Azazel has 5 character-only synergies in this list. The strongest are with Brimstone, Birthright and Chocolate Milk."
   },
   {
    "path": "/characters/tainted-lost",
@@ -175,17 +175,17 @@
   {
    "path": "/characters/apollyon",
    "kind": "character",
-   "title": "Apollyon Starting Items | Binding of Isaac | isaac.toys",
-   "description": "Apollyon in The Binding of Isaac: Repentance. Starts with Void. Unlock: Kill Mega Satan (achievement 340). Start a build as Apollyon to see which synergies…",
+   "title": "Apollyon Synergies | Binding of Isaac | isaac.toys",
+   "description": "Apollyon in The Binding of Isaac: Repentance: starting items and 1 character-only synergy. Start a build as Apollyon to see what your items do.",
    "h1": "Apollyon",
    "lede": "",
-   "answer": "Every general synergy still applies to Apollyon. The list just has nothing that is theirs alone."
+   "answer": "Apollyon has 1 character-only synergy in this list. The strongest is with Void."
   },
   {
    "path": "/synergies",
    "kind": "synergies",
-   "title": "All 507 Binding of Isaac: Repentance Synergies | isaac.toys",
-   "description": "507 hand-written item, trinket and character synergies for The Binding of Isaac: Repentance, rated S to D. Search by item and open any in the builder.",
+   "title": "All 513 Binding of Isaac: Repentance Synergies | isaac.toys",
+   "description": "513 hand-written item, trinket and character synergies for The Binding of Isaac: Repentance, rated S to D. Search by item and open any in the builder.",
    "h1": "All Repentance synergies",
    "lede": "The whole list, strongest first. S is run-defining, A strong, B good, C minor, and D means the items work against each other.",
    "answer": ""
@@ -2378,6 +2378,14 @@
     },
     {
      "kind": "item",
+     "id": 533,
+     "best": "C",
+     "completes": [
+      "trisagion+c-azazel"
+     ]
+    },
+    {
+     "kind": "item",
      "id": 52,
      "best": "D",
      "completes": [
@@ -3011,6 +3019,15 @@
     },
     {
      "kind": "item",
+     "id": 358,
+     "best": "B",
+     "completes": [
+      "moms-knife+the-wiz",
+      "polyphemus+the-wiz"
+     ]
+    },
+    {
+     "kind": "item",
      "id": 394,
      "best": "B",
      "completes": [
@@ -3088,14 +3105,6 @@
      "best": "B",
      "completes": [
       "dr-fetus+godhead"
-     ]
-    },
-    {
-     "kind": "item",
-     "id": 358,
-     "best": "B",
-     "completes": [
-      "moms-knife+the-wiz"
      ]
     },
     {
