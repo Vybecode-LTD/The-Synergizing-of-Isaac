@@ -5667,5 +5667,77 @@
   "characters": [],
   "rating": "A",
   "description": "Soy Milk turns your tears into a very fast stream of weak shots, but Chemical Peel's flat damage bonus on left-eye tears ignores Soy Milk's damage penalty, so DPS rises sharply, and Sad Onion adds a bit more fire rate while Spoon Bender makes the stream home in. Kidney Stone's periodic charged stone does a big multiple of your damage, and its charge time isn't changed by Soy Milk, followed by a rapid tear barrage."
+ },
+ {
+  "id": "polyphemus+the-wiz",
+  "items": [
+   "Polyphemus",
+   "The Wiz"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "B",
+  "description": "The Wiz fires two spectral tears at once, angled diagonally outward, and Polyphemus makes each tear hit much harder at the cost of a much slower fire rate. Together you get two heavy spectral shots per volley, which helps make up for the lost fire rate. Because the shots fly off at diagonals, hitting a target straight ahead is harder."
+ },
+ {
+  "id": "car-battery+glass-cannon",
+  "items": [
+   "Glass Cannon",
+   "Car Battery"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "C",
+  "description": "Car Battery does nothing for Glass Cannon. The cannon still fires its single normal high-damage piercing shot, so there is no upgrade from having both."
+ },
+ {
+  "id": "trisagion+c-azazel",
+  "items": [
+   "Trisagion"
+  ],
+  "trinkets": [],
+  "characters": [
+   "Azazel"
+  ],
+  "rating": "C",
+  "description": "The wiki lists Azazel among Trisagion's interactions but gives no detail on what happens, so this pairing can't be described from these excerpts. Trisagion on its own turns tears into piercing light blasts that hit enemies many times per second at reduced damage per hit."
+ },
+ {
+  "id": "void+c-apollyon",
+  "items": [
+   "Void"
+  ],
+  "trinkets": [],
+  "characters": [
+   "Apollyon"
+  ],
+  "rating": "A",
+  "description": "Void is Apollyon's defining tool: it destroys pedestal items, turning absorbed active items into extra effects that fire every time Void is used and passive items into two random stat boosts each. A Library lets him stack many book effects from one room, though a few books are best left alone. Items that cost something, such as devil deals and shop items, must be paid for before Void can absorb them."
+ },
+ {
+  "id": "car-battery+d8+rock-bottom",
+  "items": [
+   "Car Battery",
+   "D8",
+   "Rock Bottom"
+  ],
+  "trinkets": [],
+  "characters": [],
+  "rating": "A",
+  "description": "Each D8 use rerolls your damage, tears, range and speed multipliers, and Car Battery makes it reroll twice at once. Rock Bottom keeps the best value each stat has ever reached, so the extra roll gives you another chance at a high multiplier every use. Used repeatedly, this pushes your stats toward doubling much faster than D8 and Rock Bottom alone."
+ },
+ {
+  "id": "smelter+t-burnt-penny+t-flat-penny+t-rotten-penny",
+  "items": [
+   "Smelter"
+  ],
+  "trinkets": [
+   "Burnt Penny",
+   "Flat Penny",
+   "Rotten Penny"
+  ],
+  "characters": [],
+  "rating": "B",
+  "description": "Smelter absorbs all three pennies permanently, so they stop taking up your trinket slot and stay active for the rest of the run. After that, every coin you pick up spawns a Blue Fly and has separate chances to drop a Bomb and a Key. Bigger coins like nickels and dimes make the bomb and key drops much more likely."
  }
 ]
