@@ -3,7 +3,7 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-12-22",
+    "date": "2027-01-01",
     "edited": false,
     "pages": [
      {
@@ -11,88 +11,18 @@
       "title": "Polyphemus"
      },
      {
-      "revision": 262070,
-      "title": "Soy Milk"
-     },
-     {
-      "revision": 267185,
-      "title": "Rock Bottom"
+      "revision": 251933,
+      "title": "The Wiz"
      }
     ],
-    "verdict": "on_wiki",
-    "why": "The Rock Bottom page names both Polyphemus and Soy Milk as synergies, and the other two pages confirm each pairing."
+    "verdict": "from_effects",
+    "why": "Neither page names the other, but their own effects combine: The Wiz doubles the shots and Polyphemus boosts damage per tear."
    },
-   "description": "Rock Bottom stops your stats from ever dropping below their best, so you keep Polyphemus's huge damage boost and Soy Milk's huge fire rate boost while ignoring the tears down from one and the damage down from the other. You end up with very high damage and very fast tears together. The penalties still count internally, so later damage ups from other items will struggle to raise your damage any further.",
-   "id": "polyphemus+rock-bottom+soy-milk",
+   "description": "The Wiz fires two spectral tears at once, angled diagonally outward, and Polyphemus makes each tear hit much harder at the cost of a much slower fire rate. Together you get two heavy spectral shots per volley, which helps make up for the lost fire rate. Because the shots fly off at diagonals, hitting a target straight ahead is harder.",
+   "id": "polyphemus+the-wiz",
    "items": [
     "Polyphemus",
-    "Soy Milk",
-    "Rock Bottom"
-   ],
-   "rating": "S",
-   "trinkets": []
-  },
-  {
-   "characters": [
-    "Tainted Lost"
-   ],
-   "check": {
-    "date": "2026-12-22",
-    "edited": true,
-    "pages": [
-     {
-      "revision": 274068,
-      "title": "Razor Blade"
-     },
-     {
-      "revision": 275756,
-      "title": "Tainted Lost"
-     }
-    ],
-    "verdict": "none",
-    "why": "No line names the pair, and Tainted Lost's excerpt lists no effects that could support a combined description."
-   },
-   "description": "Yeah don't use this combo, it's just a death button",
-   "id": "razor-blade+c-tainted-lost",
-   "items": [
-    "Razor Blade"
-   ],
-   "rating": "C",
-   "trinkets": []
-  },
-  {
-   "characters": [],
-   "check": {
-    "date": "2026-12-22",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 253134,
-      "title": "The Parasite"
-     },
-     {
-      "revision": 267202,
-      "title": "Rubber Cement"
-     },
-     {
-      "revision": 265602,
-      "title": "Varicose Veins"
-     },
-     {
-      "revision": 264828,
-      "title": "It Hurts"
-     }
-    ],
-    "verdict": "on_wiki",
-    "why": "The wiki names both pairs, Parasite with Rubber Cement and Varicose Veins with It Hurts, and the four effects fit together."
-   },
-   "description": "Getting hit with Varicose Veins and It Hurts fires two rings of tears at once, and It Hurts also raises your fire rate for the rest of the room. Rubber Cement keeps The Parasite's tears from splitting on walls, so they only split when they hit enemies, and the original and split tears then bounce off everything. Together you get bouncing, splitting tears plus a burst of damage whenever you take a hit.",
-   "id": "it-hurts+rubber-cement+the-parasite+varicose-veins",
-   "items": [
-    "The Parasite",
-    "Rubber Cement",
-    "Varicose Veins",
-    "It Hurts"
+    "The Wiz"
    ],
    "rating": "B",
    "trinkets": []
@@ -100,12 +30,12 @@
   {
    "characters": [],
    "check": {
-    "date": "2026-12-22",
+    "date": "2027-01-02",
     "edited": false,
     "pages": [
      {
-      "revision": 274870,
-      "title": "Tammy's Head"
+      "revision": 274257,
+      "title": "Glass Cannon"
      },
      {
       "revision": 274460,
@@ -113,206 +43,142 @@
      }
     ],
     "verdict": "on_wiki",
-    "why": "Tammy's Head's synergy section names Car Battery directly with no version mark."
+    "why": "Both pages explicitly list this pair as having no effect, with no version mark limiting it."
    },
-   "description": "With Car Battery, Tammy's Head fires 20 tears in a ring around Isaac instead of 10. Each tear still deals your damage plus the flat bonus and carries your tear effects, so the ring hits far harder overall.",
-   "id": "car-battery+tammys-head",
+   "description": "Car Battery does nothing for Glass Cannon. The cannon still fires its single normal high-damage piercing shot, so there is no upgrade from having both.",
+   "id": "car-battery+glass-cannon",
    "items": [
-    "Tammy's Head",
+    "Glass Cannon",
     "Car Battery"
    ],
-   "rating": "B",
+   "rating": "C",
    "trinkets": []
   },
   {
-   "characters": [],
-   "check": {
-    "date": "2026-12-22",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 261189,
-      "title": "Pyromaniac"
-     },
-     {
-      "revision": 274269,
-      "title": "Swallowed M80"
-     }
-    ],
-    "verdict": "on_wiki",
-    "why": "The Swallowed M80 synergy section names Pyromaniac directly, and the half-heart heal matches Pyromaniac's Repentance effect."
-   },
-   "description": "When Swallowed M80 makes Isaac explode after taking a hit, Pyromaniac turns that explosion into healing, restoring half a red heart. This offsets some of the damage taken and can make Isaac very hard to kill on early floors.",
-   "id": "pyromaniac+t-swallowed-m80",
-   "items": [
-    "Pyromaniac"
-   ],
-   "rating": "B",
-   "trinkets": [
-    "Swallowed M80"
-   ]
-  },
-  {
    "characters": [
-    "Judas"
+    "Azazel"
    ],
    "check": {
-    "date": "2026-12-22",
+    "date": "2027-01-02",
     "edited": false,
     "pages": [
      {
-      "revision": 270140,
-      "title": "Kamikaze!"
+      "revision": 276618,
+      "title": "Trisagion"
      },
      {
-      "revision": 276499,
-      "title": "Birthright"
-     },
-     {
-      "revision": 274491,
-      "title": "Judas"
+      "revision": 263233,
+      "title": "Azazel"
      }
     ],
-    "verdict": "from_effects",
-    "why": "No line names the pair; the description rests on Birthright's Judas effect plus Kamikaze!'s own effect."
+    "verdict": "none",
+    "why": "Trisagion's page names Azazel only as a bare interaction heading with no effect text, and Azazel's excerpt has no effects to combine."
    },
-   "description": "With Birthright, Judas keeps The Book of Belial as a passive under another active item, and its damage boost scales with that item's charge count. Holding Kamikaze! in the active slot lets you set off a Mr. Mega-sized explosion around yourself while Belial's boost stays active. The excerpts don't say how big the boost is with Kamikaze!, and each blast still costs you health.",
-   "id": "birthright+kamikaze+c-judas",
+   "description": "The wiki lists Azazel among Trisagion's interactions but gives no detail on what happens, so this pairing can't be described from these excerpts. Trisagion on its own turns tears into piercing light blasts that hit enemies many times per second at reduced damage per hit.",
+   "id": "trisagion+c-azazel",
    "items": [
-    "Kamikaze",
-    "Birthright"
+    "Trisagion"
    ],
    "rating": "C",
    "trinkets": []
   },
   {
-   "characters": [],
-   "check": {
-    "date": "2026-12-22",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 268182,
-      "title": "Dead Cat"
-     },
-     {
-      "revision": 269813,
-      "title": "Guppy's Collar"
-     }
-    ],
-    "verdict": "on_wiki",
-    "why": "Guppy's Collar's notes name Dead Cat as coming before it in the revival order, and both pages list a Guppy transformation contribution."
-   },
-   "description": "Both are Guppy items, so together they count toward the Guppy transformation, and each gives extra lives. Dead Cat's nine lives are used up before Guppy's Collar gets its chance to revive you, so the Collar's permanent 50% revive acts as a backup once the cat's lives run out.",
-   "id": "dead-cat+guppys-collar",
-   "items": [
-    "Dead Cat",
-    "Guppy's Collar"
-   ],
-   "rating": "B",
-   "trinkets": []
-  },
-  {
-   "characters": [],
-   "check": {
-    "date": "2026-12-22",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 269708,
-      "title": "Brimstone"
-     },
-     {
-      "revision": 275044,
-      "title": "Revelation"
-     }
-    ],
-    "verdict": "from_effects",
-    "why": "No line describes Brimstone and Revelation together directly; the Brimstone mentions only compare them or involve a third item, so this rests on each item's own effects."
-   },
-   "description": "Brimstone turns your tears into a charged blood laser, and Revelation adds a separate holy laser that fires after you keep shooting for a while and then stop, so you get two beams. Revelation also gives flight. Brimstone's fire rate penalty still applies.",
-   "id": "brimstone+revelation",
-   "items": [
-    "Brimstone",
-    "Revelation"
-   ],
-   "rating": "B",
-   "trinkets": []
-  },
-  {
    "characters": [
-    "Keeper"
+    "Apollyon"
    ],
    "check": {
-    "date": "2026-12-22",
-    "edited": false,
+    "date": "2027-01-02",
+    "edited": true,
     "pages": [
      {
-      "revision": 274205,
-      "title": "Sack Head"
+      "revision": 276170,
+      "title": "Void"
      },
      {
-      "revision": 261870,
-      "title": "Head of the Keeper"
-     },
-     {
-      "revision": 276591,
-      "title": "Keeper"
+      "revision": 270203,
+      "title": "Apollyon"
      }
     ],
     "verdict": "on_wiki",
-    "why": "Both item pages list the Sack Head and Head of the Keeper pair as a synergy, but neither names regular Keeper."
+    "why": "The Apollyon page's notes describe Apollyon using Void directly and in detail."
    },
-   "description": "With Head of the Keeper, your tears sometimes drop a coin where they hit an enemy, and Sack Head lets some of those coins become sacks instead. That gives a small extra trickle of grab bags while you fight. Keeper himself adds nothing to this according to the wiki.",
-   "id": "head-of-the-keeper+sack-head+c-keeper",
+   "description": "Void is Apollyon's defining tool: it destroys pedestal items, turning absorbed active items into extra effects that fire every time Void is used and passive items into two random stat boosts each. A Library lets him stack many book effects from one room, though a few books are best left alone. Items that cost something, such as devil deals and shop items, must be paid for before Void can absorb them.",
+   "id": "void+c-apollyon",
    "items": [
-    "Sack Head",
-    "Head of the Keeper"
-   ],
-   "rating": "C",
-   "trinkets": []
-  },
-  {
-   "characters": [],
-   "check": {
-    "date": "2026-12-22",
-    "edited": false,
-    "pages": [
-     {
-      "revision": 253132,
-      "title": "The Sad Onion"
-     },
-     {
-      "revision": 267216,
-      "title": "Spoon Bender"
-     },
-     {
-      "revision": 264849,
-      "title": "Chemical Peel"
-     },
-     {
-      "revision": 262070,
-      "title": "Soy Milk"
-     },
-     {
-      "revision": 269261,
-      "title": "Kidney Stone"
-     }
-    ],
-    "verdict": "on_wiki",
-    "why": "Both the Chemical Peel and Soy Milk pages name each other as a synergy, and Soy Milk names its Kidney Stone interaction."
-   },
-   "description": "Soy Milk turns your tears into a very fast stream of weak shots, but Chemical Peel's flat damage bonus on left-eye tears ignores Soy Milk's damage penalty, so DPS rises sharply, and Sad Onion adds a bit more fire rate while Spoon Bender makes the stream home in. Kidney Stone's periodic charged stone does a big multiple of your damage, and its charge time isn't changed by Soy Milk, followed by a rapid tear barrage.",
-   "id": "chemical-peel+kidney-stone+soy-milk+spoon-bender+the-sad-onion",
-   "items": [
-    "The Sad Onion",
-    "Spoon Bender",
-    "Chemical Peel",
-    "Soy Milk",
-    "Kidney Stone"
+    "Void"
    ],
    "rating": "A",
    "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2027-01-02",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 274460,
+      "title": "Car Battery"
+     },
+     {
+      "revision": 266552,
+      "title": "D8"
+     },
+     {
+      "revision": 276813,
+      "title": "Rock Bottom"
+     }
+    ],
+    "verdict": "on_wiki",
+    "why": "The D8 page names the three-way interaction directly, saying Rock Bottom considers both sets of multipliers when Car Battery is held."
+   },
+   "description": "Each D8 use rerolls your damage, tears, range and speed multipliers, and Car Battery makes it reroll twice at once. Rock Bottom keeps the best value each stat has ever reached, so the extra roll gives you another chance at a high multiplier every use. Used repeatedly, this pushes your stats toward doubling much faster than D8 and Rock Bottom alone.",
+   "id": "car-battery+d8+rock-bottom",
+   "items": [
+    "Car Battery",
+    "D8",
+    "Rock Bottom"
+   ],
+   "rating": "A",
+   "trinkets": []
+  },
+  {
+   "characters": [],
+   "check": {
+    "date": "2027-01-02",
+    "edited": false,
+    "pages": [
+     {
+      "revision": 273724,
+      "title": "Smelter"
+     },
+     {
+      "revision": 273844,
+      "title": "Burnt Penny"
+     },
+     {
+      "revision": 266876,
+      "title": "Flat Penny"
+     },
+     {
+      "revision": 262706,
+      "title": "Rotten Penny"
+     }
+    ],
+    "verdict": "from_effects",
+    "why": "No page names the others, but Smelter's permanent trinket absorption combined with each penny's coin-pickup effect supports stacking them."
+   },
+   "description": "Smelter absorbs all three pennies permanently, so they stop taking up your trinket slot and stay active for the rest of the run. After that, every coin you pick up spawns a Blue Fly and has separate chances to drop a Bomb and a Key. Bigger coins like nickels and dimes make the bomb and key drops much more likely.",
+   "id": "smelter+t-burnt-penny+t-flat-penny+t-rotten-penny",
+   "items": [
+    "Smelter"
+   ],
+   "rating": "B",
+   "trinkets": [
+    "Burnt Penny",
+    "Flat Penny",
+    "Rotten Penny"
+   ]
   }
  ]
 }
